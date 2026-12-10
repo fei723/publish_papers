@@ -1,0 +1,57 @@
+原始架构图的手工修改建议（保留原配色、填充、神经元图标及整体布局）
+
+当前处理
+英文与中文稿均恢复figures/fig1.png至fig5.png。10个图像文件与原稿f499303逐字节相同，没有自动重画或覆盖。
+它们是供作者手工修改的原图占位；原图部分标注尚未与当前实现一致。后续只需覆盖同名PNG并重新编译，也可自行改为PDF。
+以下“图1至图5”按原图文件名对应。优先改内容、符号和箭头；无需换视觉风格。
+
+图1 总体滤波架构（fig1.png）
+保留：左紫、中蓝、右绿的分区与现有流向。
+必须改：
+1. 标题使用“Overall architecture of IMM-KalmanNet”，不再称single motion model。
+2. 左上模块表示两层混合MLP，输出G(k)，随后形成T(k)、D(k)、c_bar(k)和混合权重。不能把任意MLP输出直接写成合法联合概率。
+3. 左下模块名称改为“Internal-moment learning”；明确一个共享Q网络和每模型独立P/S网络。
+4. 当前新息应标v_j(k)，观测差分为y(k)-y(k-1)。历史状态特征仍保留k-1/k-2，不能把所有输入机械改成k。
+5. 用一个小的约束框表示正定投影和有效R/S计算，再进入增益、状态校正及模型评分。图中不必展开全部公式，正文已有推导。
+6. 输出与正文统一为x_hat(k)、P(k)、mu(k)。不在图中写“保证真实协方差/真实运动概率”。
+
+图2 混合概率学习单元（fig2.png）
+保留：原MLP神经元填充、箭头和Normalization框。
+必须改：
+1. MLP输入mu(k-1)，输出G(k)，维数n×n；隐藏层宽度128，两层FC。原“n-FC layers”不应暗示层数随模型数n增加。
+2. Normalization内部可写三行：Row normalization → Multiply by mu_i → Column normalization。
+3. 输出区分：T_ij=max(G_ij,epsilon)/sum_l max(G_il,epsilon)；D_ij=mu_i T_ij；mu_(i|j)=D_ij/c_bar_j，c_bar_j=sum_i D_ij。
+4. 可把公式放在图注或正文，图内只保留T、D、混合权重三个短标签。不写Softmax，因为当前代码采用截断后行归一化。
+
+图3 FC–GRU单元（fig3.png）
+保留：原浅蓝区域、FC神经元和GRU图形。
+必须改：
+1. 输入明确为最近10帧的因果窗口[k-9,k]；不足10帧重复首个特征。
+2. 若竖向GRU框表示时间展开，标h_(k-9)…h_k，并注明“Single-layer GRU unrolled over L=10 steps”；不能误画为多层GRU。
+3. 窗口开始h_0=0，窗口内部传播隐藏状态；每步重算窗口，不画无限跨时长hidden直接接续。
+4. 将“Q P S shared”改为“Common block structure; separate parameters”。仅Q在模型间共享，不是Q/P/S三个网络共享权重。
+5. 具体宽度可放图注：Q/P的FC=64、GRU=128；S的FC=128、GRU=64。只取最后时间步输出。
+
+图4 Q/P/S矩学习模块（fig4.png）
+保留：原浅紫底、三个FC–GRU单元和从左到右布局。
+必须改：
+1. 总标题“S Prediction Network”改为“Internal-moment estimation block”，因为实际还直接预测Q与P。
+2. Q输入z_Q(k)，输出Q_hat(k)；Q是后续P分支的条件量，不独立宣称为精确物理过程协方差。
+3. P输入：x_bar_j(k-1)-x_hat_j(k-2)、vec(Q_hat)、vec(P_bar_j(k-1))；输出P_hat_j^-(k)。新增混合协方差输入箭头尤其重要。
+4. S输入：vec(P_hat_j^-)、v_j(k)、y(k)-y(k-1)；输出原始S_j，再执行对称化及有效矩约束。
+5. 在神经网络框外接小框“SPD / consistency”，必要时只标R_eff与S_eff。它们进入增益和Joseph更新。不能把未经处理的S_raw直接当最终似然协方差。
+6. 不将P^-同时画为网络直接输出和F P_bar F^T+Q解析输出；解析传播只属于教师/参考方法。
+
+图5 多模型并行分支（fig5.png）
+保留：原上下分支、浅紫填充、虚线/省略号及模型序号。
+必须改：
+1. 在分支前画一个共享Q模块，其输出广播到P_1…P_n。
+2. 各模型分支分别包含P_j和S_j，名称可写“Mode-j moment branch”，不复制n份独立Q网络。
+3. 给各分支补相应混合协方差P_bar_j与当前新息v_j(k)输入。
+4. 输出不只S_j：至少让P_j^-与S_j输出关系可见，再连接有效矩约束/滤波更新。
+5. 不用颜色暗示不同模型共享全部参数；共享仅用连线或“Shared Q”标签表示。
+
+全图统一
+状态用x_hat，观测用y，过程/预测/新息矩分别Q、P^-、S；静态转移矩阵用Pi，学习行归一化结果用T。
+保持原填充与字号风格，同类模块同名。缩写尽量用Shared Q、Mode-j P/S、Causal window、Moment constraints等短标签。
+保存矢量原文件；若交付PNG，按论文实际插入尺寸导出至少300dpi。当前不要求重排整张图或再增加神经元装饰。

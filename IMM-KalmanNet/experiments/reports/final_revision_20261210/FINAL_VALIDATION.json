@@ -16,14 +16,18 @@
   },
   "manuscripts": {
     "template": "existing Springer English manuscript, user confirmed",
-    "english_pages": 16,
-    "chinese_pages": 12,
+    "english_pages": 18,
+    "chinese_pages": 15,
     "unresolved_citations": false,
-    "overfull_boxes": false
+    "overfull_boxes": false,
+    "english_references": 28,
+    "chinese_references": 28,
+    "architecture_artwork": "Original five PNG assets, unchanged; semantic edits pending author manual work",
+    "result_style": "Restored original blue/red/orange/gray/green palette, full spines, dotted grid"
   },
   "pdf_sha256": {
-    "manuscript_springer/main.pdf": "95a07ac0c8ae41c10fbb0ade20d8bfb29d9133008ceed16b1bc46708386132e4",
-    "manuscript_zh/main_zh.pdf": "4bd6ea1a46eef250cd12a8e0a9447249a560614c6b5aead0af849e01a6714434"
+    "manuscript_springer/main.pdf": "44ca172555160bd51e234b74bc591e4e08eb9985d455089beb33260e170d5462",
+    "manuscript_zh/main_zh.pdf": "dd1ebf52bae1349f3679263c1955d751df1eb8568407c87f0f8be91c2372c1d8"
   },
   "research_status": "Mean full-model RMSE exceeds calibrated IMM on all three holdouts; not submission ready; no direct recent neural baseline."
 }

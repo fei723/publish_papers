@@ -4,8 +4,9 @@ The method retains the IMM state interaction, innovation correction and posterio
 
 The covariance-network organization follows the second-moment architecture of KalmanNet~\cite{bib21}; the separation into $Q/P/S$ blocks is not claimed as a new GRU construction. One $Q$ block is shared, while each of the $n$ modes has a $P$ block and an $S$ block. The mixing network is a two-layer MLP. Figure~\ref{fig:arch_single} shows the complete multiple-model pipeline.
 \begin{figure}[htbp]
-\centering\resizebox{\textwidth}{!}{\input{diagrams/overview.tex}}
-\caption{Causal IMM-KN inference. Blue blocks are learned; orange blocks enforce probability and effective covariance constraints.}\label{fig:arch_single}
+% Original artwork retained for author editing; see revision/ARCHITECTURE_EDIT_GUIDE.txt.
+\centering\includegraphics[width=0.95\textwidth]{figures/fig1.png}
+\caption{Overall filtering architecture of IMM-KalmanNet.}\label{fig:arch_single}
 \end{figure}
 
 \subsection{Probability-preserving interaction}
@@ -18,7 +19,21 @@ D_{ij}(k)&=\mu_i(k-1)T_{ij}(k),\qquad
 \end{align}
 Then $D_{ij}\ge0$, $\sum_jD_{ij}=\mu_i(k-1)$ and $\sum_j\bar c_j=1$. The state and covariance interaction use the standard moment-matching expressions of Section~\ref{sec:preliminaries}. Write the resulting inputs as $\bar x_j(k-1),\bar P_j(k-1)$. This constraint preserves the previous probability marginal; it does not establish that learned mode probabilities are calibrated probabilities of physical motion classes.
 
+The mixing-network unit is shown in Figure~\ref{fig:transfer_unit}.
+\begin{figure}[htbp]
+% Original artwork retained for author editing; see revision/ARCHITECTURE_EDIT_GUIDE.txt.
+\centering\includegraphics[width=0.75\textwidth]{figures/fig2.png}
+\caption{Mixing-probability learning unit.}\label{fig:transfer_unit}
+\end{figure}
+
 \subsection{Causal features and effective covariance consistency}
+Figure~\ref{fig:fc_gru} shows the FC--GRU feature-processing unit.
+\begin{figure}[htbp]
+% Original artwork retained for author editing; see revision/ARCHITECTURE_EDIT_GUIDE.txt.
+\centering\includegraphics[width=0.85\textwidth]{figures/fig3.png}
+\caption{FC--GRU feature-processing unit.}\label{fig:fc_gru}
+\end{figure}
+
 The shared process feature is
 \begin{equation}
 z_Q(k)=\hat x(k-1)-\sum_i\mu_i(k-2)F_i\hat x(k-2).
@@ -28,6 +43,13 @@ For mode $j$, the predicted state and innovation are
 \hat x_j^-(k)=F_j\bar x_j(k-1),\qquad v_j(k)=y(k)-H_j\hat x_j^-(k).
 \end{equation}
 The $P$-block receives the difference $\bar x_j(k-1)-\hat x_j(k-2)$, the shared predicted $Q$, and $\operatorname{vec}(\bar P_j(k-1))$. Including the mixed covariance distinguishes initialization from a settled filter with similar state differences. The $Q$ output conditions the learned prior-moment block; it is not independently identified as the physical process covariance. Because $P$ is predicted directly, the analytic identity $P_j^-=F_j\bar P_jF_j^T+Q_j$ applies to the teacher/reference, not as an additional claim about the learned outputs. The $S$-block receives $\operatorname{vec}(\hat P_j^-)$, $v_j(k)$ and $y(k)-y(k-1)$. Every input is available at or before $k$; no forward difference of a future observation is injected into a state.
+
+The moment-learning blocks are summarized in Figure~\ref{fig:split_gru}.
+\begin{figure}[htbp]
+% Original artwork retained for author editing; see revision/ARCHITECTURE_EDIT_GUIDE.txt.
+\centering\includegraphics[width=0.9\textwidth]{figures/fig4.png}
+\caption{Internal-moment learning block.}\label{fig:split_gru}
+\end{figure}
 
 For a symmetric matrix $A=U\operatorname{diag}(\lambda_i)U^T$, define
 \begin{equation}
@@ -40,10 +62,7 @@ S_j^{\mathrm{eff}}(k)&=H_j\hat P_j^-(k)H_j^T+R_j^{\mathrm{eff}}(k),\\
 K_j(k)&=\hat P_j^-(k)H_j^T[S_j^{\mathrm{eff}}(k)]^{-1}.
 \end{align}
 Thus $S_j^{\rm eff}$ is positive definite and consistent with the effective measurement covariance used in the update. Matrix solves are used in implementation. This construction defines internally consistent surrogate Gaussian moments; it is not a proof that $R_j^{\rm eff}$ equals the physical sensor covariance.
-\begin{figure}[htbp]
-\centering\resizebox{.95\textwidth}{!}{\input{diagrams/moments.tex}}\par\vspace{3pt}
-\caption{Covariance consistency between learned moment outputs, innovation scoring and the posterior update.}\label{fig:covariance_consistency}
-\end{figure}
+
 
 The corrected state and covariance are
 \begin{align}
@@ -61,6 +80,13 @@ P(k)&=\sum_j\mu_j(k)\left[P_j(k)+e_j(k)e_j^T(k)\right],\quad
  e_j(k)=\hat x_j(k)-\hat x(k).
 \end{align}
 The covariance is a mixture-moment diagnostic, not a certified confidence bound.
+
+Figure~\ref{fig:parallel_split_gru} illustrates the organization across candidate motion models.
+\begin{figure}[htbp]
+% Original artwork retained for author editing; see revision/ARCHITECTURE_EDIT_GUIDE.txt.
+\centering\includegraphics[width=0.7\textwidth]{figures/fig5.png}
+\caption{Parallel moment-learning branches for multiple motion models.}\label{fig:parallel_split_gru}
+\end{figure}
 
 \subsection{Training, finite memory and initialization}
 Each covariance block consists of an input FC layer, ReLU, one GRU layer, ReLU and an output FC layer. The $Q/P$ blocks use FC width 64 and GRU width 128; the $S$ block uses widths 128 and 64. The probability MLP has hidden width 128. The covariance blocks process a causal window of $L=10$ feature vectors; each block has its own buffer, reset at every trajectory. Startup windows repeat the first available feature. Hidden states propagate inside the window, which is recomputed at each step; this is finite-window memory, not unlimited recurrent-state carryover.

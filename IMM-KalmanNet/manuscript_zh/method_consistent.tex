@@ -4,8 +4,9 @@
 
 协方差网络借鉴KalmanNet的二阶矩分解结构~\cite{bib21}，不将$Q/P/S$三模块本身视为新的GRU结构。$Q$网络由所有模型共享，每个模型分别配置$P$网络与$S$网络；混合网络采用两层MLP。图~\ref{fig:arch_single}给出完整的多模型处理流程。
 \begin{figure}[htbp]
-\centering\resizebox{\textwidth}{!}{\input{diagrams/overview.tex}}
-\caption{因果IMM-KN推理流程。蓝色模块表示学习环节，橙色模块表示概率与有效协方差约束。}\label{fig:arch_single}
+% Original artwork retained for author editing; see revision/ARCHITECTURE_EDIT_GUIDE.txt.
+\centering\includegraphics[width=0.95\textwidth]{figures/fig1.png}
+\caption{IMM-KalmanNet总体滤波架构。}\label{fig:arch_single}
 \end{figure}
 
 \subsection{保持边缘概率的模型交互}
@@ -17,7 +18,21 @@ D_{ij}(k)&=\mu_i(k-1)T_{ij}(k),\qquad \bar c_j(k)=\sum_iD_{ij}(k),\\
 \end{align}
 该表达满足$D_{ij}\ge0$、$\sum_jD_{ij}=\mu_i(k-1)$和$\sum_j\bar c_j=1$，避免将任意非负网络输出直接解释为联合概率。状态与协方差按照第\ref{sec:preliminaries}节的矩匹配公式交互，分别记为$\bar x_j(k-1),\bar P_j(k-1)$。上述约束保证概率运算的一致性，所获模态概率与实际运动类别的对应程度仍需单独评价。
 
+混合网络单元如图~\ref{fig:transfer_unit}所示。
+\begin{figure}[htbp]
+% Original artwork retained for author editing; see revision/ARCHITECTURE_EDIT_GUIDE.txt.
+\centering\includegraphics[width=0.75\textwidth]{figures/fig2.png}
+\caption{混合概率学习单元。}\label{fig:transfer_unit}
+\end{figure}
+
 \subsection{因果特征与有效协方差一致性}
+FC--GRU特征处理单元如图~\ref{fig:fc_gru}所示。
+\begin{figure}[htbp]
+% Original artwork retained for author editing; see revision/ARCHITECTURE_EDIT_GUIDE.txt.
+\centering\includegraphics[width=0.85\textwidth]{figures/fig3.png}
+\caption{FC--GRU特征处理单元。}\label{fig:fc_gru}
+\end{figure}
+
 共享过程特征定义为
 \begin{equation}
 z_Q(k)=\hat x(k-1)-\sum_i\mu_i(k-2)F_i\hat x(k-2).
@@ -27,6 +42,13 @@ z_Q(k)=\hat x(k-1)-\sum_i\mu_i(k-2)F_i\hat x(k-2).
 \hat x_j^-(k)=F_j\bar x_j(k-1),\qquad v_j(k)=y(k)-H_j\hat x_j^-(k).
 \end{equation}
 $P$网络输入包括$\bar x_j(k-1)-\hat x_j(k-2)$、预测$Q$以及$\operatorname{vec}(\bar P_j(k-1))$。混合协方差使网络能够区分状态差分相近的初始化阶段与稳态阶段。$Q$输出用于条件化先验矩预测，不独立解释为物理过程协方差。由于$P$由网络直接估计，解析恒等式$P_j^-=F_j\bar P_jF_j^T+Q_j$用于教师与参考方法，不额外假定学习输出满足该恒等式。$S$网络输入包括$\operatorname{vec}(\hat P_j^-)$、$v_j(k)$与$y(k)-y(k-1)$。所有输入均在时刻$k$及之前可得，不向状态中注入未来观测的差分。
+
+矩学习模块的组织方式如图~\ref{fig:split_gru}所示。
+\begin{figure}[htbp]
+% Original artwork retained for author editing; see revision/ARCHITECTURE_EDIT_GUIDE.txt.
+\centering\includegraphics[width=0.9\textwidth]{figures/fig4.png}
+\caption{内部矩学习模块。}\label{fig:split_gru}
+\end{figure}
 
 对称化后令$A=U\operatorname{diag}(\lambda_i)U^T$，定义正定投影
 \begin{equation}
@@ -39,10 +61,7 @@ S_j^{\mathrm{eff}}(k)&=H_j\hat P_j^-(k)H_j^T+R_j^{\mathrm{eff}}(k),\\
 K_j(k)&=\hat P_j^-(k)H_j^T[S_j^{\mathrm{eff}}(k)]^{-1}.
 \end{align}
 实现中采用线性方程求解计算增益。该结构保证有效新息协方差正定，并与更新所采用的有效观测协方差一致；$R_j^{\rm eff}$是代理高斯模型中的内部量，不直接等同于真实传感器噪声协方差。
-\begin{figure}[htbp]
-\centering\resizebox{.95\textwidth}{!}{\input{diagrams/moments.tex}}\par\vspace{3pt}
-\caption{学习矩输出、新息评分与后验更新之间的协方差一致性关系。}\label{fig:covariance_consistency}
-\end{figure}
+
 
 状态采用新息校正，协方差采用与上述有效量相匹配的Joseph更新：
 \begin{align}
@@ -59,6 +78,13 @@ P_j(k)&=(I-K_jH_j)\hat P_j^-(I-K_jH_j)^T+K_jR_j^{\rm eff}K_j^T.
 P(k)&=\sum_j\mu_j(k)[P_j(k)+e_j(k)e_j^T(k)],\quad e_j(k)=\hat x_j(k)-\hat x(k).
 \end{align}
 其中$P(k)$用于混合矩诊断，不将其直接解释为已校准的置信保证。
+
+各候选运动模型的并行分支如图~\ref{fig:parallel_split_gru}所示。
+\begin{figure}[htbp]
+% Original artwork retained for author editing; see revision/ARCHITECTURE_EDIT_GUIDE.txt.
+\centering\includegraphics[width=0.7\textwidth]{figures/fig5.png}
+\caption{多运动模型的并行矩学习分支。}\label{fig:parallel_split_gru}
+\end{figure}
 
 \subsection{训练、有限窗口记忆与初始化}
 各协方差模块依次包含输入FC、ReLU、单层GRU、ReLU和输出FC。$Q/P$模块的FC宽度为64、GRU宽度为128，$S$模块分别为128和64；概率MLP的隐藏层宽度为128。协方差网络输入最近$L=10$帧因果特征，每个网络独立维护缓冲区，各轨迹开始时重置；起始不足窗口长度时重复首个可用特征。隐藏状态在窗口内部传播，每一步重算窗口，因而具有有限窗口记忆，不采用无限时长的隐藏状态传递。

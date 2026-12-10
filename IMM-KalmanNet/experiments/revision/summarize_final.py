@@ -7,7 +7,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from revision.aggregation import aggregate
-COLORS={'Origin':'#9CA3AF','IMM_calibrated':'#374151','IMM_adaptive':'#0D9488','IMM_mismatch':'#C84B31','IMM_KN':'#0F4C81','IMM_prob_only':'#0D9488','IMM_cov_only':'#D69E36','IMM_frame':'#9CA3AF'}
+COLORS={'Origin':'#8C8C8C','IMM_calibrated':'#FF7F0E','IMM_adaptive':'#9467BD','IMM_mismatch':'#FF0000','IMM_KN':'#0000FF','IMM_prob_only':'#FF7F0E','IMM_cov_only':'#FF0000','IMM_frame':'#8C8C8C'}
 LABELS={'Origin':'Measurement','IMM_calibrated':'Calibrated IMM','IMM_adaptive':'Adaptive IMM','IMM_mismatch':'Mismatched IMM','IMM_KN':'IMM-KN','IMM_prob_only':'Mixing only','IMM_cov_only':'Covariance only','IMM_frame':'Single-frame'}
 KINDS=['cvct','rml','mujoco'];TITLES=['CV/CT','RML-7','MuJoCo'];MAIN=['Origin','IMM_calibrated','IMM_adaptive','IMM_mismatch','IMM_KN'];ABL=['IMM_prob_only','IMM_cov_only','IMM_frame','IMM_KN']
 
@@ -19,7 +19,7 @@ def per_trajectory(rows,method):
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--runs',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--sync-manuscripts',action='store_true',help='Update both manuscript figures/tables from this summary');a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
- plt.rcParams.update({'font.family':'serif','font.serif':['Times New Roman','DejaVu Serif'],'font.size':9,'axes.labelsize':9,'legend.fontsize':7.5,'xtick.labelsize':8,'ytick.labelsize':8,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'savefig.facecolor':'white'})
+ plt.rcParams.update({'font.family':'serif','font.serif':['Times New Roman','DejaVu Serif'],'font.size':11,'axes.labelsize':10,'legend.fontsize':8.5,'xtick.labelsize':9,'ytick.labelsize':9,'axes.spines.top':True,'axes.spines.right':True,'axes.edgecolor':'black','axes.linewidth':0.8,'pdf.fonttype':42,'savefig.facecolor':'white'})
  data={};summary={}
  for kind in KINDS:
   rows=[];protocols=[]
@@ -40,17 +40,17 @@ def main():
  keys=sorted(set().union(*(r.keys() for r in flat)))
  with (a.output/'per_run.csv').open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=keys);w.writeheader();w.writerows(flat)
  def finish(fig,name):
-  for ax in fig.axes:ax.grid(color='#E5E7EB',ls='--',lw=.6,alpha=.8);ax.set_axisbelow(True)
+  for ax in fig.axes:ax.grid(color='0.7',ls=':',lw=.6,alpha=.6);ax.set_axisbelow(True)
   for ext in ['pdf','png']:fig.savefig(a.output/f'{name}.{ext}',dpi=300,bbox_inches='tight')
   plt.close(fig)
- fig,axes=plt.subplots(1,3,figsize=(5.15,2.45),layout='constrained')
+ fig,axes=plt.subplots(1,3,figsize=(7.4,2.7),layout='constrained')
  for kind,title,ax in zip(KINDS,TITLES,axes):
   scale=100 if kind=='mujoco' else 1
   for method in MAIN:
-   vals=np.array(list(per_trajectory(data[kind],method).values()))*scale;vals.sort();ax.step(vals,np.arange(1,len(vals)+1)/len(vals),where='post',color=COLORS[method],label=LABELS[method],lw=1.8 if method=='IMM_KN' else 1.1,ls='--' if method in ['IMM_adaptive','IMM_mismatch'] else '-')
+   vals=np.array(list(per_trajectory(data[kind],method).values()))*scale;vals.sort();ax.step(vals,np.arange(1,len(vals)+1)/len(vals),where='post',color=COLORS[method],label=LABELS[method],lw=1.6 if method=='IMM_KN' else 1.2,ls='--' if method in ['IMM_adaptive','IMM_mismatch'] else '-')
   ax.set(title=title,xlabel='Position RMSE / '+('cm' if scale==100 else 'm'),ylim=(0,1.02))
  axes[0].set_ylabel('Cumulative probability');axes[2].legend(loc='lower right',fontsize=6.5);finish(fig,'final_cdf')
- fig,axes=plt.subplots(1,3,figsize=(5.15,2.45),layout='constrained')
+ fig,axes=plt.subplots(1,3,figsize=(7.4,2.7),layout='constrained')
  for kind,title,ax in zip(KINDS,TITLES,axes):
   rows=[r for r in data[kind] if r['training_seed'] in [None,17]];base=per_trajectory(rows,'IMM_calibrated');boxes=[]
   for method in ABL:
@@ -60,21 +60,21 @@ def main():
   ax.axhline(1,color='#374151',ls='--',lw=1);ax.set(title=title,ylabel='RMSE / calibrated IMM',yscale='linear')
  finish(fig,'final_ablation')
  # Predetermined first holdout example, never selected by an error advantage.
- z=np.load(a.runs/'final_rml_seed17/example.npz');truth=z['truth'];obs=z['observation'];fig,axes=plt.subplots(2,1,figsize=(5.15,3.6),layout='constrained')
- axes[0].scatter(obs[:,1],obs[:,0],s=3,c='#9CA3AF',alpha=.35,label='Measurement');axes[0].plot(truth[:,1],truth[:,0],color='#0D9488',lw=1.5,label='Reference')
- for method in ['IMM_calibrated','IMM_KN']:axes[0].plot(z[method][:,1],z[method][:,0],c=COLORS[method],lw=1.2,ls='--' if method=='IMM_calibrated' else '-',label=LABELS[method])
+ z=np.load(a.runs/'final_rml_seed17/example.npz');truth=z['truth'];obs=z['observation'];fig,axes=plt.subplots(2,1,figsize=(7.4,4.8),layout='constrained')
+ axes[0].scatter(obs[:,1],obs[:,0],s=3,c='0.72',alpha=.35,label='Measurement');axes[0].plot(truth[:,1],truth[:,0],color='g',lw=1.5,label='Reference')
+ for method in ['IMM_calibrated','IMM_KN']:axes[0].plot(z[method][:,1],z[method][:,0],c=COLORS[method],lw=1.3,ls='--' if method=='IMM_calibrated' else '-',label=LABELS[method])
  axes[0].set(xlabel='Longitudinal position / m',ylabel='Lateral position / m');axes[0].legend(ncols=4,fontsize=7)
  t=np.arange(len(truth))/30
  for method in ['IMM_calibrated','IMM_mismatch','IMM_KN']:
   e=np.linalg.norm(z[method][:,:2]-truth[:,:2],axis=1);axes[1].plot(t,e,c=COLORS[method],lw=.9,alpha=.85,label=LABELS[method])
  axes[1].set(xlabel='Time / s',ylabel='Position error / m');axes[1].legend(ncols=3);finish(fig,'final_rml_example')
- z=np.load(a.runs/'final_mujoco_seed17/example.npz');truth=z['truth'];obs=z['observation'];mode=z['mode'];t=np.arange(len(truth))*.1;fig=plt.figure(figsize=(5.15,5.3),layout='constrained');grid=fig.add_gridspec(3,2,width_ratios=[1.,1.3]);trajectory=fig.add_subplot(grid[:,0]);err=fig.add_subplot(grid[0,1]);prob=fig.add_subplot(grid[1,1]);cal=fig.add_subplot(grid[2,1]);trajectory.scatter(obs[:,0],obs[:,1],s=3,c='#9CA3AF',alpha=.35);trajectory.plot(truth[:,0],truth[:,2],c='#0D9488',lw=1.5,label='Reference')
- for method in ['IMM_calibrated','IMM_KN']:trajectory.plot(z[method][:,0],z[method][:,2],c=COLORS[method],lw=1.2,ls='--' if method=='IMM_calibrated' else '-',label=LABELS[method])
+ z=np.load(a.runs/'final_mujoco_seed17/example.npz');truth=z['truth'];obs=z['observation'];mode=z['mode'];t=np.arange(len(truth))*.1;fig=plt.figure(figsize=(8.4,6.0),layout='constrained');grid=fig.add_gridspec(3,2,width_ratios=[1.,1.3]);trajectory=fig.add_subplot(grid[:,0]);err=fig.add_subplot(grid[0,1]);prob=fig.add_subplot(grid[1,1]);cal=fig.add_subplot(grid[2,1]);trajectory.scatter(obs[:,0],obs[:,1],s=3,c='0.72',alpha=.35);trajectory.plot(truth[:,0],truth[:,2],c='g',lw=1.5,label='Reference')
+ for method in ['IMM_calibrated','IMM_KN']:trajectory.plot(z[method][:,0],z[method][:,2],c=COLORS[method],lw=1.3,ls='--' if method=='IMM_calibrated' else '-',label=LABELS[method])
  trajectory.set(xlabel='X / m',ylabel='Y / m',title='(a) First holdout trajectory');trajectory.set_aspect('equal');trajectory.legend(fontsize=7)
  for method in ['Origin','IMM_calibrated','IMM_mismatch','IMM_KN']:
   e=np.sum((z[method][:,[0,2]]-truth[:,[0,2]])**2,axis=1);rolling=np.sqrt(np.convolve(np.pad(e,(9,0),mode='edge'),np.ones(10)/10,mode='valid'))*100;err.plot(t,rolling,c=COLORS[method],lw=1.1,label=LABELS[method])
  err.set(ylabel='Window RMSE / cm',title='(b) Trailing 1 s window',ylim=(0,max(float(max(line.get_ydata())) for line in err.lines)*1.35));err.legend(ncols=2,fontsize=6.5,loc='upper center')
- modecols=['#0F4C81','#0D9488','#D69E36','#8064A2'];modenames=['CV','CT+','CT-','Damping']
+ modecols=['b','g','tab:orange','tab:purple'];modenames=['CV','CT+','CT-','Damping']
  for ax,method,label in [(prob,'IMM_KN','(c) IMM-KN weights'),(cal,'IMM_calibrated','(d) Calibrated IMM weights')]:
   for k in range(len(mode)):
    if k==0 or mode[k]!=mode[k-1]:
