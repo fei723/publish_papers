@@ -19,3 +19,5 @@
 结果入口：../experiments/reports/final_revision_20261210/RESULTS_README.txt。
 
 作者反馈更新：恢复原稿蓝/红/橙/灰结果绘图风格，数据和统计结果不变；原5张架构图及填充原样放回，图内内容由作者按ARCHITECTURE_EDIT_GUIDE.txt手动修改。引言恢复研究背景与相关工作，正文实际引用由14条恢复至28条（原25条+新增3条）。
+
+Fig. 7样式更新：参考Time_attention_LSTM_KF中的plot_rmse_comparison_violin_matlab_style_corrected，改为半小提琴核密度+箱线+全部轨迹散点；配色与其余论文图一致，数据与统计数字不变。单独重绘入口为experiments/revision/redraw_ablation.py。

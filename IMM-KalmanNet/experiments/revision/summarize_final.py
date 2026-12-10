@@ -7,6 +7,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from revision.aggregation import aggregate
+from revision.ablation_plot import ablation_figure
 COLORS={'Origin':'#8C8C8C','IMM_calibrated':'#FF7F0E','IMM_adaptive':'#9467BD','IMM_mismatch':'#FF0000','IMM_KN':'#0000FF','IMM_prob_only':'#FF7F0E','IMM_cov_only':'#FF0000','IMM_frame':'#8C8C8C'}
 LABELS={'Origin':'Measurement','IMM_calibrated':'Calibrated IMM','IMM_adaptive':'Adaptive IMM','IMM_mismatch':'Mismatched IMM','IMM_KN':'IMM-KN','IMM_prob_only':'Mixing only','IMM_cov_only':'Covariance only','IMM_frame':'Single-frame'}
 KINDS=['cvct','rml','mujoco'];TITLES=['CV/CT','RML-7','MuJoCo'];MAIN=['Origin','IMM_calibrated','IMM_adaptive','IMM_mismatch','IMM_KN'];ABL=['IMM_prob_only','IMM_cov_only','IMM_frame','IMM_KN']
@@ -40,7 +41,7 @@ def main():
  keys=sorted(set().union(*(r.keys() for r in flat)))
  with (a.output/'per_run.csv').open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=keys);w.writeheader();w.writerows(flat)
  def finish(fig,name):
-  for ax in fig.axes:ax.grid(color='0.7',ls=':',lw=.6,alpha=.6);ax.set_axisbelow(True)
+  for ax in fig.axes:ax.grid(axis='y' if name=='final_ablation' else 'both',color='0.7',ls=':',lw=.6,alpha=.6);ax.set_axisbelow(True)
   for ext in ['pdf','png']:fig.savefig(a.output/f'{name}.{ext}',dpi=300,bbox_inches='tight')
   plt.close(fig)
  fig,axes=plt.subplots(1,3,figsize=(7.4,2.7),layout='constrained')
@@ -50,14 +51,13 @@ def main():
    vals=np.array(list(per_trajectory(data[kind],method).values()))*scale;vals.sort();ax.step(vals,np.arange(1,len(vals)+1)/len(vals),where='post',color=COLORS[method],label=LABELS[method],lw=1.6 if method=='IMM_KN' else 1.2,ls='--' if method in ['IMM_adaptive','IMM_mismatch'] else '-')
   ax.set(title=title,xlabel='Position RMSE / '+('cm' if scale==100 else 'm'),ylim=(0,1.02))
  axes[0].set_ylabel('Cumulative probability');axes[2].legend(loc='lower right',fontsize=6.5);finish(fig,'final_cdf')
- fig,axes=plt.subplots(1,3,figsize=(7.4,2.7),layout='constrained')
- for kind,title,ax in zip(KINDS,TITLES,axes):
+ groups=[]
+ for kind in KINDS:
   rows=[r for r in data[kind] if r['training_seed'] in [None,17]];base=per_trajectory(rows,'IMM_calibrated');boxes=[]
   for method in ABL:
-   vals=per_trajectory(rows,method);ids=sorted(set(vals)&set(base));boxes.append([vals[i]/base[i] for i in ids])
-  bp=ax.boxplot(boxes,patch_artist=True,widths=.5,tick_labels=['Mix','Cov','Frame','Full'],showfliers=True)
-  for patch,method in zip(bp['boxes'],ABL):patch.set(facecolor=COLORS[method],alpha=.45,edgecolor=COLORS[method])
-  ax.axhline(1,color='#374151',ls='--',lw=1);ax.set(title=title,ylabel='RMSE / calibrated IMM',yscale='linear')
+   vals=per_trajectory(rows,method);ids=sorted(set(vals)&set(base));boxes.append(np.array([vals[i]/base[i] for i in ids]))
+  groups.append(boxes)
+ fig=ablation_figure(groups,[COLORS[m] for m in ABL],TITLES)
  finish(fig,'final_ablation')
  # Predetermined first holdout example, never selected by an error advantage.
  z=np.load(a.runs/'final_rml_seed17/example.npz');truth=z['truth'];obs=z['observation'];fig,axes=plt.subplots(2,1,figsize=(7.4,4.8),layout='constrained')

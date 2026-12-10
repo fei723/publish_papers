@@ -23,11 +23,12 @@
     "english_references": 28,
     "chinese_references": 28,
     "architecture_artwork": "Original five PNG assets, unchanged; semantic edits pending author manual work",
-    "result_style": "Restored original blue/red/orange/gray/green palette, full spines, dotted grid"
+    "result_style": "Restored original blue/red/orange/gray/green palette, full spines, dotted grid",
+    "fig7_style": "Half violin with Scott KDE, left box and all trajectory points; follows author Time_attention_LSTM_KF reference; previous palette retained"
   },
   "pdf_sha256": {
-    "manuscript_springer/main.pdf": "44ca172555160bd51e234b74bc591e4e08eb9985d455089beb33260e170d5462",
-    "manuscript_zh/main_zh.pdf": "dd1ebf52bae1349f3679263c1955d751df1eb8568407c87f0f8be91c2372c1d8"
+    "manuscript_springer/main.pdf": "0956433cb3847dc18f4395f99c34a23319b066af9e2bc44ae02330479dd18067",
+    "manuscript_zh/main_zh.pdf": "94ab84b980492e66f7133cce7d93101ab95c601a25f9751fe2cd2f93563567f5"
   },
   "research_status": "Mean full-model RMSE exceeds calibrated IMM on all three holdouts; not submission ready; no direct recent neural baseline."
 }

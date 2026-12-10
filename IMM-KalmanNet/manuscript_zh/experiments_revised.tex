@@ -49,7 +49,7 @@ F_{j,13}=T\sin\theta_j/3.6,\quad F_{j,23}=T\cos\theta_j/3.6,\quad F_{j,34}=3.6T,
 \end{table}
 \begin{figure}[htbp]\centering
 \includegraphics[width=\textwidth]{figures/final/final_ablation.pdf}
-\caption{各轨迹RMSE相对标定IMM的比值，虚线表示相同误差。}\label{fig:revised_ablation}
+\caption{相对标定IMM的RMSE分布：半小提琴表示核密度，箱体与横线表示四分位区间和中位数，散点对应独立轨迹，虚线表示相同误差。}\label{fig:revised_ablation}
 \end{figure}
 仅概率学习方案接近标定IMM，而协方差学习分支可能增大误差。10帧窗口改善了CV/CT单帧对照，但并未统一改善机器人实验。这使学习矩分支成为后续验证重点，尚不足以确定唯一退化原因；教师与实际递归特征分布的差异、矩回归损失与状态误差目标的分离均是待检验因素。正定性和概率归一化保证代数一致性，不直接保证统计最优性。
 

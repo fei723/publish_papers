@@ -56,7 +56,7 @@ The complete IMM-KN obtains \FullCVCT{}\,m on CV/CT, \FullRML{}\,m on RML-7, and
 \end{table}
 \begin{figure}[htbp]\centering
 \includegraphics[width=\textwidth]{figures/final/final_ablation.pdf}
-\caption{Per-trajectory RMSE relative to calibrated IMM; the dashed line denotes equal error.}\label{fig:revised_ablation}
+\caption{Relative RMSE distributions: half-violins show kernel density, boxes show quartiles and medians, and points show independent trajectories; the dashed line denotes equal error.}\label{fig:revised_ablation}
 \end{figure}
 The probability-only ablation remains close to the calibrated reference, whereas the covariance-learning branch can increase errors. A ten-frame window helps the CV/CT single-frame comparison but does not uniformly help the robot case. These observations identify the learned-moment branch as a priority for further validation; they do not isolate a unique cause. Possible contributors include teacher-to-rollout feature differences and the separation of moment regression losses from state-estimation error. Positive definiteness and probability normalization establish algebraic consistency, not statistical optimality.
 
