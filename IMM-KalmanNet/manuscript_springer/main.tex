@@ -44,14 +44,14 @@
 \author*[1]{\fnm{Fei} \sur{Shi}}\email{shifei723@gmail.com; 1009760855@qq.com}
 
 % [TODO: Replace with Xuelan Gong's actual email address]
-\author[1]{\fnm{Xuelan} \sur{Gong}}\email{xuelan.gong@example.com}
+\author[1]{\fnm{Xuelan} \sur{Gong}}\email{}
 
 \affil*[1]{\orgdiv{School of Mechanical and Electrical Engineering}, \orgname{University of Electronic Science and Technology of China}, \orgaddress{\city{Chengdu}, \country{China}}}
 
 %%==================================%%
 %% Abstract                         %%
 %%==================================%%
-\abstract{The traditional Interacting Multiple Model Kalman Filter (IMM-KF) is widely used for maneuvering target tracking, but its performance degrades severely under model mismatch---especially when critical prior parameters are inaccurately known or missing. To address this limitation, we propose IMM-KalmanNet (IMM-KN), a hybrid framework fusing the model-based logic of IMM-KF and data-driven learning of Recurrent Neural Networks (RNNs). Via an optimized Split-GRU architecture, IMM-KN adaptively learns pre-normalized mixing probabilities and innovation covariance matrices from datasets, eliminating reliance on precise parameter priors. Extensive experiments are conducted on a simulated CV/CT hybrid model, the real-world RML-7 vehicle trajectory dataset, and a 4-mode MuJoCo bipedal wheeled robot planar simulation platform. Results show that: 1) in parameter-missing CV/CT simulations across 50 independent runs, IMM-KN reduces the average steady-state Root Mean Square Error (RMSE) by 31.95\% (X-direction) and 31.58\% (Y-direction) compared with parameter-mismatched IMM-KFW, closely matching full-information IMM-KFR; 2) on the RML-7 dataset across 50 trajectories, IMM-KN outperforms IMM-KFW by 38.57\% in X-direction RMSE and 40.48\% in Y-direction RMSE, winning on 46 out of 50 trajectories with smaller error fluctuations even during frequent vehicle start/stop maneuvers; 3) on the 4-mode MuJoCo robot platform, IMM-KN achieves a planar RMSE of 2.07\,cm (23.5\% lower than IMM-KFW and comparable to IMM-KFR at 2.06\,cm) while attaining 64.2\% mode identification consistency. This validates that IMM-KN effectively mitigates model mismatch, making it more practical for real-world maneuvering target tracking and robotic state estimation.}
+\abstract{The traditional Interacting Multiple Model Kalman Filter (IMM-KF) is widely used for maneuvering target tracking, but its performance degrades severely under model mismatch---especially when critical prior parameters are inaccurately known or missing. To address this limitation, we propose IMM-KalmanNet (IMM-KN), a hybrid framework fusing the model-based logic of IMM-KF and data-driven learning of Recurrent Neural Networks (RNNs). Via an optimized Split-GRU architecture, IMM-KN adaptively learns pre-normalized mixing probabilities and innovation covariance matrices from datasets, eliminating reliance on precise parameter priors. Extensive experiments are conducted on a simulated CV/CT hybrid model, the real-world RML-7 vehicle trajectory dataset, and a 4-mode MuJoCo bipedal wheeled robot planar simulation platform. Results show that: 1) in parameter-missing CV/CT simulations across 50 independent runs, IMM-KN reduces the average steady-state Root Mean Square Error (RMSE) by 31.95\% (X-direction) and 31.58\% (Y-direction) compared with parameter-mismatched IMM-KFW, closely matching full-information IMM-KFR; 2) on the RML-7 dataset across 50 trajectories, IMM-KN outperforms IMM-KFW by 37.36\% in X-direction RMSE and 39.60\% in Y-direction RMSE, winning on 46 out of 50 trajectories with smaller error fluctuations even during frequent vehicle start/stop maneuvers; 3) on the 4-mode MuJoCo robot platform, IMM-KN achieves a planar RMSE of 2.07\,cm (23.5\% lower than IMM-KFW and comparable to IMM-KFR at 2.06\,cm) while attaining 64.2\% mode identification consistency. This validates that IMM-KN effectively mitigates model mismatch, making it more practical for real-world maneuvering target tracking and robotic state estimation.}
 
 \keywords{Kalman filters, Target tracking, Recurrent neural networks}
 
@@ -355,10 +355,10 @@ To further validate the effectiveness of the proposed IMM-KalmanNet framework in
 
 In practical scenarios, it is difficult to obtain the parameters of the Interacting Multiple Model Kalman Filter (IMM-KF) for tracking moving targets with high precision beforehand. Therefore, experiments based on real-world datasets provide a more thorough validation of the superiority of the IMM-KalmanNet algorithm.
 
-The experimental data was selected from the RML-7 dataset, a partially open vehicle trajectory dataset, as shown in Figure~\ref{fig:rml7_dataset}. Specific details are as follows:
+The experiment uses the RML-7 subset of the Ubiquitous Traffic Eyes dataset~\cite{ute_dataset}, as shown in Figure~\ref{fig:rml7_dataset}. Specific details are as follows:
 \begin{itemize}
-\item \textbf{Data Collection:} 220\,m urban one-way 4-lane road; captures typical vehicle maneuvers.
-\item \textbf{Data Scale:} 555 data entries at a frame rate of 30\,Hz.
+\item \textbf{Data Collection:} 220\,m four-lane expressway merging segment; captures transitions between free-flow and congestion.
+\item \textbf{Data Scale:} 555 vehicle trajectories; the local CSV contains 648,623 samples, with a median within-vehicle sampling interval of $1/30$\,s.
 \item \textbf{Data Dimensions:} Timestamps, vehicle position, instantaneous velocity; generated via computer vision object tracking.
 \item \textbf{Data Preprocessing:} Raw trajectories calibrated; extracts individual vehicles' complete sequences to validate tracking accuracy.
 \end{itemize}
@@ -372,11 +372,11 @@ The experimental data was selected from the RML-7 dataset, a partially open vehi
 The compared methods are defined as follows:
 \begin{itemize}
 \item \textbf{Origin:} The true trajectory is overlaid with Gaussian noise to simulate observational interference, serving as input for all filtering methods.
-\item \textbf{IMM-KFW:} Traditional IMM-KF with randomly set $P$/$Q$/$R$ parameters, simulating a comparison benchmark where parameter priors are unknown.
+\item \textbf{IMM-KFW:} Traditional IMM-KF with a randomly drawn transition matrix, $Q=0$, and the same $R$ used to generate the noisy observations. This is a deliberately mismatched reference, not a tuned adaptive baseline.
 \item \textbf{IMM-KN (IMM-KalmanNet):} The proposed method that learns features using RNNs without requiring prior parameters.
 \end{itemize}
 
-The experiment involved the selection of 50 complete vehicle trajectories, all of which had been calibrated from real-world datasets. Gaussian-distributed observation noise was superimposed on each trajectory to replicate measurement disturbances encountered in practical scenarios. The experiment quantitatively evaluates the filtering performance of traditional IMM-KF (IMM-KFW) and IMM-KalmanNet (IMM-KN). The RMSE values in the X and Y directions for both methods are calculated across 50 trials. The results are presented in Table~\ref{tab:real_50} and Figure~\ref{fig:real_rmse_50}.
+Vehicle IDs 1--50 are used for this metric-correction experiment. The four observed fields are lateral and longitudinal position, speed (km/h), and acceleration; independent Gaussian perturbations of common numerical variance $r\sim\mathcal{U}(0,0.1)$ are added to these fields. This is a semi-synthetic observation experiment on recorded trajectories, with historical true-state initialization. It does not evaluate physical sensor noise or deployment initialization. Gaussian-distributed observation noise was superimposed on each trajectory to replicate measurement disturbances encountered in practical scenarios. The experiment quantitatively evaluates the filtering performance of traditional IMM-KF (IMM-KFW) and IMM-KalmanNet (IMM-KN). The RMSE values in the X and Y directions for both methods are calculated across 50 trials. The results are presented in Table~\ref{tab:real_50} and Figure~\ref{fig:real_rmse_50}.
 
 \begin{table}[htbp]
 \caption{Average RMSEs across 50 trials on the real-world RML-7 dataset}\label{tab:real_50}
@@ -384,9 +384,9 @@ The experiment involved the selection of 50 complete vehicle trajectories, all o
 \toprule
 Algorithm & RMSE of X-Direction (m) & RMSE of Y-Direction (m) \\
 \midrule
-Origin & 5.9875 & 6.0109 \\
-IMM-KFW & 5.4364 & 6.8806 \\
-IMM-KN & 3.3394 & 4.0956 \\
+Origin & 0.2101 & 0.2117 \\
+IMM-KFW & 0.1940 & 0.2509 \\
+IMM-KN & 0.1215 & 0.1516 \\
 \botrule
 \end{tabular*}
 \end{table}
@@ -397,14 +397,14 @@ IMM-KN & 3.3394 & 4.0956 \\
 \caption{Joint position RMSE on the real-world RML-7 dataset across 50 trajectories: (a) cumulative distribution function (CDF), and (b) paired per-trajectory comparison.}\label{fig:real_rmse_50}
 \end{figure}
 
-Statistical analysis indicates that IMM-KalmanNet achieves an average RMSE of 3.34\,m in the X-direction and 4.10\,m in the Y-direction (3.3394\,m and 4.0956\,m in Table~\ref{tab:real_50}). In contrast, the traditional IMM-KF with estimated parameters (IMM-KFW) yields an average RMSE of 5.44\,m in the X-direction and 6.88\,m in the Y-direction (5.4364\,m and 6.8806\,m in Table~\ref{tab:real_50}). Specifically, the average RMSE of IMM-KalmanNet is \textbf{38.57\%} lower in the X-direction and \textbf{40.48\%} lower in the Y-direction compared to IMM-KFW. As shown in Figure~\ref{fig:real_rmse_50}(a), the CDF curve of IMM-KN lies significantly to the left and is steeper than those of IMM-KFW and Origin, indicating smaller overall errors and tighter concentration. In the paired scatter plot in Figure~\ref{fig:real_rmse_50}(b), IMM-KN outperforms IMM-KFW on \textbf{46 out of 50} trajectories (points below the diagonal), confirming both higher tracking accuracy and stronger stability when prior parameters are missing.
+Using the definition in Eq.~\eqref{eq:rmse_def}, Table~\ref{tab:real_50} reports the arithmetic mean of the 50 per-trajectory axis RMSEs. IMM-KN yields 0.1215\,m and 0.1516\,m, compared with 0.1940\,m and 0.2509\,m for IMM-KFW, corresponding to reductions of 37.36\% and 39.60\%. The paired position RMSE is lower for IMM-KN on 46 of the 50 trajectories (Figure~\ref{fig:real_rmse_50}). These comparisons are conditional on the stated mismatch and initialization protocol.
 
-In order to further facilitate the visualization of the performance differences between the two methods, this study selected one complete trajectory where the traditional IMM-KF (estimated parameters) did not diverge for a phased analysis. This trajectory encompasses typical vehicle maneuvers in real-world scenarios, such as straight driving and frequent starts/stops, thereby demonstrating strong representativeness of real-world conditions. The tracking results and corresponding X+Y joint error time series are shown in Figures~\ref{fig:real_single_traj} and~\ref{fig:real_single_rmse}.
+For the time-series example, vehicle 9 is selected by the median paired position-RMSE difference over the 50 vehicles, rather than by the largest improvement. Figure~\ref{fig:real_single_traj} shows the whole trajectory and a local segment around the largest baseline error, while Figure~\ref{fig:real_single_rmse} shows unsmoothed errors with a 15-frame display moving average. Table metrics use unsmoothed estimates.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.9\textwidth]{figures/fig11.png}
-\caption{Tracking results for a single trajectory in the real-world RML-7 dataset: (a) full trajectory (shaded region marks the zoomed interval), and (b) zoomed-in segment near the peak deviation of IMM-KFW.}\label{fig:real_single_traj}
+\caption{Tracking results for a single trajectory in the real-world RML-7 dataset: (a) full trajectory of the median-difference example (vehicle 9), and (b) a local segment near the peak deviation of IMM-KFW.}\label{fig:real_single_traj}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -413,7 +413,7 @@ In order to further facilitate the visualization of the performance differences 
 \caption{X+Y joint position error time series for a single trajectory in the real-world RML-7 dataset (bold curves denote the 0.5\,s moving average).}\label{fig:real_single_rmse}
 \end{figure}
 
-When comparing the results of IMM-KalmanNet and traditional IMM-KF with randomly set parameters across different phases of the trajectory, Figure~\ref{fig:real_single_traj} shows that IMM-KFW deviates significantly from the ground truth during frequent start/stop maneuvers, whereas IMM-KN consistently tracks the ground truth closely. In Figure~\ref{fig:real_single_rmse}, the joint error of IMM-KN remains lower than both IMM-KFW and noisy measurements throughout the entire cycle, avoiding the sharp error spikes observed in IMM-KFW during maneuver transitions.
+The displayed trajectories and errors illustrate the paired comparison under the stated perturbation model. Local error crossings remain visible; lower trajectory RMSE is not interpreted as a lower error at every time instant.
 
 \subsection{Robotic Platform State Estimation Validation}\label{subsec:robot_exp}
 
@@ -454,7 +454,7 @@ The core design of IMM-KN lies in its seamless fusion of IMM-KF's model-driven l
 
 Comprehensive experiments confirm the effectiveness and superiority of IMM-KN. In simulated scenarios involving hybrid Constant Velocity (CV) and Constant Turn (CT) motion models across 50 independent trials, IMM-KN achieves an average steady-state Root Mean Square Error (RMSE) of 7.1629\,m (X) and 7.0902\,m (Y), closely matching the full-information MB IMM-KF (IMM-KFR: 6.7927\,m and 6.7685\,m) and reducing error by 31.95\% (X) and 31.58\% (Y) compared with the parameter-estimated IMM-KFW (10.5258\,m and 10.3632\,m). Moreover, IMM-KN shows tighter error distributions and faster dynamic recovery during target mode switches.
 
-In real-world validation using the RML-7 vehicle trajectory dataset (a representative urban vehicle tracking scenario), IMM-KN further proves its practical value. Compared with IMM-KFW, IMM-KN reduces the average RMSE by 38.57\% in the X-direction (3.3394\,m vs.\ 5.4364\,m) and 40.48\% in the Y-direction (4.0956\,m vs.\ 6.8806\,m), outperforming IMM-KFW on 46 out of 50 trajectories with smaller error fluctuations---even during frequent vehicle start/stop maneuvers. Furthermore, on a 4-mode MuJoCo bipedal wheeled robot planar platform, IMM-KN achieves a mean planar RMSE of 2.07\,cm (23.5\% lower than IMM-KFW at 2.71\,cm and comparable to IMM-KFR at 2.06\,cm) while maintaining 64.2\% mode identification consistency, validating its scalability to $n > 2$ models and its physical interpretability.
+In real-world validation using the RML-7 vehicle trajectory dataset (a representative urban vehicle tracking scenario), IMM-KN further proves its practical value. Compared with IMM-KFW, IMM-KN reduces the average RMSE by 37.36\% in the X-direction (0.1215\,m vs.\ 0.1940\,m) and 39.60\% in the Y-direction (0.1516\,m vs.\ 0.2509\,m), outperforming IMM-KFW on 46 out of 50 trajectories with smaller error fluctuations---even during frequent vehicle start/stop maneuvers. Furthermore, on a 4-mode MuJoCo bipedal wheeled robot planar platform, IMM-KN achieves a mean planar RMSE of 2.07\,cm (23.5\% lower than IMM-KFW at 2.71\,cm and comparable to IMM-KFR at 2.06\,cm) while maintaining 64.2\% mode identification consistency, validating its scalability to $n > 2$ models and its physical interpretability.
 
 The key contribution of this work is to provide a practical solution for maneuvering target tracking under parameter uncertainty. Unlike pure MB methods that fail when parameters are unknown, or pure DD models that lack interpretability and require massive datasets, IMM-KN fills the gap between theoretical performance and real-world applicability. It can be readily extended to other dynamic state estimation tasks, such as UAV navigation, autonomous driving, and industrial process monitoring, where prior parameter knowledge is often limited.
 

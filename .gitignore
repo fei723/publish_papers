@@ -19,3 +19,8 @@ __pycache__/
 *.synctex.gz
 *.toc
 *.xdv
+
+# Local experiment inputs, environments, and disposable runs
+.venv/
+IMM-KalmanNet/experiments/data/
+IMM-KalmanNet/experiments/runs/
