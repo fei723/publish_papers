@@ -1,0 +1,492 @@
+%Version 3.1 December 2024
+% Springer Nature LaTeX Template - Migrated from IEEE Manuscript
+% Compile with: pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
+
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+
+%%%% Standard Packages
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+%%%%
+
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%
+\newtheorem{proposition}[theorem]{Proposition}%
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+
+\begin{document}
+
+\title[IMM-KalmanNet: An RNN-Aided Maneuvering Target Tracking Filter]{IMM-KalmanNet: An RNN-Aided Maneuvering Target Tracking Filter}
+
+%%=============================================================%%
+%% Author & Affiliation                                        %%
+%%=============================================================%%
+\author*[1]{\fnm{Fei} \sur{Shi}}\email{shifei723@gmail.com; 1009760855@qq.com}
+
+% [TODO: Replace with Xuelan Gong's actual email address]
+\author[1]{\fnm{Xuelan} \sur{Gong}}\email{xuelan.gong@example.com}
+
+\affil*[1]{\orgdiv{School of Mechanical and Electrical Engineering}, \orgname{University of Electronic Science and Technology of China}, \orgaddress{\city{Chengdu}, \country{China}}}
+
+%%==================================%%
+%% Abstract                         %%
+%%==================================%%
+\abstract{The traditional Interacting Multiple Model Kalman Filter (IMM-KF) is widely used for maneuvering target tracking, but its performance degrades severely under model mismatch---especially when critical prior parameters are inaccurately known or missing. To address this limitation, we propose IMM-KalmanNet (IMM-KN), a hybrid framework fusing the model-based logic of IMM-KF and data-driven learning of Recurrent Neural Networks (RNNs). Via an optimized Split-GRU architecture, IMM-KN adaptively learns pre-normalized mixing probabilities and innovation covariance matrices from datasets, eliminating reliance on precise parameter priors. Extensive experiments are conducted on a simulated CV/CT hybrid model, the real-world RML-7 vehicle trajectory dataset, and a 4-mode MuJoCo bipedal wheeled robot planar simulation platform. Results show that: 1) in parameter-missing CV/CT simulations across 50 independent runs, IMM-KN reduces the average steady-state Root Mean Square Error (RMSE) by 31.95\% (X-direction) and 31.58\% (Y-direction) compared with parameter-mismatched IMM-KFW, closely matching full-information IMM-KFR; 2) on the RML-7 dataset across 50 trajectories, IMM-KN outperforms IMM-KFW by 38.57\% in X-direction RMSE and 40.48\% in Y-direction RMSE, winning on 46 out of 50 trajectories with smaller error fluctuations even during frequent vehicle start/stop maneuvers; 3) on the 4-mode MuJoCo robot platform, IMM-KN achieves a planar RMSE of 2.07\,cm (23.5\% lower than IMM-KFW and comparable to IMM-KFR at 2.06\,cm) while attaining 64.2\% mode identification consistency. This validates that IMM-KN effectively mitigates model mismatch, making it more practical for real-world maneuvering target tracking and robotic state estimation.}
+
+\keywords{Kalman filters, Target tracking, Recurrent neural networks}
+
+\maketitle
+
+%%==================================%%
+%% Section 1: Introduction          %%
+%%==================================%%
+\section{Introduction}\label{sec:intro}
+
+IMM-KF describes different motion models by processing different Kalman filters (KFs), and the transition between different models follows a Markov process. At each moment, IMM-KF updates the probabilistic model and obtains the overall state estimate by weighting and merging the estimation results from each KF based on their corresponding model probabilities~\cite{bib1,bib2}. On the problem of maneuvering target processing, IMM-KF has the properties of higher precision and better stability. Now IMM-KF is widely used in maneuvering target tracking~\cite{bib3}, positioning systems~\cite{bib4}, navigation systems~\cite{bib5}, state estimation of systems~\cite{bib6}, formation control~\cite{bib7}, and the biomedical engineering domain~\cite{bib8}, etc.
+
+However, IMM-KF is subjected to multiple limitations, including high computational complexity, heavy reliance on model assumptions, sensitivity to initial conditions, and lack of adaptability. To overcome these problems, a series of IMM-KF variants has emerged~\cite{bib9,bib10,bib11,bib12}.
+
+The common thread among these aforementioned filters is that they are model-based (MB) algorithms, namely they rely on a fully known state space (SS). Therefore, the performance of these algorithms is heavily dependent on the validity of the models. In practice, there is always a certain degree of uncertainty in the SS models, which significantly degrades the performance of the MB algorithms. Moreover, algorithms proposed to solve this problem, such as~\cite{bib13,bib14,bib15}, exhibit varying degrees of dependence on knowledge of the deviation between the assumed models and the true models.
+
+In recent years, deep learning has made significant progress in practice. This method does not require precise prior knowledge of model parameters, but instead learns these parameters directly from datasets. Deep neural networks (DNNs), such as the Long Short-Term Memory network (LSTM) and the Gated Recurrent Unit (GRU) in Recurrent Neural Networks (RNNs), have been proven to effectively learn features from time-series data and dynamically discard non-essential information~\cite{bib16,bib17,bib18,bib19}. However, even for simple sequences, these data-driven (DD) parametric models still require large datasets, and they also lack the interpretability of MB methods~\cite{bib20}. These limitations constrain the applicability of DD models.
+
+Based on the respective advantages and limitations of MB algorithms and DD parametric models, the two can be used in combination so that the hybrid model has the advantages of both. Building upon the idea mentioned above, various neural network-aided Kalman filtering methods have been proposed~\cite{bib21,bib22,bib23,bib24,bib25}. However, the above methods do not perform well in the problem of tracking the motion trajectories of objects with multiple motion model transformations. Therefore, we propose an RNN-aided IMM-KF approach, termed IMM-KalmanNet (IMM-KN). To design IMM-KN, we assume that the noise statistical model and Markov transition probability matrix are unknown, and use RNNs to extract features from datasets to complete IMM-KF. IMM-KN addresses object motion trajectory tracking under multiple motion model transformations through a nested architecture of RNNs.
+
+%%==================================%%
+%% Section 2: Preliminaries         %%
+%%==================================%%
+\section{Preliminaries}\label{sec:preliminaries}
+
+In traditional IMM-KF, suppose that there are $n$ KFs to describe $n$ motion models. The process equation and measurement equation of model $m$ ($m \in \{1, \dots, n\}$) are as follows:
+\begin{equation}\label{eq:ss_model}
+\begin{cases}
+X^{(m)}(k) = F_m X^{(m)}(k-1) + W^{(m)}(k), \\
+Y^{(m)}(k) = H_m X^{(m)}(k) + V^{(m)}(k),
+\end{cases}
+\end{equation}
+where $X(k) \in \mathbb{R}^p$ represents the $p$-dimensional state vector at instant $k$, $Y(k) \in \mathbb{R}^q$ denotes the $q$-dimensional measurement vector at instant $k$, $F_m$ is the state transition matrix of model $m$, $H_m$ is the observation transition matrix of model $m$, and $W^{(m)}(k)$ and $V^{(m)}(k)$ are the state noise and the observation noise with zero mean and covariances $Q_m$ and $R_m$, respectively.
+
+The Markov transition probability matrix is given by:
+\begin{equation}\label{eq:markov_matrix}
+P = \begin{bmatrix}
+P_{11} & \cdots & P_{1n} \\
+\vdots & \ddots & \vdots \\
+P_{n1} & \cdots & P_{nn}
+\end{bmatrix},
+\end{equation}
+where $P_{ij}$ is the transition probability from model $i$ to model $j$.
+
+The conventional IMM-KF first calculates $\mu_{ij}(k-1|k-1)$, the mixed normalized model probability from model $i$ to model $j$:
+\begin{equation}\label{eq:mixing_prob}
+\mu_{ij}(k-1|k-1) = \frac{P_{ij} \mu_i(k-1)}{\bar{c}_j},
+\end{equation}
+where $\bar{c}_j = \sum_{i=1}^{n} P_{ij} \mu_i(k-1)$ is the predicted model probability, and $\mu_i(k-1)$ is the posterior model probability of model $i$ at instant $k-1$.
+
+Then, it calculates the initial fusion state vector of model $j$, $\hat{X}_j^{\mathrm{pre}}(k-1|k-1)$, using the target's state estimates $\hat{X}_i(k-1|k-1)$:
+\begin{equation}\label{eq:mixed_state}
+\hat{X}_j^{\mathrm{pre}}(k-1|k-1) = \sum_{i=1}^{n} \mu_{ij}(k-1|k-1) \hat{X}_i(k-1|k-1).
+\end{equation}
+
+Next, it calculates the mixed covariance estimation of model $j$:
+\begin{equation}\label{eq:mixed_cov}
+\begin{split}
+P_j^{\mathrm{pre}}(k-1|k-1) = \sum_{i=1}^{n} \mu_{ij}(k-1|k-1) \Big\{ & P_i(k-1|k-1) \\
+& + \big[\hat{X}_i(k-1|k-1) - \hat{X}_j^{\mathrm{pre}}(k-1|k-1)\big] \\
+& \times \big[\hat{X}_i(k-1|k-1) - \hat{X}_j^{\mathrm{pre}}(k-1|k-1)\big]^T \Big\}.
+\end{split}
+\end{equation}
+In the aforementioned steps, an accurate Markov transition probability matrix $P$ is critical, as it directly impacts both the model error and the accuracy of model probability estimates.
+
+After multiple KFs process the data in parallel to obtain the estimation results under different motion states, the conventional IMM-KF updates the model probabilities $\mu_j(k)$ and performs a weighted combination of the estimation results. Specifically, the conventional IMM-KF updates $\mu_j(k)$ by calculating the likelihood function $L_j(k)$:
+\begin{align}
+v_j(k) &= Y(k) - H_j F_j \hat{X}_j^{\mathrm{pre}}(k-1|k-1), \label{eq:innovation} \\
+S_j(k) &= H_j P_j(k|k-1) H_j^T + R_j, \label{eq:innov_cov} \\
+L_j(k) &= \frac{1}{(2\pi)^{q/2} |S_j(k)|^{1/2}} \exp\left( -\frac{1}{2} v_j^T(k) S_j^{-1}(k) v_j(k) \right), \label{eq:likelihood} \\
+\mu_j(k) &= \frac{L_j(k) \bar{c}_j}{c}, \label{eq:model_prob_update}
+\end{align}
+where the prediction error covariance $P_j(k|k-1)$ and the normalization constant $c$ are given by:
+\begin{align}
+P_j(k|k-1) &= F_j P_j^{\mathrm{pre}}(k-1|k-1) F_j^T + Q_j, \label{eq:pred_cov} \\
+c &= \sum_{j=1}^{n} L_j(k) \bar{c}_j. \label{eq:norm_const}
+\end{align}
+
+However, in practice, the Markov transition probability matrix $P$ is usually obtained through reasonable assumptions from prior knowledge and cannot be accurately determined. When the assumption error is too large, it will seriously affect the performance of IMM-KF. Moreover, it is also difficult to accurately obtain the statistical models of $W^{(m)}(k)$ and $V^{(m)}(k)$, which will also degrade the performance of the filter.
+
+To solve the aforementioned problems, we design IMM-KN, which uses RNNs to assist IMM-KF. The filtering process is accomplished through the nesting of multiple RNNs.
+
+%%==================================%%
+%% Section 3: IMM-KalmanNet         %%
+%%==================================%%
+\section{IMM-KalmanNet}\label{sec:imm_kn}
+
+The proposed IMM-KN in this paper is a method that addresses model mismatch issues by incorporating RNN-assisted IMM-KF. It features high efficiency, accuracy, and interpretability.
+
+\subsection{High-Level Architecture}\label{subsec:arch}
+
+In IMM-KN, the state transition matrix of model $m$, $F_m$, and the observation transition matrix of model $m$, $H_m$, are known, while the Markov transition probability matrix $P$ and noise covariance matrices $Q_m$ and $R_m$ are unknown. $P$ is utilized in the input interaction to calculate the mixed normalized model probability from model $i$ to model $j$, $\mu_{ij}(k-1|k-1)$, and the predicted probabilities $\bar{c}_j$, while $Q_m$ and $R_m$ are used in the KFs to compute the Kalman gain ($KG_j$) and the innovation covariance matrix $S_j(k)$. Therefore, we leverage RNNs to learn these features from the datasets and integrate them into the IMM-KF computations.
+
+However, we should notice that:
+\begin{equation}\label{eq:pre_norm_relation}
+\mu_{ij}(k-1|k-1) = \frac{P_{ij} \mu_i(k-1)}{\bar{c}_j},
+\end{equation}
+which means that the predicted probabilities $\bar{c}_j$ serve as the normalization constant in the computation of $\mu_{ij}(k-1|k-1)$. Hence, the RNNs only need to learn the pre-normalized mixing probabilities $P_{ij}\mu_i(k-1)$ to simultaneously obtain both $\bar{c}_j$ and $\mu_{ij}(k-1|k-1)$. Similarly, $KG_j$ and the innovation covariance matrix $S_j(k)$ can be mutually converted through a straightforward computation:
+\begin{equation}\label{eq:kg_sj_relation}
+KG_j = P_j(k|k-1) H_j^T \left[ H_j P_j(k|k-1) H_j^T + R_j \right]^{-1} = P_j(k|k-1) H_j^T S_j^{-1}(k).
+\end{equation}
+
+Therefore, our IMM-KN design only requires learning the pre-normalized mixing probabilities and the innovation covariance matrix $S_j(k)$ from datasets, then integrating them into the IMM-KF framework. Figure~\ref{fig:arch_single} illustrates the filtering process of a single motion model.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1.png}
+\caption{Filtering process of a single motion model in IMM-KalmanNet.}\label{fig:arch_single}
+\end{figure}
+
+As illustrated in the architecture diagram (Figure~\ref{fig:arch_single}), the framework consists of three core components: neural network modules for model probability and innovation covariance learning, an IMM input interaction and Kalman filtering pipeline, and a multi-model state fusion module.
+
+\textbf{Neural Network Learning Modules (Left Part):} Two dedicated neural networks learn key parameters that traditional IMM relies on prior assumptions for. We adopt a fully connected layer to learn the pre-normalized multi-model mixing probability matrix $D(k) = \mathrm{FC}(\mu(k-1))$, from which $\bar{c}_j(k) = \sum_{i=1}^{n} D_{ij}(k)$ and $\mu_{ij}(k-1|k-1) = D_{ij}(k)/\bar{c}_j(k)$ are obtained, and a recurrent neural network to infer $S_j(k)$ and $Q_j(k)$ from differential features, eliminating reliance on prior assumptions in traditional IMM.
+
+\textbf{IMM Interaction and Filtering Pipeline (Middle Part):} The middle section implements the processing pipeline for each motion model $j$, which shares the core steps with the traditional IMM-KF: first, inter-model input interaction is performed to fuse prior states and covariances into $\hat{X}_j^{\mathrm{pre}}(k-1|k-1)$ and $P_j^{\mathrm{pre}}(k-1|k-1)$; then, the state and covariance are propagated as $\hat{X}_j(k|k-1) = F_j \hat{X}_j^{\mathrm{pre}}(k-1|k-1)$ and $P_j(k|k-1) = F_j P_j^{\mathrm{pre}}(k-1|k-1) F_j^T + Q_j(k)$, the Kalman gain $KG_j$ is computed using $S_j(k)$ via~\eqref{eq:kg_sj_relation}, and finally, the state and covariance are updated by incorporating measurements:
+\begin{align}
+\hat{X}_j(k|k) &= \hat{X}_j(k|k-1) + KG_j v_j(k), \label{eq:kf_state_update} \\
+P_j(k|k) &= \left(I - KG_j H_j\right) P_j(k|k-1). \label{eq:kf_cov_update}
+\end{align}
+
+\textbf{Multi-Model State Fusion Module (Right Part):} The right part serves as the Multi-Model State Fusion Module. It fuses the state estimates $\hat{X}_j(k|k)$, covariance matrices $P_j(k|k)$, and posterior model probabilities $\mu_j(k)$ from all parallel Kalman filters ($\mathrm{KF}_1$ to $\mathrm{KF}_n$) via weighted averaging:
+\begin{align}
+\hat{X}(k|k) &= \sum_{j=1}^{n} \mu_j(k) \hat{X}_j(k|k), \label{eq:global_state_fusion} \\
+P(k|k) &= \sum_{j=1}^{n} \mu_j(k) \Big\{ P_j(k|k) + \big[\hat{X}_j(k|k) - \hat{X}(k|k)\big]\big[\hat{X}_j(k|k) - \hat{X}(k|k)\big]^T \Big\}, \label{eq:global_cov_fusion}
+\end{align}
+and outputs the fused target state $\hat{X}(k|k)$, fused covariance $P(k|k)$, and updated model probability vector $\mu(k)$, following the classic IMM fusion logic.
+
+\subsection{Input Features}\label{subsec:features}
+
+To enable the RNNs to correctly learn the desired features, we need to provide them with appropriate input features. Learning the pre-normalized mixing probabilities only requires the model probabilities from the previous step, whereas learning the innovation covariance matrix $S_j(k)$ is similar to learning $KG$ in KalmanNet~\cite{bib21}, which needs to provide the RNNs with statistics that include the information of the measurement vector $Y(k)$ and the state vector $X(k)$. Hence, we input the following features into the RNNs:
+\begin{itemize}
+\item \textbf{Model probability vector:} $\mu(k) = [\mu_1(k), \mu_2(k), \dots, \mu_n(k)]$; for time instant $k$, the available feature is $\mu(k-1)$.
+\item \textbf{Innovation:} $v_j(k) = Y(k) - H_j F_j \hat{X}_j^{\mathrm{pre}}(k-1|k-1)$.
+\item \textbf{Observation difference:} $\Delta y(k) = Y(k) - Y(k-1)$.
+\item \textbf{Forward evolution difference:} $\Delta x(k-1) = \hat{X}(k-1|k-1) - \hat{X}(k-2|k-2)$.
+\item \textbf{Forward update difference:} $\Delta \hat{x}_j(k-1) = \hat{X}(k-1|k-1) - \hat{X}_j(k-1|k-2)$. Since $\Delta \hat{x}_j(k-1)$ differs for each KF, $n$ parallel RNNs are employed.
+\end{itemize}
+The difference operation removes the predictable components, and thus the input features are mostly affected by the noise statistics that we wish to learn.
+
+\subsection{Neural Network Architecture}\label{subsec:nn_arch}
+
+Since the pre-normalized mixing probabilities are independent of the noise statistics, and the learning of the innovation covariance matrices $S_j(k)$ in each parallel processing KF does not require the model probability vector, different networks can be used respectively for prediction, as shown in Figures~\ref{fig:transfer_unit} and~\ref{fig:fc_gru}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/fig2.png}
+\caption{Transfer probability learning unit.}\label{fig:transfer_unit}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig3.png}
+\caption{FC-GRU network architecture unit.}\label{fig:fc_gru}
+\end{figure}
+
+Since the Markov transition probability matrix $P$ is fixed, only one fully connected (FC) layer is needed to learn the prior mixture probabilities before normalization, as shown in Figure~\ref{fig:transfer_unit}. However, when learning the innovation covariance matrices $S_j(k)$ in each parallel Kalman filter (KF), one input fully connected layer, one or more gated recurrent units (GRUs), and one output fully connected layer are required, as illustrated in Figure~\ref{fig:fc_gru}.
+
+For each KN (RNN-assisted KF), simply inputting the four differential features into the networks results in the GRU having a large number of parameters to learn. This makes network training difficult and degrades the learning effect. Therefore, we propose an optimized Split-GRU framework, shown in Figures~\ref{fig:split_gru} and~\ref{fig:parallel_split_gru}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig4.png}
+\caption{Optimized Split-GRU architecture for $S_j(k)$ learning.}\label{fig:split_gru}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/fig5.png}
+\caption{Parallel Split-GRU architecture for $S_j(k)$ learning across $n$ models.}\label{fig:parallel_split_gru}
+\end{figure}
+
+As shown in Figure~\ref{fig:split_gru}, this framework divides the GRU into 3 GRUs ($Q$-FC-GRU, $P$-FC-GRU, and $S$-FC-GRU) and connects them with FC layers to compute
+\begin{equation}\label{eq:split_gru_map}
+S_j(k) = \mathrm{Split\text{-}GRU}\big(v_j(k), \Delta y(k), \Delta x(k-1), \Delta \hat{x}_j(k-1)\big),
+\end{equation}
+which significantly reduces the number of parameters to be learned, efficiently shortens the training time, and improves the filter performance.
+
+As shown in Figure~\ref{fig:parallel_split_gru}, by running $n$ such networks in parallel to respectively calculate the innovation covariance matrices $S_j(k)$ in each model, the $KG_j$ of each model can be obtained, achieving the effect of $n$ parallel KFs. After acquiring all models' $S_j(k)$ and the pre-normalized mixing probabilities, the model probabilities $\mu_j(k)$ can then be updated by calculating the likelihood function $L_j(k)$, thereby completing the filtering process.
+
+%%==================================%%
+%% Section 4: Experiments & Results %%
+%%==================================%%
+\section{Experiments and Results}\label{sec:experiments}
+
+\subsection{Simulation Experiments and Results}\label{subsec:sim_exp}
+
+In this section, we validate the feasibility of IMM-KN by applying both the traditional IMM-KF and IMM-KN to a hybrid model combining Constant Velocity (CV) and Constant Turn (CT) motions.
+
+Since two motion modes are considered, we set $n=2$. For the two motion models, we have:
+\begin{equation}\label{eq:sim_F}
+F_1 = \begin{bmatrix}
+1 & 1 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 1 \\
+0 & 0 & 0 & 1
+\end{bmatrix}, \quad
+F_2 = \begin{bmatrix}
+1 & \dfrac{\sin(\omega)}{\omega} & 0 & -\dfrac{1-\cos(\omega)}{\omega} \\[8pt]
+0 & \cos(\omega) & 0 & -\sin(\omega) \\[6pt]
+0 & \dfrac{1-\cos(\omega)}{\omega} & 1 & \dfrac{\sin(\omega)}{\omega} \\[8pt]
+0 & \sin(\omega) & 0 & \cos(\omega)
+\end{bmatrix}.
+\end{equation}
+In the above equations, we set $\omega = 0.04$, so
+\begin{equation}\label{eq:sim_F2_num}
+F_2 = \begin{bmatrix}
+1 & 0.999733 & 0 & -0.0199973 \\
+0 & 0.9992 & 0 & -0.0399893 \\
+0 & 0.0199973 & 1 & 0.999733 \\
+0 & 0.0399893 & 0 & 0.9992
+\end{bmatrix},
+\end{equation}
+and the observation matrices are:
+\begin{equation}\label{eq:sim_H}
+H_1 = H_2 = \begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0
+\end{bmatrix}.
+\end{equation}
+
+The initial position is randomly selected within the rectangular region from $(1000, 1000)$ to $(3000, 3000)$, with the initial longitudinal and lateral velocities independently sampled from the range $[0, 15]$. The covariance matrices of the state noise and observation noise are:
+\begin{equation}\label{eq:sim_QR}
+Q_1 = Q_2 = \begin{bmatrix}
+q & 0 & 0 & 0 \\
+0 & q & 0 & 0 \\
+0 & 0 & q & 0 \\
+0 & 0 & 0 & q
+\end{bmatrix}, \quad
+R_1 = R_2 = \begin{bmatrix}
+r & 0 \\
+0 & r
+\end{bmatrix},
+\end{equation}
+where $q$ can take any value between $0$ and $1$, and $r$ can take any value between $100$ and $200$.
+
+The tracked object initiates motion under the CV model, with a 10\% probability per second of switching its dynamic mode. After $2{,}500$ seconds of observation and filtering, the estimated trajectory is illustrated in Figure~\ref{fig:sim_traj}. Position Root Mean Square Error (RMSE) is adopted as the core evaluation metric across all experiments:
+\begin{equation}\label{eq:rmse_def}
+\mathrm{RMSE} = \sqrt{\frac{1}{K}\sum_{k=1}^{K}\left\|\hat{\boldsymbol{p}}_{k} - \boldsymbol{p}_{k}\right\|^{2}},
+\end{equation}
+where $\hat{\boldsymbol{p}}_{k}$ and $\boldsymbol{p}_{k}$ denote the estimated and ground-truth positions at step $k$, respectively, and $K$ is the total number of steps.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig6.png}
+\caption{Trajectory estimation results of different algorithms in the CV/CT simulation experiment. The top-left inset zooms in around $t = 663\,\mathrm{s}$ where IMM-KFW reaches its peak deviation.}\label{fig:sim_traj}
+\end{figure}
+
+In Figure~\ref{fig:sim_traj}, the noisy observations (Origin), ground-truth trajectory (True), full-information IMM-KFR, parameter-mismatched IMM-KFW (randomly assigned parameters), and IMM-KN are shown in distinct colors. Due to the full-trajectory scale, the top-left inset zooms into the peak deviation interval of IMM-KFW around $t = 663\,\mathrm{s}$ (marked by the box on the main plot), showing that IMM-KN closely overlaps IMM-KFR and tracks the ground truth accurately, whereas IMM-KFW deviates noticeably.
+
+The 100\,s sliding-window RMSEs in the X and Y directions for a single simulation run are shown in Figure~\ref{fig:sim_rmse_single}, and the corresponding steady-state (full-trajectory) RMSEs are listed in Table~\ref{tab:sim_single}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig7.png}
+\caption{100\,s sliding-window RMSE of different algorithms in the X (left) and Y (right) directions in a single simulation experiment.}\label{fig:sim_rmse_single}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Steady-state RMSEs in X and Y directions for a single simulation experiment}\label{tab:sim_single}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcc@{}}
+\toprule
+Algorithm & RMSE of X-Direction (m) & RMSE of Y-Direction (m) \\
+\midrule
+Origin & 13.7659 & 13.7635 \\
+IMM-KFR (precise parameters) & 7.4402 & 7.6679 \\
+IMM-KFW (estimated parameters) & 11.5639 & 11.5996 \\
+IMM-KN & 7.5084 & 7.8248 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+From Table~\ref{tab:sim_single} and Figure~\ref{fig:sim_rmse_single}, when the Markov transition matrix and noise statistical parameters are missing, the steady-state RMSE of IMM-KN (7.5084\,m in X and 7.8248\,m in Y) is very close to that of the full-information IMM-KFR (7.4402\,m in X and 7.6679\,m in Y), with their curves nearly overlapping in Figure~\ref{fig:sim_rmse_single}. In contrast, IMM-KFW exhibits a much larger error (11.5639\,m in X and 11.5996\,m in Y) and pronounced spikes during maneuver transitions.
+
+In order to further verify that this model has indeed learned to implement the interacting multiple model Kalman filter, rather than overfitting to a specific trajectory, we repeated this experiment independently 50 times. The steady-state RMSE distributions (on a logarithmic vertical axis to accommodate IMM-KFW outliers) are plotted in Figure~\ref{fig:sim_rmse_50}, and the 50-run average RMSEs are reported in Table~\ref{tab:sim_50avg}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig8.png}
+\caption{Steady-state RMSE distribution of different algorithms in the X (left) and Y (right) directions across 50 simulation experiments (logarithmic scale).}\label{fig:sim_rmse_50}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Average steady-state RMSEs across 50 simulation experiments}\label{tab:sim_50avg}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcc@{}}
+\toprule
+Algorithm & RMSE of X-Direction (m) & RMSE of Y-Direction (m) \\
+\midrule
+Origin & 12.1873 & 12.1740 \\
+IMM-KFR & 6.7927 & 6.7685 \\
+IMM-KFW & 10.5258 & 10.3632 \\
+IMM-KN & 7.1629 & 7.0902 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+Across 50 repeated experiments, the average steady-state RMSE of IMM-KN (7.1629\,m in X and 7.0902\,m in Y) is only slightly higher than that of the full-information IMM-KFR (6.7927\,m in X and 6.7685\,m in Y, a difference of only about 0.37\,m and 0.32\,m), while reducing the average RMSE by \textbf{31.95\%} (X) and \textbf{31.58\%} (Y) compared with IMM-KFW (10.5258\,m and 10.3632\,m). As shown in Figure~\ref{fig:sim_rmse_50}, IMM-KFW exhibits a wide spread with numerous high-error outliers, whereas both IMM-KN and IMM-KFR remain tightly clustered in the low-error region.
+
+\subsection{Real-World Data Experiment}\label{subsec:real_exp}
+
+To further validate the effectiveness of the proposed IMM-KalmanNet framework in practical moving target tracking scenarios, we conducted additional testing experiments on real-world datasets in addition to simulation studies.
+
+In practical scenarios, it is difficult to obtain the parameters of the Interacting Multiple Model Kalman Filter (IMM-KF) for tracking moving targets with high precision beforehand. Therefore, experiments based on real-world datasets provide a more thorough validation of the superiority of the IMM-KalmanNet algorithm.
+
+The experimental data was selected from the RML-7 dataset, a partially open vehicle trajectory dataset, as shown in Figure~\ref{fig:rml7_dataset}. Specific details are as follows:
+\begin{itemize}
+\item \textbf{Data Collection:} 220\,m urban one-way 4-lane road; captures typical vehicle maneuvers.
+\item \textbf{Data Scale:} 555 data entries at a frame rate of 30\,Hz.
+\item \textbf{Data Dimensions:} Timestamps, vehicle position, instantaneous velocity; generated via computer vision object tracking.
+\item \textbf{Data Preprocessing:} Raw trajectories calibrated; extracts individual vehicles' complete sequences to validate tracking accuracy.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig9.png}
+\caption{Overview of the RML-7 vehicle trajectory dataset used in the real-world experiment.}\label{fig:rml7_dataset}
+\end{figure}
+
+The compared methods are defined as follows:
+\begin{itemize}
+\item \textbf{Origin:} The true trajectory is overlaid with Gaussian noise to simulate observational interference, serving as input for all filtering methods.
+\item \textbf{IMM-KFW:} Traditional IMM-KF with randomly set $P$/$Q$/$R$ parameters, simulating a comparison benchmark where parameter priors are unknown.
+\item \textbf{IMM-KN (IMM-KalmanNet):} The proposed method that learns features using RNNs without requiring prior parameters.
+\end{itemize}
+
+The experiment involved the selection of 50 complete vehicle trajectories, all of which had been calibrated from real-world datasets. Gaussian-distributed observation noise was superimposed on each trajectory to replicate measurement disturbances encountered in practical scenarios. The experiment quantitatively evaluates the filtering performance of traditional IMM-KF (IMM-KFW) and IMM-KalmanNet (IMM-KN). The RMSE values in the X and Y directions for both methods are calculated across 50 trials. The results are presented in Table~\ref{tab:real_50} and Figure~\ref{fig:real_rmse_50}.
+
+\begin{table}[htbp]
+\caption{Average RMSEs across 50 trials on the real-world RML-7 dataset}\label{tab:real_50}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcc@{}}
+\toprule
+Algorithm & RMSE of X-Direction (m) & RMSE of Y-Direction (m) \\
+\midrule
+Origin & 5.9875 & 6.0109 \\
+IMM-KFW & 5.4364 & 6.8806 \\
+IMM-KN & 3.3394 & 4.0956 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig10.png}
+\caption{Joint position RMSE on the real-world RML-7 dataset across 50 trajectories: (a) cumulative distribution function (CDF), and (b) paired per-trajectory comparison.}\label{fig:real_rmse_50}
+\end{figure}
+
+Statistical analysis indicates that IMM-KalmanNet achieves an average RMSE of 3.34\,m in the X-direction and 4.10\,m in the Y-direction (3.3394\,m and 4.0956\,m in Table~\ref{tab:real_50}). In contrast, the traditional IMM-KF with estimated parameters (IMM-KFW) yields an average RMSE of 5.44\,m in the X-direction and 6.88\,m in the Y-direction (5.4364\,m and 6.8806\,m in Table~\ref{tab:real_50}). Specifically, the average RMSE of IMM-KalmanNet is \textbf{38.57\%} lower in the X-direction and \textbf{40.48\%} lower in the Y-direction compared to IMM-KFW. As shown in Figure~\ref{fig:real_rmse_50}(a), the CDF curve of IMM-KN lies significantly to the left and is steeper than those of IMM-KFW and Origin, indicating smaller overall errors and tighter concentration. In the paired scatter plot in Figure~\ref{fig:real_rmse_50}(b), IMM-KN outperforms IMM-KFW on \textbf{46 out of 50} trajectories (points below the diagonal), confirming both higher tracking accuracy and stronger stability when prior parameters are missing.
+
+In order to further facilitate the visualization of the performance differences between the two methods, this study selected one complete trajectory where the traditional IMM-KF (estimated parameters) did not diverge for a phased analysis. This trajectory encompasses typical vehicle maneuvers in real-world scenarios, such as straight driving and frequent starts/stops, thereby demonstrating strong representativeness of real-world conditions. The tracking results and corresponding X+Y joint error time series are shown in Figures~\ref{fig:real_single_traj} and~\ref{fig:real_single_rmse}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig11.png}
+\caption{Tracking results for a single trajectory in the real-world RML-7 dataset: (a) full trajectory (shaded region marks the zoomed interval), and (b) zoomed-in segment near the peak deviation of IMM-KFW.}\label{fig:real_single_traj}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig12.png}
+\caption{X+Y joint position error time series for a single trajectory in the real-world RML-7 dataset (bold curves denote the 0.5\,s moving average).}\label{fig:real_single_rmse}
+\end{figure}
+
+When comparing the results of IMM-KalmanNet and traditional IMM-KF with randomly set parameters across different phases of the trajectory, Figure~\ref{fig:real_single_traj} shows that IMM-KFW deviates significantly from the ground truth during frequent start/stop maneuvers, whereas IMM-KN consistently tracks the ground truth closely. In Figure~\ref{fig:real_single_rmse}, the joint error of IMM-KN remains lower than both IMM-KFW and noisy measurements throughout the entire cycle, avoiding the sharp error spikes observed in IMM-KFW during maneuver transitions.
+
+\subsection{Robotic Platform State Estimation Validation}\label{subsec:robot_exp}
+
+To further evaluate IMM-KalmanNet in multi-mode robotic motion scenarios ($n > 2$) and verify the physical interpretability of the learned model probabilities, we conducted 2-D planar state estimation experiments on a bipedal wheeled robot MuJoCo physics simulation platform (500\,Hz low-level physics step). The state vector is $\boldsymbol{x} = [x, v_x, y, v_y]^T$, and the measurement is the planar position $[x, y]$, constructed by adding zero-mean Gaussian white noise with standard deviation $\sigma = 2\,\mathrm{cm}$ to the simulation ground truth. According to the robot's planar motion characteristics, $n = 4$ motion models are configured: Constant Velocity (CV), Left Constant Turn (CT$+$, turn rate $+\omega$), Right Constant Turn (CT$-$, turn rate $-\omega$), and Stationary/Damping Braking (rapid velocity decay).
+
+The four compared methods follow the same protocol as the simulation study: noisy measurements (Origin), full-information IMM-KFR (accurately calibrated $P$, $Q$, and $R$ as the ideal upper bound), parameter-mismatched IMM-KFW (randomly assigned transition matrix with $Q$ and $R$ mismatched by approximately one order of magnitude), and the proposed IMM-KN. The training and test sets are strictly independent with zero data leakage: 30 training trajectories (random seeds 100--129) and 3 independent test trajectories (random seeds 900--902), each evaluated over 10 independent Monte Carlo observation noise realizations. The estimation rate is set to 10\,Hz with turn rate $\omega = \pm 2.0\,\mathrm{rad/s}$ (single-step heading change $\approx 11.5^\circ$ and lateral displacement difference $\approx 7\,\mathrm{mm}$, comparable to the $2\,\mathrm{cm}$ noise level). For training supervision, $Q$ labels are computed from one-step residual covariances of the training trajectories, $P/S$ labels from standard KF covariances on true-mode segments, and $\mu$ labels from pre-normalized mixing probabilities of a ground-truth-parameter IMM-KF; IMM-KFR uses the median training residual covariance as its nominal $Q$ baseline.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig13.png}
+\caption{Planar state estimation and mode identification results on the MuJoCo bipedal wheeled robot platform: (a) 2-D trajectory tracking with zoomed-in peak error inset at $t=3.8\,\mathrm{s}$, (b) 1\,s sliding-window position error, and (c) posterior model probabilities $\mu_j$ versus ground-truth motion modes (shaded background).}\label{fig:mj_planar_trained}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Planar position RMSE (cm) on the independent MuJoCo test set (3 trajectories $\times$ 10 noise realizations)}\label{tab:mj_planar_trained}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcc@{}}
+\toprule
+Algorithm & Mean Position RMSE (cm) & Standard Deviation (cm) \\
+\midrule
+Origin & 2.83 & 0.06 \\
+IMM-KFR (precise parameters) & 2.06 & 0.24 \\
+IMM-KFW (mismatched parameters) & 2.71 & 0.74 \\
+IMM-KN & 2.07 & 0.28 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+As shown in Figure~\ref{fig:mj_planar_trained} and Table~\ref{tab:mj_planar_trained}, IMM-KN achieves a mean planar RMSE of 2.07\,cm, which is \textbf{23.5\%} lower than the mismatched baseline IMM-KFW (2.71\,cm) and virtually identical to the full-information IMM-KFR (2.06\,cm), while exhibiting much lower standard deviation (0.28\,cm vs.\ 0.74\,cm). In Figure~\ref{fig:mj_planar_trained}(b), IMM-KFW suffers from repeated error spikes exceeding 10\,cm, whereas IMM-KN closely follows IMM-KFR within 1--2\,cm. Furthermore, Figure~\ref{fig:mj_planar_trained}(c) demonstrates that the posterior model probabilities $\mu_j$ learned by IMM-KN align cleanly with the ground-truth motion modes, achieving a mode identification consistency ($\arg\max_j \mu_j$) of \textbf{64.2\%}, which confirms that IMM-KN retains physical interpretability in multi-mode robotic state estimation.
+
+%%==================================%%
+%% Section 5: Conclusion            %%
+%%==================================%%
+\section{Conclusion}\label{sec:conclusion}
+
+This paper addresses the critical limitation of the traditional Interacting Multiple Model Kalman Filter (IMM-KF)---its severe performance degradation under model mismatch, which is often caused by unknown or inaccurately estimated prior parameters (e.g., Markov transition probability matrix and noise covariance matrices). To solve this problem, we propose a hybrid filtering framework called IMM-KalmanNet (IMM-KN), which integrates the strengths of Model-Based (MB) and Data-Driven (DD) methodologies to balance interpretability and adaptive capability.
+
+The core design of IMM-KN lies in its seamless fusion of IMM-KF's model-driven logic and Recurrent Neural Networks' (RNNs') data-driven learning ability. Instead of relying on pre-defined precise prior parameters, the framework uses RNNs to learn two key components from datasets: pre-normalized mixing probabilities (to replace the unknown Markov transition matrix) and innovation covariance matrices (to substitute the uncertain noise statistics). To enhance practicality, we further adopt an optimized Split-GRU architecture, which significantly reduces the number of network parameters, shortens training time, and avoids overfitting---all while retaining the interpretability of traditional MB methods and the flexibility of DD models.
+
+Comprehensive experiments confirm the effectiveness and superiority of IMM-KN. In simulated scenarios involving hybrid Constant Velocity (CV) and Constant Turn (CT) motion models across 50 independent trials, IMM-KN achieves an average steady-state Root Mean Square Error (RMSE) of 7.1629\,m (X) and 7.0902\,m (Y), closely matching the full-information MB IMM-KF (IMM-KFR: 6.7927\,m and 6.7685\,m) and reducing error by 31.95\% (X) and 31.58\% (Y) compared with the parameter-estimated IMM-KFW (10.5258\,m and 10.3632\,m). Moreover, IMM-KN shows tighter error distributions and faster dynamic recovery during target mode switches.
+
+In real-world validation using the RML-7 vehicle trajectory dataset (a representative urban vehicle tracking scenario), IMM-KN further proves its practical value. Compared with IMM-KFW, IMM-KN reduces the average RMSE by 38.57\% in the X-direction (3.3394\,m vs.\ 5.4364\,m) and 40.48\% in the Y-direction (4.0956\,m vs.\ 6.8806\,m), outperforming IMM-KFW on 46 out of 50 trajectories with smaller error fluctuations---even during frequent vehicle start/stop maneuvers. Furthermore, on a 4-mode MuJoCo bipedal wheeled robot planar platform, IMM-KN achieves a mean planar RMSE of 2.07\,cm (23.5\% lower than IMM-KFW at 2.71\,cm and comparable to IMM-KFR at 2.06\,cm) while maintaining 64.2\% mode identification consistency, validating its scalability to $n > 2$ models and its physical interpretability.
+
+The key contribution of this work is to provide a practical solution for maneuvering target tracking under parameter uncertainty. Unlike pure MB methods that fail when parameters are unknown, or pure DD models that lack interpretability and require massive datasets, IMM-KN fills the gap between theoretical performance and real-world applicability. It can be readily extended to other dynamic state estimation tasks, such as UAV navigation, autonomous driving, and industrial process monitoring, where prior parameter knowledge is often limited.
+
+Future research directions will focus on three aspects: first, extending IMM-KN to multi-target tracking scenarios by introducing data association mechanisms; second, fusing multi-sensor data (e.g., LiDAR, camera, and radar) to further improve tracking accuracy in occluded or low-visibility environments; and third, optimizing the network structure for edge computing to reduce latency, enabling its deployment in real-time embedded systems for high-dynamic applications.
+
+%%==================================%%
+%% Backmatter & Declarations        %%
+%%==================================%%
+\backmatter
+
+\bmhead{Acknowledgements}
+% [TODO: Add funding grant numbers or acknowledgements if applicable.]
+Not applicable.
+
+\section*{Declarations}
+
+\begin{itemize}
+\item Funding: % [TODO: Specify funding sources or write "Not applicable."]
+Not applicable.
+\item Conflict of interest/Competing interests: % [TODO: Confirm competing interests statement.]
+The authors declare that they have no competing interests.
+\item Ethics approval and consent to participate: Not applicable.
+\item Consent for publication: Not applicable.
+\item Data availability: % [TODO: Specify data availability, e.g., RML-7 dataset link/reference.]
+The RML-7 dataset used in this study is a partially open vehicle trajectory dataset; simulation scripts and processed data are available from the corresponding author upon reasonable request.
+\item Materials availability: Not applicable.
+\item Code availability: % [TODO: Specify code repository or availability statement.]
+Available from the corresponding author upon reasonable request.
+\item Author contribution: % [TODO: Specify each author's contribution.]
+All authors contributed to the study conception, methodology design, experiments, and manuscript preparation.
+\end{itemize}
+
+\bibliography{references}
+
+\end{document}
