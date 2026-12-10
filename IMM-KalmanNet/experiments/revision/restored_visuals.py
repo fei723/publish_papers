@@ -108,7 +108,7 @@ def _generate(runs,output,colors,labels):
             e=np.linalg.norm(z[method][2:,:2]-truth[2:,:2],axis=1)
             ax.plot(time[2:],e,color=colors[method],lw=.45,alpha=.15)
             ax.plot(time[2:],moving_average(e,15),color=colors[method],lw=1.65 if method=='IMM_KN' else 1.4,ls='--' if method=='IMM_calibrated' else '-.' if method=='IMM_adaptive' else '-',label=labels[method])
-        ax.set(xlabel='Time / s',ylabel='Joint position error / m',xlim=(time[2],time[-1]))
+        ax.set(xlabel='Time / s',ylabel='Planar position error / m',xlim=(time[2],time[-1]))
         handles,names=ax.get_legend_handles_labels()
         fig.legend(handles,names,loc='outside upper center',fontsize=9,ncols=3,framealpha=.9,title='Bold curves: 0.5 s moving average',title_fontsize=9)
         finish(fig,'final_rml_error')

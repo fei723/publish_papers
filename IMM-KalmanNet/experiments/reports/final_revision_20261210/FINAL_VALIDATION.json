@@ -30,18 +30,19 @@
       "7": "CV/CT X/Y single-trajectory trailing RMSE",
       "8": "CV/CT X/Y 50-trajectory logarithmic RMSE distributions",
       "11": "RML full trajectory and local detail",
-      "12": "RML raw + 0.5s moving-average joint errors"
+      "12": "RML raw + 0.5s moving-average planar position errors"
     },
     "figure_pages": {
       "7": 11,
       "8": 12,
       "10": 14,
       "12": 15
-    }
+    },
+    "terminology": "Planar position error, not joint position error; Euclidean error magnitude and display moving average, not window RMSE"
   },
   "pdf_sha256": {
-    "manuscript_springer/main.pdf": "95936e4ce9a9595b3e2931bd4310a0815e3b6c83d9f32bded461a9745508158c",
-    "manuscript_zh/main_zh.pdf": "bb5a9deeecb79301aa087b46371d269f623d32629bab1097a8bb51ac2acdbcb9"
+    "manuscript_springer/main.pdf": "393d0cfac6daaf5f4939d6e8bba9e7909891c05470148c4597ca43766b153320",
+    "manuscript_zh/main_zh.pdf": "9255753e8ad4fa162b1afb0c0cc43535d5be3da598efc4a59256dfd3a7f4c2c4"
   },
   "research_status": "Mean full-model RMSE exceeds calibrated IMM on all three holdouts; not submission ready; no direct recent neural baseline.",
   "restored_plot_checks": {
