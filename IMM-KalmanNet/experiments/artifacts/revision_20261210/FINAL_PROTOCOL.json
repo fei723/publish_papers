@@ -1,0 +1,85 @@
+{
+  "status": "frozen before final holdout evaluation",
+  "development_results": "Earlier rml/cvct/mujoco_causal_v1 and evaluation_* runs are diagnostic only; not pooled into final results.",
+  "reason": "Fix causal access, moment constraints, synthetic-mode indexing, and import-time RNG resets before final evaluation.",
+  "rml": {
+    "calibration_vehicle_ids": [
+      101,
+      130
+    ],
+    "validation_vehicle_ids": [
+      51,
+      62
+    ],
+    "final_vehicle_ids": [
+      201,
+      250
+    ],
+    "noise_repeats": 1,
+    "model_family": "physical_heading"
+  },
+  "cvct": {
+    "calibration_seeds": [
+      40000,
+      40019
+    ],
+    "validation_seeds": [
+      50000,
+      50007
+    ],
+    "final_seeds": [
+      70000,
+      70049
+    ],
+    "samples_per_trajectory": 2500,
+    "noise_repeats": 1
+  },
+  "mujoco": {
+    "calibration_seeds": [
+      100,
+      129
+    ],
+    "validation_seeds": [
+      500,
+      505
+    ],
+    "final_seeds": [
+      1000,
+      1029
+    ],
+    "duration_s": 40,
+    "evaluation_hz": 10,
+    "noise_repeats": 3
+  },
+  "training_seeds": [
+    17,
+    29,
+    41
+  ],
+  "window_length": 10,
+  "single_frame_ablation": {
+    "training_seed": 17,
+    "window_length": 1
+  },
+  "optimization": {
+    "updates_per_head": 1200,
+    "batch": 256,
+    "learning_rate": 0.001,
+    "selection": "validation supervised loss only"
+  },
+  "baselines": [
+    "calibrated IMM",
+    "innovation-adaptive IMM",
+    "randomly mismatched IMM"
+  ],
+  "ablations_seed17": [
+    "probability only",
+    "covariance only",
+    "single frame",
+    "full finite-window model"
+  ],
+  "initialization": "first two noisy observations; zero unobserved components; exclude two samples from all metrics",
+  "aggregation": "average repeats/training seeds within independent trajectories before trajectory bootstrap",
+  "policy": "Report every failure and all method rankings. Do not tune on final holdout. Batched evaluation throughput is not online scalar latency.",
+  "execution_amendment": "Final audit found FP32 batching perturbations amplified by learned covariance recursion. Use CPU scalar learned inference for authoritative results; frozen holdout, model weights and all hyperparameters unchanged. Batched diagnostic results are archived outside release."
+}

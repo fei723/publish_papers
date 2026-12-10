@@ -1,0 +1,29 @@
+{
+  "tests": {
+    "passed": 11,
+    "warning": "External anyio pytest plugin deprecation only"
+  },
+  "artifacts": {
+    "sha256_files": 89,
+    "method_run_records": 1900,
+    "independent_holdout_trajectories": 130,
+    "checkpoint_bundles": 12,
+    "failed_runs": 0
+  },
+  "reproduction": {
+    "predetermined_full_trajectories": 6,
+    "max_rmse_difference_m": 0
+  },
+  "manuscripts": {
+    "template": "existing Springer English manuscript, user confirmed",
+    "english_pages": 16,
+    "chinese_pages": 12,
+    "unresolved_citations": false,
+    "overfull_boxes": false
+  },
+  "pdf_sha256": {
+    "manuscript_springer/main.pdf": "95a07ac0c8ae41c10fbb0ade20d8bfb29d9133008ceed16b1bc46708386132e4",
+    "manuscript_zh/main_zh.pdf": "4bd6ea1a46eef250cd12a8e0a9447249a560614c6b5aead0af849e01a6714434"
+  },
+  "research_status": "Mean full-model RMSE exceeds calibrated IMM on all three holdouts; not submission ready; no direct recent neural baseline."
+}

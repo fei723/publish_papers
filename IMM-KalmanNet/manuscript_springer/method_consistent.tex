@@ -1,0 +1,73 @@
+\section{IMM-KalmanNet}\label{sec:imm_kn}
+\subsection{Internal-parameter learning in an IMM recursion}
+The method retains the IMM state interaction, innovation correction and posterior fusion, while neural modules estimate internal mixing and second-order quantities. Known quantities are the candidate matrices $F_j,H_j$ and the observation units. Exact test-time noise covariances and transition probabilities are not supplied to the learned filter. Offline training does, however, require reference trajectories and supervised teacher moments. Thus, reduced dependence on inference-time parameter priors is not equivalent to absence of training assumptions.
+
+The covariance-network organization follows the second-moment architecture of KalmanNet~\cite{bib21}; the separation into $Q/P/S$ blocks is not claimed as a new GRU construction. One $Q$ block is shared, while each of the $n$ modes has a $P$ block and an $S$ block. The mixing network is a two-layer MLP. Figure~\ref{fig:arch_single} shows the complete multiple-model pipeline.
+\begin{figure}[htbp]
+\centering\resizebox{\textwidth}{!}{\input{diagrams/overview.tex}}
+\caption{Causal IMM-KN inference. Blue blocks are learned; orange blocks enforce probability and effective covariance constraints.}\label{fig:arch_single}
+\end{figure}
+
+\subsection{Probability-preserving interaction}
+Let $G_k\in\mathbb R^{n\times n}$ be the MLP output from $\mu(k-1)$. Rather than treating arbitrary nonnegative outputs as joint probabilities, define
+\begin{align}
+T_{ij}(k)&=\frac{\max(G_{ij}(k),\epsilon)}{\sum_{\ell=1}^n\max(G_{i\ell}(k),\epsilon)},\\
+D_{ij}(k)&=\mu_i(k-1)T_{ij}(k),\qquad
+\bar c_j(k)=\sum_iD_{ij}(k),\\
+\mu_{i|j}(k-1)&=D_{ij}(k)/\bar c_j(k).
+\end{align}
+Then $D_{ij}\ge0$, $\sum_jD_{ij}=\mu_i(k-1)$ and $\sum_j\bar c_j=1$. The state and covariance interaction use the standard moment-matching expressions of Section~\ref{sec:preliminaries}. Write the resulting inputs as $\bar x_j(k-1),\bar P_j(k-1)$. This constraint preserves the previous probability marginal; it does not establish that learned mode probabilities are calibrated probabilities of physical motion classes.
+
+\subsection{Causal features and effective covariance consistency}
+The shared process feature is
+\begin{equation}
+z_Q(k)=\hat x(k-1)-\sum_i\mu_i(k-2)F_i\hat x(k-2).
+\end{equation}
+For mode $j$, the predicted state and innovation are
+\begin{equation}
+\hat x_j^-(k)=F_j\bar x_j(k-1),\qquad v_j(k)=y(k)-H_j\hat x_j^-(k).
+\end{equation}
+The $P$-block receives the difference $\bar x_j(k-1)-\hat x_j(k-2)$, the shared predicted $Q$, and $\operatorname{vec}(\bar P_j(k-1))$. Including the mixed covariance distinguishes initialization from a settled filter with similar state differences. The $Q$ output conditions the learned prior-moment block; it is not independently identified as the physical process covariance. Because $P$ is predicted directly, the analytic identity $P_j^-=F_j\bar P_jF_j^T+Q_j$ applies to the teacher/reference, not as an additional claim about the learned outputs. The $S$-block receives $\operatorname{vec}(\hat P_j^-)$, $v_j(k)$ and $y(k)-y(k-1)$. Every input is available at or before $k$; no forward difference of a future observation is injected into a state.
+
+For a symmetric matrix $A=U\operatorname{diag}(\lambda_i)U^T$, define
+\begin{equation}
+\Pi_+(A)=U\operatorname{diag}(\max(\lambda_i,\delta))U^T,\qquad\delta=10^{-8},
+\end{equation}
+with symmetrization before eigendecomposition. Neural $Q$ and $P$ outputs are projected by $\Pi_+$. Independently predicted $P$ and $S$ need not satisfy the innovation identity. Therefore, after symmetrizing the raw $S$ output, use
+\begin{align}
+R_j^{\mathrm{eff}}(k)&=\Pi_+\!\left(\widetilde S_j(k)-H_j\hat P_j^-(k)H_j^T\right),\\
+S_j^{\mathrm{eff}}(k)&=H_j\hat P_j^-(k)H_j^T+R_j^{\mathrm{eff}}(k),\\
+K_j(k)&=\hat P_j^-(k)H_j^T[S_j^{\mathrm{eff}}(k)]^{-1}.
+\end{align}
+Thus $S_j^{\rm eff}$ is positive definite and consistent with the effective measurement covariance used in the update. Matrix solves are used in implementation. This construction defines internally consistent surrogate Gaussian moments; it is not a proof that $R_j^{\rm eff}$ equals the physical sensor covariance.
+\begin{figure}[htbp]
+\centering\resizebox{.95\textwidth}{!}{\input{diagrams/moments.tex}}\par\vspace{3pt}
+\caption{Covariance consistency between learned moment outputs, innovation scoring and the posterior update.}\label{fig:covariance_consistency}
+\end{figure}
+
+The corrected state and covariance are
+\begin{align}
+\hat x_j(k)&=\hat x_j^-(k)+K_j(k)v_j(k),\\
+P_j(k)&=(I-K_jH_j)\hat P_j^-(I-K_jH_j)^T+K_jR_j^{\rm eff}K_j^T.
+\end{align}
+This Joseph update is paired with the same effective covariance used in $S_j^{\rm eff}$. Mode weights are evaluated in the log domain,
+\begin{equation}
+\log L_j=-\tfrac12\left[v_j^T(S_j^{\rm eff})^{-1}v_j+\log|S_j^{\rm eff}|+d_y\log(2\pi)\right],
+\end{equation}
+where $d_y=\dim y$. Since these moments depend on the current innovation, the expressions are Gaussian-form scores, not guaranteed normalized generative likelihoods. They are followed by log-sum-exp normalization of $\log L_j+\log\bar c_j$. The omitted constant in implementation is common to all modes. Finally,
+\begin{align}
+\hat x(k)&=\sum_j\mu_j(k)\hat x_j(k),\\
+P(k)&=\sum_j\mu_j(k)\left[P_j(k)+e_j(k)e_j^T(k)\right],\quad
+ e_j(k)=\hat x_j(k)-\hat x(k).
+\end{align}
+The covariance is a mixture-moment diagnostic, not a certified confidence bound.
+
+\subsection{Training, finite memory and initialization}
+Each covariance block consists of an input FC layer, ReLU, one GRU layer, ReLU and an output FC layer. The $Q/P$ blocks use FC width 64 and GRU width 128; the $S$ block uses widths 128 and 64. The probability MLP has hidden width 128. The covariance blocks process a causal window of $L=10$ feature vectors; each block has its own buffer, reset at every trajectory. Startup windows repeat the first available feature. Hidden states propagate inside the window, which is recomputed at each step; this is finite-window memory, not unlimited recurrent-state carryover.
+
+Reference trajectories are split before feature windows are constructed. An analytic IMM teacher generates $P$, $S$ and joint mixing labels on noisy training observations. A trajectory-specific process label is estimated from offline reference residuals; the teacher uses the injected training noise covariance. These teacher quantities are never provided during learned inference. Features are standardized using training means and standard deviations only. Each target is divided by its training RMS scale. For head $b$, the supervised objective is
+\begin{equation}
+\mathcal L_b=\frac{1}{N_b}\sum_{r=1}^{N_b}
+\left\|f_{\theta_b}(Z_r)-M_{b,r}/s_b\right\|_F^2.
+\end{equation}
+At inference, the training scale $s_b$ restores each output before probability or covariance constraints are applied. The heads are optimized separately using Adam, learning rate $10^{-3}$, batch size 256 and gradient-norm limit 10. Checkpoints are selected by held-out trajectory validation loss, not test RMSE. All variants use the same two initial noisy observations and zero unobserved state, excluding those two samples from every reported metric. Separate heads and moment constraints do not by themselves guarantee avoidance of overfitting or superiority to calibrated IMM baselines.

@@ -1,0 +1,27 @@
+{
+  "weight_sha256": "17e86d409110bbbc263b313fbab0b7eedcefe21132a65db275e1e175b3093f2a",
+  "samples": 30,
+  "precision": "FP32 network, FP64 recursive algebra; CPU single-thread",
+  "purpose": "numerical stress audit, not final performance evaluation",
+  "conclusion": "Use scalar learned inference for authoritative evaluation. SPD alone does not ensure rollout robustness to arithmetic perturbations.",
+  "runs": [
+    {
+      "trajectory": 0,
+      "max_state_difference": 0.6800311072310976,
+      "max_position_difference_m": 0.1056949910226318,
+      "max_mode_weight_difference": 0.9507139335105361,
+      "first_update_state_difference": 1.33643626980956e-10,
+      "scalar_repeat_equal": true,
+      "scalar_prefix_causal": true
+    },
+    {
+      "trajectory": 1,
+      "max_state_difference": 3.233937031793532e-05,
+      "max_position_difference_m": 1.5648911126774773e-05,
+      "max_mode_weight_difference": 0.00045135170107434984,
+      "first_update_state_difference": 1.8041507610783158e-10,
+      "scalar_repeat_equal": true,
+      "scalar_prefix_causal": true
+    }
+  ]
+}

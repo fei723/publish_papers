@@ -5,25 +5,31 @@
 \documentclass[11pt,a4paper]{ctexart}
 
 \usepackage[margin=2.5cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{booktabs}
+\providecommand{\bibcommenthead}{}
 \usepackage{multirow}
 \usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
-\title{\textbf{IMM-KalmanNet：一种基于循环神经网络辅助的机动目标跟踪滤波器}}
+\title{\textbf{IMM-KalmanNet：面向多模型跟踪的滤波内部参数学习}}
 \author{石飞$^{1,*}$，龚雪蓝$^{1}$\\[4pt]
 \small $^{1}$ 电子科技大学机械与电气工程学院，成都，中国\\
 \small $^{*}$ 通信作者邮箱：shifei723@gmail.com; 1009760855@qq.com}
 \date{}
 
+\AtBeginDocument{\hypersetup{hypertexnames=false}}
+\input{tables/summary_values.tex}
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-传统交互式多模型卡尔曼滤波（IMM-KF）广泛应用于机动目标跟踪，但在模型失配条件下——尤其是关键先验参数未知或估计不准确时——其性能会急剧退化。为解决这一局限，本文提出一种融合 IMM-KF 模型驱动逻辑与循环神经网络（RNN）数据驱动学习能力的混合滤波框架 \textbf{IMM-KalmanNet（IMM-KN）}。通过优化的 Split-GRU 架构，IMM-KN 能够从数据集中自适应学习预归一化混合概率与新息协方差矩阵，从而摆脱对精确先验参数的依赖。本文在 CV/CT 混合运动仿真模型、RML-7 真实车辆轨迹数据集以及 4 模态 MuJoCo 双轮足机器人平面仿真平台上开展了大量实验。结果表明：1）在参数缺失的 CV/CT 50 次独立仿真实验中，IMM-KN 相比参数失配的 IMM-KFW 在 X 和 Y 方向上的平均稳态均方根误差（RMSE）分别降低了 31.95\% 与 31.58\%，并与全信息 IMM-KFR 高度接近；2）在 RML-7 真实数据集 50 条轨迹测试中，IMM-KN 相比 IMM-KFW 在 X 和 Y 方向上的平均 RMSE 分别降低了 37.36\% 与 39.60\%，在 50 条轨迹中有 46 条优于 IMM-KFW，且在车辆频繁启停等机动阶段误差波动更小；3）在 4 模态 MuJoCo 机器人平台上，IMM-KN 取得了 2.07\,cm 的平面定位 RMSE（较 IMM-KFW 降低 23.5\%，与全信息 IMM-KFR 的 2.06\,cm 基本持平），同时实现了 64.2\% 的运动模态辨识一致率。上述结果验证了 IMM-KN 能够有效缓解模型失配问题，在实际机动目标跟踪与机器人状态估计中具有更强的工程实用性。
+IMM-KalmanNet（IMM-KN）在交互多模型（IMM）递归中学习混合权重与内部二阶矩。本文明确因果特征、概率边缘约束及协方差一致性，采用共享过程矩网络和各模型的预测、新息网络处理10帧因果窗口，并通过约束联合权重、正定有效矩与Joseph更新保证实现的代数有效性，同时区分离线教师监督与推理可用信息。实验采用互不重叠的标定、验证和独立终测轨迹，包括50条CV/CT轨迹、50辆RML-7车辆的半合成观测及30条MuJoCo机器人轨迹，每条机器人轨迹重复3次噪声，并使用3个神经训练种子。完整模型的平均二维位置RMSE分别为\FullCVCT{}m、\FullRML{}m和\FullRobot{}cm，标定IMM分别为\CalCVCT{}m、\CalRML{}m和\CalRobot{}cm。完整方案在切换仿真中优于随机失配对照，但在三组终测中均未降低标定IMM的平均误差，协方差学习消融也暴露了待解决的精度问题。结果区分了数值一致性、失配鲁棒性与不确定性校准、模态物理解释之间的不同要求。
 
 \medskip
 \noindent\textbf{关键词：}卡尔曼滤波；目标跟踪；循环神经网络；交互式多模型
@@ -33,20 +39,16 @@
 %% 第 1 节：引言                     %%
 %%==================================%%
 \section{引言}\label{sec:intro}
+交互多模型（IMM）滤波利用多个运动假设并行估计，通过输入交互与新息证据更新模型权重~\cite{bib1,bib2}。其性能取决于候选模型、噪声统计及转移先验的适用性。已有自适应与鲁棒方法分别处理这些不确定性~\cite{bib9,bib10,bib11,bib12,bib14,bib15}，不能将参数未知直接等同于传统滤波失效。
 
-IMM-KF 通过并行运行多个卡尔曼滤波器（KF）描述不同的运动模型，且各模型之间的切换遵循马尔可夫过程。在每个采样时刻，IMM-KF 更新模型概率，并依据各模型对应的概率权重对各个 KF 的估计结果进行加权融合，从而获得全局状态估计~\cite{bib1,bib2}。在机动目标跟踪问题中，IMM-KF 具有更高的精度与更优的稳定性，目前已被广泛应用于机动目标跟踪~\cite{bib3}、定位系统~\cite{bib4}、导航系统~\cite{bib5}、系统状态估计~\cite{bib6}、编队控制~\cite{bib7}以及生物医学工程~\cite{bib8}等领域。
+神经辅助滤波保留部分状态空间结构，并学习难以预设的内部量。KalmanNet提出了面向部分已知动力学的循环网络结构~\cite{bib21}，正定矩结构与分解式学习也已有研究~\cite{bib22,bib24}。本文的过程、预测与新息三模块组织继承这些思路，不将三GRU分解本身作为新的结构贡献。
 
-然而，IMM-KF 仍面临诸多局限，包括计算复杂度较高、高度依赖模型假设、对初始条件敏感以及缺乏自适应能力等。为克服这些问题，学者们提出了一系列 IMM-KF 改进变体~\cite{bib9,bib10,bib11,bib12}。
+多模型神经跟踪同样已有直接相关工作：Mari和Snidaro通过专用KalmanNet、学习融合及新息注意力完成多模型跟踪~\cite{ensemble_knet}；IMMNet也将IMM结构与神经组件结合~\cite{immnet2026}。这些研究推动了对学习内部量与滤波递归相互作用的进一步分析。本文侧重概率边缘保持、有效矩相容性及其对状态和模态估计的影响。
 
-上述滤波器的共同特点在于它们均属于模型驱动（Model-Based, MB）算法，即高度依赖完全已知的状态空间（State Space, SS）模型。因此，此类算法的性能很大程度上取决于所建模型的有效性。但在实际应用中，状态空间模型总是存在一定程度的不确定性，这会显著降低 MB 算法的性能。此外，诸如文献~\cite{bib13,bib14,bib15} 等为解决该问题而提出的鲁棒滤波算法，仍在一定程度上依赖于对假设模型与真实模型之间偏差先验知识的掌握。
+需要解决的问题包括：将未归一化网络输出解释为联合概率时，应保持其概率边缘；分别预测的先验和新息矩，应能定义相容的协方差更新；网络结构、监督标签与滤波结果，应对应真实的因果执行协议。较低的矩监督损失也不必然带来较低的递归状态误差。
 
-近年来，深度学习在工程实践中取得了显著进展。该类方法无需精确的先验模型参数，而是直接从数据集中学习这些参数。深度神经网络（DNN），尤其是循环神经网络（RNN）中的长短期记忆网络（LSTM）与门控循环单元（GRU），已被证明能够有效从时间序列数据中提取特征并动态丢弃非关键信息~\cite{bib16,bib17,bib18,bib19}。然而，即便对于简单序列，纯数据驱动（Data-Driven, DD）的参数化模型仍需要大规模数据集支撑，且缺乏模型驱动方法的可解释性~\cite{bib20}，这些局限制约了纯 DD 模型的工程应用。
+据此，本文明确IMM-KN的概率约束、正定有效矩与有限因果窗口，并提供统一实现及可复核评价。实验分别比较标定、自适应与明确失配条件，并通过模块消融和模态权重诊断，分别检验位置精度、窗口记忆和不确定性解释。
 
-基于 MB 算法与 DD 参数化模型各自的优势与不足，可以将二者结合以兼顾两者之长。基于这一思想，多种神经网络辅助卡尔曼滤波方法相继被提出~\cite{bib21,bib22,bib23,bib24,bib25}。但上述方法在面对包含多运动模型切换的目标轨迹跟踪问题时表现欠佳。为此，本文提出了一种 RNN 辅助的 IMM-KF 方法，即 \textbf{IMM-KalmanNet（IMM-KN）}。在设计 IMM-KN 时，我们假设噪声统计模型与马尔可夫转移概率矩阵均未知，利用 RNN 从数据集中提取特征以补全 IMM-KF，并通过多层 RNN 的嵌套架构实现多运动模型切换下的目标轨迹跟踪。
-
-%%==================================%%
-%% 第 2 节：预备知识                 %%
-%%==================================%%
 \section{预备知识}\label{sec:preliminaries}
 
 在传统 IMM-KF 中，假设存在 $n$ 个 KF 分别描述 $n$ 种运动模型。第 $m$（$m \in \{1,\dots,n\}$）个运动模型的状态方程与观测方程如下所示：
@@ -56,23 +58,23 @@ X^{(m)}(k) = F_m X^{(m)}(k-1) + W^{(m)}(k), \\
 Y^{(m)}(k) = H_m X^{(m)}(k) + V^{(m)}(k),
 \end{cases}
 \end{equation}
-式中：$X(k) \in \mathbb{R}^p$ 表示 $k$ 时刻的 $p$ 维状态向量；$Y(k) \in \mathbb{R}^q$ 表示 $k$ 时刻的 $q$ 维观测向量；$F_m$ 为模型 $m$ 的状态转移矩阵；$H_m$ 为模型 $m$ 的观测矩阵；$W^{(m)}(k)$ 和 $V^{(m)}(k)$ 分别为零均值状态噪声与观测噪声，其协方差矩阵分别为 $Q_m$ 和 $R_m$。
+式中：$X(k) \in \mathbb{R}^p$ 表示 $k$ 时刻的 $p$ 维状态向量；$Y(k) \in \mathbb{R}^q$ 表示 $k$ 时刻的 $q$ 维观测向量；$F_m$ 为模型 $m$ 的状态转移矩阵；$H_m$ 为模型 $m$ 的观测矩阵；$W^{(m)}(k)$ 和 $V^{(m)}(k)$ 分别为相互独立的零均值高斯状态噪声与观测噪声，其协方差矩阵分别为 $Q_m$ 和 $R_m$。
 
-马尔可夫转移概率矩阵为：
+各模型接收相同观测$Y(k)$，上标仅表示候选观测模型；后文小写$x,y$分别表示相同的状态和观测变量。马尔可夫转移概率矩阵为：
 \begin{equation}\label{eq:markov_matrix}
-P = \begin{bmatrix}
-P_{11} & \cdots & P_{1n} \\
+\Pi = \begin{bmatrix}
+\pi_{11} & \cdots & \pi_{1n} \\
 \vdots & \ddots & \vdots \\
-P_{n1} & \cdots & P_{nn}
+\pi_{n1} & \cdots & \pi_{nn}
 \end{bmatrix},
 \end{equation}
-其中 $P_{ij}$ 表示从模型 $i$ 转移到模型 $j$ 的转移概率。
+其中 $\pi_{ij}$ 表示从模型 $i$ 转移到模型 $j$ 的转移概率。
 
 传统 IMM-KF 首先计算从模型 $i$ 到模型 $j$ 的混合归一化模型概率 $\mu_{ij}(k-1|k-1)$：
 \begin{equation}\label{eq:mixing_prob}
-\mu_{ij}(k-1|k-1) = \frac{P_{ij} \mu_i(k-1)}{\bar{c}_j},
+\mu_{ij}(k-1|k-1) = \frac{\pi_{ij} \mu_i(k-1)}{\bar{c}_j},
 \end{equation}
-式中：$\bar{c}_j = \sum_{i=1}^{n} P_{ij} \mu_i(k-1)$ 为预测模型概率；$\mu_i(k-1)$ 为 $k-1$ 时刻模型 $i$ 的后验概率。
+式中：$\bar{c}_j = \sum_{i=1}^{n} \pi_{ij} \mu_i(k-1)$ 为预测模型概率；$\mu_i(k-1)$ 为 $k-1$ 时刻模型 $i$ 的后验概率。
 
 随后，利用各模型的目标状态估计 $\hat{X}_i(k-1|k-1)$ 计算模型 $j$ 的初始融合状态向量 $\hat{X}_j^{\mathrm{pre}}(k-1|k-1)$：
 \begin{equation}\label{eq:mixed_state}
@@ -80,14 +82,11 @@ P_{n1} & \cdots & P_{nn}
 \end{equation}
 
 接着，计算模型 $j$ 的混合协方差估计：
-\begin{equation}\label{eq:mixed_cov}
-\begin{split}
-P_j^{\mathrm{pre}}(k-1|k-1) = \sum_{i=1}^{n} \mu_{ij}(k-1|k-1) \Big\{ & P_i(k-1|k-1) \\
-& + \big[\hat{X}_i(k-1|k-1) - \hat{X}_j^{\mathrm{pre}}(k-1|k-1)\big] \\
-& \times \big[\hat{X}_i(k-1|k-1) - \hat{X}_j^{\mathrm{pre}}(k-1|k-1)\big]^T \Big\}.
-\end{split}
-\end{equation}
-在上述步骤中，精确的马尔可夫转移概率矩阵 $P$ 至关重要，它直接决定了模型误差与模型概率估计的准确性。
+\begin{align}
+e_{ij}(k-1)&=\hat X_i(k-1|k-1)-\hat X_j^{\mathrm{pre}}(k-1|k-1),\nonumber\\
+P_j^{\mathrm{pre}}(k-1|k-1)&=\sum_{i=1}^{n}\mu_{ij}(k-1|k-1)\left[P_i(k-1|k-1)+e_{ij}(k-1)e_{ij}^T(k-1)\right].\label{eq:mixed_cov}
+\end{align}
+转移先验影响模型交互与预测概率，其作用还与候选动力学及新息协方差共同相关。
 
 在多个 KF 并行处理数据并获得不同运动状态下的估计结果后，传统 IMM-KF 需要更新模型概率并对估计结果进行加权融合。具体而言，传统 IMM-KF 通过计算似然函数 $L_j(k)$ 来更新模型概率 $\mu_j(k)$：
 \begin{align}
@@ -102,331 +101,23 @@ P_j(k|k-1) &= F_j P_j^{\mathrm{pre}}(k-1|k-1) F_j^T + Q_j, \label{eq:pred_cov} \
 c &= \sum_{j=1}^{n} L_j(k) \bar{c}_j. \label{eq:norm_const}
 \end{align}
 
-然而，在实际应用中，马尔可夫转移概率矩阵 $P$ 通常只能依赖先验知识进行经验假设而难以精确确定。当假设误差过大时，会严重影响 IMM-KF 的性能；同时，$W^{(m)}(k)$ 与 $V^{(m)}(k)$ 的统计模型也同样难以准确获取，这也会进一步导致滤波精度退化。
+然而，在实际应用中，马尔可夫转移概率矩阵 $\Pi$ 通常只能依赖先验知识进行经验假设而难以精确确定。当假设误差过大时，会严重影响 IMM-KF 的性能；同时，$W^{(m)}(k)$ 与 $V^{(m)}(k)$ 的统计模型也同样难以准确获取，这也会进一步导致滤波精度退化。
 
-为解决上述问题，本文设计了利用 RNN 辅助 IMM-KF 的 IMM-KN 框架，通过多组 RNN 的嵌套协作完成整个滤波过程。
+为降低内部参数设定对先验统计量的依赖，IMM-KN从因果特征学习混合权重与二阶矩相关量，同时保留IMM的交互和校正结构。
 
 %%==================================%%
 %% 第 3 节：IMM-KalmanNet           %%
 %%==================================%%
-\section{IMM-KalmanNet}\label{sec:imm_kn}
+\input{method_consistent.tex}
 
-本文提出的 IMM-KN 是一种通过 RNN 辅助 IMM-KF 来解决模型失配问题的方法，兼具高效率、高精度与可解释性。
+\input{experiments_revised.tex}
 
-\subsection{总体架构}\label{subsec:arch}
-
-在 IMM-KN 中，模型 $m$ 的状态转移矩阵 $F_m$ 与观测矩阵 $H_m$ 已知，而马尔可夫转移概率矩阵 $P$ 以及噪声协方差矩阵 $Q_m$、$R_m$ 未知。其中，$P$ 用于输入交互环节以计算混合归一化模型概率 $\mu_{ij}(k-1|k-1)$ 与预测概率 $\bar{c}_j$；$Q_m$ 与 $R_m$ 则用于 KF 中计算卡尔曼增益（$KG_j$）以及新息协方差矩阵 $S_j(k)$。因此，本文利用 RNN 从数据集中学习这些关键特征并将其嵌入 IMM-KF 的计算流程中。
-
-需要注意的是：
-\begin{equation}\label{eq:pre_norm_relation}
-\mu_{ij}(k-1|k-1) = \frac{P_{ij} \mu_i(k-1)}{\bar{c}_j},
-\end{equation}
-这意味着预测概率 $\bar{c}_j$ 正好作为计算 $\mu_{ij}(k-1|k-1)$ 时的归一化常数。因此，RNN 只需学习归一化前的预混合概率 $P_{ij}\mu_i(k-1)$，即可同步获得 $\bar{c}_j$ 与 $\mu_{ij}(k-1|k-1)$。同理，$KG_j$ 与新息协方差矩阵 $S_j(k)$ 之间可通过直接计算相互转换：
-\begin{equation}\label{eq:kg_sj_relation}
-KG_j = P_j(k|k-1) H_j^T \left[ H_j P_j(k|k-1) H_j^T + R_j \right]^{-1} = P_j(k|k-1) H_j^T S_j^{-1}(k).
-\end{equation}
-
-因此，IMM-KN 仅需从数据集中学习预归一化混合概率与新息协方差矩阵 $S_j(k)$，并将其集成至 IMM-KF 框架中即可。图~\ref{fig:arch_single} 展示了单个运动模型的完整滤波流程。
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig1.png}
-\caption{IMM-KalmanNet 中单个运动模型的滤波流程总体架构。}\label{fig:arch_single}
-\end{figure}
-
-如图~\ref{fig:arch_single} 所示，该框架由三大核心组件构成：用于模型概率与新息协方差学习的神经网络模块、IMM 输入交互与卡尔曼滤波流水线以及多模型状态融合模块。
-
-\textbf{神经网络学习模块（左侧部分）：}由两类专用神经网络学习传统 IMM 依赖先验假设的关键参数。其中，采用全连接层学习多模型预归一化混合概率矩阵 $D(k) = \mathrm{FC}(\mu(k-1))$，进而按列求和并归一化得到 $\bar{c}_j(k) = \sum_{i=1}^{n} D_{ij}(k)$ 与 $\mu_{ij}(k-1|k-1) = D_{ij}(k)/\bar{c}_j(k)$；同时采用循环神经网络从差分特征中在线推理新息协方差矩阵 $S_j(k)$ 与过程噪声协方差 $Q_j(k)$，从而消除对人工先验的依赖。
-
-\textbf{IMM 交互与滤波流水线（中间部分）：}实现各运动模型 $j$ 的处理流水线，与传统 IMM-KF 共享核心步骤：首先执行模型间输入交互，将先验状态与协方差融合为 $\hat{X}_j^{\mathrm{pre}}(k-1|k-1)$ 与 $P_j^{\mathrm{pre}}(k-1|k-1)$；随后完成状态与协方差预测 $\hat{X}_j(k|k-1) = F_j \hat{X}_j^{\mathrm{pre}}(k-1|k-1)$、$P_j(k|k-1) = F_j P_j^{\mathrm{pre}}(k-1|k-1) F_j^T + Q_j(k)$，利用式~\eqref{eq:kg_sj_relation} 中的 $S_j(k)$ 计算卡尔曼增益 $KG_j$；最后结合观测完成状态与协方差更新：
-\begin{align}
-\hat{X}_j(k|k) &= \hat{X}_j(k|k-1) + KG_j v_j(k), \label{eq:kf_state_update} \\
-P_j(k|k) &= \left(I - KG_j H_j\right) P_j(k|k-1). \label{eq:kf_cov_update}
-\end{align}
-
-\textbf{多模型状态融合模块（右侧部分）：}将所有并行卡尔曼滤波器（$\mathrm{KF}_1$ 至 $\mathrm{KF}_n$）输出的状态估计 $\hat{X}_j(k|k)$、协方差矩阵 $P_j(k|k)$ 与后验模型概率 $\mu_j(k)$ 进行加权融合：
-\begin{align}
-\hat{X}(k|k) &= \sum_{j=1}^{n} \mu_j(k) \hat{X}_j(k|k), \label{eq:global_state_fusion} \\
-P(k|k) &= \sum_{j=1}^{n} \mu_j(k) \Big\{ P_j(k|k) + \big[\hat{X}_j(k|k) - \hat{X}(k|k)\big]\big[\hat{X}_j(k|k) - \hat{X}(k|k)\big]^T \Big\}, \label{eq:global_cov_fusion}
-\end{align}
-最终遵循经典 IMM 融合逻辑输出融合后的目标状态 $\hat{X}(k|k)$、融合协方差 $P(k|k)$ 以及更新后的模型概率向量 $\mu(k)$。
-
-\subsection{输入特征}\label{subsec:features}
-
-为使 RNN 能够准确学习所需特征，需要向其提供恰当的输入特征。学习预归一化混合概率仅需上一时刻的模型概率；而学习新息协方差矩阵 $S_j(k)$ 与 KalmanNet~\cite{bib21} 中学习卡尔曼增益相似，需要向 RNN 提供包含观测向量 $Y(k)$ 与状态向量 $X(k)$ 信息的统计量。因此，本文向网络输入如下特征：
-\begin{itemize}
-\item \textbf{模型概率向量：}$\mu(k) = [\mu_1(k), \mu_2(k), \dots, \mu_n(k)]$；在 $k$ 时刻可用的特征为 $\mu(k-1)$。
-\item \textbf{新息：}$v_j(k) = Y(k) - H_j F_j \hat{X}_j^{\mathrm{pre}}(k-1|k-1)$。
-\item \textbf{观测差值：}$\Delta y(k) = Y(k) - Y(k-1)$。
-\item \textbf{状态演化差值：}$\Delta x(k-1) = \hat{X}(k-1|k-1) - \hat{X}(k-2|k-2)$。
-\item \textbf{状态更新差值：}$\Delta \hat{x}_j(k-1) = \hat{X}(k-1|k-1) - \hat{X}_j(k-1|k-2)$。由于不同 KF 的 $\Delta \hat{x}_j(k-1)$ 各不相同，因此需采用 $n$ 路并行的 RNN。
-\end{itemize}
-差分运算能够剔除信号中可预测的确定性成分，从而使输入特征主要由待学习的噪声统计特性所支配。
-
-\subsection{神经网络架构}\label{subsec:nn_arch}
-
-由于预归一化混合概率与噪声统计特性相互独立，且各并行 KF 中新息协方差矩阵 $S_j(k)$ 的学习无需依赖模型概率向量，因此可分别采用不同网络进行预测，如图~\ref{fig:transfer_unit} 与图~\ref{fig:fc_gru} 所示。
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.75\textwidth]{figures/fig2.png}
-\caption{转移概率自适应学习单元结构。}\label{fig:transfer_unit}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/fig3.png}
-\caption{FC-GRU 网络结构单元。}\label{fig:fc_gru}
-\end{figure}
-
-由于马尔可夫转移概率矩阵 $P$ 维度固定，仅需单个全连接（FC）层即可学习归一化前的先验混合概率，如图~\ref{fig:transfer_unit} 所示。而在各并行卡尔曼滤波器中学习新息协方差矩阵 $S_j(k)$ 时，则需要一个输入全连接层、一个或多个门控循环单元（GRU）以及一个输出全连接层，如图~\ref{fig:fc_gru} 所示。
-
-对于每个 KN（RNN 辅助 KF），若直接将四类差分特征整体输入单一 GRU，会导致网络待学习参数量过大，使训练变得困难且学习效果难以达到预期。为此，本文提出了一种优化的 Split-GRU 框架，如图~\ref{fig:split_gru} 与图~\ref{fig:parallel_split_gru} 所示。
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/fig4.png}
-\caption{面向 $S_j(k)$ 学习的优化 Split-GRU 架构。}\label{fig:split_gru}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.7\textwidth]{figures/fig5.png}
-\caption{$n$ 路并行 Split-GRU 架构。}\label{fig:parallel_split_gru}
-\end{figure}
-
-如图~\ref{fig:split_gru} 所示，该框架将单一 GRU 拆分为 3 个规模更小的 GRU（$Q$-FC-GRU、$P$-FC-GRU 与 $S$-FC-GRU）并通过 FC 层连接，实现映射：
-\begin{equation}\label{eq:split_gru_map}
-S_j(k) = \mathrm{Split\text{-}GRU}\big(v_j(k), \Delta y(k), \Delta x(k-1), \Delta \hat{x}_j(k-1)\big),
-\end{equation}
-在显著减少待学习参数量的同时有效缩短训练时间并提升滤波性能。
-
-如图~\ref{fig:parallel_split_gru} 所示，通过并行运行 $n$ 个上述网络分别计算各运动模型的新息协方差矩阵 $S_j(k)$，即可获得各模型的卡尔曼增益 $KG_j$，实现 $n$ 个并行 KF 的效果。在获得所有模型的 $S_j(k)$ 与预归一化混合概率后，即可通过计算似然函数 $L_j(k)$ 更新模型概率 $\mu_j(k)$，从而完成整个滤波闭环。
-
-%%==================================%%
-%% 第 4 节：实验与结果分析           %%
-%%==================================%%
-\section{实验与结果分析}\label{sec:experiments}
-
-\subsection{仿真实验与结果}\label{subsec:sim_exp}
-
-本节将传统 IMM-KF 与 IMM-KN 应用于融合匀速直线（CV）与匀速转弯（CT）运动的混合模型，以验证 IMM-KN 的可行性。
-
-由于考虑两种运动模态，设 $n=2$。两个运动模型的状态转移矩阵分别为：
-\begin{equation}\label{eq:sim_F}
-F_1 = \begin{bmatrix}
-1 & 1 & 0 & 0 \\
-0 & 1 & 0 & 0 \\
-0 & 0 & 1 & 1 \\
-0 & 0 & 0 & 1
-\end{bmatrix}, \quad
-F_2 = \begin{bmatrix}
-1 & \dfrac{\sin(\omega)}{\omega} & 0 & -\dfrac{1-\cos(\omega)}{\omega} \\[8pt]
-0 & \cos(\omega) & 0 & -\sin(\omega) \\[6pt]
-0 & \dfrac{1-\cos(\omega)}{\omega} & 1 & \dfrac{\sin(\omega)}{\omega} \\[8pt]
-0 & \sin(\omega) & 0 & \cos(\omega)
-\end{bmatrix}.
-\end{equation}
-上述公式中取转弯角速度 $\omega = 0.04\,\mathrm{rad/s}$，故
-\begin{equation}\label{eq:sim_F2_num}
-F_2 = \begin{bmatrix}
-1 & 0.999733 & 0 & -0.0199973 \\
-0 & 0.9992 & 0 & -0.0399893 \\
-0 & 0.0199973 & 1 & 0.999733 \\
-0 & 0.0399893 & 0 & 0.9992
-\end{bmatrix},
-\end{equation}
-观测矩阵为：
-\begin{equation}\label{eq:sim_H}
-H_1 = H_2 = \begin{bmatrix}
-1 & 0 & 0 & 0 \\
-0 & 0 & 1 & 0
-\end{bmatrix}.
-\end{equation}
-
-目标初始位置在 $(1000, 1000)$ 至 $(3000, 3000)$ 的矩形区域内随机选取，初始纵向与横向速度在 $[0, 15]$ 范围内独立采样。状态噪声与观测噪声的协方差矩阵分别为：
-\begin{equation}\label{eq:sim_QR}
-Q_1 = Q_2 = \begin{bmatrix}
-q & 0 & 0 & 0 \\
-0 & q & 0 & 0 \\
-0 & 0 & q & 0 \\
-0 & 0 & 0 & q
-\end{bmatrix}, \quad
-R_1 = R_2 = \begin{bmatrix}
-r & 0 \\
-0 & r
-\end{bmatrix},
-\end{equation}
-其中 $q \in (0, 1)$，$r \in (100, 200)$。
-
-目标初始以 CV 模型运动，每秒以 $10\%$ 的概率切换运动模式，经过 $2500\,\mathrm{s}$ 观测与滤波后的估计轨迹如图~\ref{fig:sim_traj} 所示。所有实验均采用位置均方根误差（RMSE）作为核心评价指标：
-\begin{equation}\label{eq:rmse_def}
-\mathrm{RMSE} = \sqrt{\frac{1}{K}\sum_{k=1}^{K}\left\|\hat{\boldsymbol{p}}_{k} - \boldsymbol{p}_{k}\right\|^{2}},
-\end{equation}
-式中 $\hat{\boldsymbol{p}}_{k}$ 与 $\boldsymbol{p}_{k}$ 分别为第 $k$ 步的估计位置与真实位置，$K$ 为总步数。
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/fig6.png}
-\caption{CV/CT 仿真实验中不同算法的轨迹估计结果（左上角为 IMM-KFW 在 $t = 663\,\mathrm{s}$ 偏差峰值附近的局部特写）。}\label{fig:sim_traj}
-\end{figure}
-
-在图~\ref{fig:sim_traj} 中，分别以不同颜色展示了含噪观测（Origin）、真值轨迹（True）、全信息 IMM-KFR、参数失配 IMM-KFW（随机参数）与 IMM-KN 的估计轨迹。受全程轨迹尺度限制，主图难以直接分辨差异，故左上角对 $t = 663\,\mathrm{s}$ 附近的 IMM-KFW 偏差峰值区间进行局部放大，可见 IMM-KN 与 IMM-KFR 高度重合且紧贴真值，而 IMM-KFW 出现明显偏离。
-
-单次仿真实验中各算法在 X 和 Y 方向的 $100\,\mathrm{s}$ 滑动窗口 RMSE 曲线如图~\ref{fig:sim_rmse_single} 所示，对应的稳态（全程）RMSE 列于表~\ref{tab:sim_single}。
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig7.png}
-\caption{单次仿真实验中不同算法在 X（左）与 Y（右）方向的 $100\,\mathrm{s}$ 滑动窗口 RMSE。}\label{fig:sim_rmse_single}
-\end{figure}
-
-\begin{table}[htbp]
-\centering
-\caption{单次仿真实验各算法的稳态 RMSE}\label{tab:sim_single}
-\begin{tabular}{lcc}
-\toprule
-算法 & X 方向 RMSE (m) & Y 方向 RMSE (m) \\
-\midrule
-Origin（观测） & 13.7659 & 13.7635 \\
-IMM-KFR（精确参数） & 7.4402 & 7.6679 \\
-IMM-KFW（估计参数） & 11.5639 & 11.5996 \\
-IMM-KN（本文方法） & 7.5084 & 7.8248 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-由表~\ref{tab:sim_single} 与图~\ref{fig:sim_rmse_single} 可知，当马尔可夫转移矩阵与噪声统计参数缺失时，IMM-KN 的稳态 RMSE（X 方向 $7.5084\,\mathrm{m}$、Y 方向 $7.8248\,\mathrm{m}$）与全信息 IMM-KFR（$7.4402\,\mathrm{m}$、$7.6679\,\mathrm{m}$）十分接近，两条曲线在图~\ref{fig:sim_rmse_single} 中几乎重合；而 IMM-KFW 误差显著偏大（$11.5639\,\mathrm{m}$、$11.5996\,\mathrm{m}$），并在机动切换时段出现明显尖峰。
-
-为进一步验证模型确实学习到了交互式多模型卡尔曼滤波的内在机理、而非针对特定轨迹过拟合，我们将该实验独立重复 $50$ 次。稳态 RMSE 分布（纵轴采用对数坐标以兼容 IMM-KFW 离群点）如图~\ref{fig:sim_rmse_50} 所示，$50$ 次实验的平均稳态 RMSE 列于表~\ref{tab:sim_50avg}。
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig8.png}
-\caption{50 次仿真实验中不同算法在 X（左）与 Y（右）方向的稳态 RMSE 分布（对数坐标）。}\label{fig:sim_rmse_50}
-\end{figure}
-
-\begin{table}[htbp]
-\centering
-\caption{50 次仿真实验各算法的平均稳态 RMSE}\label{tab:sim_50avg}
-\begin{tabular}{lcc}
-\toprule
-算法 & X 方向 RMSE (m) & Y 方向 RMSE (m) \\
-\midrule
-Origin（观测） & 12.1873 & 12.1740 \\
-IMM-KFR（精确参数） & 6.7927 & 6.7685 \\
-IMM-KFW（估计参数） & 10.5258 & 10.3632 \\
-IMM-KN（本文方法） & 7.1629 & 7.0902 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-在 $50$ 次重复实验中，IMM-KN 的平均稳态 RMSE（X 方向 $7.1629\,\mathrm{m}$、Y 方向 $7.0902\,\mathrm{m}$）仅略高于全信息 IMM-KFR（$6.7927\,\mathrm{m}$、$6.7685\,\mathrm{m}$，差距仅约 $0.37\,\mathrm{m}$ 与 $0.32\,\mathrm{m}$），同时相比 IMM-KFW（$10.5258\,\mathrm{m}$、$10.3632\,\mathrm{m}$）分别降低了 \textbf{31.95\%} 与 \textbf{31.58\%}。如图~\ref{fig:sim_rmse_50} 所示，IMM-KFW 分布分散且存在大量高值离群点，而 IMM-KN 与 IMM-KFR 均紧凑聚集在低误差区域。
-
-\subsection{真实数据集实验}\label{subsec:real_exp}
-
-为进一步验证 IMM-KalmanNet 在实际机动目标跟踪场景中的有效性，本文在Ubiquitous Traffic Eyes 数据集的 RML-7 子集上~\cite{ute_dataset}开展了测试实验（图~\ref{fig:rml7_dataset}）。数据集详情如下：
-\begin{itemize}
-\item \textbf{数据采集：}220\,m 单向四车道快速路汇入段，涵盖自由流向拥堵的交通状态变化；
-\item \textbf{数据规模：}555 条车辆轨迹；本地 CSV 含 648623 个采样记录，按车辆时间列核验的采样间隔中位数为 $1/30\,\mathrm{s}$；
-\item \textbf{数据维度：}时间戳、车辆位置、瞬时速度（由计算机视觉目标跟踪生成）；
-\item \textbf{数据预处理：}对原始轨迹进行标定，提取单个车辆的完整序列以验证跟踪精度。
-\end{itemize}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/fig9.png}
-\caption{真实实验所用的 RML-7 车辆轨迹数据集概览。}\label{fig:rml7_dataset}
-\end{figure}
-
-对比方法设置如下：
-\begin{itemize}
-\item \textbf{Origin：}在真实轨迹上叠加高斯噪声以模拟观测干扰，作为所有滤波方法的输入；
-\item \textbf{IMM-KFW：}采用随机转移矩阵、$Q=0$，并使用生成观测时同一 $R$ 的传统 IMM-KF，作为明确失配条件下的参考方法；
-\item \textbf{IMM-KN（IMM-KalmanNet）：}本文所提无需先验参数、通过 RNN 学习特征的方法。
-\end{itemize}
-
-实验选取了 $50$ 条经过标定的完整车辆轨迹并叠加高斯观测噪声，统计 IMM-KFW 与 IMM-KN 在 X 与 Y 方向的 RMSE，结果如表~\ref{tab:real_50} 与图~\ref{fig:real_rmse_50} 所示。
-
-\begin{table}[htbp]
-\centering
-\caption{RML-7 真实数据集 50 条轨迹的平均 RMSE}\label{tab:real_50}
-\begin{tabular}{lcc}
-\toprule
-算法 & X 方向 RMSE (m) & Y 方向 RMSE (m) \\
-\midrule
-Origin（观测） & 0.2101 & 0.2117 \\
-IMM-KFW（估计参数） & 0.1940 & 0.2509 \\
-IMM-KN（本文方法） & 0.1215 & 0.1516 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/fig10.png}
-\caption{RML-7 真实数据集 50 条轨迹的联合位置 RMSE：（a）累积分布函数（CDF），（b）逐轨迹配对对比散点图。}\label{fig:real_rmse_50}
-\end{figure}
-
-按照式~\eqref{eq:rmse_def} 统一计算各车辆的 RMSE，再对 50 条轨迹取算术平均，IMM-KN 的 X、Y 方向误差分别为 $0.1215\,\mathrm{m}$ 和 $0.1516\,\mathrm{m}$，IMM-KFW 分别为 $0.1940\,\mathrm{m}$ 和 $0.2509\,\mathrm{m}$，相对降幅为 $37.36\%$ 和 $39.60\%$。二维位置 RMSE 在 50 条轨迹中有 46 条较低。本结果对应上述人工加噪与历史真值初始化条件，不等同于真实传感器噪声下的部署验证。
-
-为避免按最大收益选例，图~\ref{fig:real_single_traj} 与图~\ref{fig:real_single_rmse} 选择配对位置 RMSE 差值最接近中位数的车辆9。前者展示全程轨迹和基线误差峰值附近的局部片段，后者展示原始误差及15帧显示移动平均；表格指标均由未经平滑的估计计算。
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/fig11.png}
-\caption{RML-7 真实数据集中单条轨迹的跟踪结果：（a）中位差值示例车辆9的全程轨迹，（b）IMM-KFW 偏差峰值附近特写段。}\label{fig:real_single_traj}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/fig12.png}
-\caption{RML-7 真实数据集中单条轨迹的 X+Y 联合位置误差时序曲线（粗线为 $0.5\,\mathrm{s}$ 滑动平均）。}\label{fig:real_single_rmse}
-\end{figure}
-
-图中不同方法的局部误差仍可能交叉；轨迹 RMSE 的改善不表示每一时刻均优于其他方法。该对照用于分析规定失配条件下的估计表现。
-
-\subsection{机器人平台状态估计验证}\label{subsec:robot_exp}
-
-为进一步评估 IMM-KalmanNet 在多模态机器人运动场景（$n > 2$）下的性能并验证所学模型概率的物理可解释性，本文在双轮足机器人 MuJoCo 物理仿真平台（底层物理步长 $500\,\mathrm{Hz}$）上开展了二维平面状态估计实验。状态向量为 $\boldsymbol{x} = [x, v_x, y, v_y]^T$，观测量为平面位置 $[x, y]$（由仿真真值叠加标准差 $\sigma = 2\,\mathrm{cm}$ 的零均值高斯白噪声构造）。根据机器人平面运动特性，配置 $n = 4$ 个运动模型：匀速直行（CV）、左转（CT$+$，转弯角速度 $+\omega$）、右转（CT$-$，转弯角速度 $-\omega$）以及静止阻尼制动（速度快速衰减）。
-
-四类对比方法沿用前述协议：含噪观测（Origin）、全信息 IMM-KFR（精确标定 $P$、$Q$、$R$ 作为理想上界）、参数失配 IMM-KFW（随机转移矩阵且 $Q$、$R$ 失配约一个数量级）以及本文 IMM-KN。训练集与测试集严格独立、无数据泄漏：训练集含 $30$ 条轨迹（随机种子 100–129），测试集含 $3$ 条独立轨迹（随机种子 900–902），每条测试轨迹进行 $10$ 次独立蒙特卡洛噪声实现。估计频率设为 $10\,\mathrm{Hz}$，转弯角速度 $\omega = \pm 2.0\,\mathrm{rad/s}$（单步转角约 $11.5^\circ$、单步横向位移差约 $7\,\mathrm{mm}$，与 $2\,\mathrm{cm}$ 噪声同量级）。训练标签构造方面，$Q$ 标签取训练轨迹相对标称模型的一步残差协方差，$P/S$ 标签取真实模态段上标准 KF 的协方差，$\mu$ 标签取真值参数 IMM-KF 的预归一化混合概率；IMM-KFR 取训练集残差协方差中位数作为标称 $Q$ 基线。
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/fig13.png}
-\caption{MuJoCo 双轮足机器人平台上的平面位姿估计与模态辨识结果：（a）二维平面轨迹跟踪及 $t=3.8\,\mathrm{s}$ 处峰值误差特写，（b）$1\,\mathrm{s}$ 滑动窗口位置误差，（c）后验模型概率 $\mu_j$ 与真实机动模态（背景色带）对比。}\label{fig:mj_planar_trained}
-\end{figure}
-
-\begin{table}[htbp]
-\centering
-\caption{MuJoCo 独立测试集上的平面位置 RMSE（cm，$3$ 条轨迹 $\times\,10$ 次噪声实现）}\label{tab:mj_planar_trained}
-\begin{tabular}{lcc}
-\toprule
-算法 & 位置 RMSE 均值 (cm) & 标准差 (cm) \\
-\midrule
-Origin（观测） & 2.83 & 0.06 \\
-IMM-KFR（精确参数） & 2.06 & 0.24 \\
-IMM-KFW（失配参数） & 2.71 & 0.74 \\
-IMM-KN（本文方法） & 2.07 & 0.28 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-由图~\ref{fig:mj_planar_trained} 与表~\ref{tab:mj_planar_trained} 可知，IMM-KN 取得了 $2.07\,\mathrm{cm}$ 的平均平面 RMSE，较失配基线 IMM-KFW（$2.71\,\mathrm{cm}$）降低 \textbf{23.5\%}，并与全信息 IMM-KFR（$2.06\,\mathrm{cm}$）基本持平，同时标准差显著更低（$0.28\,\mathrm{cm}$ vs.\ $0.74\,\mathrm{cm}$）。在图~\ref{fig:mj_planar_trained}(b) 中，IMM-KFW 多次出现超过 $10\,\mathrm{cm}$ 的误差尖峰，而 IMM-KN 稳定贴合 IMM-KFR 在 $1$–$2\,\mathrm{cm}$ 低位。此外，图~\ref{fig:mj_planar_trained}(c) 表明 IMM-KN 学习得到的后验模型概率 $\mu_j$ 与真实机动模态高度吻合，模态辨识一致率（$\arg\max_j \mu_j$）达到 \textbf{64.2\%}，验证了其在多模态机器人状态估计中的物理可解释性。
-
-%%==================================%%
-%% 第 5 节：结论                     %%
-%%==================================%%
 \section{结论}\label{sec:conclusion}
+本文在IMM递归内实现滤波内部量学习，明确混合概率边缘、因果特征与有效新息协方差约束，并采用带噪观测初始化、相匹配的Joseph更新及轨迹级评价。网络组织继承已有二阶矩神经滤波结构，所施加约束保证代理滤波器的代数有效性，不直接保证统计最优性。
 
-本文针对传统交互式多模型卡尔曼滤波（IMM-KF）在先验参数（马尔可夫转移概率矩阵与噪声协方差矩阵）未知或估计不准确时因模型失配导致性能急剧退化的问题，提出了一种融合模型驱动（MB）与数据驱动（DD）优势的混合滤波框架 IMM-KalmanNet（IMM-KN），兼顾了算法的可解释性与自适应能力。
+独立终测表现出混合结果：完整方案在CV/CT中优于随机失配压力对照，但在三组终测中平均误差均高于标定IMM；协方差学习分支仍限制整体精度，有限窗口记忆也没有在全部数据集上产生收益。模态一致性与协方差覆盖率需要独立验证，不能由位置RMSE直接推出。
 
-IMM-KN 的核心在于将 IMM-KF 的模型驱动逻辑与 RNN 的数据驱动学习能力无缝融合，利用神经网络直接从数据集中学习预归一化混合概率与新息协方差矩阵，替代传统人工预设参数。为提升工程实用性，本文进一步提出了优化的 Split-GRU 架构，显著减少了网络参数量、缩短了训练时间并有效避免过拟合。
-
-大量实验验证了 IMM-KN 的有效性：在 CV/CT 混合运动 50 次仿真中，IMM-KN 取得了 $7.1629\,\mathrm{m}$（X）与 $7.0902\,\mathrm{m}$（Y）的平均稳态 RMSE，逼近全信息 IMM-KFR（$6.7927\,\mathrm{m}$、$6.7685\,\mathrm{m}$），并较参数失配的 IMM-KFW 分别降低 31.95\% 与 31.58\%；在 RML-7 真实车辆轨迹数据集中，IMM-KN 相比 IMM-KFW 在 X 与 Y 方向上的平均 RMSE 分别降低 37.36\% 与 39.60\%，在 50 条轨迹中 46 条占优且启停阶段误差波动更小；在 4 模态 MuJoCo 双轮足机器人平台上，IMM-KN 取得了 $2.07\,\mathrm{cm}$ 的平面定位 RMSE（较 IMM-KFW 降低 23.5\%）与 64.2\% 的模态辨识一致率，验证了方法向 $n > 2$ 多模态扩展的能力与物理可解释性。
-
-未来工作将围绕三方面展开：一是引入数据关联机制以扩展至多目标跟踪场景；二是融合激光雷达、相机与雷达等多传感器数据以提升遮挡及低能见度环境下的跟踪精度；三是面向边缘计算优化网络结构以降低推理延迟，推动其在高动态嵌入式实时系统中的部署应用。
+上述误差和模态权重诊断表明，后续应结合状态误差目标、实际递归特征和不确定性校准改进矩学习，并与近期神经多模型方法及更多独立数据直接比较。已归档的代码、权重和逐次记录为这一研究提供可复核基础。
 
 \bibliographystyle{sn-mathphys-num}
 \bibliography{references}

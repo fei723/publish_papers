@@ -1,0 +1,419 @@
+{
+  "dataset": "rml",
+  "source": {
+    "source": "RML7",
+    "model_family": "physical_heading",
+    "heading_radians": [
+      0.0,
+      0.05,
+      -0.05,
+      0.1,
+      -0.1
+    ],
+    "data_sha256": "c3856890b8d233dd3a095006d47c415fd0834d09999d33932bbdf729b00eec06",
+    "calibration_ids": [
+      101,
+      130
+    ],
+    "validation_ids": [
+      51,
+      62
+    ],
+    "test_ids": [
+      201,
+      250
+    ],
+    "dt": 0.03333333333333333,
+    "observations": [
+      "lateralDistance(m)",
+      "longitudinalDistance(m)",
+      "speed(km/h)",
+      "acceleration(m/s^2)"
+    ],
+    "latent": "previous acceleration difference used as offline reference only; never injected at inference"
+  },
+  "training_seed": 41,
+  "training": {
+    "dataset": "rml",
+    "source": {
+      "source": "RML7",
+      "model_family": "physical_heading",
+      "heading_radians": [
+        0.0,
+        0.05,
+        -0.05,
+        0.1,
+        -0.1
+      ],
+      "data_sha256": "995af383d8cfe481bff13a409215398d21efa42fbec8cfe8c11103b09751e0bf",
+      "calibration_ids": [
+        101,
+        130
+      ],
+      "validation_ids": [
+        51,
+        62
+      ],
+      "test_ids": [
+        1,
+        1
+      ],
+      "dt": 0.03333333333333333,
+      "observations": [
+        "lateralDistance(m)",
+        "longitudinalDistance(m)",
+        "speed(km/h)",
+        "acceleration(m/s^2)"
+      ],
+      "latent": "previous acceleration difference used as offline reference only; never injected at inference"
+    },
+    "family": "physical_heading",
+    "seed": 41,
+    "include_covariance_context": true,
+    "target_scaling": "training RMS",
+    "steps": 1200,
+    "window": 10,
+    "device": "cuda:0",
+    "teacher": "causal analytic IMM; trajectory-specific offline residual Q; injected R known only to teacher",
+    "runtime_input": "observations only; no true-state initialization; independent causal buffers",
+    "training_seconds": 14.737805188982747
+  },
+  "weight_sha256": "578c274be2559f44bfed01aeaf9bc51b4c92498dc40406e0d7a8f98fefa89f97",
+  "frame_weight_sha256": null,
+  "initialization": "two noisy observations; zero unobserved states; exclude two samples",
+  "execution": "CPU scalar learned recursion, analytical baselines batched and independently checked; not online latency measurement",
+  "device": "cpu",
+  "device_name": "x86_64",
+  "test_trajectories": 50,
+  "noise_trials": 1,
+  "noise_seed": 81000,
+  "q": [
+    [
+      0.014407064811562176,
+      -0.00023585852252779984,
+      0.0072495704904898895,
+      -0.0017384894237142054,
+      -0.0017384894237142047
+    ],
+    [
+      -0.0002358585225277999,
+      0.0028285341710316235,
+      -0.009535520084614568,
+      0.0034933531589348317,
+      0.0034933531589348187
+    ],
+    [
+      0.007249570490489889,
+      -0.009535520084614568,
+      0.08961134789283137,
+      -0.04365367571979967,
+      -0.04365367571979965
+    ],
+    [
+      -0.0017384894237142058,
+      0.0034933531589348313,
+      -0.04365367571979967,
+      0.05049555626747063,
+      0.05049554626747062
+    ],
+    [
+      -0.0017384894237142047,
+      0.0034933531589348187,
+      -0.04365367571979966,
+      0.050495546267470624,
+      0.050495556267470626
+    ]
+  ],
+  "r": [
+    [
+      0.05,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.05,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.05,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.05
+    ]
+  ],
+  "transition": [
+    [
+      0.8,
+      0.04999999999999999,
+      0.04999999999999999,
+      0.04999999999999999,
+      0.04999999999999999
+    ],
+    [
+      0.04999999999999999,
+      0.8,
+      0.04999999999999999,
+      0.04999999999999999,
+      0.04999999999999999
+    ],
+    [
+      0.04999999999999999,
+      0.04999999999999999,
+      0.8,
+      0.04999999999999999,
+      0.04999999999999999
+    ],
+    [
+      0.04999999999999999,
+      0.04999999999999999,
+      0.04999999999999999,
+      0.8,
+      0.04999999999999999
+    ],
+    [
+      0.04999999999999999,
+      0.04999999999999999,
+      0.04999999999999999,
+      0.04999999999999999,
+      0.8
+    ]
+  ],
+  "a": [
+    [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.009259259259259259,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.12000000000000001,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.0,
+        0.00046277008583961416,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.009247687596249688,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.12000000000000001,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.0,
+        -0.00046277008583961416,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.009247687596249688,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.12000000000000001,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.0,
+        0.000924383487470631,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.00921300153035209,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.12000000000000001,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.0,
+        -0.000924383487470631,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.00921300153035209,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.12000000000000001,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  ],
+  "h": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "source_sha256": {
+    "train_causal.py": "b26db8eaa564a94afad5d9c5b9832c80c90ee1e3ac1d87381d9c421ac91d703d",
+    "summarize_final.py": "7e50cbdec1ce18a61f5f20a9583ceffbd60021832809a01e0261ddc6a50fea93",
+    "plot_rml.py": "0e8ba09e99414c8ed18f38746233b4cfcdd01730b1a7a234269fd3b2d190008a",
+    "verify_release.py": "abc6d302b13f629c4b9b9538c775c5820f147d4e6dd2e8f7e42a477538580489",
+    "consistent_imm.py": "82fe87dbda2d18044c3cd2f20a0838f6c11eb53abbe9eb84a2a7a38e2cd8a4ae",
+    "run_benchmark.py": "b558ce9861e6aa5185bfad51fb227aacd27bc3955ceda7e6c8e22947180039a1",
+    "batched.py": "4e01446b31db8182d6aee80e164feebd8590924d916e75cd5402849f789c9c67",
+    "run_final.py": "0ee90d2f2351dc2b1b58d63ed49188a9eb98b25b8f619335a1e5989d806ad513",
+    "aggregation.py": "bb32af199b585b9d795a2a506e2b5375da75d9222762c0715ae7087047f369e1",
+    "metrics.py": "a11d3dceff01cb0173d6c465bf0a3a66bf5b57f4c8c35b17cb4c33e1277f1664"
+  }
+}

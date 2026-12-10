@@ -1,0 +1,73 @@
+\section{实验与结果分析}\label{sec:experiments}
+\subsection{统一评价协议}
+实验按完整轨迹划分标定、验证与独立终测集合。所有方法使用相同带噪观测和初始化，统一排除最初两帧。二维位置RMSE定义为
+\begin{equation}\label{eq:rmse_def}
+\mathrm{RMSE}_{xy}=\sqrt{\frac1K\sum_{k=1}^{K}[(\hat x_k-x_k)^2+(\hat y_k-y_k)^2]}.
+\end{equation}
+每轴RMSE只保留相应坐标误差项。误差L2范数不作为RMSE。
+
+对照包括原始带噪观测、标定IMM、新息自适应IMM及随机失配IMM。标定方法用标定轨迹残差估计过程统计量，在验证集上从$\{0.1,1,10\}$选择过程协方差倍率，从$\{0.8,0.95,0.995\}$选择转移矩阵对角概率；每条验证轨迹使用前600个采样。自适应方法在此基础上对新息匹配的对角观测协方差作指数更新，遗忘因子0.98，限定在标称对角量的0.1至10倍。失配方法使用Dirichlet随机转移矩阵，并以独立$10^{\mathcal U(-1,1)}$倍率改变$Q/R$，仅作为压力对照，不代表最强传统基线。
+
+完整网络使用训练种子17、29、41，每个网络至多进行1200次优化更新，按验证集监督损失选权重。仅概率学习、仅协方差学习和单帧对照均使用种子17；单帧与10帧方案网络宽度、参数量和优化预算相同。仅概率与仅协方差消融启用种子17的相应网络，其余分支使用解析参考，不在终测集上单独调参。共得到1900条方法运行记录，对应130条独立终测轨迹。先在轨迹内部汇总噪声重复与训练种子，再进行2000次按轨迹自助采样，给出条件于这批训练模型的区间。各次运行均未超过预先声明的非有限数或1000m误差失败阈值。
+
+\subsection{数据与运动模型}
+CV/CT实验状态为$[x,v_x,y,v_y]^T$，仅观测位置，采样周期$T=1\,\mathrm{s}$，转弯模型为
+\begin{equation}
+F_{\rm CT}=\begin{bmatrix}
+1&\sin(\omega T)/\omega&0&-(1-\cos(\omega T))/\omega\\
+0&\cos(\omega T)&0&-\sin(\omega T)\\
+0&(1-\cos(\omega T))/\omega&1&\sin(\omega T)/\omega\\
+0&\sin(\omega T)&0&\cos(\omega T)
+\end{bmatrix}.
+\end{equation}
+CV为$\omega\to0$时的极限，CT角速度为$0.04\,\mathrm{rad/s}$。每条轨迹2500帧，初始CV，每步切换概率0.1；初始位置、速度分别采自$[1000,3000]\,\mathrm{m}$、$[0,15]\,\mathrm{m/s}$。过程噪声为$qI$、$q\sim\mathcal U(0,1)$，观测噪声为$rI$、$r\sim\mathcal U(100,200)$。标定20条（种子40000--40019），验证8条（50000--50007），终测50条（70000--70049）。计算标定残差时使用产生当前状态转移的模式，避免一步模式下标偏移。
+
+RML-7来自Ubiquitous Traffic Eyes~\cite{ute_dataset}，包含220m四车道快速路汇入段的555辆车。本地CSV共648623行，实际时间列核验为$1/30\,\mathrm{s}$采样间隔。标定车辆101--130、验证51--62、终测201--250互不重叠。状态为$[d,s,v,a,\Delta a]^T$，前两项为横纵向位置，$v$以km/h计，$a$以m/s$^2$计，末项为每采样的潜在加速度增量，前四项可观测。五个线性假设使用$\theta_j\in\{0,0.05,-0.05,0.1,-0.1\}\,\mathrm{rad}$，其矩阵为单位阵并修改
+\begin{equation}
+F_{j,13}=T\sin\theta_j/3.6,\quad F_{j,23}=T\cos\theta_j/3.6,\quad F_{j,34}=3.6T,\quad F_{j,45}=1.
+\end{equation}
+这些是保持单位一致的现象学运动假设，并非数据集标注的驾驶类别。潜在增量不使用未来观测差分回填。每条轨迹在四个观测通道各自原单位下叠加相同数值方差$r\sim\mathcal U(0,0.1)$的独立高斯噪声，因此属于真实轨迹驱动的半合成观测实验，不代表实传感器误差测量。
+
+机器人实验采用Slash MuJoCo动力学，底层500Hz、估计10Hz。40s轨迹由2.5--5.0s随机指令段构成，前进速度0.4--0.9m/s，转向角速度幅值1.7--2.3rad/s。状态为$[x,v_x,y,v_y]^T$，位置观测每轴噪声标准差0.02m。模型包括CV、CT$+$、CT$-$（标称角速度$\pm2\,\mathrm{rad/s}$）与保持CV位置行、速度对角量为0.2的阻尼模型。标定30条（100--129），验证6条（500--505），终测另生成30条（1000--1029），每条重复3次观测噪声。运动标签为指令类别，实际响应可有滞后，不视为精确瞬时动力学类别；本实验也是离线状态估计验证，而非定位控制闭环或实传感器融合试验。
+
+\subsection{位置精度与模块消融}
+表~\ref{tab:revised_results}给出按独立轨迹统计的位置RMSE及95\%自助区间，完整方法对三个训练种子取均值。图~\ref{fig:revised_cdf}展示相应分布。
+\begin{table}[htbp]\centering
+\caption{独立终测集上的位置RMSE及95\%轨迹自助区间。}\label{tab:revised_results}
+\resizebox{\textwidth}{!}{\input{tables/main_results.tex}}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/final/final_cdf.pdf}
+\caption{按独立轨迹汇总的终测位置RMSE分布。}\label{fig:revised_cdf}
+\end{figure}
+
+完整方法在CV/CT、RML-7与MuJoCo上的平均位置RMSE分别为\FullCVCT{} m、\FullRML{} m和\FullRobot{} cm，标定IMM分别为\CalCVCT{} m、\CalRML{} m和\CalRobot{} cm。完整学习方案在三组终测中的平均误差均高于标定IMM；它在CV/CT中优于随机失配压力对照，但这一优势没有推广到全部数据集，机器人实验中还可能劣于原始带噪位置观测。
+
+\begin{table}[htbp]\centering
+\caption{相同观测和初始化下的种子17模块消融。}\label{tab:revised_ablation}
+\resizebox{\textwidth}{!}{\input{tables/ablation_results.tex}}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/final/final_ablation.pdf}
+\caption{各轨迹RMSE相对标定IMM的比值，虚线表示相同误差。}\label{fig:revised_ablation}
+\end{figure}
+仅概率学习方案接近标定IMM，而协方差学习分支可能增大误差。10帧窗口改善了CV/CT单帧对照，但并未统一改善机器人实验。这使学习矩分支成为后续验证重点，尚不足以确定唯一退化原因；教师与实际递归特征分布的差异、矩回归损失与状态误差目标的分离均是待检验因素。正定性和概率归一化保证代数一致性，不直接保证统计最优性。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\textwidth]{figures/final/final_rml_example.pdf}
+\caption{预先指定的首条RML-7终测轨迹（车辆201）及未经平滑的位置误差。}\label{fig:revised_rml}
+\end{figure}
+
+\subsection{模态权重与结果边界}
+模态采用平衡准确率（BA）、多类Brier分数及切换未确认比例评价，不再用单一一致率证明物理含义。RML-7没有对应于五个假设的可靠类别标签，因而不报告其模态准确率。表~\ref{tab:revised_modes}给出另外两组数据结果，Brier越低越好；逐次记录保留混淆矩阵、切换延迟与漏检情况，稳定段要求连续三帧类别正确；记录中的切换延迟按该段首帧回溯计时，不包含等待后两帧的在线确认时间。
+\begin{table}[htbp]\centering
+\caption{CV/CT与机器人终测中的模态权重诊断。}\label{tab:revised_modes}
+\resizebox{\textwidth}{!}{\input{tables/mode_results.tex}}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/final/final_mujoco_example.pdf}
+\caption{首条机器人终测轨迹（种子1000）的跟踪、滑窗误差与模型权重；背景表示指令类别。}\label{fig:revised_robot}
+\end{figure}
+学习权重具有一定类别区分，但标定IMM可取得明显更高的平衡一致性。状态误差与概率可解释性应分别验证，不能由单一一致率推出概率已具有可靠物理含义。混合协方差的覆盖率也仅作为诊断，不构成置信保证。
+
+本次归档包含权重、冻结的数据划分、逐次结果、数据及代码哈希与绘图入口。正式神经结果采用CPU逐条推理，网络运算为FP32、滤波代数为FP64。数值审计发现，批量运算的微小扰动可能在学习协方差递归中放大，因此批量神经结果未计入终测汇总；正定性本身不保证递归数值稳健性。解析基线的批量实现已与独立逐条滤波核对。离线评测耗时不作为单目标在线时延或嵌入式部署结果。所有主图同时提供矢量PDF和300dpi PNG。结果限于规定的模型族、人工噪声与三个训练种子，没有复现近期神经多模型跟踪器，不能据此宣称最新性能优势。后续仍需研究面向状态误差的闭环训练、概率校准与直接神经基线。

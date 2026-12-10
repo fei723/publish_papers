@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\small,>=Stealth,
+ box/.style={draw=black!65,rounded corners=1pt,minimum height=1.1cm,text width=2.5cm,align=center,fill=white},
+ learned/.style={box,draw=blue!55!black,fill=blue!4},
+ guard/.style={box,draw=orange!70!black,fill=orange!6},
+ line/.style={->,thick,draw=black!70}]
+\node[box,text width=2.8cm] (past) at (0,0) {Previous states\\$\hat x_{k-1},\mu_{k-1},P_{k-1}$};
+\node[learned] (mixnet) at (3.4,0) {Mixing network\\$G_k=g_\theta(\mu_{k-1})$};
+\node[guard] (joint) at (6.8,0) {Marginal constraint\\$D_{ij}=\mu_i T_{ij}$};
+\node[box] (mix) at (10.2,0) {IMM interaction\\$\bar x_j,\bar P_j,\bar c_j$};
+\node[box] (features) at (0,-2.1) {Observation $y_k$\\Causal feature windows};
+\node[learned] (heads) at (3.4,-2.1) {Shared $Q$ network\\Per-mode $P/S$ networks};
+\node[guard] (moment) at (6.8,-2.1) {Moment constraints\\$\hat P_j^-,R_j^{\rm eff},S_j^{\rm eff}$};
+\node[box] (fusion) at (10.2,-2.1) {Correction and mode scoring\\Posterior fusion};
+\draw[line] (past)--(mixnet);\draw[line] (mixnet)--(joint);\draw[line] (joint)--(mix);
+\draw[line] (features)--(heads);\draw[line] (heads)--(moment);\draw[line] (moment)--(fusion);\draw[line] (mix)--(fusion);
+\draw[line] (past)--(features);\draw[line] (mix.south west)--++(0,-.45)-|(heads.north);
+\draw[line] (fusion.east)--++(1,0) node[right,align=left] {$\hat x_k,\mu_k$\\$P_k$};
+\end{tikzpicture}

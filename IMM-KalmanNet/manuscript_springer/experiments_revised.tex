@@ -1,0 +1,83 @@
+\section{Experiments and Results}\label{sec:experiments}
+\subsection{Protocol, references and metrics}
+The experiments separate trajectory calibration, validation and final holdout evaluation. All filters receive identical noisy observations and the same observed initialization. The first two samples are excluded from every metric. The principal score is planar position RMSE,
+\begin{equation}\label{eq:rmse_def}
+\mathrm{RMSE}_{xy}=\sqrt{\frac1K\sum_{k=1}^{K}\left[(\hat x_k-x_k)^2+(\hat y_k-y_k)^2\right]}.
+\end{equation}
+Per-axis scores replace the bracket by the corresponding squared coordinate error. A trajectory error norm $\sqrt{\sum e_k^2}$ is not an RMSE and is not used in the tables.
+
+The references are noisy measurements, a calibrated IMM, an innovation-adaptive IMM, and a randomly mismatched IMM. For the calibrated reference, residual process statistics are estimated using calibration trajectories. The process multiplier is selected from $\{0.1,1,10\}$ and diagonal transition persistence from $\{0.8,0.95,0.995\}$, using the first 600 samples of validation trajectories only. The validation observation noise is generated with fixed independent seeds. The adaptive reference additionally updates a diagonal observation covariance by exponential innovation matching (forgetting factor 0.98), bounded between 0.1 and 10 times its nominal diagonal. The mismatch reference draws a transition matrix from independent Dirichlet rows and scales nominal $Q/R$ by independent $10^{\mathcal U(-1,1)}$ factors. It is a stress reference, not the strongest conventional baseline.
+
+The complete neural filter is trained with seeds 17, 29 and 41. Each head has at most 1,200 optimization updates; the best supervised validation checkpoint is retained. The mixing-only and covariance-only variants use seed 17, as does a separately trained single-frame variant with the same network widths and optimization budget. The mixing-only and covariance-only ablations activate the corresponding trained heads and use the analytical reference for the other branch, without separate holdout tuning. Thus the finite-window comparison changes sequence length, not parameter count. There are 1,900 method-run records across 130 independent holdout trajectories. Noise repeats and training seeds are averaged within a trajectory before a 2,000-resample trajectory bootstrap. Reported intervals are conditional on these trained models, not a claim about all possible training runs. No run exceeded the declared nonfinite/1,000\,m error failure criteria; raw failures would otherwise be reported with their denominators.
+
+\subsection{CV/CT switching simulation}
+The state is $[x,v_x,y,v_y]^T$, and only $[x,y]^T$ is observed. With sampling period $T=1$\,s, the turn-model transition is
+\begin{equation}
+F_{\rm CT}=\begin{bmatrix}
+1&\sin(\omega T)/\omega&0&-(1-\cos(\omega T))/\omega\\
+0&\cos(\omega T)&0&-\sin(\omega T)\\
+0&(1-\cos(\omega T))/\omega&1&\sin(\omega T)/\omega\\
+0&\sin(\omega T)&0&\cos(\omega T)
+\end{bmatrix}.
+\end{equation}
+The CV matrix is its $\omega\to0$ limit; the CT rate is 0.04\,rad/s. Each 2,500-sample trajectory starts in CV and switches mode with probability 0.1 per step. Initial positions are uniform in $[1000,3000]$\,m and velocities in $[0,15]$\,m/s. Process covariance is $qI$, $q\sim\mathcal U(0,1)$; observation covariance is $rI$, $r\sim\mathcal U(100,200)$. Calibration uses 20 trajectories (seeds 40000--40019), validation uses eight (50000--50007), and final testing uses 50 new trajectories (70000--70049). Calibration residuals use the mode that generates the current transition, avoiding a one-step mode-label offset.
+
+\subsection{Recorded vehicle trajectories with synthetic observations}
+The RML-7 subset of Ubiquitous Traffic Eyes~\cite{ute_dataset} contains 555 vehicles on a 220\,m four-lane expressway merging segment. The actual local CSV contains 648,623 records; its within-vehicle timestamp increment is $1/30$\,s. Video frame rate and a dataset website's nominal temporal resolution are not substituted for this verified time column. Calibration uses vehicle IDs 101--130, validation uses 51--62, and final testing uses 201--250. These final vehicles are distinct from the earlier development examples.
+
+The state is $[d,s,v,a,\Delta a]^T$: lateral/longitudinal position, speed in km/h, acceleration in m/s$^2$ and a latent per-sample acceleration increment. The first four components are observed. Five fixed small-heading hypotheses use $\theta_j\in\{0,0.05,-0.05,0.1,-0.1\}$\,rad. Their matrices are identity except
+\begin{equation}
+F_{j,13}=T\sin\theta_j/3.6,\quad F_{j,23}=T\cos\theta_j/3.6,\quad
+F_{j,34}=3.6T,\quad F_{j,45}=1,
+\end{equation}
+where $T=1/30$\,s. These are phenomenological linear hypotheses, not annotated driving classes. The latent increment is not overwritten by any future observation difference. For each trajectory, independent Gaussian noise with a common numerical variance $r\sim\mathcal U(0,0.1)$ is added in the native units of each of the four channels. This is a semi-synthetic observation study on recorded trajectories, not an evaluation of physical camera or localization sensor errors.
+
+\subsection{Robot-dynamics trajectories}
+Slash MuJoCo trajectories are generated with 500\,Hz low-level dynamics and evaluated at 10\,Hz. Random command segments last 2.5--5.0\,s, with forward speeds 0.4--0.9\,m/s and left/right turn rates of magnitude 1.7--2.3\,rad/s. The state is $[x,v_x,y,v_y]^T$, and noisy position observations use per-axis standard deviation 0.02\,m. The four hypotheses are CV, CT$+$, CT$-$ (nominal rates $\pm2$\,rad/s), and a damping model with the CV position rows and velocity diagonals 0.2. Calibration uses 30 trajectories (seeds 100--129), validation uses six (500--505), and the final holdout contains 30 new 40-s trajectories (1000--1029), with three noise realizations each.
+
+Motion labels in this experiment are command categories. Robot responses can lag those commands, so agreement is not an exact instantaneous-dynamics classification score. The experiment estimates recorded planar states; it is not a localization-driven control-loop or physical sensor-fusion validation.
+
+\subsection{Position accuracy and ablations}
+Table~\ref{tab:revised_results} gives mean per-trajectory planar RMSE and 95\% trajectory-bootstrap intervals. The complete model is averaged over the three training seeds; conventional references have no training randomness. Figure~\ref{fig:revised_cdf} shows the corresponding empirical distributions.
+\begin{table}[htbp]\centering
+\caption{Planar RMSE with 95\% trajectory-bootstrap intervals.}\label{tab:revised_results}
+\input{tables/main_results.tex}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/final/final_cdf.pdf}
+\caption{Final-holdout position RMSE distributions, aggregated by independent trajectory.}\label{fig:revised_cdf}
+\end{figure}
+
+The complete IMM-KN obtains \FullCVCT{}\,m on CV/CT, \FullRML{}\,m on RML-7, and \FullRobot{}\,cm on MuJoCo. The calibrated reference obtains \CalCVCT{}\,m, \CalRML{}\,m and \CalRobot{}\,cm. The full learned-moment scheme therefore has higher mean error than calibrated IMM on all three holdouts. It improves over the random-mismatch stress reference on CV/CT, but this pattern does not extend to all datasets; on the robot trajectories it can also be less accurate than the noisy position measurements. 
+
+\begin{table}[htbp]\centering
+\caption{Controlled seed-17 ablations, with the same observations and initialization.}\label{tab:revised_ablation}
+\input{tables/ablation_results.tex}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/final/final_ablation.pdf}
+\caption{Per-trajectory RMSE relative to calibrated IMM; the dashed line denotes equal error.}\label{fig:revised_ablation}
+\end{figure}
+The probability-only ablation remains close to the calibrated reference, whereas the covariance-learning branch can increase errors. A ten-frame window helps the CV/CT single-frame comparison but does not uniformly help the robot case. These observations identify the learned-moment branch as a priority for further validation; they do not isolate a unique cause. Possible contributors include teacher-to-rollout feature differences and the separation of moment regression losses from state-estimation error. Positive definiteness and probability normalization establish algebraic consistency, not statistical optimality.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\textwidth]{figures/final/final_rml_example.pdf}
+\caption{The predetermined first RML-7 holdout vehicle (ID 201): trajectory profile and unsmoothed position error.}\label{fig:revised_rml}
+\end{figure}
+
+\subsection{Mode weights and interpretation}
+Mode weights are assessed using balanced accuracy (BA), multiclass Brier score and switch-miss records, rather than a single agreement percentage. RML-7 has no verified labels for the five proposed hypotheses and therefore has no mode-accuracy claim. Table~\ref{tab:revised_modes} summarizes CV/CT and robot results; lower Brier score is preferable. Per-run records include confusion matrices and switch diagnostics. A stable run requires three consecutive correct decisions; its latency is measured retrospectively at the first decision, excluding the additional two-frame online confirmation wait.
+\begin{table}[htbp]\centering
+\caption{Mode-weight diagnostics on CV/CT and robot holdouts.}\label{tab:revised_modes}
+\input{tables/mode_results.tex}
+\end{table}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/final/final_mujoco_example.pdf}
+\caption{The first robot holdout trajectory (seed 1000): tracking, trailing-window RMSE and model weights. Shading denotes command categories.}\label{fig:revised_robot}
+\end{figure}
+The learned weights show some class separation, but the calibrated reference can have substantially higher balanced agreement. Consequently, low state error and probability interpretability must be validated separately. Agreement percentages alone do not establish calibrated physical mode probabilities. Gaussian-mixture covariance coverage is also retained as a diagnostic, not a confidence guarantee.
+
+\subsection{Scope and reproducibility}
+The release contains checkpoints, frozen split/seeding rules, per-run records, dataset/weight/code hashes and plotting scripts. Authoritative neural results use CPU scalar trajectory-wise inference with FP32 networks and FP64 filter algebra. An audit found that small batch-arithmetic perturbations could amplify during the learned covariance recursion, so batched neural estimates are excluded from the final aggregation. Positive definiteness alone does not establish recursive numerical robustness. Analytical batching was checked against independent scalar filtering. Offline evaluation time is not an online single-target or embedded-platform latency result. All main figures are exported as vector PDF and 300-dpi PNG. No previous development run is pooled into the final holdout.
+
+The results are limited to the specified model families, synthetic noise and three neural training seeds. They do not establish superiority to recent neural multiple-model trackers, whose implementations are not reproduced here. Further work requires a state-error-aware training objective, uncertainty calibration and direct neural baselines before a broad performance or deployment claim is justified.

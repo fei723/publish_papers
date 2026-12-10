@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\small,>=Stealth,
+ box/.style={draw=black!65,rounded corners=1pt,minimum height=1.1cm,text width=2.5cm,align=center,fill=white},
+ learned/.style={box,draw=blue!55!black,fill=blue!4},
+ guard/.style={box,draw=orange!70!black,fill=orange!6},
+ line/.style={->,thick,draw=black!70}]
+\node[box,text width=2.8cm] (past) at (0,0) {历史估计\\$\hat x_{k-1},\mu_{k-1},P_{k-1}$};
+\node[learned] (mixnet) at (3.4,0) {混合权重网络\\$G_k=g_\theta(\mu_{k-1})$};
+\node[guard] (joint) at (6.8,0) {概率边缘约束\\$D_{ij}=\mu_i T_{ij}$};
+\node[box] (mix) at (10.2,0) {IMM模型交互\\$\bar x_j,\bar P_j,\bar c_j$};
+\node[box] (features) at (0,-2.1) {当前观测 $y_k$\\因果特征窗口};
+\node[learned] (heads) at (3.4,-2.1) {共享$Q$网络\\各模型$P/S$网络};
+\node[guard] (moment) at (6.8,-2.1) {有效矩约束\\$\hat P_j^-,R_j^{\rm eff},S_j^{\rm eff}$};
+\node[box] (fusion) at (10.2,-2.1) {状态校正与模型评分\\后验融合};
+\draw[line] (past)--(mixnet);\draw[line] (mixnet)--(joint);\draw[line] (joint)--(mix);
+\draw[line] (features)--(heads);\draw[line] (heads)--(moment);\draw[line] (moment)--(fusion);\draw[line] (mix)--(fusion);
+\draw[line] (past)--(features);\draw[line] (mix.south west)--++(0,-.45)-|(heads.north);
+\draw[line] (fusion.east)--++(1,0) node[right,align=left] {$\hat x_k,\mu_k$\\$P_k$};
+\end{tikzpicture}

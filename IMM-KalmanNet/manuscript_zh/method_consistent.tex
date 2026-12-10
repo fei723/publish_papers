@@ -1,0 +1,70 @@
+\section{IMM-KalmanNet}\label{sec:imm_kn}
+\subsection{IMM递归中的内部参数学习}
+本文保留IMM的状态交互、新息校正与后验融合，在该递归框架内利用神经网络估计混合权重及二阶统计量。各候选模型的$F_j,H_j$和观测单位已知，学习滤波器在推理时不接收测试轨迹的精确噪声协方差与转移矩阵。离线训练仍需要参考轨迹与教师矩标签，因此，降低对推理阶段参数先验的依赖不等同于无需训练假设。
+
+协方差网络借鉴KalmanNet的二阶矩分解结构~\cite{bib21}，不将$Q/P/S$三模块本身视为新的GRU结构。$Q$网络由所有模型共享，每个模型分别配置$P$网络与$S$网络；混合网络采用两层MLP。图~\ref{fig:arch_single}给出完整的多模型处理流程。
+\begin{figure}[htbp]
+\centering\resizebox{\textwidth}{!}{\input{diagrams/overview.tex}}
+\caption{因果IMM-KN推理流程。蓝色模块表示学习环节，橙色模块表示概率与有效协方差约束。}\label{fig:arch_single}
+\end{figure}
+
+\subsection{保持边缘概率的模型交互}
+MLP根据$\mu(k-1)$输出$G_k\in\mathbb R^{n\times n}$，通过行归一化构造
+\begin{align}
+T_{ij}(k)&=\frac{\max(G_{ij}(k),\epsilon)}{\sum_{\ell=1}^{n}\max(G_{i\ell}(k),\epsilon)},\\
+D_{ij}(k)&=\mu_i(k-1)T_{ij}(k),\qquad \bar c_j(k)=\sum_iD_{ij}(k),\\
+\mu_{i|j}(k-1)&=D_{ij}(k)/\bar c_j(k).
+\end{align}
+该表达满足$D_{ij}\ge0$、$\sum_jD_{ij}=\mu_i(k-1)$和$\sum_j\bar c_j=1$，避免将任意非负网络输出直接解释为联合概率。状态与协方差按照第\ref{sec:preliminaries}节的矩匹配公式交互，分别记为$\bar x_j(k-1),\bar P_j(k-1)$。上述约束保证概率运算的一致性，所获模态概率与实际运动类别的对应程度仍需单独评价。
+
+\subsection{因果特征与有效协方差一致性}
+共享过程特征定义为
+\begin{equation}
+z_Q(k)=\hat x(k-1)-\sum_i\mu_i(k-2)F_i\hat x(k-2).
+\end{equation}
+第$j$个模型的预测状态与新息为
+\begin{equation}
+\hat x_j^-(k)=F_j\bar x_j(k-1),\qquad v_j(k)=y(k)-H_j\hat x_j^-(k).
+\end{equation}
+$P$网络输入包括$\bar x_j(k-1)-\hat x_j(k-2)$、预测$Q$以及$\operatorname{vec}(\bar P_j(k-1))$。混合协方差使网络能够区分状态差分相近的初始化阶段与稳态阶段。$Q$输出用于条件化先验矩预测，不独立解释为物理过程协方差。由于$P$由网络直接估计，解析恒等式$P_j^-=F_j\bar P_jF_j^T+Q_j$用于教师与参考方法，不额外假定学习输出满足该恒等式。$S$网络输入包括$\operatorname{vec}(\hat P_j^-)$、$v_j(k)$与$y(k)-y(k-1)$。所有输入均在时刻$k$及之前可得，不向状态中注入未来观测的差分。
+
+对称化后令$A=U\operatorname{diag}(\lambda_i)U^T$，定义正定投影
+\begin{equation}
+\Pi_+(A)=U\operatorname{diag}(\max(\lambda_i,\delta))U^T,\qquad\delta=10^{-8}.
+\end{equation}
+网络输出的$Q$与$P$均作该投影。为使独立学习的$P/S$输出与新息计算相容，对原始$S$输出对称化得到$\widetilde S_j$，再构造
+\begin{align}
+R_j^{\mathrm{eff}}(k)&=\Pi_+\!\left(\widetilde S_j(k)-H_j\hat P_j^-(k)H_j^T\right),\\
+S_j^{\mathrm{eff}}(k)&=H_j\hat P_j^-(k)H_j^T+R_j^{\mathrm{eff}}(k),\\
+K_j(k)&=\hat P_j^-(k)H_j^T[S_j^{\mathrm{eff}}(k)]^{-1}.
+\end{align}
+实现中采用线性方程求解计算增益。该结构保证有效新息协方差正定，并与更新所采用的有效观测协方差一致；$R_j^{\rm eff}$是代理高斯模型中的内部量，不直接等同于真实传感器噪声协方差。
+\begin{figure}[htbp]
+\centering\resizebox{.95\textwidth}{!}{\input{diagrams/moments.tex}}\par\vspace{3pt}
+\caption{学习矩输出、新息评分与后验更新之间的协方差一致性关系。}\label{fig:covariance_consistency}
+\end{figure}
+
+状态采用新息校正，协方差采用与上述有效量相匹配的Joseph更新：
+\begin{align}
+\hat x_j(k)&=\hat x_j^-(k)+K_j(k)v_j(k),\\
+P_j(k)&=(I-K_jH_j)\hat P_j^-(I-K_jH_j)^T+K_jR_j^{\rm eff}K_j^T.
+\end{align}
+为避免小似然下的数值下溢，在对数域计算
+\begin{equation}
+\log L_j=-\tfrac12\left[v_j^T(S_j^{\rm eff})^{-1}v_j+\log|S_j^{\rm eff}|+d_y\log(2\pi)\right],
+\end{equation}
+其中$d_y=\dim y$。矩估计依赖当前新息，因此这些量是高斯形式评分，不保证是已归一化的生成似然。再对$\log L_j+\log\bar c_j$执行log-sum-exp归一化。代码中省略的常数对所有模型相同，不影响后验权重。最后输出
+\begin{align}
+\hat x(k)&=\sum_j\mu_j(k)\hat x_j(k),\\
+P(k)&=\sum_j\mu_j(k)[P_j(k)+e_j(k)e_j^T(k)],\quad e_j(k)=\hat x_j(k)-\hat x(k).
+\end{align}
+其中$P(k)$用于混合矩诊断，不将其直接解释为已校准的置信保证。
+
+\subsection{训练、有限窗口记忆与初始化}
+各协方差模块依次包含输入FC、ReLU、单层GRU、ReLU和输出FC。$Q/P$模块的FC宽度为64、GRU宽度为128，$S$模块分别为128和64；概率MLP的隐藏层宽度为128。协方差网络输入最近$L=10$帧因果特征，每个网络独立维护缓冲区，各轨迹开始时重置；起始不足窗口长度时重复首个可用特征。隐藏状态在窗口内部传播，每一步重算窗口，因而具有有限窗口记忆，不采用无限时长的隐藏状态传递。
+
+先划分完整参考轨迹，再构造特征窗口。解析IMM教师在训练观测上产生$P/S$与联合混合矩标签，过程标签由离线参考残差估计；人工注入的噪声协方差仅供教师使用，不送入学习滤波器推理。特征均值、标准差和目标RMS尺度仅由训练集计算。对网络$b$采用监督损失
+\begin{equation}
+\mathcal L_b=\frac1{N_b}\sum_{r=1}^{N_b}\|f_{\theta_b}(Z_r)-M_{b,r}/s_b\|_F^2.
+\end{equation}
+推理时先按训练尺度$s_b$恢复矩的量纲，再执行概率或协方差约束。各网络分别使用Adam优化，学习率$10^{-3}$、批量256、梯度范数上限10，依据独立验证轨迹的损失选择权重，不根据测试RMSE选模型。所有方法使用相同的前两帧带噪观测初始化，未观测状态置零，指标统一排除这两帧。模块分解和矩约束本身不构成避免过拟合或优于标定IMM的充分条件，具体效果由实验比较。

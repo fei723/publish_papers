@@ -1,0 +1,5156 @@
+{
+  "summary": {
+    "IMM_KN": {
+      "runs": 90,
+      "failed": 0,
+      "independent_trajectories": 30,
+      "mean_rmse_position_m": 0.03375732905231518,
+      "trajectory_bootstrap_ci95_m": [
+        0.032959247707055966,
+        0.034463043162542895
+      ],
+      "mean_rmse_x_m": 0.022767857707255274,
+      "mean_rmse_y_m": 0.024869702278583844,
+      "mean_mode_accuracy": 0.3423506420993858,
+      "mean_balanced_mode_accuracy": 0.3664663807614106,
+      "mean_coverage95": 0.6231714126186488,
+      "mean_mode_brier": 1.0732951568670839,
+      "mean_switch_miss_fraction": 0.2835914702581369
+    }
+  },
+  "runs": [
+    {
+      "method": "IMM_KN",
+      "trajectory": 0,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02234934941864516,
+      "rmse_y_m": 0.02418184110246985,
+      "rmse_position_m": 0.03292802542731336,
+      "legacy_l2_x_m": 0.4458681205645953,
+      "legacy_l2_y_m": 0.48242621483894293,
+      "peak_position_error_m": 0.10098980782882211,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 322,
+          "P": 783,
+          "S": 179,
+          "R": 754
+        },
+        "min_posterior_eigenvalue": 1.0000000007277783e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.678391959798995,
+      "mode_accuracy": 0.1884422110552764,
+      "balanced_mode_accuracy": 0.2316434694823249,
+      "mode_brier": 1.3036220084978571,
+      "mode_confusion": [
+        [
+          18,
+          21,
+          7,
+          32
+        ],
+        [
+          31,
+          22,
+          2,
+          22
+        ],
+        [
+          87,
+          36,
+          2,
+          35
+        ],
+        [
+          47,
+          1,
+          2,
+          33
+        ]
+      ],
+      "switch_delay_mean_s": 1.98,
+      "switch_miss_fraction": 0.5
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 0,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02539921368203005,
+      "rmse_y_m": 0.028668410458975075,
+      "rmse_position_m": 0.038301407466432534,
+      "legacy_l2_x_m": 0.5067127215245718,
+      "legacy_l2_y_m": 0.5719329923874125,
+      "peak_position_error_m": 0.1338210178417753,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 335,
+          "P": 778,
+          "S": 176,
+          "R": 763
+        },
+        "min_posterior_eigenvalue": 1.000000000126207e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6306532663316583,
+      "mode_accuracy": 0.4120603015075377,
+      "balanced_mode_accuracy": 0.4883463110684496,
+      "mode_brier": 0.9442737212567478,
+      "mode_confusion": [
+        [
+          60,
+          1,
+          0,
+          17
+        ],
+        [
+          15,
+          44,
+          4,
+          14
+        ],
+        [
+          79,
+          17,
+          19,
+          45
+        ],
+        [
+          26,
+          9,
+          7,
+          41
+        ]
+      ],
+      "switch_delay_mean_s": 1.4571428571428573,
+      "switch_miss_fraction": 0.3
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 0,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.018043193253589166,
+      "rmse_y_m": 0.022218624769038936,
+      "rmse_position_m": 0.02862209128302326,
+      "legacy_l2_x_m": 0.35996057488143546,
+      "legacy_l2_y_m": 0.44326017199573153,
+      "peak_position_error_m": 0.0882801120602764,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 318,
+          "P": 795,
+          "S": 147,
+          "R": 741
+        },
+        "min_posterior_eigenvalue": 9.99999995955632e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6582914572864321,
+      "mode_accuracy": 0.3542713567839196,
+      "balanced_mode_accuracy": 0.3933689804171732,
+      "mode_brier": 1.0417673603608941,
+      "mode_confusion": [
+        [
+          33,
+          1,
+          18,
+          26
+        ],
+        [
+          35,
+          37,
+          0,
+          5
+        ],
+        [
+          72,
+          34,
+          32,
+          22
+        ],
+        [
+          43,
+          1,
+          0,
+          39
+        ]
+      ],
+      "switch_delay_mean_s": 1.9,
+      "switch_miss_fraction": 0.2
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 1,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02253883758994669,
+      "rmse_y_m": 0.022728259906699324,
+      "rmse_position_m": 0.032008951846201866,
+      "legacy_l2_x_m": 0.4496483977093498,
+      "legacy_l2_y_m": 0.4534273610599799,
+      "peak_position_error_m": 0.09143566238635935,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 306,
+          "P": 824,
+          "S": 229,
+          "R": 775
+        },
+        "min_posterior_eigenvalue": 1.0000000000479778e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6105527638190955,
+      "mode_accuracy": 0.35175879396984927,
+      "balanced_mode_accuracy": 0.34874418264985696,
+      "mode_brier": 1.0796539625084571,
+      "mode_confusion": [
+        [
+          30,
+          16,
+          3,
+          10
+        ],
+        [
+          45,
+          20,
+          5,
+          4
+        ],
+        [
+          40,
+          1,
+          8,
+          66
+        ],
+        [
+          42,
+          22,
+          4,
+          82
+        ]
+      ],
+      "switch_delay_mean_s": 1.35,
+      "switch_miss_fraction": 0.2
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 1,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02255175143383341,
+      "rmse_y_m": 0.02381222527188726,
+      "rmse_position_m": 0.03279639561190396,
+      "legacy_l2_x_m": 0.4499060280857504,
+      "legacy_l2_y_m": 0.47505240217774314,
+      "peak_position_error_m": 0.09653799488290567,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 298,
+          "P": 826,
+          "S": 186,
+          "R": 761
+        },
+        "min_posterior_eigenvalue": 1.0000000000483864e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.550251256281407,
+      "mode_accuracy": 0.3944723618090452,
+      "balanced_mode_accuracy": 0.36663944711107566,
+      "mode_brier": 1.0032995446950315,
+      "mode_confusion": [
+        [
+          27,
+          1,
+          13,
+          18
+        ],
+        [
+          36,
+          19,
+          0,
+          19
+        ],
+        [
+          49,
+          20,
+          6,
+          40
+        ],
+        [
+          40,
+          2,
+          3,
+          105
+        ]
+      ],
+      "switch_delay_mean_s": 1.175,
+      "switch_miss_fraction": 0.2
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 1,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.020712908871464916,
+      "rmse_y_m": 0.02063096046666671,
+      "rmse_position_m": 0.02923458779758618,
+      "legacy_l2_x_m": 0.4132212341823794,
+      "legacy_l2_y_m": 0.4115863686412749,
+      "peak_position_error_m": 0.0878527299743555,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 330,
+          "P": 814,
+          "S": 175,
+          "R": 797
+        },
+        "min_posterior_eigenvalue": 9.99999998738661e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6206030150753769,
+      "mode_accuracy": 0.44221105527638194,
+      "balanced_mode_accuracy": 0.44682424133787435,
+      "mode_brier": 0.9058022432964261,
+      "mode_confusion": [
+        [
+          33,
+          0,
+          16,
+          10
+        ],
+        [
+          17,
+          33,
+          1,
+          23
+        ],
+        [
+          64,
+          9,
+          24,
+          18
+        ],
+        [
+          55,
+          4,
+          5,
+          86
+        ]
+      ],
+      "switch_delay_mean_s": 1.2000000000000002,
+      "switch_miss_fraction": 0.1
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 2,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.020151211702361487,
+      "rmse_y_m": 0.026940792141962832,
+      "rmse_position_m": 0.03364338886482509,
+      "legacy_l2_x_m": 0.40201541085287945,
+      "legacy_l2_y_m": 0.5374671152099499,
+      "peak_position_error_m": 0.12298876039067247,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 317,
+          "P": 744,
+          "S": 195,
+          "R": 777
+        },
+        "min_posterior_eigenvalue": 1.0000000000680292e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6105527638190955,
+      "mode_accuracy": 0.44472361809045224,
+      "balanced_mode_accuracy": 0.429204476376501,
+      "mode_brier": 0.9250294175000693,
+      "mode_confusion": [
+        [
+          88,
+          6,
+          5,
+          38
+        ],
+        [
+          62,
+          43,
+          2,
+          7
+        ],
+        [
+          57,
+          7,
+          6,
+          13
+        ],
+        [
+          21,
+          3,
+          0,
+          40
+        ]
+      ],
+      "switch_delay_mean_s": 0.7,
+      "switch_miss_fraction": 0.25
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 2,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.023755398394679276,
+      "rmse_y_m": 0.02222990792931306,
+      "rmse_position_m": 0.03253440885333044,
+      "legacy_l2_x_m": 0.47391870953803084,
+      "legacy_l2_y_m": 0.4434852703362343,
+      "peak_position_error_m": 0.10680533345624756,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 330,
+          "P": 737,
+          "S": 159,
+          "R": 822
+        },
+        "min_posterior_eigenvalue": 9.999999921363028e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6482412060301508,
+      "mode_accuracy": 0.35678391959798994,
+      "balanced_mode_accuracy": 0.3974213218606273,
+      "mode_brier": 0.9778818320163524,
+      "mode_confusion": [
+        [
+          32,
+          34,
+          36,
+          35
+        ],
+        [
+          47,
+          43,
+          2,
+          22
+        ],
+        [
+          13,
+          13,
+          19,
+          38
+        ],
+        [
+          16,
+          0,
+          0,
+          48
+        ]
+      ],
+      "switch_delay_mean_s": 1.1125000000000003,
+      "switch_miss_fraction": 0.3333333333333333
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 2,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022942995482910816,
+      "rmse_y_m": 0.02383761428779371,
+      "rmse_position_m": 0.03308493458755046,
+      "legacy_l2_x_m": 0.457711322350768,
+      "legacy_l2_y_m": 0.4755589114542838,
+      "peak_position_error_m": 0.12696952426778524,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 322,
+          "P": 830,
+          "S": 200,
+          "R": 789
+        },
+        "min_posterior_eigenvalue": 9.99999997113256e-09,
+        "max_joint_marginal_error": 3.3306690738754696e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6834170854271356,
+      "mode_accuracy": 0.36180904522613067,
+      "balanced_mode_accuracy": 0.33148257648342117,
+      "mode_brier": 1.0143192696295746,
+      "mode_confusion": [
+        [
+          83,
+          30,
+          11,
+          13
+        ],
+        [
+          85,
+          22,
+          2,
+          5
+        ],
+        [
+          33,
+          17,
+          23,
+          10
+        ],
+        [
+          19,
+          4,
+          25,
+          16
+        ]
+      ],
+      "switch_delay_mean_s": 0.9222222222222223,
+      "switch_miss_fraction": 0.25
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 3,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022215407579128606,
+      "rmse_y_m": 0.02616142031534492,
+      "rmse_position_m": 0.03432119238638055,
+      "legacy_l2_x_m": 0.4431959892585991,
+      "legacy_l2_y_m": 0.5219186961018205,
+      "peak_position_error_m": 0.11160907090249904,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 323,
+          "P": 773,
+          "S": 183,
+          "R": 787
+        },
+        "min_posterior_eigenvalue": 9.999999908931425e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6457286432160804,
+      "mode_accuracy": 0.3391959798994975,
+      "balanced_mode_accuracy": 0.34532089862972215,
+      "mode_brier": 1.082790070894665,
+      "mode_confusion": [
+        [
+          21,
+          19,
+          1,
+          15
+        ],
+        [
+          33,
+          52,
+          8,
+          18
+        ],
+        [
+          56,
+          19,
+          30,
+          14
+        ],
+        [
+          39,
+          32,
+          9,
+          32
+        ]
+      ],
+      "switch_delay_mean_s": 1.0222222222222224,
+      "switch_miss_fraction": 0.1
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 3,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.0232417774805444,
+      "rmse_y_m": 0.0245620122105251,
+      "rmse_position_m": 0.03381527264839254,
+      "legacy_l2_x_m": 0.4636720044828522,
+      "legacy_l2_y_m": 0.49001060462436286,
+      "peak_position_error_m": 0.11422181409112139,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 329,
+          "P": 759,
+          "S": 205,
+          "R": 766
+        },
+        "min_posterior_eigenvalue": 9.999999922362191e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6306532663316583,
+      "mode_accuracy": 0.35175879396984927,
+      "balanced_mode_accuracy": 0.3639670395185101,
+      "mode_brier": 1.0378752917544973,
+      "mode_confusion": [
+        [
+          24,
+          0,
+          3,
+          29
+        ],
+        [
+          54,
+          39,
+          0,
+          18
+        ],
+        [
+          50,
+          14,
+          22,
+          33
+        ],
+        [
+          21,
+          10,
+          26,
+          55
+        ]
+      ],
+      "switch_delay_mean_s": 1.0,
+      "switch_miss_fraction": 0.3
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 3,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022449689844798896,
+      "rmse_y_m": 0.024385347138508276,
+      "rmse_position_m": 0.03314564419638304,
+      "legacy_l2_x_m": 0.44786990577935837,
+      "legacy_l2_y_m": 0.4864861475068847,
+      "peak_position_error_m": 0.1013794011811098,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 325,
+          "P": 741,
+          "S": 158,
+          "R": 760
+        },
+        "min_posterior_eigenvalue": 1.000000002410948e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6633165829145728,
+      "mode_accuracy": 0.2964824120603015,
+      "balanced_mode_accuracy": 0.31099179536679533,
+      "mode_brier": 1.14126438217512,
+      "mode_confusion": [
+        [
+          22,
+          10,
+          11,
+          13
+        ],
+        [
+          65,
+          36,
+          0,
+          10
+        ],
+        [
+          75,
+          10,
+          17,
+          17
+        ],
+        [
+          29,
+          40,
+          0,
+          43
+        ]
+      ],
+      "switch_delay_mean_s": 1.0500000000000003,
+      "switch_miss_fraction": 0.2
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 4,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.027185448729273202,
+      "rmse_y_m": 0.025869615981627795,
+      "rmse_position_m": 0.037527132233210074,
+      "legacy_l2_x_m": 0.5423479987974077,
+      "legacy_l2_y_m": 0.5160972179276723,
+      "peak_position_error_m": 0.15177956749315044,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 328,
+          "P": 715,
+          "S": 195,
+          "R": 790
+        },
+        "min_posterior_eigenvalue": 1.000000000048074e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5829145728643216,
+      "mode_accuracy": 0.39949748743718594,
+      "balanced_mode_accuracy": 0.37256195980422785,
+      "mode_brier": 0.961096009317393,
+      "mode_confusion": [
+        [
+          69,
+          11,
+          18,
+          10
+        ],
+        [
+          16,
+          0,
+          2,
+          10
+        ],
+        [
+          29,
+          46,
+          18,
+          72
+        ],
+        [
+          21,
+          4,
+          0,
+          72
+        ]
+      ],
+      "switch_delay_mean_s": 1.0857142857142859,
+      "switch_miss_fraction": 0.3
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 4,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02125631554887968,
+      "rmse_y_m": 0.02379270612930208,
+      "rmse_position_m": 0.0319049183617334,
+      "legacy_l2_x_m": 0.42406216334871294,
+      "legacy_l2_y_m": 0.4746629965061747,
+      "peak_position_error_m": 0.10517962405631057,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 336,
+          "P": 820,
+          "S": 171,
+          "R": 741
+        },
+        "min_posterior_eigenvalue": 1.0000000000482792e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6683417085427136,
+      "mode_accuracy": 0.3844221105527638,
+      "balanced_mode_accuracy": 0.4338380739153935,
+      "mode_brier": 1.009720526587262,
+      "mode_confusion": [
+        [
+          67,
+          27,
+          1,
+          13
+        ],
+        [
+          10,
+          12,
+          0,
+          6
+        ],
+        [
+          104,
+          7,
+          18,
+          36
+        ],
+        [
+          41,
+          0,
+          0,
+          56
+        ]
+      ],
+      "switch_delay_mean_s": 1.2555555555555555,
+      "switch_miss_fraction": 0.1
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 4,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02280981476985483,
+      "rmse_y_m": 0.028815591498848273,
+      "rmse_position_m": 0.03675086343561991,
+      "legacy_l2_x_m": 0.4550543754699704,
+      "legacy_l2_y_m": 0.5748692449109987,
+      "peak_position_error_m": 0.15975284407732565,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 325,
+          "P": 831,
+          "S": 148,
+          "R": 690
+        },
+        "min_posterior_eigenvalue": 1.0000000000481274e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6080402010050251,
+      "mode_accuracy": 0.3969849246231156,
+      "balanced_mode_accuracy": 0.3922056847314579,
+      "mode_brier": 0.96661396169202,
+      "mode_confusion": [
+        [
+          77,
+          18,
+          5,
+          8
+        ],
+        [
+          16,
+          5,
+          0,
+          7
+        ],
+        [
+          95,
+          19,
+          25,
+          26
+        ],
+        [
+          34,
+          11,
+          1,
+          51
+        ]
+      ],
+      "switch_delay_mean_s": 1.1750000000000003,
+      "switch_miss_fraction": 0.2
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 5,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.0223016229865837,
+      "rmse_y_m": 0.026426116246689713,
+      "rmse_position_m": 0.03457892432854551,
+      "legacy_l2_x_m": 0.44491598123535187,
+      "legacy_l2_y_m": 0.527199363347165,
+      "peak_position_error_m": 0.11650522144716947,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 325,
+          "P": 821,
+          "S": 193,
+          "R": 751
+        },
+        "min_posterior_eigenvalue": 9.999999997355841e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6708542713567839,
+      "mode_accuracy": 0.33668341708542715,
+      "balanced_mode_accuracy": 0.3130406613006798,
+      "mode_brier": 1.0587464345718218,
+      "mode_confusion": [
+        [
+          85,
+          36,
+          12,
+          31
+        ],
+        [
+          57,
+          22,
+          6,
+          16
+        ],
+        [
+          68,
+          8,
+          27,
+          30
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "switch_delay_mean_s": 0.8375000000000001,
+      "switch_miss_fraction": 0.2
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 5,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.024500398893921853,
+      "rmse_y_m": 0.02411466134451276,
+      "rmse_position_m": 0.03437712084689212,
+      "legacy_l2_x_m": 0.4887814228186177,
+      "legacy_l2_y_m": 0.4810859828769635,
+      "peak_position_error_m": 0.1083862195714031,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 333,
+          "P": 748,
+          "S": 161,
+          "R": 734
+        },
+        "min_posterior_eigenvalue": 9.999999941191596e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6557788944723618,
+      "mode_accuracy": 0.35175879396984927,
+      "balanced_mode_accuracy": 0.32385494647025675,
+      "mode_brier": 1.0610036619382084,
+      "mode_confusion": [
+        [
+          109,
+          15,
+          22,
+          18
+        ],
+        [
+          40,
+          31,
+          7,
+          23
+        ],
+        [
+          83,
+          0,
+          0,
+          50
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "switch_delay_mean_s": 1.0833333333333335,
+      "switch_miss_fraction": 0.4
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 5,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022282983575435913,
+      "rmse_y_m": 0.025005090308546158,
+      "rmse_position_m": 0.03349307239358157,
+      "legacy_l2_x_m": 0.4445441261508382,
+      "legacy_l2_y_m": 0.4988499849180539,
+      "peak_position_error_m": 0.10725086132726896,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 311,
+          "P": 756,
+          "S": 188,
+          "R": 776
+        },
+        "min_posterior_eigenvalue": 1.000000000047743e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6206030150753769,
+      "mode_accuracy": 0.36683417085427134,
+      "balanced_mode_accuracy": 0.3127153491068894,
+      "mode_brier": 1.0464366033994512,
+      "mode_confusion": [
+        [
+          119,
+          3,
+          17,
+          25
+        ],
+        [
+          54,
+          4,
+          1,
+          42
+        ],
+        [
+          88,
+          8,
+          23,
+          14
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "switch_delay_mean_s": 0.4000000000000001,
+      "switch_miss_fraction": 0.4
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 6,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022755617275297454,
+      "rmse_y_m": 0.022261727081745668,
+      "rmse_position_m": 0.031833985145469056,
+      "legacy_l2_x_m": 0.45397313884938917,
+      "legacy_l2_y_m": 0.44412006043358043,
+      "peak_position_error_m": 0.09907135911587985,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 313,
+          "P": 791,
+          "S": 185,
+          "R": 782
+        },
+        "min_posterior_eigenvalue": 9.99999997330987e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6381909547738693,
+      "mode_accuracy": 0.38944723618090454,
+      "balanced_mode_accuracy": 0.35838544576529985,
+      "mode_brier": 0.9667849781011972,
+      "mode_confusion": [
+        [
+          89,
+          52,
+          17,
+          21
+        ],
+        [
+          12,
+          9,
+          0,
+          26
+        ],
+        [
+          59,
+          11,
+          10,
+          19
+        ],
+        [
+          22,
+          0,
+          4,
+          47
+        ]
+      ],
+      "switch_delay_mean_s": 1.2142857142857146,
+      "switch_miss_fraction": 0.3
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 6,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.0223424985527635,
+      "rmse_y_m": 0.02571252385693323,
+      "rmse_position_m": 0.034063486678166104,
+      "legacy_l2_x_m": 0.44573144621950905,
+      "legacy_l2_y_m": 0.512963239882896,
+      "peak_position_error_m": 0.10892475315542287,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 316,
+          "P": 726,
+          "S": 207,
+          "R": 840
+        },
+        "min_posterior_eigenvalue": 9.999999773180452e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5527638190954773,
+      "mode_accuracy": 0.36180904522613067,
+      "balanced_mode_accuracy": 0.3257074735803839,
+      "mode_brier": 1.059754753083567,
+      "mode_confusion": [
+        [
+          86,
+          51,
+          7,
+          35
+        ],
+        [
+          10,
+          7,
+          1,
+          29
+        ],
+        [
+          52,
+          5,
+          7,
+          35
+        ],
+        [
+          29,
+          0,
+          0,
+          44
+        ]
+      ],
+      "switch_delay_mean_s": 1.383333333333333,
+      "switch_miss_fraction": 0.4
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 6,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02281787385784788,
+      "rmse_y_m": 0.02389366256932153,
+      "rmse_position_m": 0.03303880261706308,
+      "legacy_l2_x_m": 0.4552151537704755,
+      "legacy_l2_y_m": 0.47667707115896146,
+      "peak_position_error_m": 0.09108608476307178,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 315,
+          "P": 792,
+          "S": 207,
+          "R": 821
+        },
+        "min_posterior_eigenvalue": 1.0000000000491668e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5603015075376885,
+      "mode_accuracy": 0.40703517587939697,
+      "balanced_mode_accuracy": 0.3812268289251888,
+      "mode_brier": 0.9559181293068877,
+      "mode_confusion": [
+        [
+          84,
+          41,
+          20,
+          34
+        ],
+        [
+          25,
+          4,
+          1,
+          17
+        ],
+        [
+          56,
+          8,
+          12,
+          23
+        ],
+        [
+          10,
+          0,
+          1,
+          62
+        ]
+      ],
+      "switch_delay_mean_s": 0.9222222222222223,
+      "switch_miss_fraction": 0.1
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 7,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02101501939048793,
+      "rmse_y_m": 0.021136334458878234,
+      "rmse_position_m": 0.02980563158767395,
+      "legacy_l2_x_m": 0.4192483201076282,
+      "legacy_l2_y_m": 0.421668548120808,
+      "peak_position_error_m": 0.08901569085624943,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 323,
+          "P": 803,
+          "S": 170,
+          "R": 790
+        },
+        "min_posterior_eigenvalue": 1.0000000000486047e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.635678391959799,
+      "mode_accuracy": 0.3693467336683417,
+      "balanced_mode_accuracy": 0.44663522540677714,
+      "mode_brier": 1.0439081650089788,
+      "mode_confusion": [
+        [
+          69,
+          1,
+          2,
+          8
+        ],
+        [
+          94,
+          14,
+          4,
+          20
+        ],
+        [
+          47,
+          0,
+          17,
+          52
+        ],
+        [
+          16,
+          6,
+          1,
+          47
+        ]
+      ],
+      "switch_delay_mean_s": 0.9714285714285714,
+      "switch_miss_fraction": 0.3
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 7,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022329117613288242,
+      "rmse_y_m": 0.026687575602539572,
+      "rmse_position_m": 0.03479678411763542,
+      "legacy_l2_x_m": 0.4454644973153838,
+      "legacy_l2_y_m": 0.5324154611141788,
+      "peak_position_error_m": 0.10479660901285566,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 307,
+          "P": 719,
+          "S": 169,
+          "R": 811
+        },
+        "min_posterior_eigenvalue": 1.0000000000478503e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.592964824120603,
+      "mode_accuracy": 0.2889447236180904,
+      "balanced_mode_accuracy": 0.3358635617256307,
+      "mode_brier": 1.1650924692807267,
+      "mode_confusion": [
+        [
+          40,
+          14,
+          0,
+          26
+        ],
+        [
+          72,
+          23,
+          5,
+          32
+        ],
+        [
+          52,
+          19,
+          13,
+          32
+        ],
+        [
+          24,
+          5,
+          2,
+          39
+        ]
+      ],
+      "switch_delay_mean_s": 1.9666666666666668,
+      "switch_miss_fraction": 0.4
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 7,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02580448390857373,
+      "rmse_y_m": 0.028551061424667266,
+      "rmse_position_m": 0.038484211025600665,
+      "legacy_l2_x_m": 0.5147978371512067,
+      "legacy_l2_y_m": 0.5695918865056796,
+      "peak_position_error_m": 0.11351087391197218,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 316,
+          "P": 744,
+          "S": 201,
+          "R": 759
+        },
+        "min_posterior_eigenvalue": 1.0000000005157212e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6130653266331658,
+      "mode_accuracy": 0.3165829145728643,
+      "balanced_mode_accuracy": 0.36994607404090163,
+      "mode_brier": 1.1004839890711329,
+      "mode_confusion": [
+        [
+          58,
+          8,
+          5,
+          9
+        ],
+        [
+          82,
+          23,
+          14,
+          13
+        ],
+        [
+          56,
+          8,
+          11,
+          41
+        ],
+        [
+          26,
+          5,
+          5,
+          34
+        ]
+      ],
+      "switch_delay_mean_s": 1.1571428571428573,
+      "switch_miss_fraction": 0.3
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 8,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02418722137639101,
+      "rmse_y_m": 0.0185395805101698,
+      "rmse_position_m": 0.030475198496541647,
+      "legacy_l2_x_m": 0.4825335509665596,
+      "legacy_l2_y_m": 0.36986346954821175,
+      "peak_position_error_m": 0.25709332708434735,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 288,
+          "P": 860,
+          "S": 198,
+          "R": 790
+        },
+        "min_posterior_eigenvalue": 9.999999889608749e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5150753768844221,
+      "mode_accuracy": 0.2864321608040201,
+      "balanced_mode_accuracy": 0.31535064586571915,
+      "mode_brier": 1.2138635147351384,
+      "mode_confusion": [
+        [
+          25,
+          7,
+          1,
+          111
+        ],
+        [
+          22,
+          6,
+          3,
+          48
+        ],
+        [
+          2,
+          14,
+          13,
+          66
+        ],
+        [
+          8,
+          2,
+          0,
+          70
+        ]
+      ],
+      "switch_delay_mean_s": 1.5125000000000002,
+      "switch_miss_fraction": 0.2727272727272727
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 8,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.019866936357536384,
+      "rmse_y_m": 0.019329941329645533,
+      "rmse_position_m": 0.027718978914129205,
+      "legacy_l2_x_m": 0.39634413553538494,
+      "legacy_l2_y_m": 0.3856311183753204,
+      "peak_position_error_m": 0.1428109733744047,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 274,
+          "P": 902,
+          "S": 239,
+          "R": 756
+        },
+        "min_posterior_eigenvalue": 1.0000000000483343e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5201005025125628,
+      "mode_accuracy": 0.18341708542713567,
+      "balanced_mode_accuracy": 0.21461363720482643,
+      "mode_brier": 1.3934493464169282,
+      "mode_confusion": [
+        [
+          7,
+          8,
+          5,
+          124
+        ],
+        [
+          14,
+          4,
+          6,
+          55
+        ],
+        [
+          21,
+          14,
+          8,
+          52
+        ],
+        [
+          25,
+          1,
+          0,
+          54
+        ]
+      ],
+      "switch_delay_mean_s": 1.15,
+      "switch_miss_fraction": 0.6363636363636364
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 8,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.018316148974723247,
+      "rmse_y_m": 0.017950443947169836,
+      "rmse_position_m": 0.025645657549860982,
+      "legacy_l2_x_m": 0.3654060244155448,
+      "legacy_l2_y_m": 0.3581102320297389,
+      "peak_position_error_m": 0.07259469299202287,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 313,
+          "P": 917,
+          "S": 240,
+          "R": 779
+        },
+        "min_posterior_eigenvalue": 9.999999933058344e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.457286432160804,
+      "mode_accuracy": 0.24120603015075376,
+      "balanced_mode_accuracy": 0.2593474720556666,
+      "mode_brier": 1.2884619899660208,
+      "mode_confusion": [
+        [
+          29,
+          13,
+          16,
+          86
+        ],
+        [
+          7,
+          3,
+          2,
+          67
+        ],
+        [
+          0,
+          0,
+          1,
+          94
+        ],
+        [
+          3,
+          8,
+          6,
+          63
+        ]
+      ],
+      "switch_delay_mean_s": 0.26666666666666666,
+      "switch_miss_fraction": 0.7272727272727273
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 9,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.020943397429018518,
+      "rmse_y_m": 0.022873878131108614,
+      "rmse_position_m": 0.031013548597776237,
+      "legacy_l2_x_m": 0.4178194664639121,
+      "legacy_l2_y_m": 0.4563324355129821,
+      "peak_position_error_m": 0.086593913620802,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 319,
+          "P": 731,
+          "S": 182,
+          "R": 784
+        },
+        "min_posterior_eigenvalue": 1.0000000000473669e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6859296482412061,
+      "mode_accuracy": 0.3793969849246231,
+      "balanced_mode_accuracy": 0.3853021171859201,
+      "mode_brier": 0.9699372713800749,
+      "mode_confusion": [
+        [
+          82,
+          13,
+          0,
+          27
+        ],
+        [
+          56,
+          40,
+          8,
+          33
+        ],
+        [
+          54,
+          23,
+          12,
+          13
+        ],
+        [
+          19,
+          1,
+          0,
+          17
+        ]
+      ],
+      "switch_delay_mean_s": 0.8714285714285716,
+      "switch_miss_fraction": 0.3
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 9,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.021301249910369413,
+      "rmse_y_m": 0.028724492764610015,
+      "rmse_position_m": 0.03576086873005389,
+      "legacy_l2_x_m": 0.4249586010449925,
+      "legacy_l2_y_m": 0.5730518308708952,
+      "peak_position_error_m": 0.14081509305358222,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 318,
+          "P": 757,
+          "S": 217,
+          "R": 754
+        },
+        "min_posterior_eigenvalue": 9.999999841355507e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6105527638190955,
+      "mode_accuracy": 0.24371859296482412,
+      "balanced_mode_accuracy": 0.27865851442951306,
+      "mode_brier": 1.230547151854888,
+      "mode_confusion": [
+        [
+          71,
+          16,
+          3,
+          32
+        ],
+        [
+          110,
+          6,
+          3,
+          18
+        ],
+        [
+          68,
+          12,
+          3,
+          19
+        ],
+        [
+          20,
+          0,
+          0,
+          17
+        ]
+      ],
+      "switch_delay_mean_s": 1.05,
+      "switch_miss_fraction": 0.4
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 9,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02246958014029845,
+      "rmse_y_m": 0.023102877166894117,
+      "rmse_position_m": 0.03222770493022878,
+      "legacy_l2_x_m": 0.4482667159283134,
+      "legacy_l2_y_m": 0.4609009519285698,
+      "peak_position_error_m": 0.10808722665629354,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 320,
+          "P": 791,
+          "S": 190,
+          "R": 778
+        },
+        "min_posterior_eigenvalue": 1.0000000048028959e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5753768844221105,
+      "mode_accuracy": 0.4221105527638191,
+      "balanced_mode_accuracy": 0.489211727723472,
+      "mode_brier": 0.9165145134674517,
+      "mode_confusion": [
+        [
+          74,
+          17,
+          11,
+          20
+        ],
+        [
+          56,
+          42,
+          4,
+          35
+        ],
+        [
+          62,
+          0,
+          21,
+          19
+        ],
+        [
+          4,
+          0,
+          2,
+          31
+        ]
+      ],
+      "switch_delay_mean_s": 0.7875000000000001,
+      "switch_miss_fraction": 0.2
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 10,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022985218232204747,
+      "rmse_y_m": 0.026159824031732212,
+      "rmse_position_m": 0.034823219991167845,
+      "legacy_l2_x_m": 0.45855366355364213,
+      "legacy_l2_y_m": 0.5218868503437648,
+      "peak_position_error_m": 0.11867464548319107,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 299,
+          "P": 790,
+          "S": 162,
+          "R": 753
+        },
+        "min_posterior_eigenvalue": 1.0000000000475469e-08,
+        "max_joint_marginal_error": 3.3306690738754696e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6180904522613065,
+      "mode_accuracy": 0.2964824120603015,
+      "balanced_mode_accuracy": 0.30236318565134246,
+      "mode_brier": 1.1639489855901797,
+      "mode_confusion": [
+        [
+          52,
+          16,
+          8,
+          20
+        ],
+        [
+          74,
+          17,
+          1,
+          17
+        ],
+        [
+          35,
+          11,
+          19,
+          7
+        ],
+        [
+          78,
+          7,
+          6,
+          30
+        ]
+      ],
+      "switch_delay_mean_s": 1.77,
+      "switch_miss_fraction": 0.16666666666666666
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 10,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022265837672071007,
+      "rmse_y_m": 0.026857272033159622,
+      "rmse_position_m": 0.03488668210509785,
+      "legacy_l2_x_m": 0.44420206645301474,
+      "legacy_l2_y_m": 0.5358008942724236,
+      "peak_position_error_m": 0.12887370096725226,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 323,
+          "P": 755,
+          "S": 192,
+          "R": 716
+        },
+        "min_posterior_eigenvalue": 1.000000000049573e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.628140703517588,
+      "mode_accuracy": 0.4020100502512563,
+      "balanced_mode_accuracy": 0.38742677241556517,
+      "mode_brier": 1.009191250759157,
+      "mode_confusion": [
+        [
+          59,
+          24,
+          0,
+          13
+        ],
+        [
+          28,
+          30,
+          3,
+          48
+        ],
+        [
+          33,
+          10,
+          13,
+          16
+        ],
+        [
+          59,
+          4,
+          0,
+          58
+        ]
+      ],
+      "switch_delay_mean_s": 1.3,
+      "switch_miss_fraction": 0.16666666666666666
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 10,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.0231355188598635,
+      "rmse_y_m": 0.023505561371791172,
+      "rmse_position_m": 0.03298126207891598,
+      "legacy_l2_x_m": 0.46155215165808694,
+      "legacy_l2_y_m": 0.4689344765853865,
+      "peak_position_error_m": 0.1063283179285918,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 308,
+          "P": 785,
+          "S": 196,
+          "R": 780
+        },
+        "min_posterior_eigenvalue": 1.0000000000478908e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.592964824120603,
+      "mode_accuracy": 0.36180904522613067,
+      "balanced_mode_accuracy": 0.3441319997304151,
+      "mode_brier": 1.0541914111194342,
+      "mode_confusion": [
+        [
+          56,
+          15,
+          7,
+          18
+        ],
+        [
+          45,
+          23,
+          15,
+          26
+        ],
+        [
+          47,
+          6,
+          8,
+          11
+        ],
+        [
+          39,
+          2,
+          23,
+          57
+        ]
+      ],
+      "switch_delay_mean_s": 1.35,
+      "switch_miss_fraction": 0.16666666666666666
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 11,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.021915536354505806,
+      "rmse_y_m": 0.02390704942118028,
+      "rmse_position_m": 0.03243204812731416,
+      "legacy_l2_x_m": 0.43721357711632763,
+      "legacy_l2_y_m": 0.4769441380147669,
+      "peak_position_error_m": 0.10867893486914697,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 302,
+          "P": 756,
+          "S": 161,
+          "R": 753
+        },
+        "min_posterior_eigenvalue": 9.999999973319837e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6608040201005025,
+      "mode_accuracy": 0.3417085427135678,
+      "balanced_mode_accuracy": 0.31992797118847544,
+      "mode_brier": 1.0580501170879433,
+      "mode_confusion": [
+        [
+          87,
+          11,
+          7,
+          42
+        ],
+        [
+          44,
+          13,
+          1,
+          40
+        ],
+        [
+          75,
+          6,
+          36,
+          36
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "switch_delay_mean_s": 0.9700000000000001,
+      "switch_miss_fraction": 0.09090909090909091
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 11,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.021521463136370697,
+      "rmse_y_m": 0.024490083762471714,
+      "rmse_position_m": 0.03260272347861515,
+      "legacy_l2_x_m": 0.4293518411058753,
+      "legacy_l2_y_m": 0.4885756365925,
+      "peak_position_error_m": 0.09879774986638121,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 319,
+          "P": 762,
+          "S": 157,
+          "R": 758
+        },
+        "min_posterior_eigenvalue": 1.0000000044441443e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6407035175879398,
+      "mode_accuracy": 0.3442211055276382,
+      "balanced_mode_accuracy": 0.3142812680627807,
+      "mode_brier": 1.0900328532175596,
+      "mode_confusion": [
+        [
+          109,
+          14,
+          8,
+          16
+        ],
+        [
+          79,
+          5,
+          1,
+          13
+        ],
+        [
+          110,
+          3,
+          23,
+          17
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "switch_delay_mean_s": 0.6125,
+      "switch_miss_fraction": 0.2727272727272727
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 11,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02462942561601235,
+      "rmse_y_m": 0.028370606905448664,
+      "rmse_position_m": 0.037569934021211386,
+      "legacy_l2_x_m": 0.49135549783992927,
+      "legacy_l2_y_m": 0.5659918301539605,
+      "peak_position_error_m": 0.15260760320778963,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 343,
+          "P": 709,
+          "S": 157,
+          "R": 748
+        },
+        "min_posterior_eigenvalue": 1.0000000000477814e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6482412060301508,
+      "mode_accuracy": 0.17839195979899497,
+      "balanced_mode_accuracy": 0.17215775198968475,
+      "mode_brier": 1.330714789309512,
+      "mode_confusion": [
+        [
+          59,
+          19,
+          33,
+          36
+        ],
+        [
+          56,
+          10,
+          1,
+          31
+        ],
+        [
+          74,
+          43,
+          2,
+          34
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "switch_delay_mean_s": 0.8800000000000001,
+      "switch_miss_fraction": 0.5454545454545454
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 12,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.024336623445545623,
+      "rmse_y_m": 0.027528982350571628,
+      "rmse_position_m": 0.03674392616458352,
+      "legacy_l2_x_m": 0.48551411288514756,
+      "legacy_l2_y_m": 0.5492014730176145,
+      "peak_position_error_m": 0.14208474337608298,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 340,
+          "P": 728,
+          "S": 161,
+          "R": 747
+        },
+        "min_posterior_eigenvalue": 1.0000000000471937e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.7035175879396985,
+      "mode_accuracy": 0.24120603015075376,
+      "balanced_mode_accuracy": 0.3222238116275802,
+      "mode_brier": 1.1994928663668376,
+      "mode_confusion": [
+        [
+          18,
+          13,
+          1,
+          1
+        ],
+        [
+          58,
+          51,
+          4,
+          39
+        ],
+        [
+          90,
+          28,
+          10,
+          36
+        ],
+        [
+          19,
+          13,
+          0,
+          17
+        ]
+      ],
+      "switch_delay_mean_s": 1.742857142857143,
+      "switch_miss_fraction": 0.3
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 12,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.027370587953516726,
+      "rmse_y_m": 0.02619233631949295,
+      "rmse_position_m": 0.037883869480223695,
+      "legacy_l2_x_m": 0.5460415147208457,
+      "legacy_l2_y_m": 0.5225354684474777,
+      "peak_position_error_m": 0.14804668421178327,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 333,
+          "P": 722,
+          "S": 159,
+          "R": 711
+        },
+        "min_posterior_eigenvalue": 1.000000000048229e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6984924623115578,
+      "mode_accuracy": 0.3165829145728643,
+      "balanced_mode_accuracy": 0.35606722996118745,
+      "mode_brier": 1.1101649507143707,
+      "mode_confusion": [
+        [
+          2,
+          13,
+          0,
+          18
+        ],
+        [
+          53,
+          73,
+          2,
+          24
+        ],
+        [
+          104,
+          17,
+          11,
+          32
+        ],
+        [
+          5,
+          4,
+          0,
+          40
+        ]
+      ],
+      "switch_delay_mean_s": 1.2166666666666668,
+      "switch_miss_fraction": 0.4
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 12,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02596120796164969,
+      "rmse_y_m": 0.025142506489155007,
+      "rmse_position_m": 0.036140419911578577,
+      "legacy_l2_x_m": 0.5179244721902541,
+      "legacy_l2_y_m": 0.5015914291111504,
+      "peak_position_error_m": 0.18815897555168865,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 334,
+          "P": 777,
+          "S": 153,
+          "R": 757
+        },
+        "min_posterior_eigenvalue": 1.0000000000480877e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6608040201005025,
+      "mode_accuracy": 0.24120603015075376,
+      "balanced_mode_accuracy": 0.3289634195958696,
+      "mode_brier": 1.2585561205895819,
+      "mode_confusion": [
+        [
+          8,
+          12,
+          0,
+          13
+        ],
+        [
+          75,
+          45,
+          2,
+          30
+        ],
+        [
+          103,
+          21,
+          7,
+          33
+        ],
+        [
+          1,
+          0,
+          12,
+          36
+        ]
+      ],
+      "switch_delay_mean_s": 1.4285714285714286,
+      "switch_miss_fraction": 0.3
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 13,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.021988564624705872,
+      "rmse_y_m": 0.0235107499825841,
+      "rmse_position_m": 0.03219087353580895,
+      "legacy_l2_x_m": 0.4386704865311056,
+      "legacy_l2_y_m": 0.46903798904560406,
+      "peak_position_error_m": 0.11441599474473564,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 328,
+          "P": 764,
+          "S": 195,
+          "R": 802
+        },
+        "min_posterior_eigenvalue": 9.999999918735373e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6432160804020101,
+      "mode_accuracy": 0.4271356783919598,
+      "balanced_mode_accuracy": 0.5173052472201283,
+      "mode_brier": 0.9168482062969371,
+      "mode_confusion": [
+        [
+          70,
+          8,
+          7,
+          30
+        ],
+        [
+          70,
+          39,
+          13,
+          29
+        ],
+        [
+          45,
+          10,
+          18,
+          16
+        ],
+        [
+          0,
+          0,
+          0,
+          43
+        ]
+      ],
+      "switch_delay_mean_s": 1.1428571428571428,
+      "switch_miss_fraction": 0.2222222222222222
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 13,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.0210697085983601,
+      "rmse_y_m": 0.0257707444482483,
+      "rmse_position_m": 0.033287593632414014,
+      "legacy_l2_x_m": 0.4203393663780306,
+      "legacy_l2_y_m": 0.5141247370317192,
+      "peak_position_error_m": 0.11420248293636757,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 332,
+          "P": 722,
+          "S": 181,
+          "R": 778
+        },
+        "min_posterior_eigenvalue": 1.000000000048279e-08,
+        "max_joint_marginal_error": 3.3306690738754696e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6733668341708543,
+      "mode_accuracy": 0.41457286432160806,
+      "balanced_mode_accuracy": 0.4819865570911698,
+      "mode_brier": 0.9533230435297633,
+      "mode_confusion": [
+        [
+          45,
+          41,
+          10,
+          19
+        ],
+        [
+          49,
+          66,
+          1,
+          35
+        ],
+        [
+          45,
+          9,
+          13,
+          22
+        ],
+        [
+          0,
+          0,
+          2,
+          41
+        ]
+      ],
+      "switch_delay_mean_s": 1.1749999999999998,
+      "switch_miss_fraction": 0.1111111111111111
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 13,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022080471894631973,
+      "rmse_y_m": 0.024037002581949317,
+      "rmse_position_m": 0.032639312679869206,
+      "legacy_l2_x_m": 0.44050403080752126,
+      "legacy_l2_y_m": 0.47953669542966787,
+      "peak_position_error_m": 0.10825475952583269,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 327,
+          "P": 757,
+          "S": 211,
+          "R": 797
+        },
+        "min_posterior_eigenvalue": 1.0000000000477995e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6206030150753769,
+      "mode_accuracy": 0.5050251256281407,
+      "balanced_mode_accuracy": 0.5543767625892406,
+      "mode_brier": 0.8065653099389979,
+      "mode_confusion": [
+        [
+          76,
+          8,
+          17,
+          14
+        ],
+        [
+          51,
+          53,
+          16,
+          31
+        ],
+        [
+          31,
+          11,
+          39,
+          8
+        ],
+        [
+          0,
+          7,
+          3,
+          33
+        ]
+      ],
+      "switch_delay_mean_s": 0.8222222222222223,
+      "switch_miss_fraction": 0.0
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 14,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.024983219141715644,
+      "rmse_y_m": 0.027770583178181898,
+      "rmse_position_m": 0.03735460518783871,
+      "legacy_l2_x_m": 0.49841365651016106,
+      "legacy_l2_y_m": 0.554021394390519,
+      "peak_position_error_m": 0.11824288794106168,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 299,
+          "P": 714,
+          "S": 166,
+          "R": 745
+        },
+        "min_posterior_eigenvalue": 1.0000000000484677e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6507537688442211,
+      "mode_accuracy": 0.5050251256281407,
+      "balanced_mode_accuracy": 0.5362862857547437,
+      "mode_brier": 0.7918323192992791,
+      "mode_confusion": [
+        [
+          113,
+          43,
+          1,
+          19
+        ],
+        [
+          11,
+          49,
+          0,
+          15
+        ],
+        [
+          54,
+          25,
+          8,
+          20
+        ],
+        [
+          0,
+          9,
+          0,
+          31
+        ]
+      ],
+      "switch_delay_mean_s": 0.75,
+      "switch_miss_fraction": 0.2
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 14,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02345480588043442,
+      "rmse_y_m": 0.024235552002637016,
+      "rmse_position_m": 0.03372669417184827,
+      "legacy_l2_x_m": 0.4679219077129929,
+      "legacy_l2_y_m": 0.48349774393192796,
+      "peak_position_error_m": 0.09213569621443131,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 318,
+          "P": 733,
+          "S": 162,
+          "R": 781
+        },
+        "min_posterior_eigenvalue": 9.999999975776696e-09,
+        "max_joint_marginal_error": 3.3306690738754696e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6105527638190955,
+      "mode_accuracy": 0.3844221105527638,
+      "balanced_mode_accuracy": 0.3413602732936845,
+      "mode_brier": 1.012768119633682,
+      "mode_confusion": [
+        [
+          113,
+          51,
+          7,
+          5
+        ],
+        [
+          19,
+          17,
+          5,
+          34
+        ],
+        [
+          70,
+          10,
+          5,
+          22
+        ],
+        [
+          13,
+          6,
+          3,
+          18
+        ]
+      ],
+      "switch_delay_mean_s": 0.5666666666666668,
+      "switch_miss_fraction": 0.4
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 14,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.026001456333377696,
+      "rmse_y_m": 0.027218624691513954,
+      "rmse_position_m": 0.03764212084293392,
+      "legacy_l2_x_m": 0.518727424684396,
+      "legacy_l2_y_m": 0.543009857165413,
+      "peak_position_error_m": 0.13161143052741772,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 310,
+          "P": 750,
+          "S": 155,
+          "R": 706
+        },
+        "min_posterior_eigenvalue": 1.000000000048073e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.678391959798995,
+      "mode_accuracy": 0.3869346733668342,
+      "balanced_mode_accuracy": 0.4137742495043897,
+      "mode_brier": 0.9813717263423334,
+      "mode_confusion": [
+        [
+          87,
+          62,
+          13,
+          14
+        ],
+        [
+          32,
+          32,
+          0,
+          11
+        ],
+        [
+          56,
+          9,
+          9,
+          33
+        ],
+        [
+          14,
+          0,
+          0,
+          26
+        ]
+      ],
+      "switch_delay_mean_s": 0.9428571428571428,
+      "switch_miss_fraction": 0.3
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 15,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.026560573271584276,
+      "rmse_y_m": 0.028665250697385847,
+      "rmse_position_m": 0.03907890287686153,
+      "legacy_l2_x_m": 0.5298817725691726,
+      "legacy_l2_y_m": 0.5718699553416877,
+      "peak_position_error_m": 0.14401460434910723,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 329,
+          "P": 699,
+          "S": 133,
+          "R": 737
+        },
+        "min_posterior_eigenvalue": 1.0000000034741412e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6557788944723618,
+      "mode_accuracy": 0.3693467336683417,
+      "balanced_mode_accuracy": 0.46580843470285344,
+      "mode_brier": 0.9878909628099778,
+      "mode_confusion": [
+        [
+          45,
+          8,
+          0,
+          5
+        ],
+        [
+          39,
+          29,
+          0,
+          6
+        ],
+        [
+          86,
+          25,
+          13,
+          45
+        ],
+        [
+          23,
+          13,
+          1,
+          60
+        ]
+      ],
+      "switch_delay_mean_s": 1.3250000000000002,
+      "switch_miss_fraction": 0.2
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 15,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.023845250084775105,
+      "rmse_y_m": 0.02714849717358834,
+      "rmse_position_m": 0.03613359725227757,
+      "legacy_l2_x_m": 0.4757112451256287,
+      "legacy_l2_y_m": 0.5416108175767587,
+      "peak_position_error_m": 0.13777936021203382,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 346,
+          "P": 741,
+          "S": 155,
+          "R": 727
+        },
+        "min_posterior_eigenvalue": 9.999999896369306e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6180904522613065,
+      "mode_accuracy": 0.35678391959798994,
+      "balanced_mode_accuracy": 0.46191134334438766,
+      "mode_brier": 1.0711191848485453,
+      "mode_confusion": [
+        [
+          50,
+          7,
+          0,
+          1
+        ],
+        [
+          26,
+          39,
+          0,
+          9
+        ],
+        [
+          96,
+          13,
+          20,
+          40
+        ],
+        [
+          52,
+          5,
+          7,
+          33
+        ]
+      ],
+      "switch_delay_mean_s": 0.9777777777777779,
+      "switch_miss_fraction": 0.1
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 15,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022880678293349395,
+      "rmse_y_m": 0.027893537349138443,
+      "rmse_position_m": 0.036077345592650405,
+      "legacy_l2_x_m": 0.4564680983236097,
+      "legacy_l2_y_m": 0.5564743223971946,
+      "peak_position_error_m": 0.13835296631334687,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 322,
+          "P": 749,
+          "S": 152,
+          "R": 750
+        },
+        "min_posterior_eigenvalue": 1.0000000000475469e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6080402010050251,
+      "mode_accuracy": 0.32914572864321606,
+      "balanced_mode_accuracy": 0.4277717403076314,
+      "mode_brier": 1.0967711047107074,
+      "mode_confusion": [
+        [
+          57,
+          1,
+          0,
+          0
+        ],
+        [
+          46,
+          18,
+          1,
+          9
+        ],
+        [
+          87,
+          4,
+          21,
+          57
+        ],
+        [
+          56,
+          3,
+          3,
+          35
+        ]
+      ],
+      "switch_delay_mean_s": 0.9,
+      "switch_miss_fraction": 0.4
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 16,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.024579378674433747,
+      "rmse_y_m": 0.023723328263066494,
+      "rmse_position_m": 0.03416053512312736,
+      "legacy_l2_x_m": 0.4903570644912143,
+      "legacy_l2_y_m": 0.4732789124217657,
+      "peak_position_error_m": 0.0926883150192533,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 320,
+          "P": 719,
+          "S": 183,
+          "R": 810
+        },
+        "min_posterior_eigenvalue": 9.99999998447356e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6105527638190955,
+      "mode_accuracy": 0.4748743718592965,
+      "balanced_mode_accuracy": 0.43054345689094564,
+      "mode_brier": 0.8439395969446849,
+      "mode_confusion": [
+        [
+          95,
+          15,
+          18,
+          30
+        ],
+        [
+          15,
+          2,
+          5,
+          32
+        ],
+        [
+          46,
+          12,
+          73,
+          24
+        ],
+        [
+          10,
+          2,
+          0,
+          19
+        ]
+      ],
+      "switch_delay_mean_s": 0.5625,
+      "switch_miss_fraction": 0.2
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 16,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02403519926455,
+      "rmse_y_m": 0.024229605661645063,
+      "rmse_position_m": 0.03412864770548999,
+      "legacy_l2_x_m": 0.4795007193605414,
+      "legacy_l2_y_m": 0.48337911480171686,
+      "peak_position_error_m": 0.10675642705238876,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 313,
+          "P": 751,
+          "S": 194,
+          "R": 779
+        },
+        "min_posterior_eigenvalue": 1.000000004518493e-08,
+        "max_joint_marginal_error": 3.3306690738754696e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6331658291457286,
+      "mode_accuracy": 0.4396984924623116,
+      "balanced_mode_accuracy": 0.40755183521618804,
+      "mode_brier": 0.9428028201204113,
+      "mode_confusion": [
+        [
+          125,
+          20,
+          10,
+          3
+        ],
+        [
+          17,
+          15,
+          4,
+          18
+        ],
+        [
+          84,
+          4,
+          22,
+          45
+        ],
+        [
+          14,
+          0,
+          4,
+          13
+        ]
+      ],
+      "switch_delay_mean_s": 0.5625,
+      "switch_miss_fraction": 0.2
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 16,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02176213182089424,
+      "rmse_y_m": 0.02806708828631792,
+      "rmse_position_m": 0.03551551528926396,
+      "legacy_l2_x_m": 0.4341531662826047,
+      "legacy_l2_y_m": 0.5599366527197892,
+      "peak_position_error_m": 0.15974888639183082,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 322,
+          "P": 737,
+          "S": 180,
+          "R": 740
+        },
+        "min_posterior_eigenvalue": 1.0000000000479778e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6909547738693468,
+      "mode_accuracy": 0.3969849246231156,
+      "balanced_mode_accuracy": 0.33611375769399454,
+      "mode_brier": 1.002430728425624,
+      "mode_confusion": [
+        [
+          115,
+          23,
+          4,
+          16
+        ],
+        [
+          17,
+          11,
+          0,
+          26
+        ],
+        [
+          105,
+          11,
+          24,
+          15
+        ],
+        [
+          21,
+          0,
+          2,
+          8
+        ]
+      ],
+      "switch_delay_mean_s": 1.2111111111111112,
+      "switch_miss_fraction": 0.1
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 17,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022210596694680517,
+      "rmse_y_m": 0.023215760165665945,
+      "rmse_position_m": 0.032129147601570054,
+      "legacy_l2_x_m": 0.4431000124152941,
+      "legacy_l2_y_m": 0.4631529606811871,
+      "peak_position_error_m": 0.09746993076316107,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 319,
+          "P": 790,
+          "S": 159,
+          "R": 775
+        },
+        "min_posterior_eigenvalue": 1.0000000000479444e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6658291457286433,
+      "mode_accuracy": 0.30402010050251255,
+      "balanced_mode_accuracy": 0.3303299504651444,
+      "mode_brier": 1.1182083111282102,
+      "mode_confusion": [
+        [
+          58,
+          16,
+          12,
+          3
+        ],
+        [
+          69,
+          29,
+          4,
+          23
+        ],
+        [
+          70,
+          14,
+          15,
+          25
+        ],
+        [
+          12,
+          24,
+          5,
+          19
+        ]
+      ],
+      "switch_delay_mean_s": 1.1714285714285713,
+      "switch_miss_fraction": 0.36363636363636365
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 17,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02334840010696409,
+      "rmse_y_m": 0.025878107011848287,
+      "rmse_position_m": 0.03485432842663235,
+      "legacy_l2_x_m": 0.4657991191992988,
+      "legacy_l2_y_m": 0.5162666134485506,
+      "peak_position_error_m": 0.10103148652573628,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 329,
+          "P": 731,
+          "S": 176,
+          "R": 766
+        },
+        "min_posterior_eigenvalue": 1.0000000000484123e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6130653266331658,
+      "mode_accuracy": 0.30904522613065327,
+      "balanced_mode_accuracy": 0.3479412226652169,
+      "mode_brier": 1.1222445231860427,
+      "mode_confusion": [
+        [
+          51,
+          17,
+          0,
+          21
+        ],
+        [
+          45,
+          43,
+          8,
+          29
+        ],
+        [
+          68,
+          16,
+          1,
+          39
+        ],
+        [
+          32,
+          0,
+          0,
+          28
+        ]
+      ],
+      "switch_delay_mean_s": 0.42857142857142855,
+      "switch_miss_fraction": 0.36363636363636365
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 17,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02153120851427608,
+      "rmse_y_m": 0.025545055329859102,
+      "rmse_position_m": 0.03340872329034436,
+      "legacy_l2_x_m": 0.42954626078447417,
+      "legacy_l2_y_m": 0.5096222532607991,
+      "peak_position_error_m": 0.1295129117539952,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 307,
+          "P": 744,
+          "S": 179,
+          "R": 766
+        },
+        "min_posterior_eigenvalue": 9.999999997435595e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6432160804020101,
+      "mode_accuracy": 0.32663316582914576,
+      "balanced_mode_accuracy": 0.3798799685876525,
+      "mode_brier": 1.1024394328956593,
+      "mode_confusion": [
+        [
+          65,
+          9,
+          0,
+          15
+        ],
+        [
+          54,
+          26,
+          8,
+          37
+        ],
+        [
+          41,
+          1,
+          8,
+          74
+        ],
+        [
+          19,
+          7,
+          3,
+          31
+        ]
+      ],
+      "switch_delay_mean_s": 0.8428571428571431,
+      "switch_miss_fraction": 0.36363636363636365
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 18,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02380779774116296,
+      "rmse_y_m": 0.026020207540561405,
+      "rmse_position_m": 0.03526843395641509,
+      "legacy_l2_x_m": 0.474964073217208,
+      "legacy_l2_y_m": 0.5191015100928216,
+      "peak_position_error_m": 0.11962618440663063,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 320,
+          "P": 722,
+          "S": 161,
+          "R": 774
+        },
+        "min_posterior_eigenvalue": 1.0000000000479949e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6507537688442211,
+      "mode_accuracy": 0.3015075376884422,
+      "balanced_mode_accuracy": 0.39973153931719,
+      "mode_brier": 1.1389509551827837,
+      "mode_confusion": [
+        [
+          39,
+          16,
+          5,
+          2
+        ],
+        [
+          80,
+          57,
+          14,
+          44
+        ],
+        [
+          50,
+          9,
+          9,
+          48
+        ],
+        [
+          10,
+          0,
+          0,
+          15
+        ]
+      ],
+      "switch_delay_mean_s": 1.0571428571428572,
+      "switch_miss_fraction": 0.36363636363636365
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 18,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02447202873612535,
+      "rmse_y_m": 0.02438337276710641,
+      "rmse_position_m": 0.034546042580321866,
+      "legacy_l2_x_m": 0.48821543994815897,
+      "legacy_l2_y_m": 0.4864467589211253,
+      "peak_position_error_m": 0.10805854352550427,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 294,
+          "P": 704,
+          "S": 167,
+          "R": 768
+        },
+        "min_posterior_eigenvalue": 1.0000000000476926e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6708542713567839,
+      "mode_accuracy": 0.34673366834170855,
+      "balanced_mode_accuracy": 0.44803542397535717,
+      "mode_brier": 1.078099339176878,
+      "mode_confusion": [
+        [
+          58,
+          0,
+          0,
+          4
+        ],
+        [
+          103,
+          60,
+          0,
+          32
+        ],
+        [
+          55,
+          26,
+          8,
+          27
+        ],
+        [
+          9,
+          4,
+          0,
+          12
+        ]
+      ],
+      "switch_delay_mean_s": 0.6857142857142857,
+      "switch_miss_fraction": 0.36363636363636365
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 18,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.025209350853084494,
+      "rmse_y_m": 0.029985489197329927,
+      "rmse_position_m": 0.03917449339604919,
+      "legacy_l2_x_m": 0.5029249699832937,
+      "legacy_l2_y_m": 0.5982086306937318,
+      "peak_position_error_m": 0.1918726298055854,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 310,
+          "P": 722,
+          "S": 162,
+          "R": 757
+        },
+        "min_posterior_eigenvalue": 1.0000000038713767e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6407035175879398,
+      "mode_accuracy": 0.33668341708542715,
+      "balanced_mode_accuracy": 0.5068887082513334,
+      "mode_brier": 1.0910529245205263,
+      "mode_confusion": [
+        [
+          54,
+          4,
+          1,
+          3
+        ],
+        [
+          94,
+          46,
+          29,
+          26
+        ],
+        [
+          40,
+          35,
+          14,
+          27
+        ],
+        [
+          2,
+          0,
+          3,
+          20
+        ]
+      ],
+      "switch_delay_mean_s": 1.0125,
+      "switch_miss_fraction": 0.2727272727272727
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 19,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02215197571870247,
+      "rmse_y_m": 0.02640080787968635,
+      "rmse_position_m": 0.034463207699546666,
+      "legacy_l2_x_m": 0.44193052761753127,
+      "legacy_l2_y_m": 0.5266944630111876,
+      "peak_position_error_m": 0.11875772561232166,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 301,
+          "P": 694,
+          "S": 186,
+          "R": 813
+        },
+        "min_posterior_eigenvalue": 1.0000000000477778e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6432160804020101,
+      "mode_accuracy": 0.507537688442211,
+      "balanced_mode_accuracy": 0.5041795397225725,
+      "mode_brier": 0.811530442326117,
+      "mode_confusion": [
+        [
+          93,
+          4,
+          1,
+          24
+        ],
+        [
+          67,
+          61,
+          4,
+          18
+        ],
+        [
+          34,
+          5,
+          19,
+          20
+        ],
+        [
+          19,
+          0,
+          0,
+          29
+        ]
+      ],
+      "switch_delay_mean_s": 0.6200000000000001,
+      "switch_miss_fraction": 0.0
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 19,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.021705415338101892,
+      "rmse_y_m": 0.026281402017907823,
+      "rmse_position_m": 0.03408573230878865,
+      "legacy_l2_x_m": 0.4330216760045673,
+      "legacy_l2_y_m": 0.524312323550288,
+      "peak_position_error_m": 0.11322383494781356,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 325,
+          "P": 769,
+          "S": 134,
+          "R": 708
+        },
+        "min_posterior_eigenvalue": 9.999999936152655e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6532663316582915,
+      "mode_accuracy": 0.3442211055276382,
+      "balanced_mode_accuracy": 0.36292297183690625,
+      "mode_brier": 1.0932422848961547,
+      "mode_confusion": [
+        [
+          58,
+          29,
+          5,
+          30
+        ],
+        [
+          103,
+          45,
+          1,
+          1
+        ],
+        [
+          63,
+          8,
+          4,
+          3
+        ],
+        [
+          18,
+          0,
+          0,
+          30
+        ]
+      ],
+      "switch_delay_mean_s": 1.4625,
+      "switch_miss_fraction": 0.2
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 19,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02346220149165001,
+      "rmse_y_m": 0.03097110692921897,
+      "rmse_position_m": 0.038854656905651604,
+      "legacy_l2_x_m": 0.4680694496933591,
+      "legacy_l2_y_m": 0.6178716426893243,
+      "peak_position_error_m": 0.15276731822215095,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 334,
+          "P": 718,
+          "S": 147,
+          "R": 731
+        },
+        "min_posterior_eigenvalue": 9.999999950843568e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6155778894472361,
+      "mode_accuracy": 0.3492462311557789,
+      "balanced_mode_accuracy": 0.36193279739386297,
+      "mode_brier": 1.067755000042365,
+      "mode_confusion": [
+        [
+          64,
+          22,
+          9,
+          27
+        ],
+        [
+          89,
+          44,
+          0,
+          17
+        ],
+        [
+          42,
+          5,
+          2,
+          29
+        ],
+        [
+          10,
+          6,
+          3,
+          29
+        ]
+      ],
+      "switch_delay_mean_s": 1.242857142857143,
+      "switch_miss_fraction": 0.3
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 20,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.0231555713095882,
+      "rmse_y_m": 0.02524182657425552,
+      "rmse_position_m": 0.03425390914155954,
+      "legacy_l2_x_m": 0.46195219677367355,
+      "legacy_l2_y_m": 0.5035728585858329,
+      "peak_position_error_m": 0.12172660764882647,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 294,
+          "P": 736,
+          "S": 198,
+          "R": 799
+        },
+        "min_posterior_eigenvalue": 1.000000001482125e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6155778894472361,
+      "mode_accuracy": 0.39195979899497485,
+      "balanced_mode_accuracy": 0.4489075368185232,
+      "mode_brier": 0.9974977661850439,
+      "mode_confusion": [
+        [
+          76,
+          26,
+          0,
+          14
+        ],
+        [
+          57,
+          47,
+          6,
+          16
+        ],
+        [
+          63,
+          7,
+          0,
+          43
+        ],
+        [
+          6,
+          4,
+          0,
+          33
+        ]
+      ],
+      "switch_delay_mean_s": 1.2200000000000002,
+      "switch_miss_fraction": 0.4444444444444444
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 20,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.025072033341804405,
+      "rmse_y_m": 0.026733386340679652,
+      "rmse_position_m": 0.036650795368348955,
+      "legacy_l2_x_m": 0.5001854942371236,
+      "legacy_l2_y_m": 0.533329382469722,
+      "peak_position_error_m": 0.11564106678556624,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 328,
+          "P": 710,
+          "S": 186,
+          "R": 775
+        },
+        "min_posterior_eigenvalue": 1.0000000000493241e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6532663316582915,
+      "mode_accuracy": 0.3492462311557789,
+      "balanced_mode_accuracy": 0.34648079537539905,
+      "mode_brier": 1.0508267476050397,
+      "mode_confusion": [
+        [
+          39,
+          23,
+          11,
+          43
+        ],
+        [
+          14,
+          72,
+          8,
+          32
+        ],
+        [
+          48,
+          41,
+          12,
+          12
+        ],
+        [
+          10,
+          6,
+          11,
+          16
+        ]
+      ],
+      "switch_delay_mean_s": 1.1571428571428573,
+      "switch_miss_fraction": 0.2222222222222222
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 20,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.021180860150247244,
+      "rmse_y_m": 0.027009034485997598,
+      "rmse_position_m": 0.03432370581056392,
+      "legacy_l2_x_m": 0.4225568328737851,
+      "legacy_l2_y_m": 0.5388285456976007,
+      "peak_position_error_m": 0.12925074102982964,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 325,
+          "P": 816,
+          "S": 170,
+          "R": 738
+        },
+        "min_posterior_eigenvalue": 1.0000000000479474e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6482412060301508,
+      "mode_accuracy": 0.41457286432160806,
+      "balanced_mode_accuracy": 0.3926706368074501,
+      "mode_brier": 0.9437207519383722,
+      "mode_confusion": [
+        [
+          89,
+          7,
+          0,
+          20
+        ],
+        [
+          53,
+          46,
+          11,
+          16
+        ],
+        [
+          51,
+          16,
+          18,
+          28
+        ],
+        [
+          24,
+          2,
+          5,
+          12
+        ]
+      ],
+      "switch_delay_mean_s": 0.85,
+      "switch_miss_fraction": 0.3333333333333333
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 21,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.023541355032676896,
+      "rmse_y_m": 0.026268849552016055,
+      "rmse_position_m": 0.035273897623611085,
+      "legacy_l2_x_m": 0.46964855787734267,
+      "legacy_l2_y_m": 0.5240619026422438,
+      "peak_position_error_m": 0.10707864694204326,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 314,
+          "P": 761,
+          "S": 174,
+          "R": 757
+        },
+        "min_posterior_eigenvalue": 9.999999994050168e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5753768844221105,
+      "mode_accuracy": 0.35175879396984927,
+      "balanced_mode_accuracy": 0.3289136609267126,
+      "mode_brier": 1.0482819890697006,
+      "mode_confusion": [
+        [
+          67,
+          15,
+          20,
+          40
+        ],
+        [
+          55,
+          10,
+          0,
+          14
+        ],
+        [
+          55,
+          1,
+          18,
+          16
+        ],
+        [
+          38,
+          2,
+          2,
+          45
+        ]
+      ],
+      "switch_delay_mean_s": 1.5,
+      "switch_miss_fraction": 0.2222222222222222
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 21,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022149361212738892,
+      "rmse_y_m": 0.027054960145658086,
+      "rmse_position_m": 0.03496519799193949,
+      "legacy_l2_x_m": 0.44187836838737427,
+      "legacy_l2_y_m": 0.5397447597302755,
+      "peak_position_error_m": 0.14251727699310524,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 306,
+          "P": 772,
+          "S": 182,
+          "R": 746
+        },
+        "min_posterior_eigenvalue": 1.0000000000477785e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.628140703517588,
+      "mode_accuracy": 0.457286432160804,
+      "balanced_mode_accuracy": 0.4191148735372612,
+      "mode_brier": 0.8774608055448504,
+      "mode_confusion": [
+        [
+          99,
+          21,
+          6,
+          16
+        ],
+        [
+          49,
+          24,
+          0,
+          6
+        ],
+        [
+          61,
+          10,
+          7,
+          12
+        ],
+        [
+          29,
+          6,
+          0,
+          52
+        ]
+      ],
+      "switch_delay_mean_s": 0.825,
+      "switch_miss_fraction": 0.1111111111111111
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 21,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02178037611926037,
+      "rmse_y_m": 0.024911723623210494,
+      "rmse_position_m": 0.033090463245105395,
+      "legacy_l2_x_m": 0.43451713889188087,
+      "legacy_l2_y_m": 0.4969873253956595,
+      "peak_position_error_m": 0.10202633122257666,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 298,
+          "P": 724,
+          "S": 186,
+          "R": 815
+        },
+        "min_posterior_eigenvalue": 9.999999998150914e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5954773869346733,
+      "mode_accuracy": 0.41708542713567837,
+      "balanced_mode_accuracy": 0.4576322330900871,
+      "mode_brier": 0.9876901028080732,
+      "mode_confusion": [
+        [
+          18,
+          56,
+          5,
+          63
+        ],
+        [
+          29,
+          22,
+          1,
+          27
+        ],
+        [
+          20,
+          10,
+          60,
+          0
+        ],
+        [
+          13,
+          0,
+          8,
+          66
+        ]
+      ],
+      "switch_delay_mean_s": 0.942857142857143,
+      "switch_miss_fraction": 0.2222222222222222
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 22,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02348333252832251,
+      "rmse_y_m": 0.024962184329347367,
+      "rmse_position_m": 0.034272110427110924,
+      "legacy_l2_x_m": 0.4684910125509736,
+      "legacy_l2_y_m": 0.4979940133213867,
+      "peak_position_error_m": 0.10540033870321369,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 320,
+          "P": 799,
+          "S": 176,
+          "R": 765
+        },
+        "min_posterior_eigenvalue": 1.0000000033160081e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5728643216080402,
+      "mode_accuracy": 0.34673366834170855,
+      "balanced_mode_accuracy": 0.37376721521942113,
+      "mode_brier": 1.0653629203592392,
+      "mode_confusion": [
+        [
+          19,
+          12,
+          7,
+          7
+        ],
+        [
+          48,
+          36,
+          13,
+          31
+        ],
+        [
+          24,
+          15,
+          40,
+          61
+        ],
+        [
+          28,
+          10,
+          4,
+          43
+        ]
+      ],
+      "switch_delay_mean_s": 1.8,
+      "switch_miss_fraction": 0.2222222222222222
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 22,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.025727575932499837,
+      "rmse_y_m": 0.025345311357636263,
+      "rmse_position_m": 0.036114996485920786,
+      "legacy_l2_x_m": 0.5132635278473359,
+      "legacy_l2_y_m": 0.5056373735302596,
+      "peak_position_error_m": 0.10032712887493896,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 289,
+          "P": 783,
+          "S": 185,
+          "R": 784
+        },
+        "min_posterior_eigenvalue": 1.0000000000484415e-08,
+        "max_joint_marginal_error": 3.3306690738754696e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6030150753768844,
+      "mode_accuracy": 0.24874371859296482,
+      "balanced_mode_accuracy": 0.3112081290849673,
+      "mode_brier": 1.2136378026387302,
+      "mode_confusion": [
+        [
+          19,
+          13,
+          0,
+          13
+        ],
+        [
+          73,
+          30,
+          0,
+          25
+        ],
+        [
+          83,
+          26,
+          0,
+          31
+        ],
+        [
+          35,
+          0,
+          0,
+          50
+        ]
+      ],
+      "switch_delay_mean_s": 1.7800000000000005,
+      "switch_miss_fraction": 0.4444444444444444
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 22,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.0259252405461809,
+      "rmse_y_m": 0.025525808285401116,
+      "rmse_position_m": 0.03638248185597561,
+      "legacy_l2_x_m": 0.5172069245052526,
+      "legacy_l2_y_m": 0.5092382759298192,
+      "peak_position_error_m": 0.15921339372938106,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 310,
+          "P": 825,
+          "S": 221,
+          "R": 766
+        },
+        "min_posterior_eigenvalue": 1.0000000004033093e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6331658291457286,
+      "mode_accuracy": 0.3592964824120603,
+      "balanced_mode_accuracy": 0.4129187091503268,
+      "mode_brier": 1.0107609150811179,
+      "mode_confusion": [
+        [
+          26,
+          6,
+          1,
+          12
+        ],
+        [
+          48,
+          52,
+          4,
+          24
+        ],
+        [
+          69,
+          17,
+          21,
+          33
+        ],
+        [
+          22,
+          12,
+          7,
+          44
+        ]
+      ],
+      "switch_delay_mean_s": 1.4625,
+      "switch_miss_fraction": 0.1111111111111111
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 23,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.01995671347220065,
+      "rmse_y_m": 0.018203326183136307,
+      "rmse_position_m": 0.027011691852625055,
+      "legacy_l2_x_m": 0.3981351833477958,
+      "legacy_l2_y_m": 0.3631552167924936,
+      "peak_position_error_m": 0.2000347294839075,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 291,
+          "P": 880,
+          "S": 216,
+          "R": 793
+        },
+        "min_posterior_eigenvalue": 9.999999914928905e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5728643216080402,
+      "mode_accuracy": 0.12562814070351758,
+      "balanced_mode_accuracy": 0.2157104743969151,
+      "mode_brier": 1.4980111771477715,
+      "mode_confusion": [
+        [
+          13,
+          1,
+          7,
+          114
+        ],
+        [
+          0,
+          8,
+          0,
+          51
+        ],
+        [
+          66,
+          10,
+          8,
+          84
+        ],
+        [
+          8,
+          7,
+          0,
+          21
+        ]
+      ],
+      "switch_delay_mean_s": 1.05,
+      "switch_miss_fraction": 0.6363636363636364
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 23,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.024486502935858984,
+      "rmse_y_m": 0.019992937827295953,
+      "rmse_position_m": 0.031611807746377805,
+      "legacy_l2_x_m": 0.4885041993259388,
+      "legacy_l2_y_m": 0.3988578569622471,
+      "peak_position_error_m": 0.1784506038024594,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 296,
+          "P": 877,
+          "S": 199,
+          "R": 762
+        },
+        "min_posterior_eigenvalue": 1.0000000000478786e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.49748743718592964,
+      "mode_accuracy": 0.11055276381909548,
+      "balanced_mode_accuracy": 0.14865763160254686,
+      "mode_brier": 1.513729938008729,
+      "mode_confusion": [
+        [
+          26,
+          9,
+          13,
+          87
+        ],
+        [
+          23,
+          3,
+          5,
+          28
+        ],
+        [
+          53,
+          8,
+          3,
+          104
+        ],
+        [
+          22,
+          1,
+          1,
+          12
+        ]
+      ],
+      "switch_delay_mean_s": 1.625,
+      "switch_miss_fraction": 0.6363636363636364
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 23,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.016404403028288765,
+      "rmse_y_m": 0.01611588012827332,
+      "rmse_position_m": 0.02299621775473968,
+      "legacy_l2_x_m": 0.32726681256794543,
+      "legacy_l2_y_m": 0.3215107987905418,
+      "peak_position_error_m": 0.0547832696150091,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 289,
+          "P": 951,
+          "S": 245,
+          "R": 761
+        },
+        "min_posterior_eigenvalue": 9.999999977834668e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5201005025125628,
+      "mode_accuracy": 0.11306532663316583,
+      "balanced_mode_accuracy": 0.22956349206349208,
+      "mode_brier": 1.50251280092378,
+      "mode_confusion": [
+        [
+          12,
+          18,
+          4,
+          101
+        ],
+        [
+          1,
+          0,
+          2,
+          56
+        ],
+        [
+          28,
+          15,
+          4,
+          121
+        ],
+        [
+          7,
+          0,
+          0,
+          29
+        ]
+      ],
+      "switch_delay_mean_s": 0.4333333333333334,
+      "switch_miss_fraction": 0.7272727272727273
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 24,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.021893212544236266,
+      "rmse_y_m": 0.02594587564339533,
+      "rmse_position_m": 0.033948508338506406,
+      "legacy_l2_x_m": 0.4367682185001874,
+      "legacy_l2_y_m": 0.5176185934017528,
+      "peak_position_error_m": 0.09617015734836615,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 322,
+          "P": 791,
+          "S": 184,
+          "R": 786
+        },
+        "min_posterior_eigenvalue": 9.99999999094825e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5879396984924623,
+      "mode_accuracy": 0.24120603015075376,
+      "balanced_mode_accuracy": 0.24894624001111132,
+      "mode_brier": 1.2662020828551999,
+      "mode_confusion": [
+        [
+          49,
+          36,
+          20,
+          50
+        ],
+        [
+          68,
+          23,
+          6,
+          19
+        ],
+        [
+          50,
+          10,
+          6,
+          17
+        ],
+        [
+          19,
+          7,
+          0,
+          18
+        ]
+      ],
+      "switch_delay_mean_s": 2.48,
+      "switch_miss_fraction": 0.4444444444444444
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 24,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02214310760130433,
+      "rmse_y_m": 0.023432011664311473,
+      "rmse_position_m": 0.03223936080134609,
+      "legacy_l2_x_m": 0.4417536092310857,
+      "legacy_l2_y_m": 0.4674671645295515,
+      "peak_position_error_m": 0.09948089347263582,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 335,
+          "P": 779,
+          "S": 192,
+          "R": 785
+        },
+        "min_posterior_eigenvalue": 1.0000000000486551e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6206030150753769,
+      "mode_accuracy": 0.34673366834170855,
+      "balanced_mode_accuracy": 0.3158850743250076,
+      "mode_brier": 1.0219909399309166,
+      "mode_confusion": [
+        [
+          83,
+          27,
+          5,
+          40
+        ],
+        [
+          47,
+          37,
+          15,
+          17
+        ],
+        [
+          50,
+          13,
+          0,
+          20
+        ],
+        [
+          17,
+          9,
+          0,
+          18
+        ]
+      ],
+      "switch_delay_mean_s": 1.0714285714285714,
+      "switch_miss_fraction": 0.2222222222222222
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 24,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022734184694638757,
+      "rmse_y_m": 0.02391529420267104,
+      "rmse_position_m": 0.03299673393731959,
+      "legacy_l2_x_m": 0.4535455602081438,
+      "legacy_l2_y_m": 0.4771086208889165,
+      "peak_position_error_m": 0.09460666900726535,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 317,
+          "P": 749,
+          "S": 210,
+          "R": 821
+        },
+        "min_posterior_eigenvalue": 1.0000000000482288e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5904522613065326,
+      "mode_accuracy": 0.2914572864321608,
+      "balanced_mode_accuracy": 0.2658686723839437,
+      "mode_brier": 1.1501414966642705,
+      "mode_confusion": [
+        [
+          63,
+          25,
+          4,
+          63
+        ],
+        [
+          40,
+          32,
+          3,
+          41
+        ],
+        [
+          39,
+          14,
+          9,
+          21
+        ],
+        [
+          27,
+          5,
+          0,
+          12
+        ]
+      ],
+      "switch_delay_mean_s": 1.5000000000000002,
+      "switch_miss_fraction": 0.1111111111111111
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 25,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.021310424592207982,
+      "rmse_y_m": 0.02322620132708017,
+      "rmse_position_m": 0.03152127256927048,
+      "legacy_l2_x_m": 0.42514163537281646,
+      "legacy_l2_y_m": 0.4633612611971918,
+      "peak_position_error_m": 0.09295861024524357,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 337,
+          "P": 803,
+          "S": 170,
+          "R": 756
+        },
+        "min_posterior_eigenvalue": 9.99999979834225e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6256281407035176,
+      "mode_accuracy": 0.3442211055276382,
+      "balanced_mode_accuracy": 0.3665430121892017,
+      "mode_brier": 1.0854594225946164,
+      "mode_confusion": [
+        [
+          54,
+          27,
+          5,
+          30
+        ],
+        [
+          68,
+          47,
+          6,
+          26
+        ],
+        [
+          53,
+          7,
+          20,
+          22
+        ],
+        [
+          5,
+          9,
+          3,
+          16
+        ]
+      ],
+      "switch_delay_mean_s": 1.177777777777778,
+      "switch_miss_fraction": 0.1
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 25,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022279908570960197,
+      "rmse_y_m": 0.026684228856098606,
+      "rmse_position_m": 0.03476265806256753,
+      "legacy_l2_x_m": 0.4444827800042174,
+      "legacy_l2_y_m": 0.5323486937323777,
+      "peak_position_error_m": 0.11564411039827294,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 339,
+          "P": 804,
+          "S": 137,
+          "R": 742
+        },
+        "min_posterior_eigenvalue": 9.999999942543712e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6331658291457286,
+      "mode_accuracy": 0.4221105527638191,
+      "balanced_mode_accuracy": 0.40080632566506225,
+      "mode_brier": 0.9454558628238767,
+      "mode_confusion": [
+        [
+          75,
+          11,
+          15,
+          15
+        ],
+        [
+          42,
+          67,
+          2,
+          36
+        ],
+        [
+          64,
+          12,
+          14,
+          12
+        ],
+        [
+          15,
+          5,
+          1,
+          12
+        ]
+      ],
+      "switch_delay_mean_s": 0.9555555555555555,
+      "switch_miss_fraction": 0.1
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 25,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.021304657684824584,
+      "rmse_y_m": 0.022540590390067807,
+      "rmse_position_m": 0.031015587278018328,
+      "legacy_l2_x_m": 0.4250265859318531,
+      "legacy_l2_y_m": 0.44968336596194136,
+      "peak_position_error_m": 0.08204911941330251,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 323,
+          "P": 730,
+          "S": 202,
+          "R": 786
+        },
+        "min_posterior_eigenvalue": 9.999999903350924e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6708542713567839,
+      "mode_accuracy": 0.35175879396984927,
+      "balanced_mode_accuracy": 0.38375569663602116,
+      "mode_brier": 1.0368293225049428,
+      "mode_confusion": [
+        [
+          68,
+          13,
+          3,
+          32
+        ],
+        [
+          63,
+          42,
+          6,
+          36
+        ],
+        [
+          57,
+          23,
+          12,
+          10
+        ],
+        [
+          5,
+          3,
+          7,
+          18
+        ]
+      ],
+      "switch_delay_mean_s": 1.0,
+      "switch_miss_fraction": 0.1
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 26,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022034894565795812,
+      "rmse_y_m": 0.02410790308967172,
+      "rmse_position_m": 0.032660795610437006,
+      "legacy_l2_x_m": 0.43959476595296676,
+      "legacy_l2_y_m": 0.4809511561163351,
+      "peak_position_error_m": 0.14857738907005183,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 315,
+          "P": 801,
+          "S": 194,
+          "R": 778
+        },
+        "min_posterior_eigenvalue": 9.99999994242051e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6306532663316583,
+      "mode_accuracy": 0.4120603015075377,
+      "balanced_mode_accuracy": 0.47482560009120406,
+      "mode_brier": 0.9427520389712052,
+      "mode_confusion": [
+        [
+          72,
+          32,
+          0,
+          5
+        ],
+        [
+          89,
+          32,
+          7,
+          42
+        ],
+        [
+          20,
+          11,
+          24,
+          12
+        ],
+        [
+          15,
+          0,
+          1,
+          36
+        ]
+      ],
+      "switch_delay_mean_s": 0.6111111111111112,
+      "switch_miss_fraction": 0.18181818181818182
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 26,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.024300077711171333,
+      "rmse_y_m": 0.024033533772596243,
+      "rmse_position_m": 0.034177544124285614,
+      "legacy_l2_x_m": 0.48478502777421706,
+      "legacy_l2_y_m": 0.47946749290041824,
+      "peak_position_error_m": 0.102506383471146,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 298,
+          "P": 785,
+          "S": 169,
+          "R": 744
+        },
+        "min_posterior_eigenvalue": 1.0000000000482084e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.628140703517588,
+      "mode_accuracy": 0.24120603015075376,
+      "balanced_mode_accuracy": 0.235619465873753,
+      "mode_brier": 1.2351645008911398,
+      "mode_confusion": [
+        [
+          47,
+          27,
+          9,
+          26
+        ],
+        [
+          82,
+          31,
+          12,
+          45
+        ],
+        [
+          35,
+          14,
+          4,
+          14
+        ],
+        [
+          30,
+          0,
+          8,
+          14
+        ]
+      ],
+      "switch_delay_mean_s": 0.7666666666666666,
+      "switch_miss_fraction": 0.45454545454545453
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 26,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.020506990826854535,
+      "rmse_y_m": 0.02293294374336342,
+      "rmse_position_m": 0.03076453447573955,
+      "legacy_l2_x_m": 0.40911318209455555,
+      "legacy_l2_y_m": 0.4575107907766068,
+      "peak_position_error_m": 0.09390193606272779,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 311,
+          "P": 762,
+          "S": 188,
+          "R": 776
+        },
+        "min_posterior_eigenvalue": 1.0000000007401063e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5552763819095478,
+      "mode_accuracy": 0.2814070351758794,
+      "balanced_mode_accuracy": 0.2774628662491024,
+      "mode_brier": 1.1983267288288035,
+      "mode_confusion": [
+        [
+          72,
+          19,
+          3,
+          15
+        ],
+        [
+          87,
+          23,
+          5,
+          55
+        ],
+        [
+          26,
+          6,
+          3,
+          32
+        ],
+        [
+          36,
+          0,
+          2,
+          14
+        ]
+      ],
+      "switch_delay_mean_s": 1.1500000000000001,
+      "switch_miss_fraction": 0.2727272727272727
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 27,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02309358905370476,
+      "rmse_y_m": 0.022963965757382413,
+      "rmse_position_m": 0.032567738310905536,
+      "legacy_l2_x_m": 0.46071565465240505,
+      "legacy_l2_y_m": 0.45812967801254734,
+      "peak_position_error_m": 0.10047250018675187,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 308,
+          "P": 767,
+          "S": 176,
+          "R": 766
+        },
+        "min_posterior_eigenvalue": 1.000000000048389e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6984924623115578,
+      "mode_accuracy": 0.4020100502512563,
+      "balanced_mode_accuracy": 0.4053209206910179,
+      "mode_brier": 0.9688399604784474,
+      "mode_confusion": [
+        [
+          48,
+          16,
+          8,
+          5
+        ],
+        [
+          77,
+          67,
+          4,
+          20
+        ],
+        [
+          35,
+          15,
+          22,
+          14
+        ],
+        [
+          38,
+          2,
+          4,
+          23
+        ]
+      ],
+      "switch_delay_mean_s": 0.9875,
+      "switch_miss_fraction": 0.2
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 27,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02067135876378651,
+      "rmse_y_m": 0.025603654022794547,
+      "rmse_position_m": 0.03290671926005594,
+      "legacy_l2_x_m": 0.4123923121375894,
+      "legacy_l2_y_m": 0.5107912935132582,
+      "peak_position_error_m": 0.10802077807638658,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 343,
+          "P": 790,
+          "S": 187,
+          "R": 753
+        },
+        "min_posterior_eigenvalue": 1.0000000000477811e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6231155778894473,
+      "mode_accuracy": 0.4623115577889447,
+      "balanced_mode_accuracy": 0.5047302937141535,
+      "mode_brier": 0.8683039013896776,
+      "mode_confusion": [
+        [
+          44,
+          17,
+          14,
+          2
+        ],
+        [
+          75,
+          62,
+          2,
+          29
+        ],
+        [
+          50,
+          0,
+          26,
+          10
+        ],
+        [
+          12,
+          0,
+          3,
+          52
+        ]
+      ],
+      "switch_delay_mean_s": 1.1333333333333333,
+      "switch_miss_fraction": 0.1
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 27,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.021329320483525892,
+      "rmse_y_m": 0.025312164743075745,
+      "rmse_position_m": 0.033100537703632006,
+      "legacy_l2_x_m": 0.42551860722065366,
+      "legacy_l2_y_m": 0.504976100646636,
+      "peak_position_error_m": 0.0914151924490317,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 324,
+          "P": 755,
+          "S": 183,
+          "R": 761
+        },
+        "min_posterior_eigenvalue": 1.000000000047782e-08,
+        "max_joint_marginal_error": 3.3306690738754696e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6934673366834171,
+      "mode_accuracy": 0.3417085427135678,
+      "balanced_mode_accuracy": 0.3431172155681874,
+      "mode_brier": 1.041218283405456,
+      "mode_confusion": [
+        [
+          39,
+          17,
+          3,
+          18
+        ],
+        [
+          65,
+          63,
+          19,
+          21
+        ],
+        [
+          63,
+          5,
+          5,
+          13
+        ],
+        [
+          38,
+          0,
+          0,
+          29
+        ]
+      ],
+      "switch_delay_mean_s": 1.0571428571428572,
+      "switch_miss_fraction": 0.3
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 28,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02276907121524115,
+      "rmse_y_m": 0.025396180759303645,
+      "rmse_position_m": 0.0341086001056031,
+      "legacy_l2_x_m": 0.45424154410828577,
+      "legacy_l2_y_m": 0.5066522149062128,
+      "peak_position_error_m": 0.09349432543353133,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 337,
+          "P": 766,
+          "S": 175,
+          "R": 752
+        },
+        "min_posterior_eigenvalue": 1.000000000048168e-08,
+        "max_joint_marginal_error": 3.3306690738754696e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6532663316582915,
+      "mode_accuracy": 0.23869346733668342,
+      "balanced_mode_accuracy": 0.26520317972477314,
+      "mode_brier": 1.2332613884030037,
+      "mode_confusion": [
+        [
+          31,
+          14,
+          0,
+          30
+        ],
+        [
+          60,
+          26,
+          4,
+          18
+        ],
+        [
+          72,
+          20,
+          14,
+          30
+        ],
+        [
+          31,
+          7,
+          17,
+          24
+        ]
+      ],
+      "switch_delay_mean_s": 1.6857142857142857,
+      "switch_miss_fraction": 0.3
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 28,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02123722475556163,
+      "rmse_y_m": 0.0250871700007859,
+      "rmse_position_m": 0.03286922289873267,
+      "legacy_l2_x_m": 0.4236813032181848,
+      "legacy_l2_y_m": 0.5004874696353908,
+      "peak_position_error_m": 0.09799333623652041,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 313,
+          "P": 805,
+          "S": 194,
+          "R": 821
+        },
+        "min_posterior_eigenvalue": 1.0000000000476218e-08,
+        "max_joint_marginal_error": 3.3306690738754696e-16,
+        "steps": 398
+      },
+      "coverage95": 0.5778894472361809,
+      "mode_accuracy": 0.39195979899497485,
+      "balanced_mode_accuracy": 0.44098035768456467,
+      "mode_brier": 1.005859430790692,
+      "mode_confusion": [
+        [
+          66,
+          0,
+          1,
+          8
+        ],
+        [
+          59,
+          8,
+          14,
+          27
+        ],
+        [
+          77,
+          6,
+          43,
+          10
+        ],
+        [
+          25,
+          4,
+          11,
+          39
+        ]
+      ],
+      "switch_delay_mean_s": 1.7857142857142858,
+      "switch_miss_fraction": 0.3
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 28,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02128279449159414,
+      "rmse_y_m": 0.025775230577499506,
+      "rmse_position_m": 0.033426334718223226,
+      "legacy_l2_x_m": 0.4245904165967822,
+      "legacy_l2_y_m": 0.5142142350291944,
+      "peak_position_error_m": 0.09024542250464965,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 322,
+          "P": 736,
+          "S": 192,
+          "R": 787
+        },
+        "min_posterior_eigenvalue": 9.999999920934065e-09,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6231155778894473,
+      "mode_accuracy": 0.3417085427135678,
+      "balanced_mode_accuracy": 0.38986373100576377,
+      "mode_brier": 1.0913958687219063,
+      "mode_confusion": [
+        [
+          49,
+          18,
+          5,
+          3
+        ],
+        [
+          42,
+          34,
+          1,
+          31
+        ],
+        [
+          93,
+          9,
+          15,
+          19
+        ],
+        [
+          38,
+          3,
+          0,
+          38
+        ]
+      ],
+      "switch_delay_mean_s": 1.4000000000000001,
+      "switch_miss_fraction": 0.4
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 29,
+      "noise_trial": 0,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.024736845977175854,
+      "rmse_y_m": 0.026879903045803556,
+      "rmse_position_m": 0.036529997764170756,
+      "legacy_l2_x_m": 0.4934985273145316,
+      "legacy_l2_y_m": 0.5362523815566845,
+      "peak_position_error_m": 0.11609359079079488,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 330,
+          "P": 737,
+          "S": 234,
+          "R": 827
+        },
+        "min_posterior_eigenvalue": 1.000000000047998e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.535175879396985,
+      "mode_accuracy": 0.23366834170854273,
+      "balanced_mode_accuracy": 0.30134073758327806,
+      "mode_brier": 1.2576291582207855,
+      "mode_confusion": [
+        [
+          50,
+          5,
+          12,
+          14
+        ],
+        [
+          35,
+          3,
+          5,
+          25
+        ],
+        [
+          71,
+          27,
+          4,
+          78
+        ],
+        [
+          27,
+          0,
+          6,
+          36
+        ]
+      ],
+      "switch_delay_mean_s": 1.0666666666666667,
+      "switch_miss_fraction": 0.4
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 29,
+      "noise_trial": 1,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.022466515024210522,
+      "rmse_y_m": 0.025079846859842003,
+      "rmse_position_m": 0.03367110060342851,
+      "legacy_l2_x_m": 0.4482055670544094,
+      "legacy_l2_y_m": 0.5003413734324041,
+      "peak_position_error_m": 0.12569232339915482,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 321,
+          "P": 805,
+          "S": 196,
+          "R": 766
+        },
+        "min_posterior_eigenvalue": 1.0000000000495205e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6532663316582915,
+      "mode_accuracy": 0.2814070351758794,
+      "balanced_mode_accuracy": 0.3340409996526791,
+      "mode_brier": 1.1415352860903187,
+      "mode_confusion": [
+        [
+          43,
+          10,
+          15,
+          13
+        ],
+        [
+          45,
+          9,
+          6,
+          8
+        ],
+        [
+          99,
+          8,
+          22,
+          51
+        ],
+        [
+          17,
+          12,
+          2,
+          38
+        ]
+      ],
+      "switch_delay_mean_s": 1.2500000000000002,
+      "switch_miss_fraction": 0.4
+    },
+    {
+      "method": "IMM_KN",
+      "trajectory": 29,
+      "noise_trial": 2,
+      "training_seed": 29,
+      "failed": false,
+      "samples": 398,
+      "rmse_x_m": 0.02405039315273448,
+      "rmse_y_m": 0.025739885591055736,
+      "rmse_position_m": 0.03522730646872872,
+      "legacy_l2_x_m": 0.4798038364778222,
+      "legacy_l2_y_m": 0.5135091047642429,
+      "peak_position_error_m": 0.10889176388180988,
+      "diagnostics": {
+        "covariance_projections": {
+          "Q": 301,
+          "P": 773,
+          "S": 193,
+          "R": 743
+        },
+        "min_posterior_eigenvalue": 1.0000000000478127e-08,
+        "max_joint_marginal_error": 2.220446049250313e-16,
+        "steps": 398
+      },
+      "coverage95": 0.6331658291457286,
+      "mode_accuracy": 0.24120603015075376,
+      "balanced_mode_accuracy": 0.31552287581699345,
+      "mode_brier": 1.225262472386761,
+      "mode_confusion": [
+        [
+          36,
+          33,
+          5,
+          7
+        ],
+        [
+          46,
+          8,
+          3,
+          11
+        ],
+        [
+          102,
+          32,
+          6,
+          40
+        ],
+        [
+          19,
+          4,
+          0,
+          46
+        ]
+      ],
+      "switch_delay_mean_s": 1.1400000000000001,
+      "switch_miss_fraction": 0.5
+    }
+  ],
+  "batch_seconds": {
+    "IMM_KN": 104.69565756199881
+  }
+}

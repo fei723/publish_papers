@@ -54,8 +54,6 @@ DATA_CSV = os.path.join(HERE, "data", "frenet.csv")
 OUT_DIR = os.path.join(HERE, "results")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-np.random.seed(0)
-torch.manual_seed(0)
 
 # ---------- 运动模型（与 new_test.py 完全一致） ----------
 w = 3.6
@@ -95,12 +93,15 @@ def load_model(name):
 
 
 def main():
+    np.random.seed(0);torch.manual_seed(0)
     global DATA_CSV, OUT_DIR
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data',type=Path,default=Path(DATA_CSV))
     parser.add_argument('--output',type=Path,default=Path(OUT_DIR))
     parser.add_argument('--no-plots',action='store_true')
+    parser.add_argument('--legacy-audit-only',action='store_true',help='Acknowledge that historical function.tst reads future observations')
     args=parser.parse_args()
+    if not args.legacy_audit_only:parser.error('Historical audit only: function.tst is noncausal. Use revision/run_final.py for the revised experiments.')
     DATA_CSV=str(args.data.resolve());OUT_DIR=str(args.output.resolve())
     if not args.data.is_file():parser.error('Missing frenet.csv; pass --data explicitly')
     os.makedirs(OUT_DIR,exist_ok=True)
@@ -199,7 +200,7 @@ def main():
     imp_x = (tab["IMM-KFW"][0] - tab["IMM-KN"][0]) / tab["IMM-KFW"][0] * 100
     imp_y = (tab["IMM-KFW"][1] - tab["IMM-KN"][1]) / tab["IMM-KFW"][1] * 100
     print(f"IMM-KN 相对 IMM-KFW：X 降低 {imp_x:.2f}%，Y 降低 {imp_y:.2f}%")
-    print(f"（论文报告值：X 降低 30.53%，Y 降低 50.68%）\n")
+    print("Historical noncausal implementation: not a result for revised IMM-KN.\n")
 
     with open(os.path.join(OUT_DIR,'per_trajectory_metrics.csv'),'w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=list(audit_rows[0]));writer.writeheader();writer.writerows(audit_rows)

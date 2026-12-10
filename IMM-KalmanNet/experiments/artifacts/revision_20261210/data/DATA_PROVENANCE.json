@@ -1,0 +1,27 @@
+{
+  "rml": {
+    "original_sha256": "995af383d8cfe481bff13a409215398d21efa42fbec8cfe8c11103b09751e0bf",
+    "selected_rows": 115766,
+    "selected_vehicle_count": 92,
+    "data": "rml7_selected.csv.gz",
+    "selection": "Exact original text rows; calibration 101-130, validation 51-62, final 201-250"
+  },
+  "train": {
+    "raw_500hz_sha256": "7deb0b27f264eac01428bb2493e61452cc209f88027dbc9b2182f05d7da8be37",
+    "processed_10hz_sha256": "2b99453339a46242f5ab1712a6c309645b5dbec5d61dca565016f2a2d240ae2b",
+    "traces": 30,
+    "identical_estimator_inputs": true
+  },
+  "validation": {
+    "raw_500hz_sha256": "b62e02688b607d9e014cd59de4cc5c06cc8694b4c119ca0cf7fbfc593e4966ab",
+    "processed_10hz_sha256": "07f74ee487cd8f32f5cf7e58d446a09e507977fb83a3172754fb8df8514c3727",
+    "traces": 6,
+    "identical_estimator_inputs": true
+  },
+  "test": {
+    "raw_500hz_sha256": "71fa00d8ba20381319c7696d59763cbe5d289b0a0d1657b2a18c1b659a7f3b99",
+    "processed_10hz_sha256": "3228231f6119442b78c50363d9b98c86724ee4e37aabc1755cbf427085fd2f33",
+    "traces": 30,
+    "identical_estimator_inputs": true
+  }
+}

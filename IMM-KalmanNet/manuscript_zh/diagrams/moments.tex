@@ -1,0 +1,9 @@
+\begin{tikzpicture}[font=\small,>=Stealth,box/.style={draw=black!65,rounded corners=1pt,minimum height=1.1cm,text width=2.7cm,align=center},line/.style={->,thick,draw=black!70}]
+\node[box,fill=blue!4] (p) at (0,0) {$P$网络输出\\$\hat P_j^-=\Pi_+(P_j^{\rm raw})$};
+\node[box,fill=blue!4] (s) at (0,-2) {$S$网络输出\\$\widetilde S_j=\operatorname{sym}(S_j^{\rm raw})$};
+\node[box,fill=orange!6] (r) at (4,-1) {有效观测矩\\$R_j^{\rm eff}=\Pi_+($\\$\widetilde S_j-H_j\hat P_j^-H_j^T)$};
+\node[box] (effective) at (8,-1) {一致性新息矩\\$S_j^{\rm eff}=$\\$H_j\hat P_j^-H_j^T+R_j^{\rm eff}$};
+\node[box] (out) at (8,-3.1) {增益与Joseph更新\\模型评分与融合};
+\draw[line] (p.east)--(r.north west);\draw[line] (s.east)--(r.south west);\draw[line] (r)--(effective);\draw[line] (effective)--(out);
+\draw[line] (p.north)--++(0,.5)-|(effective.north);
+\end{tikzpicture}

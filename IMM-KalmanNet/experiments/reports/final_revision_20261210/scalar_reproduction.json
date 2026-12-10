@@ -1,0 +1,41 @@
+{
+  "scope": "first two predetermined holdouts per dataset, full trajectories, noise trial 0, training seed 29; frozen calibration, no tuning",
+  "runs": [
+    {
+      "dataset": "cvct",
+      "trajectory": 70000,
+      "rmse_position_m": 10.266534927072952,
+      "absolute_difference_m": 0.0
+    },
+    {
+      "dataset": "cvct",
+      "trajectory": 70001,
+      "rmse_position_m": 11.404376270371134,
+      "absolute_difference_m": 0.0
+    },
+    {
+      "dataset": "rml",
+      "trajectory": 201,
+      "rmse_position_m": 0.23423932418261417,
+      "absolute_difference_m": 0.0
+    },
+    {
+      "dataset": "rml",
+      "trajectory": 202,
+      "rmse_position_m": 0.23571094612394042,
+      "absolute_difference_m": 0.0
+    },
+    {
+      "dataset": "mujoco",
+      "trajectory": 0,
+      "rmse_position_m": 0.03292802542731336,
+      "absolute_difference_m": 0.0
+    },
+    {
+      "dataset": "mujoco",
+      "trajectory": 1,
+      "rmse_position_m": 0.032008951846201866,
+      "absolute_difference_m": 0.0
+    }
+  ]
+}
