@@ -21,3 +21,5 @@
 作者反馈更新：恢复原稿蓝/红/橙/灰结果绘图风格，数据和统计结果不变；原5张架构图及填充原样放回，图内内容由作者按ARCHITECTURE_EDIT_GUIDE.txt手动修改。引言恢复研究背景与相关工作，正文实际引用由14条恢复至28条（原25条+新增3条）。
 
 Fig. 7样式更新：参考Time_attention_LSTM_KF中的plot_rmse_comparison_violin_matlab_style_corrected，改为半小提琴核密度+箱线+全部轨迹散点；配色与其余论文图一致，数据与统计数字不变。单独重绘入口为experiments/revision/redraw_ablation.py。
+
+恢复原实验展示：保留5张原架构图，CV/CT轨迹图、单次X/Y滑窗、50次X/Y对数分布依次为Fig.6/7/8；汇总CDF和模块消融为Fig.9/10；RML轨迹与局部细节、独立原始+0.5s平滑误差时序为Fig.11/12；机器人实验为Fig.13。使用当前冻结记录，不沿用旧数字。“Steady-state”改为实际统计区间对应的trajectory-level RMSE。

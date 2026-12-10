@@ -22,6 +22,21 @@ F_{\rm CT}=\begin{bmatrix}
 \end{equation}
 The CV matrix is its $\omega\to0$ limit; the CT rate is 0.04\,rad/s. Each 2,500-sample trajectory starts in CV and switches mode with probability 0.1 per step. Initial positions are uniform in $[1000,3000]$\,m and velocities in $[0,15]$\,m/s. Process covariance is $qI$, $q\sim\mathcal U(0,1)$; observation covariance is $rI$, $r\sim\mathcal U(100,200)$. Calibration uses 20 trajectories (seeds 40000--40019), validation uses eight (50000--50007), and final testing uses 50 new trajectories (70000--70049). Calibration residuals use the mode that generates the current transition, avoiding a one-step mode-label offset.
 
+Figures~\ref{fig:restored_cvct_trajectory} and~\ref{fig:restored_cvct_temporal} show trajectory details and separate X/Y time series for the predetermined first final trajectory (seed 70000, neural training seed 17). The trailing window contains up to 100 post-initialization samples (100\,s); early windows use the available samples. Figure~\ref{fig:restored_cvct_distribution} reports per-axis trajectory-level RMSE across all 50 final trajectories on logarithmic axes. For the complete method, each trajectory's score is averaged over its three training seeds before drawing one point. These scores summarize all post-initialization samples. The time series separates startup errors from later excursions, while the distributions expose variation across trajectories.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/final/final_cvct_trajectory.pdf}
+\caption{CV/CT tracking on the first final trajectory, with a local-detail inset.}\label{fig:restored_cvct_trajectory}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/final/final_cvct_temporal.pdf}
+\caption{X-direction (left) and Y-direction (right) trailing-window RMSE in the same simulation.}\label{fig:restored_cvct_temporal}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/final/final_cvct_distribution.pdf}
+\caption{X-direction (left) and Y-direction (right) trajectory RMSE distributions across 50 independent simulations, on logarithmic axes.}\label{fig:restored_cvct_distribution}
+\end{figure}
+
 \subsection{Recorded vehicle trajectories with synthetic observations}
 The RML-7 subset of Ubiquitous Traffic Eyes~\cite{ute_dataset} contains 555 vehicles on a 220\,m four-lane expressway merging segment. The actual local CSV contains 648,623 records; its within-vehicle timestamp increment is $1/30$\,s. Video frame rate and a dataset website's nominal temporal resolution are not substituted for this verified time column. Calibration uses vehicle IDs 101--130, validation uses 51--62, and final testing uses 201--250. These final vehicles are distinct from the earlier development examples.
 
@@ -62,8 +77,15 @@ The probability-only ablation remains close to the calibrated reference, whereas
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=.95\textwidth]{figures/final/final_rml_example.pdf}
-\caption{The predetermined first RML-7 holdout vehicle (ID 201): trajectory profile and unsmoothed position error.}\label{fig:revised_rml}
+\caption{Tracking the predetermined first RML-7 holdout vehicle (ID 201): full trajectory (top) and local detail (bottom).}\label{fig:revised_rml}
 \end{figure}
+
+The local trajectory views center on the largest mismatch error within the predetermined case, not on a case selected for a method advantage. Figure~\ref{fig:restored_rml_error} shows the joint position-error series: thin curves show raw Euclidean errors and bold curves show a centered 15-sample (0.5\,s) moving average. Smoothing is applied for display only and does not enter any reported RMSE.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/final/final_rml_error.pdf}
+\caption{Joint position errors on the same RML-7 trajectory; bold curves denote the 0.5 s moving average over the faint raw curves.}\label{fig:restored_rml_error}
+\end{figure}
+
 
 \subsection{Mode weights and interpretation}
 Mode weights are assessed using balanced accuracy (BA), multiclass Brier score and switch-miss records, rather than a single agreement percentage. RML-7 has no verified labels for the five proposed hypotheses and therefore has no mode-accuracy claim. Table~\ref{tab:revised_modes} summarizes CV/CT and robot results; lower Brier score is preferable. Per-run records include confusion matrices and switch diagnostics. A stable run requires three consecutive correct decisions; its latency is measured retrospectively at the first decision, excluding the additional two-frame online confirmation wait.

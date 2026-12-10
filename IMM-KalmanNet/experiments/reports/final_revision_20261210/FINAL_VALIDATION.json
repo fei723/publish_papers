@@ -16,19 +16,37 @@
   },
   "manuscripts": {
     "template": "existing Springer English manuscript, user confirmed",
-    "english_pages": 18,
-    "chinese_pages": 15,
+    "english_pages": 20,
+    "chinese_pages": 17,
     "unresolved_citations": false,
     "overfull_boxes": false,
     "english_references": 28,
     "chinese_references": 28,
     "architecture_artwork": "Original five PNG assets, unchanged; semantic edits pending author manual work",
     "result_style": "Restored original blue/red/orange/gray/green palette, full spines, dotted grid",
-    "fig7_style": "Half violin with Scott KDE, left box and all trajectory points; follows author Time_attention_LSTM_KF reference; previous palette retained"
+    "ablation_style": "Half violin with Scott KDE, left box and all trajectory points; follows author Time_attention_LSTM_KF reference; previous palette retained",
+    "restored_figures": {
+      "6": "CV/CT trajectory with local detail",
+      "7": "CV/CT X/Y single-trajectory trailing RMSE",
+      "8": "CV/CT X/Y 50-trajectory logarithmic RMSE distributions",
+      "11": "RML full trajectory and local detail",
+      "12": "RML raw + 0.5s moving-average joint errors"
+    },
+    "figure_pages": {
+      "7": 11,
+      "8": 12,
+      "10": 14,
+      "12": 15
+    }
   },
   "pdf_sha256": {
-    "manuscript_springer/main.pdf": "0956433cb3847dc18f4395f99c34a23319b066af9e2bc44ae02330479dd18067",
-    "manuscript_zh/main_zh.pdf": "94ab84b980492e66f7133cce7d93101ab95c601a25f9751fe2cd2f93563567f5"
+    "manuscript_springer/main.pdf": "95936e4ce9a9595b3e2931bd4310a0815e3b6c83d9f32bded461a9745508158c",
+    "manuscript_zh/main_zh.pdf": "bb5a9deeecb79301aa087b46371d269f623d32629bab1097a8bb51ac2acdbcb9"
   },
-  "research_status": "Mean full-model RMSE exceeds calibrated IMM on all three holdouts; not submission ready; no direct recent neural baseline."
+  "research_status": "Mean full-model RMSE exceeds calibrated IMM on all three holdouts; not submission ready; no direct recent neural baseline.",
+  "restored_plot_checks": {
+    "cvct_axis_errors_match_saved_records": true,
+    "cvct_independent_trajectory_count_per_method": 50,
+    "statistical_records_unchanged": true
+  }
 }

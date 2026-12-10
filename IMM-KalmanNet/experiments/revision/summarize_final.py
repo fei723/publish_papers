@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from revision.aggregation import aggregate
 from revision.ablation_plot import ablation_figure
+from revision import restored_visuals
 COLORS={'Origin':'#8C8C8C','IMM_calibrated':'#FF7F0E','IMM_adaptive':'#9467BD','IMM_mismatch':'#FF0000','IMM_KN':'#0000FF','IMM_prob_only':'#FF7F0E','IMM_cov_only':'#FF0000','IMM_frame':'#8C8C8C'}
 LABELS={'Origin':'Measurement','IMM_calibrated':'Calibrated IMM','IMM_adaptive':'Adaptive IMM','IMM_mismatch':'Mismatched IMM','IMM_KN':'IMM-KN','IMM_prob_only':'Mixing only','IMM_cov_only':'Covariance only','IMM_frame':'Single-frame'}
 KINDS=['cvct','rml','mujoco'];TITLES=['CV/CT','RML-7','MuJoCo'];MAIN=['Origin','IMM_calibrated','IMM_adaptive','IMM_mismatch','IMM_KN'];ABL=['IMM_prob_only','IMM_cov_only','IMM_frame','IMM_KN']
@@ -59,15 +60,7 @@ def main():
   groups.append(boxes)
  fig=ablation_figure(groups,[COLORS[m] for m in ABL],TITLES)
  finish(fig,'final_ablation')
- # Predetermined first holdout example, never selected by an error advantage.
- z=np.load(a.runs/'final_rml_seed17/example.npz');truth=z['truth'];obs=z['observation'];fig,axes=plt.subplots(2,1,figsize=(7.4,4.8),layout='constrained')
- axes[0].scatter(obs[:,1],obs[:,0],s=3,c='0.72',alpha=.35,label='Measurement');axes[0].plot(truth[:,1],truth[:,0],color='g',lw=1.5,label='Reference')
- for method in ['IMM_calibrated','IMM_KN']:axes[0].plot(z[method][:,1],z[method][:,0],c=COLORS[method],lw=1.3,ls='--' if method=='IMM_calibrated' else '-',label=LABELS[method])
- axes[0].set(xlabel='Longitudinal position / m',ylabel='Lateral position / m');axes[0].legend(ncols=4,fontsize=7)
- t=np.arange(len(truth))/30
- for method in ['IMM_calibrated','IMM_mismatch','IMM_KN']:
-  e=np.linalg.norm(z[method][:,:2]-truth[:,:2],axis=1);axes[1].plot(t,e,c=COLORS[method],lw=.9,alpha=.85,label=LABELS[method])
- axes[1].set(xlabel='Time / s',ylabel='Position error / m');axes[1].legend(ncols=3);finish(fig,'final_rml_example')
+ # Original CV/CT and RML panels are generated from the same frozen records below.
  z=np.load(a.runs/'final_mujoco_seed17/example.npz');truth=z['truth'];obs=z['observation'];mode=z['mode'];t=np.arange(len(truth))*.1;fig=plt.figure(figsize=(8.4,6.0),layout='constrained');grid=fig.add_gridspec(3,2,width_ratios=[1.,1.3]);trajectory=fig.add_subplot(grid[:,0]);err=fig.add_subplot(grid[0,1]);prob=fig.add_subplot(grid[1,1]);cal=fig.add_subplot(grid[2,1]);trajectory.scatter(obs[:,0],obs[:,1],s=3,c='0.72',alpha=.35);trajectory.plot(truth[:,0],truth[:,2],c='g',lw=1.5,label='Reference')
  for method in ['IMM_calibrated','IMM_KN']:trajectory.plot(z[method][:,0],z[method][:,2],c=COLORS[method],lw=1.3,ls='--' if method=='IMM_calibrated' else '-',label=LABELS[method])
  trajectory.set(xlabel='X / m',ylabel='Y / m',title='(a) First holdout trajectory');trajectory.set_aspect('equal');trajectory.legend(fontsize=7)
@@ -82,6 +75,7 @@ def main():
   for j in range(4):ax.plot(t,z[method+'_probabilities'][:,j],c=modecols[j],lw=1,label=modenames[j])
   ax.set(ylim=(-.02,1.25),ylabel='Weight',title=label);ax.set_yticks([0,.5,1])
  prob.legend(ncols=4,fontsize=6,loc='upper center',frameon=False);cal.set_xlabel('Time / s');finish(fig,'final_mujoco_example')
+ restored_visuals.generate(a.runs,a.output,COLORS,LABELS)
  # All reported results are data-generated; source units are always meters.
  def cell(kind,method,ablation=False):
   r=summary[kind]['ablations' if ablation else 'methods'][method];scale=100 if kind=='mujoco' else 1;m=r['mean_rmse_position_m'];ci=r['trajectory_bootstrap_ci95_m']
@@ -113,7 +107,7 @@ def main():
    for table in ['main_results','ablation_results','mode_results']:
     shutil.copy2(a.output/f'{table}_{lang}.tex',destination/'tables'/f'{table}.tex')
    shutil.copy2(a.output/'summary_values.tex',destination/'tables/summary_values.tex')
-   for name in ['final_cdf','final_ablation','final_rml_example','final_mujoco_example']:
+   for name in ['final_cdf','final_ablation','final_mujoco_example',*restored_visuals.OUTPUTS]:
     for ext in ['png','pdf']:shutil.copy2(a.output/f'{name}.{ext}',destination/'figures/final'/f'{name}.{ext}')
  print(json.dumps({k:{m:round(v['mean_rmse_position_m'],5) if v['mean_rmse_position_m'] is not None else None for m,v in s['methods'].items()} for k,s in summary.items()},indent=2))
 if __name__=='__main__':main()

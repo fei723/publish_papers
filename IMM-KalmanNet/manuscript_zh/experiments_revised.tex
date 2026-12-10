@@ -22,6 +22,21 @@ F_{\rm CT}=\begin{bmatrix}
 \end{equation}
 CV为$\omega\to0$时的极限，CT角速度为$0.04\,\mathrm{rad/s}$。每条轨迹2500帧，初始CV，每步切换概率0.1；初始位置、速度分别采自$[1000,3000]\,\mathrm{m}$、$[0,15]\,\mathrm{m/s}$。过程噪声为$qI$、$q\sim\mathcal U(0,1)$，观测噪声为$rI$、$r\sim\mathcal U(100,200)$。标定20条（种子40000--40019），验证8条（50000--50007），终测50条（70000--70049）。计算标定残差时使用产生当前状态转移的模式，避免一步模式下标偏移。
 
+图~\ref{fig:restored_cvct_trajectory}与图~\ref{fig:restored_cvct_temporal}展示轨迹局部细节及X/Y分轴时序，采用预先指定的首条终测轨迹（种子70000，网络训练种子17）。后向滑窗最多包含100个初始化后的采样（100s），起始阶段使用已有采样。图~\ref{fig:restored_cvct_distribution}以对数纵轴给出50条终测轨迹的分轴RMSE，完整方法先在每条轨迹内对三个训练种子取均值，再绘制一个点。统计采用初始化后的全程样本。分轴时序用于区分起始暂态与后续误差波动，分布图则反映不同轨迹间的离散程度。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/final/final_cvct_trajectory.pdf}
+\caption{首条CV/CT终测轨迹的跟踪结果与局部细节。}\label{fig:restored_cvct_trajectory}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/final/final_cvct_temporal.pdf}
+\caption{同一次仿真中X方向（左）与Y方向（右）的滑动窗口RMSE。}\label{fig:restored_cvct_temporal}
+\end{figure}
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/final/final_cvct_distribution.pdf}
+\caption{50次独立仿真中的X方向（左）与Y方向（右）轨迹RMSE分布（对数纵轴）。}\label{fig:restored_cvct_distribution}
+\end{figure}
+
 RML-7来自Ubiquitous Traffic Eyes~\cite{ute_dataset}，包含220m四车道快速路汇入段的555辆车。本地CSV共648623行，实际时间列核验为$1/30\,\mathrm{s}$采样间隔。标定车辆101--130、验证51--62、终测201--250互不重叠。状态为$[d,s,v,a,\Delta a]^T$，前两项为横纵向位置，$v$以km/h计，$a$以m/s$^2$计，末项为每采样的潜在加速度增量，前四项可观测。五个线性假设使用$\theta_j\in\{0,0.05,-0.05,0.1,-0.1\}\,\mathrm{rad}$，其矩阵为单位阵并修改
 \begin{equation}
 F_{j,13}=T\sin\theta_j/3.6,\quad F_{j,23}=T\cos\theta_j/3.6,\quad F_{j,34}=3.6T,\quad F_{j,45}=1.
@@ -55,8 +70,15 @@ F_{j,13}=T\sin\theta_j/3.6,\quad F_{j,23}=T\cos\theta_j/3.6,\quad F_{j,34}=3.6T,
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=.95\textwidth]{figures/final/final_rml_example.pdf}
-\caption{预先指定的首条RML-7终测轨迹（车辆201）及未经平滑的位置误差。}\label{fig:revised_rml}
+\caption{首条RML-7终测轨迹（车辆201）的全程跟踪（上）与局部细节（下）。}\label{fig:revised_rml}
 \end{figure}
+
+局部轨迹图围绕预定案例中失配方法的最大误差时刻展开，不在多条轨迹中按方法优势挑选案例。图~\ref{fig:restored_rml_error}独立展示联合位置误差时序，细线为原始欧氏误差，粗线为15帧（0.5s）中心滑动平均。平滑仅用于显示，不参与RMSE统计。
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/final/final_rml_error.pdf}
+\caption{同一条RML-7轨迹的联合位置误差，粗线为0.5s滑动平均，浅色细线为原始误差。}\label{fig:restored_rml_error}
+\end{figure}
+
 
 \subsection{模态权重与结果边界}
 模态采用平衡准确率（BA）、多类Brier分数及切换未确认比例评价，不再用单一一致率证明物理含义。RML-7没有对应于五个假设的可靠类别标签，因而不报告其模态准确率。表~\ref{tab:revised_modes}给出另外两组数据结果，Brier越低越好；逐次记录保留混淆矩阵、切换延迟与漏检情况，稳定段要求连续三帧类别正确；记录中的切换延迟按该段首帧回溯计时，不包含等待后两帧的在线确认时间。

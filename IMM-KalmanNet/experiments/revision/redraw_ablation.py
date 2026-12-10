@@ -1,4 +1,4 @@
-"""Redraw Fig. 7 only; leave all other plots, tables and experiments intact."""
+"""Redraw the module-ablation figure only; leave all other plots, tables and experiments intact."""
 import argparse,json,sys,shutil
 from pathlib import Path
 import numpy as np
@@ -24,9 +24,9 @@ def main():
  fig=ablation_figure(groups,[COLORS[m] for m in ABL],TITLES)
  for ext in ['pdf','png']:fig.savefig(a.output/f'final_ablation.{ext}',dpi=300,bbox_inches='tight')
  plt.close(fig)
- (a.output/'fig7_plot_data.json').write_text(json.dumps(dict(sampling='One ratio per independent trajectory; seed17; average robot noise repeats first',density='Scott KDE within observed support; each violin normalized to equal maximum width',points='All trajectories; fixed horizontal-only jitter; no trimming',datasets=export),indent=2)+'\n')
+ (a.output/'ablation_plot_data.json').write_text(json.dumps(dict(sampling='One ratio per independent trajectory; seed17; average robot noise repeats first',density='Scott KDE within observed support; each violin normalized to equal maximum width',points='All trajectories; fixed horizontal-only jitter; no trimming',datasets=export),indent=2)+'\n')
  if a.sync_manuscripts:
   for directory in ['manuscript_springer','manuscript_zh']:
    for ext in ['pdf','png']:shutil.copy2(a.output/f'final_ablation.{ext}',ROOT.parent/directory/'figures/final'/f'final_ablation.{ext}')
- print('Updated Fig. 7 only:',a.output/'final_ablation.png')
+ print('Updated module-ablation figure only:',a.output/'final_ablation.png')
 if __name__=='__main__':main()

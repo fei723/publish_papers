@@ -16,8 +16,12 @@ python revision/verify_release.py artifacts/revision_20261210
 python revision/summarize_final.py --runs artifacts/revision_20261210/runs --output reports/replotted
 绘图默认沿用原稿蓝色主方法、红色失配、橙色标定参考、灰色观测、绿色真值以及完整边框和点状网格。输出PDF、300dpi PNG、逐次CSV、均值与轨迹自助区间。加 --sync-manuscripts 会同步更新中英文稿的结果图、表及摘要数字宏，更新后需重新编译。
 
-仅重绘Fig. 7（作者原有半小提琴+箱线+散点样式，不触碰其他图表）：
+仅重绘模块消融分布图（作者原有半小提琴+箱线+散点样式，不触碰其他图表）：
 python revision/redraw_ablation.py --sync-manuscripts
+
+恢复原稿的CV/CT轨迹、分轴滑窗、50次分轴对数分布，以及RML全程/局部轨迹和独立0.5s平滑误差图：
+python revision/restored_visuals.py --sync-manuscripts
+这些图从归档结果读取，不启动新评测。
 
 3. 使用已训练权重重新评测（CPU逐条因果推理）
 python revision/run_final.py --dataset cvct --checkpoint artifacts/revision_20261210/models/release_cvct_window_seed17/weights.pt --frame-checkpoint artifacts/revision_20261210/models/release_cvct_frame_seed17/weights.pt --output runs/cvct_recheck
