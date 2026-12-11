@@ -1,0 +1,38 @@
+{
+  "experiment": "exp1_cvct_development_20261211",
+  "stage": "training/validation convergence and original-method reproduction; not a final paper ranking",
+  "base_commit": "89fa9d9",
+  "dataset": "fixed CV/CT train20/validation8; test50 not evaluated in this development stage",
+  "training_seeds": [
+    17,
+    29,
+    41
+  ],
+  "methods": [
+    "original_moments_window10",
+    "original_moments_frame1",
+    "KalmanNet",
+    "Split-KalmanNet"
+  ],
+  "original_route": "unchanged original Q/P/S and mixing-joint target learning, shared frozen train/validation observations; not renamed Joint-QR",
+  "original_updates_per_head": 1200,
+  "official_updates": 1500,
+  "official_learning_rates": {
+    "knet": 0.0001,
+    "split": 0.0001
+  },
+  "official_sequence": 128,
+  "official_batch": 16,
+  "official_coordinate_transform": "state scaling from training standard deviations (observed positions use nominal observation std), measurement scaling from nominal observation std; exactly reversible dynamics transform",
+  "official_loss": "author-style MSE (KNet) / SmoothL1 (Split), normalized position coordinates",
+  "selection": "development only: original-head validation loss; official validation trajectory position RMSE; selection rules differ and must be aligned before a formal paper comparison",
+  "validation": {
+    "original": "Per-head MSE on 2048 fixed-seed sampled windows from full validation trajectories",
+    "official": "GPU FP32 scalar rollout, first600frames per validation trajectory",
+    "paper_ranking": false
+  },
+  "jobs": 2,
+  "no_test_based_selection": true,
+  "final_architecture": "not frozen; reproduce original internal-parameter route before optimization",
+  "paper_modification": false
+}
