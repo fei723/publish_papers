@@ -32,3 +32,12 @@ v2只重试官方网络，复用相同的观测缓存；使用观测标定标准
 ```bash
 python3 IMM-KalmanNet/experiments/development/exp1/status.py
 ```
+
+## 状态解释
+
+- `historical attempt` 为旧轮次，失败记录不会删除；当前轮次以config中的experiment ID为准。
+- `failed` 结合FAILURE.json中的failure_step及reason读取。last_checked_step是最近一次验证记录，不是实际失败步数。
+- `latest_val=nonfinite` 表示该次验证RMSE出现NaN/Inf，并非未运行验证。
+- `training_finished` 只表示训练循环结束；`training_finished/validation_nonfinite` 表示结束时的验证仍非有限。
+- 同时展示best_val及其步数；即使best_val有限，也必须检查其量级、完整验证轨迹表现和收敛，不能仅凭保存过权重认定基线有效。
+- `convergence=not_reviewed` 提醒此批次尚未通过正式收敛验收；内部目标头训练完成也不代表下游状态估计性能达标。
