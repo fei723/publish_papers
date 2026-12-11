@@ -78,16 +78,19 @@ class StructuredIMM(nn.Module):
         r=self.Rroot@torch.diag_embed(rlog.exp())@self.Rroot.T
         return pi,q,r,torch.cat([qlog,rlog,delta.flatten(1)],-1)
 
-    def step(self,y,state):
+    def step(self,y,state,control_bias=None,observed=None,r_override=None):
         branch,cov,u,hidden,fused,oldy=state
         pi,q,r,modulation=self.parameters_from_history(hidden)
+        if r_override is not None:r=r_override
+        if observed is None:observed=torch.ones(len(y),dtype=torch.bool,device=y.device)
         joint=u[:,:,None]*pi;prior=joint.sum(1);mix=joint/prior[:,None,:]
         mixed=torch.einsum('bij,bid->bjd',mix,branch)
         diff=branch[:,:,None,:]-mixed[:,None,:,:]
         p0=torch.einsum('bij,bijkl->bjkl',mix,cov[:,:,None,:,:]+diff[:,:,:,:,None]*diff[:,:,:,None,:])
         pred=torch.einsum('nij,bnj->bni',self.A,mixed)
+        if control_bias is not None:pred=pred+control_bias
         pp=self.A@p0@self.A.transpose(-1,-2)+q
-        innovation=y[:,None,:]-pred@self.H.T
+        innovation=torch.where(observed[:,None,None],y[:,None,:]-pred@self.H.T,torch.zeros_like(pred@self.H.T))
         innovation_cov=self.H@pp@self.H.T+r[:,None]
         chol=torch.linalg.cholesky(innovation_cov)
         # solve S K^T = H P, avoiding a matrix inverse.
@@ -99,6 +102,9 @@ class StructuredIMM(nn.Module):
         white=torch.linalg.solve_triangular(chol,innovation[...,None],upper=False).squeeze(-1)
         logdet=2*torch.log(torch.diagonal(chol,dim1=-2,dim2=-1)).sum(-1)
         loglike=-.5*(white.square().sum(-1)+logdet+self.m*math.log(2*math.pi))
+        loglike=torch.where(observed[:,None],loglike,torch.zeros_like(loglike))
+        corrected=torch.where(observed[:,None,None],corrected,pred)
+        posterior=torch.where(observed[:,None,None,None],posterior,pp)
         logjoint=prior.log()+loglike
         probability=torch.softmax(logjoint,-1)
         current=torch.einsum('bn,bnd->bd',probability,corrected)
@@ -108,10 +114,12 @@ class StructuredIMM(nn.Module):
             (corrected-pred).flatten(1),current-fused,y-oldy,probability],-1)
         # Clamp is a documented numerical safeguard, not per-task event logic.
         memory=self.memory(self.embedding(feature.clamp(-20,20)),hidden)
-        updated=FilterState(corrected,posterior,probability,memory,current,y)
+        memory=torch.where(observed[:,None],memory,hidden)
+        current_y=torch.where(observed[:,None],y,oldy)
+        updated=FilterState(corrected,posterior,probability,memory,current,current_y)
         return current,updated,dict(covariance=fused_cov,probability=probability,
             predictive_nll=-torch.logsumexp(logjoint,-1),modulation=modulation,
-            transition=pi,Q=q,R=r,gain=gain)
+            transition=pi,Q=q,R=r,gain=gain,innovation=innovation,innovation_covariance=innovation_cov)
 
     def rollout(self,y,state=None):
         """Normalized coordinates. A continuation chunk contains only new samples."""

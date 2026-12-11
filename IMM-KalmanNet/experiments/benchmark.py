@@ -40,7 +40,7 @@ def check_layout(all_files=False):
 
 
 def main():
-    entries = {'train': ('run.py', 'train'), 'evaluate': ('run.py', 'evaluate'),
+    entries = {'core-check': ('core_check.py',), 'core-batch': ('core_batch.py',), 'core-summary': ('core_summary.py',), 'core': ('core_matrix.py',), 'train': ('run.py', 'train'), 'evaluate': ('run.py', 'evaluate'),
                'ensknets': ('run_ensknets.py',), 'candidate': ('run_candidate.py',), 'classical': ('run_classical.py',),
                'matrix': ('run_matrix.py',), 'select': ('select_checkpoints.py',),
                'verify': ('verify.py',), 'lorenz': ('lorenz.py',), 'datasets': ('sensor_datasets.py',), 'report': ('report.py',)}

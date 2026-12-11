@@ -82,3 +82,5 @@ python3 benchmark.py report --candidate-root runs/my_candidate \
 [Mari & Snidaro 2026：EnsKNets / AttEnsKNets](reproductions/mari_snidaro_2026/README.md) 单独保存论文结构、参数、假设、两阶段训练及留出评估；不替换IMM-KN。当前为按公开描述的重实现，作者源码和原始数据尚不可用，不能称为完全相同数值复现。
 
 普通 EnsKNets 已注册为第六类 baseline；训练、验证和测试入口及已完成结果见 [接入说明](comparison_suite/docs/ENSKNETS.md)。原冻结五方法历史报告保持原样，不自动填入未完成的结果。
+
+最新正文实验配置为 **CV/CT、THÖR-MAGNI机器人、Slash MuJoCo、NCLT**，见[四组实验与统一命令](comparison_suite/docs/CORE_EXPERIMENTS.md)。`core`负责单项、`core-batch`负责分阶段队列、`core-summary`生成汇总表。正式训练和测试分开执行。

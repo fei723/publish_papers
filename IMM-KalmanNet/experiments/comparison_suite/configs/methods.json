@@ -43,9 +43,15 @@
       "completed_validation": "development/ensknets_cvct/reports/completed_comparison_20261211",
       "status": "CV/CT three-seed validation complete; MuJoCo integration smoke; no new test scores",
       "pending_datasets": {
-        "rml": "existing task uses 5D state, 4D observations; requires separate dimension/initialization adaptation",
-        "nclt": "nonlinear propagation and missing-observation interface pending"
-      }
+        "rml": "legacy 5D/4D task not in current four-task core matrix"
+      },
+      "core_entry": "core_matrix.py --method ensknets",
+      "core_datasets": [
+        "cvct",
+        "magni",
+        "mujoco",
+        "nclt"
+      ]
     }
   ],
   "candidates": [
@@ -54,6 +60,17 @@
       "factory": "candidates.joint_qr.adapter:build",
       "checkpoint": "references/joint_qr/models/<dataset>_seed17/weights.pt",
       "status": "Frozen exploratory reference; not automatically the manuscript model"
+    },
+    {
+      "id": "structured_immkn_core",
+      "entry": "core_matrix.py --method immkn",
+      "datasets": [
+        "cvct",
+        "magni",
+        "mujoco",
+        "nclt"
+      ],
+      "status": "bounded internal parameter learning; controlled masked task adaptation; formal training pending"
     }
   ],
   "protocol": "protocol.json",
@@ -77,5 +94,18 @@
       "neural_training": false,
       "source": "inputs/filternet_datasets_v1/INDEX.json"
     }
-  ]
+  ],
+  "core_experiments": {
+    "config": "configs/core_matrix.json",
+    "entry": "core_matrix.py",
+    "queue": "core_batch.py",
+    "summary": "core_summary.py",
+    "datasets": [
+      "cvct",
+      "magni",
+      "mujoco",
+      "nclt"
+    ],
+    "status": "all task adapters smoke checked; formal training pending"
+  }
 }

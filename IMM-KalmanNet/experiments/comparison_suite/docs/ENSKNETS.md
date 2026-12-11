@@ -47,3 +47,7 @@ python benchmark.py ensknets validate --dataset cvct --seed 17 --device cpu \
 ```
 
 新的统一训练入口不依赖旧的开发缓存，也不含IMM教师标签。其CV/CT训练及验证观测种子21000/31000与归档开发缓存一致；正式测试必须显式运行。MuJoCo目前只完成接口与短训练检查，不能提前写入性能结论。RML-7当前为5维状态/4维观测，不能使用这份4维/2维专家；NCLT非线性任务也暂不支持，均须单独适配后才能加入结果表。
+
+## 四核心任务的新入口
+
+最新CV/CT、MAGNI、MuJoCo、NCLT的状态维数、控制和缺测适配已统一在`core`入口完成，见[四组实验说明](CORE_EXPERIMENTS.md)。上文`run_ensknets.py`和旧权重属于原开发协议；RML-7仍是储备数据，不能将新旧协议的分数直接合表。

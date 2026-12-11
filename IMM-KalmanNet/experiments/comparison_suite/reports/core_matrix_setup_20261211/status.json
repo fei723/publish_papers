@@ -1,0 +1,318 @@
+{
+  "scope": "setup only; short sequences and one training update; no test performance",
+  "jobs": [
+    {
+      "dataset": "cvct",
+      "method": "IMM_calibrated",
+      "exit_code": 0,
+      "seconds": 1.4060022830963135,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "cvct",
+      "method": "IMM_adaptive",
+      "exit_code": 0,
+      "seconds": 1.3676848411560059,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "cvct",
+      "method": "IMM_mismatch",
+      "exit_code": 0,
+      "seconds": 1.3607921600341797,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "cvct",
+      "method": "knet",
+      "exit_code": 0,
+      "seconds": 2.8525052070617676,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "cvct",
+      "method": "split",
+      "exit_code": 0,
+      "seconds": 2.6859259605407715,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "cvct",
+      "method": "ensknets",
+      "exit_code": 0,
+      "seconds": 2.9633820056915283,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "cvct",
+      "method": "immkn",
+      "exit_code": 0,
+      "seconds": 3.020867347717285,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "magni",
+      "method": "IMM_calibrated",
+      "exit_code": 0,
+      "seconds": 0.8084185123443604,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "magni",
+      "method": "IMM_adaptive",
+      "exit_code": 0,
+      "seconds": 0.8343150615692139,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "magni",
+      "method": "IMM_mismatch",
+      "exit_code": 0,
+      "seconds": 0.8794779777526855,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "magni",
+      "method": "knet",
+      "exit_code": 0,
+      "seconds": 2.346057176589966,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "magni",
+      "method": "split",
+      "exit_code": 0,
+      "seconds": 2.1777374744415283,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "magni",
+      "method": "ensknets",
+      "exit_code": 0,
+      "seconds": 2.726626396179199,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "magni",
+      "method": "immkn",
+      "exit_code": 0,
+      "seconds": 2.5064995288848877,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "mujoco",
+      "method": "IMM_calibrated",
+      "exit_code": 0,
+      "seconds": 0.8422122001647949,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "mujoco",
+      "method": "IMM_adaptive",
+      "exit_code": 0,
+      "seconds": 0.8465518951416016,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "mujoco",
+      "method": "IMM_mismatch",
+      "exit_code": 0,
+      "seconds": 0.8464028835296631,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "mujoco",
+      "method": "knet",
+      "exit_code": 0,
+      "seconds": 2.3487401008605957,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "mujoco",
+      "method": "split",
+      "exit_code": 0,
+      "seconds": 2.2161777019500732,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "mujoco",
+      "method": "ensknets",
+      "exit_code": 0,
+      "seconds": 2.7390944957733154,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "mujoco",
+      "method": "immkn",
+      "exit_code": 0,
+      "seconds": 2.5250844955444336,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "IMM_calibrated",
+      "exit_code": 0,
+      "seconds": 1.024928331375122,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "IMM_adaptive",
+      "exit_code": 0,
+      "seconds": 0.9939253330230713,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "IMM_mismatch",
+      "exit_code": 0,
+      "seconds": 0.9974205493927002,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "knet",
+      "exit_code": 0,
+      "seconds": 2.5108206272125244,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "split",
+      "exit_code": 0,
+      "seconds": 2.3614132404327393,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "ensknets",
+      "exit_code": 0,
+      "seconds": 2.8927953243255615,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "immkn",
+      "exit_code": 0,
+      "seconds": 2.719031572341919,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "EKF",
+      "exit_code": 0,
+      "seconds": 0.9615979194641113,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "DR",
+      "exit_code": 0,
+      "seconds": 1.0176982879638672,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "knet",
+      "outage": 20,
+      "exit_code": 0,
+      "seconds": 1.0219581127166748,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "knet",
+      "sensor": "rtk",
+      "exit_code": 0,
+      "seconds": 1.0448837280273438,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "split",
+      "outage": 20,
+      "exit_code": 0,
+      "seconds": 1.0130460262298584,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "split",
+      "sensor": "rtk",
+      "exit_code": 0,
+      "seconds": 0.9937944412231445,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "ensknets",
+      "outage": 20,
+      "exit_code": 0,
+      "seconds": 1.1037681102752686,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "ensknets",
+      "sensor": "rtk",
+      "exit_code": 0,
+      "seconds": 1.0851683616638184,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "immkn",
+      "outage": 20,
+      "exit_code": 0,
+      "seconds": 1.0158028602600098,
+      "failed_trajectories": 0,
+      "passed": true
+    },
+    {
+      "dataset": "nclt",
+      "method": "immkn",
+      "sensor": "rtk",
+      "exit_code": 0,
+      "seconds": 1.0176458358764648,
+      "failed_trajectories": 0,
+      "passed": true
+    }
+  ],
+  "complete": true
+}
