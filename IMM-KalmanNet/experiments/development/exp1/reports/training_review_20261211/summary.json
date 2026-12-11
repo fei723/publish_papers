@@ -1,0 +1,182 @@
+{
+  "scope": "development only; test not evaluated",
+  "fonts": {
+    "latin": "DejaVu Serif",
+    "chinese": "Noto Serif CJK SC"
+  },
+  "official": [
+    {
+      "method": "knet",
+      "seed": 17,
+      "best_step": 1400,
+      "best_validation_600_rmse_m": 10.050921038935083,
+      "validation_1000_rmse_m": 10.179494282535618,
+      "validation_1500_rmse_m": 10.075763158402076,
+      "best_at_budget_end": false
+    },
+    {
+      "method": "knet",
+      "seed": 29,
+      "best_step": 1100,
+      "best_validation_600_rmse_m": 10.12361025314965,
+      "validation_1000_rmse_m": 10.155896010964003,
+      "validation_1500_rmse_m": 10.22956132615431,
+      "best_at_budget_end": false
+    },
+    {
+      "method": "knet",
+      "seed": 41,
+      "best_step": 1400,
+      "best_validation_600_rmse_m": 10.093888104566078,
+      "validation_1000_rmse_m": 10.191986015428544,
+      "validation_1500_rmse_m": 10.116489603178259,
+      "best_at_budget_end": false
+    },
+    {
+      "method": "split",
+      "seed": 17,
+      "best_step": 1500,
+      "best_validation_600_rmse_m": 10.507067492191744,
+      "validation_1000_rmse_m": 10.635776308863562,
+      "validation_1500_rmse_m": 10.507067492191744,
+      "best_at_budget_end": true
+    },
+    {
+      "method": "split",
+      "seed": 29,
+      "best_step": 1500,
+      "best_validation_600_rmse_m": 10.556221007132915,
+      "validation_1000_rmse_m": 10.666000669479256,
+      "validation_1500_rmse_m": 10.556221007132915,
+      "best_at_budget_end": true
+    },
+    {
+      "method": "split",
+      "seed": 41,
+      "best_step": 1500,
+      "best_validation_600_rmse_m": 10.615969602348084,
+      "validation_1000_rmse_m": 10.746157219546177,
+      "validation_1500_rmse_m": 10.615969602348084,
+      "best_at_budget_end": true
+    }
+  ],
+  "downstream_validation_600": [
+    {
+      "method": "Calibrated_IMM",
+      "values": [
+        10.263355701896817,
+        10.263355701896817,
+        10.263355701896817
+      ],
+      "mean": 10.263355701896817,
+      "sd": 0.0,
+      "horizon_frames": 600
+    },
+    {
+      "method": "Adaptive_IMM",
+      "values": [
+        10.386571019170104,
+        10.386571019170104,
+        10.386571019170104
+      ],
+      "mean": 10.386571019170104,
+      "sd": 0.0,
+      "horizon_frames": 600
+    },
+    {
+      "method": "Mixing_only",
+      "values": [
+        10.26297592539196,
+        10.263027219147908,
+        10.263277271115799
+      ],
+      "mean": 10.263093471885222,
+      "sd": 0.00016122772782698657,
+      "horizon_frames": 600
+    },
+    {
+      "method": "Cov_only",
+      "values": [
+        11.296666606310337,
+        11.477071242580045,
+        10.956589890522181
+      ],
+      "mean": 11.243442579804189,
+      "sd": 0.26429114099443624,
+      "horizon_frames": 600
+    },
+    {
+      "method": "Full_window10",
+      "values": [
+        11.291390080776035,
+        11.476008016464206,
+        10.95209400526859
+      ],
+      "mean": 11.239830700836277,
+      "sd": 0.2657353006783241,
+      "horizon_frames": 600
+    },
+    {
+      "method": "Full_frame1",
+      "values": [
+        14.49724479236116,
+        13.34578217642534,
+        17.028866635445578
+      ],
+      "mean": 14.95729786807736,
+      "sd": 1.8841481914716929,
+      "horizon_frames": 600
+    },
+    {
+      "method": "knet",
+      "values": [
+        10.050921038935083,
+        10.12361025314965,
+        10.093888104566078
+      ],
+      "mean": 10.089473132216938,
+      "sd": 0.03654517001486716,
+      "horizon_frames": 600
+    },
+    {
+      "method": "split",
+      "values": [
+        10.507067492191744,
+        10.556221007132915,
+        10.615969602348084
+      ],
+      "mean": 10.559752700557581,
+      "sd": 0.0545368869936693,
+      "horizon_frames": 600
+    }
+  ],
+  "source_sha256": {
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_development_v2_20261211/knet_seed17/training.json": "253e6cb31ceb551379e4c9082c6435294165682ad170a0a8cf510c9a3fea7c90",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_development_v2_20261211/knet_seed29/training.json": "befe3d26bf427bc24c8ff9622e83fc04a8a5c85b85b876972e954a278391d1c0",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_development_v2_20261211/knet_seed41/training.json": "32ee56ffca2fc8fbc552187ef74571dd5c001f9c6020e1ad27c327a46f976a63",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_split_fullstate_v3_20261211/split_seed17/training.json": "f962383e94632d980ad3ee6b61039ff0b5bfe1895abaed2f4ad5b9cca3b00827",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_split_fullstate_v3_20261211/split_seed29/training.json": "fa184fa3c2a3c38297114fdf599ce4756532202833f6c445ae2d2e9517a4b125",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_split_fullstate_v3_20261211/split_seed41/training.json": "b056dd6e5ee1cf3976272112b8e5f2ac61c4ffec50bde0db806bace4e201d458",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_development_20261211/original_window10_seed17/training.json": "f42acaf99dd35cf3906cb1dde408426f4c710d45e4c34a2b3496888236066c14",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_development_20261211/original_window10_seed29/training.json": "e958a40cd5dcfc0d7fe8a57278d6e7e464dd1861584aba44d743b761c035d514",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_development_20261211/original_window10_seed41/training.json": "be8e5939bb24fa0000d126ac4648391afc3647eaa7465787cf26625a1cf2a745",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_development_20261211/original_window1_seed17/training.json": "364790d711fb650616d7228efea1a671aa4c7241a1df9734c54045a416ef7c76",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_development_20261211/original_window1_seed29/training.json": "f840e531a1ecede84e465a5f9867202c178e2bf9725d9e888726c7f54c5463fa",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_development_20261211/original_window1_seed41/training.json": "3c7999628ccb0cd7783aa904052095a636e26cc5074b6ef51e8b5ad9b17e2a8e",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_development_v2_20261211/split_seed17/training.json": "61f38b8954d7483a9a739afc6c9cbe1b09cb94baf9a7d7f99d2dc866006beb2d",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_development_v2_20261211/split_seed29/training.json": "22b86ec2a98c9d5ff2cd4dc11100b1f7e78093b7c0d68b6cdfe2b2d5f9f4834b",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_development_v2_20261211/split_seed41/training.json": "5f3fece45a31233bb655c5d13217a23e327f8a81c2237ca3507a0cffe33b9f5d",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_development_v2_20261211/split_seed41/FAILURE.json": "0da8806751efc00a203f56be398db4f50f7e3b919941fe93d1e283f86d0e92c9",
+    "IMM-KalmanNet/experiments/comparison_suite/runs/exp1_cvct_development_20261211/validation_original.json": "18a81370488c2d9bd66310be5a36e8c3c77455a73e7f07ea158b6eb006a4cfea"
+  },
+  "logged_interval": 100,
+  "smoothing": "none",
+  "caveats": [
+    "Loss definitions differ; no cross-method loss ranking.",
+    "A logged training loss is one minibatch, not an epoch average.",
+    "Curriculum changes at 300/600/1000 updates alter the training problem.",
+    "Original heads selected on teacher loss; official nets on position RMSE.",
+    "600-frame diagnostic and 2500-frame Split validation must not be mixed.",
+    "Training end is not proof of convergence."
+  ]
+}

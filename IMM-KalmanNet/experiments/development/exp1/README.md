@@ -25,7 +25,7 @@ v1的原结构window10／frame1三种子训练均完成。官方网络从128步�
 
 v2只重试官方网络，复用相同的观测缓存；使用观测标定标准差确定的统一数值尺度，并按16→32→64→128步递增序列长度。短序列起步与官方示例的训练长度接近，不改变网络结构／增益方程。该策略只解决训练启动与收敛问题，不预设测试性能改善。
 
-当前配置指向 `exp1_cvct_development_v2_20261211`。v1、v2分开保存，不能覆盖或将其混成正式多种子报告。`validate_original.py` 对v1原结构做独立的下游验证诊断，仍不评测测试集。
+v2批次为 `exp1_cvct_development_v2_20261211`；当前配置指向下述v3。各批次分开保存，不能覆盖或将其混成正式多种子报告。`validate_original.py` 对v1原结构做独立的下游验证诊断，仍不评测测试集。
 
 不依赖PyTorch的进度入口：
 
@@ -49,3 +49,13 @@ python3 IMM-KalmanNet/experiments/development/exp1/status.py
 v3仅对Split恢复全状态监督[x,vx,y,vy]，不改网络、Pk Hᵀ Sk增益、状态detach、初始化、数据、学习率或课程长度；验证仍用位置RMSE。原失败批次与梯度审计保留在v2目录。新增test_split_loss.py防止再次遗漏潜在速度监督。正式与KalmanNet等比较时还需重新对齐作者训练目标和完整预算，本轮不直接制作论文排名。
 
 当前v3只跑Split的17/29/41三个种子，复用v1同一观测缓存；v2已在运行的KalmanNet任务保持其原配置完成。
+
+## 曲线与当前训练审查
+
+```bash
+.venv/bin/python IMM-KalmanNet/experiments/development/exp1/plot_training.py
+```
+
+默认读取v1原路线、v2 KalmanNet和v3修复后Split的JSON日志，输出到本目录的 `reports/training_review_20261211/`。包含两种官方网络的训练／验证曲线、原IMM-KN窗口10及单帧的六头损失、Split修复诊断、相同前600帧的下游误差图，以及原始CSV和输入校验和。PNG 300 DPI及PDF均保存。绘图不读取测试数据，也不自动重训。
+
+当前判断：KalmanNet暂无作废重训依据；修复后的Split可进一步延长预算检查平台期，旧RML／MuJoCo的Split必须用正确损失重训；原IMM-KN虽内部目标loss降低，完整方案下游误差仍高于标定IMM，应先排查协方差分支与学习目标的一致性。
