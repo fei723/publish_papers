@@ -70,3 +70,7 @@ python3 benchmark.py report --candidate-root runs/my_candidate \
 ## Lorenz 非线性补充任务
 
 新增入口 `python3 benchmark.py lorenz --help`。生成协议、传统IMM-EKF对照及神经适配说明见 `comparison_suite/tasks/lorenz/README.md`。已提供独立完整轨迹数据和传统滤波验证；不训练神经网络，不改变原线性任务，也不计算不存在的运动模式准确率。
+
+## 搬入的公开/合成数据
+
+`python3 benchmark.py datasets --help` 管理 FilterNet 仓库提供的 NCLT GPS/RTK、Lorenz 5档、NL-UCM 7档数据。原始提供文件与修正时间对齐的NPZ分开保存；说明在 `comparison_suite/tasks/sensor_datasets/README.md`。本轮只跑传统对照，结果与自建RK4 Lorenz分开归档。

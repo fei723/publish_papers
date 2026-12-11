@@ -1,0 +1,25 @@
+{
+  "q": [
+    [
+      0.0009989283125261743,
+      1.9366047599478585e-06
+    ],
+    [
+      1.936604759947838e-06,
+      0.001005682869555359
+    ]
+  ],
+  "r": [
+    [
+      1008.2175813937644,
+      -1.2150467873845168
+    ],
+    [
+      -1.2150467873845439,
+      1000.8799411250641
+    ]
+  ],
+  "source": "training split only",
+  "Q_includes": "state/controlled-process residual second moments",
+  "R_includes": "provided measurement residual second moments; no test tuning"
+}

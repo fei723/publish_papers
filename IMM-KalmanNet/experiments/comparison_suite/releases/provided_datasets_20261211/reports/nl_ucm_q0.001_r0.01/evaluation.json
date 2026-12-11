@@ -1,0 +1,3032 @@
+{
+  "summary": {
+    "EKF_calibrated": {
+      "mean_trajectory_rmse": 0.07469913624777025,
+      "failed": 0,
+      "trajectories": 50,
+      "units": "dimensionless"
+    },
+    "IMM_EKF_calibrated": {
+      "mean_trajectory_rmse": 0.07776618651583309,
+      "failed": 0,
+      "trajectories": 50,
+      "units": "dimensionless"
+    },
+    "IMM_EKF_adaptive": {
+      "mean_trajectory_rmse": 0.07781544417790218,
+      "failed": 0,
+      "trajectories": 50,
+      "units": "dimensionless"
+    },
+    "IMM_EKF_mismatched": {
+      "mean_trajectory_rmse": 0.10051703790421636,
+      "failed": 0,
+      "trajectories": 50,
+      "units": "dimensionless"
+    }
+  },
+  "rows": [
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 0,
+      "metrics": {
+        "rmse": 0.06751637434210048,
+        "rmse_coordinates": [
+          0.04331983889088966,
+          0.05178660408609553
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 1,
+      "metrics": {
+        "rmse": 0.10584638336232695,
+        "rmse_coordinates": [
+          0.06787476230899504,
+          0.08121867711544008
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 2,
+      "metrics": {
+        "rmse": 0.0666099042566266,
+        "rmse_coordinates": [
+          0.04978018603899276,
+          0.044258472895031445
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 3,
+      "metrics": {
+        "rmse": 0.07124253213378239,
+        "rmse_coordinates": [
+          0.05125142096790336,
+          0.04948525268808649
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 4,
+      "metrics": {
+        "rmse": 0.07796420749275369,
+        "rmse_coordinates": [
+          0.051659616918646775,
+          0.0583926504775371
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 5,
+      "metrics": {
+        "rmse": 0.07079033057870565,
+        "rmse_coordinates": [
+          0.046637317432824836,
+          0.053256281564829144
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 6,
+      "metrics": {
+        "rmse": 0.060374582904714064,
+        "rmse_coordinates": [
+          0.04449169798849504,
+          0.04081150660069704
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 7,
+      "metrics": {
+        "rmse": 0.0768039063214909,
+        "rmse_coordinates": [
+          0.05741179413195132,
+          0.05101691798600528
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 8,
+      "metrics": {
+        "rmse": 0.07226317557431286,
+        "rmse_coordinates": [
+          0.0493762051401361,
+          0.05276321550136197
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 9,
+      "metrics": {
+        "rmse": 0.08312980377474335,
+        "rmse_coordinates": [
+          0.06063578098910975,
+          0.056867093643583125
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 10,
+      "metrics": {
+        "rmse": 0.08260351483303831,
+        "rmse_coordinates": [
+          0.04683779251929218,
+          0.06804088370010869
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 11,
+      "metrics": {
+        "rmse": 0.0834759564773362,
+        "rmse_coordinates": [
+          0.05089439110064766,
+          0.06616642852912981
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 12,
+      "metrics": {
+        "rmse": 0.07495444663470714,
+        "rmse_coordinates": [
+          0.056228591824934435,
+          0.049563237703968414
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 13,
+      "metrics": {
+        "rmse": 0.06528936331334619,
+        "rmse_coordinates": [
+          0.052433211983973264,
+          0.03890320350441384
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 14,
+      "metrics": {
+        "rmse": 0.0858349951641365,
+        "rmse_coordinates": [
+          0.06566232153729766,
+          0.05528205789548604
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 15,
+      "metrics": {
+        "rmse": 0.06256352468028548,
+        "rmse_coordinates": [
+          0.04376034767531451,
+          0.044712711746843145
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 16,
+      "metrics": {
+        "rmse": 0.08035616596082124,
+        "rmse_coordinates": [
+          0.05738791005142941,
+          0.0562471438195051
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 17,
+      "metrics": {
+        "rmse": 0.06263853099475172,
+        "rmse_coordinates": [
+          0.03891070347566842,
+          0.04908709321409323
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 18,
+      "metrics": {
+        "rmse": 0.07862933489975023,
+        "rmse_coordinates": [
+          0.047024609149272985,
+          0.06301792158691993
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 19,
+      "metrics": {
+        "rmse": 0.09972694343088398,
+        "rmse_coordinates": [
+          0.07596241608509526,
+          0.06461559090948248
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 20,
+      "metrics": {
+        "rmse": 0.06839361757427803,
+        "rmse_coordinates": [
+          0.05095490685508609,
+          0.045621095912813096
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 21,
+      "metrics": {
+        "rmse": 0.0761308678748124,
+        "rmse_coordinates": [
+          0.05142525305899932,
+          0.0561369075670367
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 22,
+      "metrics": {
+        "rmse": 0.070622153309675,
+        "rmse_coordinates": [
+          0.05531479653533944,
+          0.043906284542753554
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 23,
+      "metrics": {
+        "rmse": 0.08058766601351652,
+        "rmse_coordinates": [
+          0.06055442960672461,
+          0.053174551888194796
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 24,
+      "metrics": {
+        "rmse": 0.0716333563325087,
+        "rmse_coordinates": [
+          0.04678906136934061,
+          0.05424132627099233
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 25,
+      "metrics": {
+        "rmse": 0.055938946764748525,
+        "rmse_coordinates": [
+          0.03547845197932202,
+          0.04324864402845841
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 26,
+      "metrics": {
+        "rmse": 0.0827564451140982,
+        "rmse_coordinates": [
+          0.06951216219875486,
+          0.04490755520373766
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 27,
+      "metrics": {
+        "rmse": 0.07432778409009475,
+        "rmse_coordinates": [
+          0.06024356800961464,
+          0.043535410888318
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 28,
+      "metrics": {
+        "rmse": 0.07093529938593182,
+        "rmse_coordinates": [
+          0.055030487770139094,
+          0.04476005043286202
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 29,
+      "metrics": {
+        "rmse": 0.08328622779339899,
+        "rmse_coordinates": [
+          0.06458158244428719,
+          0.052591015858658635
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 30,
+      "metrics": {
+        "rmse": 0.07238131934733845,
+        "rmse_coordinates": [
+          0.05041982291876779,
+          0.0519316555416972
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 31,
+      "metrics": {
+        "rmse": 0.07282227006482524,
+        "rmse_coordinates": [
+          0.05183414737507312,
+          0.05114982095074763
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 32,
+      "metrics": {
+        "rmse": 0.08408545953796034,
+        "rmse_coordinates": [
+          0.050831742938907076,
+          0.06698132885739753
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 33,
+      "metrics": {
+        "rmse": 0.06337406702827786,
+        "rmse_coordinates": [
+          0.04509537145244284,
+          0.04452729326234481
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 34,
+      "metrics": {
+        "rmse": 0.07547200555342384,
+        "rmse_coordinates": [
+          0.05328274811317969,
+          0.053450653651414645
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 35,
+      "metrics": {
+        "rmse": 0.07944938945949384,
+        "rmse_coordinates": [
+          0.061436690371243934,
+          0.05037597206718928
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 36,
+      "metrics": {
+        "rmse": 0.07006111614618304,
+        "rmse_coordinates": [
+          0.04412409678946813,
+          0.05442080556333763
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 37,
+      "metrics": {
+        "rmse": 0.06953305178894965,
+        "rmse_coordinates": [
+          0.0497201421271741,
+          0.048608155261626235
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 38,
+      "metrics": {
+        "rmse": 0.07090364547093012,
+        "rmse_coordinates": [
+          0.05244924559064111,
+          0.04771167129791163
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 39,
+      "metrics": {
+        "rmse": 0.06902671367815896,
+        "rmse_coordinates": [
+          0.04668180902807271,
+          0.05084777189880679
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 40,
+      "metrics": {
+        "rmse": 0.09209051200776731,
+        "rmse_coordinates": [
+          0.0568328964891251,
+          0.07246160554741475
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 41,
+      "metrics": {
+        "rmse": 0.0799081749468355,
+        "rmse_coordinates": [
+          0.05387904564278323,
+          0.05901156551013495
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 42,
+      "metrics": {
+        "rmse": 0.06003688279256284,
+        "rmse_coordinates": [
+          0.04594852730915924,
+          0.03864143027331384
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 43,
+      "metrics": {
+        "rmse": 0.07387202864464394,
+        "rmse_coordinates": [
+          0.05895795798217924,
+          0.04450882841242491
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 44,
+      "metrics": {
+        "rmse": 0.07721264731391254,
+        "rmse_coordinates": [
+          0.0562740871079108,
+          0.05286794894256739
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 45,
+      "metrics": {
+        "rmse": 0.07134221177984378,
+        "rmse_coordinates": [
+          0.049597102881953924,
+          0.05128195167265925
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 46,
+      "metrics": {
+        "rmse": 0.06900558180384805,
+        "rmse_coordinates": [
+          0.048027833235396375,
+          0.04954894100584312
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 47,
+      "metrics": {
+        "rmse": 0.07307232322937773,
+        "rmse_coordinates": [
+          0.04951000442965593,
+          0.05374312870976258
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 48,
+      "metrics": {
+        "rmse": 0.06516861219555471,
+        "rmse_coordinates": [
+          0.04914215462274071,
+          0.042801830037152
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": 49,
+      "metrics": {
+        "rmse": 0.08291245821494828,
+        "rmse_coordinates": [
+          0.05258804299845983,
+          0.06410127503285472
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 0,
+      "metrics": {
+        "rmse": 0.07203273908925037,
+        "rmse_coordinates": [
+          0.046364270665166754,
+          0.05512775985279264
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 1,
+      "metrics": {
+        "rmse": 0.11775808212966779,
+        "rmse_coordinates": [
+          0.06988544349109989,
+          0.09477864049937554
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 2,
+      "metrics": {
+        "rmse": 0.06739579698855823,
+        "rmse_coordinates": [
+          0.04865650156422365,
+          0.046634089540310064
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 3,
+      "metrics": {
+        "rmse": 0.07069984849730176,
+        "rmse_coordinates": [
+          0.05303969674107189,
+          0.046746755471974225
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 4,
+      "metrics": {
+        "rmse": 0.08136993008080187,
+        "rmse_coordinates": [
+          0.05399978633512489,
+          0.06086943894201297
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 5,
+      "metrics": {
+        "rmse": 0.06873186833362838,
+        "rmse_coordinates": [
+          0.04418235309146227,
+          0.05264968565844037
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 6,
+      "metrics": {
+        "rmse": 0.06279295423200715,
+        "rmse_coordinates": [
+          0.04700437807276054,
+          0.04163584445133703
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 7,
+      "metrics": {
+        "rmse": 0.07786064902075185,
+        "rmse_coordinates": [
+          0.0580726846712312,
+          0.05186370562357124
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 8,
+      "metrics": {
+        "rmse": 0.08268036237456781,
+        "rmse_coordinates": [
+          0.05889471132435002,
+          0.05802977942756053
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 9,
+      "metrics": {
+        "rmse": 0.08524973885008419,
+        "rmse_coordinates": [
+          0.06256583579387612,
+          0.057905389778683675
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 10,
+      "metrics": {
+        "rmse": 0.08446696891501672,
+        "rmse_coordinates": [
+          0.04761803014195859,
+          0.06976526387171429
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 11,
+      "metrics": {
+        "rmse": 0.08890753085672314,
+        "rmse_coordinates": [
+          0.05818183129443659,
+          0.0672266580328436
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 12,
+      "metrics": {
+        "rmse": 0.07736546190849718,
+        "rmse_coordinates": [
+          0.05914619281444055,
+          0.049871259978790876
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 13,
+      "metrics": {
+        "rmse": 0.07167096244129621,
+        "rmse_coordinates": [
+          0.056982802556459135,
+          0.043470531053499746
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 14,
+      "metrics": {
+        "rmse": 0.08595656471175861,
+        "rmse_coordinates": [
+          0.06765683465842263,
+          0.05301965429017438
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 15,
+      "metrics": {
+        "rmse": 0.063601314656284,
+        "rmse_coordinates": [
+          0.044234983567664504,
+          0.04569894369431419
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 16,
+      "metrics": {
+        "rmse": 0.08103582148987741,
+        "rmse_coordinates": [
+          0.060558707092545405,
+          0.05384651669159825
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 17,
+      "metrics": {
+        "rmse": 0.06473058258414202,
+        "rmse_coordinates": [
+          0.04184589029240067,
+          0.04938592701690227
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 18,
+      "metrics": {
+        "rmse": 0.08385140835133059,
+        "rmse_coordinates": [
+          0.05173904408861967,
+          0.06598583180727105
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 19,
+      "metrics": {
+        "rmse": 0.10838657679310905,
+        "rmse_coordinates": [
+          0.07735699461187272,
+          0.07591801771349949
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 20,
+      "metrics": {
+        "rmse": 0.06856752912725662,
+        "rmse_coordinates": [
+          0.05089879516409489,
+          0.04594364701959017
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 21,
+      "metrics": {
+        "rmse": 0.07792137246618432,
+        "rmse_coordinates": [
+          0.05161652464319805,
+          0.058373578533202464
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 22,
+      "metrics": {
+        "rmse": 0.0709324035248263,
+        "rmse_coordinates": [
+          0.05513391288567969,
+          0.04462799031687483
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 23,
+      "metrics": {
+        "rmse": 0.08375657356382449,
+        "rmse_coordinates": [
+          0.06107962186804334,
+          0.057310063755061244
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 24,
+      "metrics": {
+        "rmse": 0.0737713065747916,
+        "rmse_coordinates": [
+          0.048865002585650685,
+          0.05526678203094733
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 25,
+      "metrics": {
+        "rmse": 0.0599555576499014,
+        "rmse_coordinates": [
+          0.03784313834081755,
+          0.04650339529140206
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 26,
+      "metrics": {
+        "rmse": 0.08937749113743483,
+        "rmse_coordinates": [
+          0.07234990982643467,
+          0.05247691368715401
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 27,
+      "metrics": {
+        "rmse": 0.0811226532011628,
+        "rmse_coordinates": [
+          0.066954180851582,
+          0.045804175889211006
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 28,
+      "metrics": {
+        "rmse": 0.07318084170537842,
+        "rmse_coordinates": [
+          0.05683298676434512,
+          0.04610257268473665
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 29,
+      "metrics": {
+        "rmse": 0.085578849321047,
+        "rmse_coordinates": [
+          0.06383721431487872,
+          0.056996048280830054
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 30,
+      "metrics": {
+        "rmse": 0.0755735996896069,
+        "rmse_coordinates": [
+          0.05214622201803785,
+          0.05470046160034172
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 31,
+      "metrics": {
+        "rmse": 0.07441200336946979,
+        "rmse_coordinates": [
+          0.053803631725520426,
+          0.0514034576522101
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 32,
+      "metrics": {
+        "rmse": 0.08443053776704781,
+        "rmse_coordinates": [
+          0.05258264517715256,
+          0.06605740786472447
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 33,
+      "metrics": {
+        "rmse": 0.06561459664952432,
+        "rmse_coordinates": [
+          0.04569695044228286,
+          0.04708570923067118
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 34,
+      "metrics": {
+        "rmse": 0.07701947076442824,
+        "rmse_coordinates": [
+          0.055944934127789094,
+          0.05293546280396494
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 35,
+      "metrics": {
+        "rmse": 0.07783563938394815,
+        "rmse_coordinates": [
+          0.05778166275396197,
+          0.05215041905579881
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 36,
+      "metrics": {
+        "rmse": 0.07192576717442326,
+        "rmse_coordinates": [
+          0.04663784546312652,
+          0.054756071391096624
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 37,
+      "metrics": {
+        "rmse": 0.07036754571679434,
+        "rmse_coordinates": [
+          0.050197120155934985,
+          0.04931369605145985
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 38,
+      "metrics": {
+        "rmse": 0.0781622948395016,
+        "rmse_coordinates": [
+          0.056759333868207994,
+          0.05373753207409579
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 39,
+      "metrics": {
+        "rmse": 0.07462003620375436,
+        "rmse_coordinates": [
+          0.05264007027397146,
+          0.0528883049889194
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 40,
+      "metrics": {
+        "rmse": 0.09747552711676347,
+        "rmse_coordinates": [
+          0.06344011689687722,
+          0.07400560759024578
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 41,
+      "metrics": {
+        "rmse": 0.08383932558028846,
+        "rmse_coordinates": [
+          0.05670290905532616,
+          0.061756073534681766
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 42,
+      "metrics": {
+        "rmse": 0.059526993928203216,
+        "rmse_coordinates": [
+          0.04397574603940785,
+          0.04011978023875314
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 43,
+      "metrics": {
+        "rmse": 0.07867739018853519,
+        "rmse_coordinates": [
+          0.06109773347349339,
+          0.04957013910895326
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 44,
+      "metrics": {
+        "rmse": 0.08086687600013777,
+        "rmse_coordinates": [
+          0.061083885293658276,
+          0.05299255222625965
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 45,
+      "metrics": {
+        "rmse": 0.08126692296442964,
+        "rmse_coordinates": [
+          0.062468470956872135,
+          0.05198079361088058
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 46,
+      "metrics": {
+        "rmse": 0.07291540593653323,
+        "rmse_coordinates": [
+          0.05285690226428003,
+          0.05022752538114708
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 47,
+      "metrics": {
+        "rmse": 0.07536966501911369,
+        "rmse_coordinates": [
+          0.05094375646495939,
+          0.05554565763704953
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 48,
+      "metrics": {
+        "rmse": 0.06586968786764051,
+        "rmse_coordinates": [
+          0.04922177616651221,
+          0.043772508847382256
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": 49,
+      "metrics": {
+        "rmse": 0.08183029905504874,
+        "rmse_coordinates": [
+          0.054073024192507764,
+          0.06141910043394627
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 0,
+      "metrics": {
+        "rmse": 0.07161043790169903,
+        "rmse_coordinates": [
+          0.045732060506014825,
+          0.05510565722634376
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 1,
+      "metrics": {
+        "rmse": 0.1184938123774822,
+        "rmse_coordinates": [
+          0.06974747757258826,
+          0.09579182086175861
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 2,
+      "metrics": {
+        "rmse": 0.06723146328471268,
+        "rmse_coordinates": [
+          0.048212963048980643,
+          0.04685701494377652
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 3,
+      "metrics": {
+        "rmse": 0.0706941809305155,
+        "rmse_coordinates": [
+          0.05273624827607233,
+          0.04708030729722267
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 4,
+      "metrics": {
+        "rmse": 0.08136646734513811,
+        "rmse_coordinates": [
+          0.05386101243014988,
+          0.06098764914494299
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 5,
+      "metrics": {
+        "rmse": 0.06855636568112082,
+        "rmse_coordinates": [
+          0.04384077438523802,
+          0.05270637320767024
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 6,
+      "metrics": {
+        "rmse": 0.06213762413542012,
+        "rmse_coordinates": [
+          0.04630221185793601,
+          0.04143898539126598
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 7,
+      "metrics": {
+        "rmse": 0.07788709297677496,
+        "rmse_coordinates": [
+          0.058092884525315275,
+          0.0518807866160602
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 8,
+      "metrics": {
+        "rmse": 0.08218520335407212,
+        "rmse_coordinates": [
+          0.05782785737120662,
+          0.05839817259303215
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 9,
+      "metrics": {
+        "rmse": 0.08438695554355886,
+        "rmse_coordinates": [
+          0.06195325373272681,
+          0.05729705592645186
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 10,
+      "metrics": {
+        "rmse": 0.08520726590063289,
+        "rmse_coordinates": [
+          0.047764800016588366,
+          0.07056062670949344
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 11,
+      "metrics": {
+        "rmse": 0.08929435565947627,
+        "rmse_coordinates": [
+          0.05832360552723496,
+          0.06761537540341346
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 12,
+      "metrics": {
+        "rmse": 0.0779027348053901,
+        "rmse_coordinates": [
+          0.05979368000827895,
+          0.04993547758083906
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 13,
+      "metrics": {
+        "rmse": 0.07247415755437507,
+        "rmse_coordinates": [
+          0.05768672911539673,
+          0.04387191353455216
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 14,
+      "metrics": {
+        "rmse": 0.0857140104333752,
+        "rmse_coordinates": [
+          0.06741780875340524,
+          0.05293137677655881
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 15,
+      "metrics": {
+        "rmse": 0.06369002011071859,
+        "rmse_coordinates": [
+          0.04411046993271608,
+          0.04594219306932017
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 16,
+      "metrics": {
+        "rmse": 0.08190729273904815,
+        "rmse_coordinates": [
+          0.06150142626866986,
+          0.05409601806750192
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 17,
+      "metrics": {
+        "rmse": 0.06481215080599434,
+        "rmse_coordinates": [
+          0.0422230040754593,
+          0.049171463461470215
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 18,
+      "metrics": {
+        "rmse": 0.08285453947328321,
+        "rmse_coordinates": [
+          0.0508680570498406,
+          0.06540118869947248
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 19,
+      "metrics": {
+        "rmse": 0.11082204516760759,
+        "rmse_coordinates": [
+          0.0790349122008954,
+          0.0776853161706124
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 20,
+      "metrics": {
+        "rmse": 0.06939828760162312,
+        "rmse_coordinates": [
+          0.05125156404517551,
+          0.04679101949050555
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 21,
+      "metrics": {
+        "rmse": 0.07817268420602382,
+        "rmse_coordinates": [
+          0.05204722768046279,
+          0.05832713473806846
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 22,
+      "metrics": {
+        "rmse": 0.07096921366469518,
+        "rmse_coordinates": [
+          0.054987283269154995,
+          0.04486678021501949
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 23,
+      "metrics": {
+        "rmse": 0.0840984469830543,
+        "rmse_coordinates": [
+          0.06206950137100197,
+          0.05674438989465636
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 24,
+      "metrics": {
+        "rmse": 0.07398981259667445,
+        "rmse_coordinates": [
+          0.04976900810042331,
+          0.05474977808896583
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 25,
+      "metrics": {
+        "rmse": 0.060123863685633286,
+        "rmse_coordinates": [
+          0.03819386370333844,
+          0.04643390743733958
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 26,
+      "metrics": {
+        "rmse": 0.08967305059426743,
+        "rmse_coordinates": [
+          0.07289774756775619,
+          0.05222235538952397
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 27,
+      "metrics": {
+        "rmse": 0.08152706251054717,
+        "rmse_coordinates": [
+          0.06709734225196445,
+          0.04630991885461917
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 28,
+      "metrics": {
+        "rmse": 0.07372342574532957,
+        "rmse_coordinates": [
+          0.05731089022765226,
+          0.04637461983608185
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 29,
+      "metrics": {
+        "rmse": 0.08498838595682223,
+        "rmse_coordinates": [
+          0.06358038521352598,
+          0.05639645701323288
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 30,
+      "metrics": {
+        "rmse": 0.0758117051707604,
+        "rmse_coordinates": [
+          0.05235043059453738,
+          0.05483472492376363
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 31,
+      "metrics": {
+        "rmse": 0.07383665406419607,
+        "rmse_coordinates": [
+          0.05315045072840714,
+          0.051253107913207814
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 32,
+      "metrics": {
+        "rmse": 0.08537936458112902,
+        "rmse_coordinates": [
+          0.05365988250720123,
+          0.06640973502123547
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 33,
+      "metrics": {
+        "rmse": 0.06450938070947941,
+        "rmse_coordinates": [
+          0.04426090036453203,
+          0.04693008521664459
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 34,
+      "metrics": {
+        "rmse": 0.07730653170286104,
+        "rmse_coordinates": [
+          0.056547579481441415,
+          0.05271310177475355
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 35,
+      "metrics": {
+        "rmse": 0.07724960363787309,
+        "rmse_coordinates": [
+          0.057159936641481314,
+          0.05196386153232202
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 36,
+      "metrics": {
+        "rmse": 0.07179450575194223,
+        "rmse_coordinates": [
+          0.046787093377171574,
+          0.05445566039891071
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 37,
+      "metrics": {
+        "rmse": 0.07109130376546606,
+        "rmse_coordinates": [
+          0.05091202946923416,
+          0.04961792746979262
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 38,
+      "metrics": {
+        "rmse": 0.07704571889236737,
+        "rmse_coordinates": [
+          0.055846036779803675,
+          0.053077895357959606
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 39,
+      "metrics": {
+        "rmse": 0.07487429601980551,
+        "rmse_coordinates": [
+          0.05280162732258705,
+          0.05308623509487268
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 40,
+      "metrics": {
+        "rmse": 0.09706114352474497,
+        "rmse_coordinates": [
+          0.06283602426475977,
+          0.0739763451174067
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 41,
+      "metrics": {
+        "rmse": 0.08347700405963478,
+        "rmse_coordinates": [
+          0.05631116099498971,
+          0.061623561680323465
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 42,
+      "metrics": {
+        "rmse": 0.05961111637826558,
+        "rmse_coordinates": [
+          0.04407226129548207,
+          0.04013877153284435
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 43,
+      "metrics": {
+        "rmse": 0.07853391710286868,
+        "rmse_coordinates": [
+          0.06098504912310694,
+          0.04948130878394875
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 44,
+      "metrics": {
+        "rmse": 0.0805880630416414,
+        "rmse_coordinates": [
+          0.06090934951071948,
+          0.05276823899832725
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 45,
+      "metrics": {
+        "rmse": 0.08134524171090869,
+        "rmse_coordinates": [
+          0.062379876010714035,
+          0.05220918901777831
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 46,
+      "metrics": {
+        "rmse": 0.07261617495729179,
+        "rmse_coordinates": [
+          0.052128842093629724,
+          0.05055385927311021
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 47,
+      "metrics": {
+        "rmse": 0.0751296162399662,
+        "rmse_coordinates": [
+          0.05126168474394979,
+          0.05492448373518405
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 48,
+      "metrics": {
+        "rmse": 0.06557630519168271,
+        "rmse_coordinates": [
+          0.048942416453134,
+          0.043645064718942854
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": 49,
+      "metrics": {
+        "rmse": 0.08204215266715754,
+        "rmse_coordinates": [
+          0.054182473633628714,
+          0.06160498652870816
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 0,
+      "metrics": {
+        "rmse": 0.28511797850435455,
+        "rmse_coordinates": [
+          0.21097954462313556,
+          0.191780847367572
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 1,
+      "metrics": {
+        "rmse": 0.11334604721421575,
+        "rmse_coordinates": [
+          0.06812859069537744,
+          0.09058598980498561
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 2,
+      "metrics": {
+        "rmse": 0.08823874581049786,
+        "rmse_coordinates": [
+          0.06590227327629648,
+          0.058676798133725644
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 3,
+      "metrics": {
+        "rmse": 0.10163399270498236,
+        "rmse_coordinates": [
+          0.07020394586972119,
+          0.07349064197214272
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 4,
+      "metrics": {
+        "rmse": 0.1451740905140648,
+        "rmse_coordinates": [
+          0.09833224457775445,
+          0.10680021644587877
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 5,
+      "metrics": {
+        "rmse": 0.07167156995507191,
+        "rmse_coordinates": [
+          0.04562601403522121,
+          0.055272785193823594
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 6,
+      "metrics": {
+        "rmse": 0.07467424132273448,
+        "rmse_coordinates": [
+          0.05388440889935125,
+          0.05169828618719871
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 7,
+      "metrics": {
+        "rmse": 0.09176275099989546,
+        "rmse_coordinates": [
+          0.0657065564673428,
+          0.06405506153515667
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 8,
+      "metrics": {
+        "rmse": 0.09215113685739726,
+        "rmse_coordinates": [
+          0.06910427823587656,
+          0.060962535656002015
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 9,
+      "metrics": {
+        "rmse": 0.10822069793345172,
+        "rmse_coordinates": [
+          0.07280743152085746,
+          0.08006745516462387
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 10,
+      "metrics": {
+        "rmse": 0.09427785422726752,
+        "rmse_coordinates": [
+          0.05409296553963241,
+          0.07721570356362781
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 11,
+      "metrics": {
+        "rmse": 0.0880505606678204,
+        "rmse_coordinates": [
+          0.055805181295294874,
+          0.06810787747769557
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 12,
+      "metrics": {
+        "rmse": 0.08213402542694732,
+        "rmse_coordinates": [
+          0.062404686680438186,
+          0.053400872775178236
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 13,
+      "metrics": {
+        "rmse": 0.12318109118614871,
+        "rmse_coordinates": [
+          0.09372462749879562,
+          0.07993294330889043
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 14,
+      "metrics": {
+        "rmse": 0.10124052955001402,
+        "rmse_coordinates": [
+          0.07762672444229447,
+          0.06499027985727822
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 15,
+      "metrics": {
+        "rmse": 0.08821002018805407,
+        "rmse_coordinates": [
+          0.06754147742516393,
+          0.05673761088381302
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 16,
+      "metrics": {
+        "rmse": 0.07953918720896017,
+        "rmse_coordinates": [
+          0.05717540698158092,
+          0.055294259542493195
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 17,
+      "metrics": {
+        "rmse": 0.07325662131431525,
+        "rmse_coordinates": [
+          0.047027290433881576,
+          0.056169088659478346
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 18,
+      "metrics": {
+        "rmse": 0.09202284135488525,
+        "rmse_coordinates": [
+          0.05738398821329484,
+          0.07193942749120831
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 19,
+      "metrics": {
+        "rmse": 0.12584356259581514,
+        "rmse_coordinates": [
+          0.08843685176290879,
+          0.08952946719975574
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 20,
+      "metrics": {
+        "rmse": 0.11196792424400837,
+        "rmse_coordinates": [
+          0.07892146187825948,
+          0.07942429675175242
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 21,
+      "metrics": {
+        "rmse": 0.11037815570023798,
+        "rmse_coordinates": [
+          0.0789742865909469,
+          0.07711289978490604
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 22,
+      "metrics": {
+        "rmse": 0.08048934811172012,
+        "rmse_coordinates": [
+          0.06077597457169712,
+          0.05277135657068225
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 23,
+      "metrics": {
+        "rmse": 0.13155004266565046,
+        "rmse_coordinates": [
+          0.08633703918733775,
+          0.09925386334898287
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 24,
+      "metrics": {
+        "rmse": 0.0917065619197656,
+        "rmse_coordinates": [
+          0.06264690522722607,
+          0.06697356765616386
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 25,
+      "metrics": {
+        "rmse": 0.06163384527579407,
+        "rmse_coordinates": [
+          0.03871663495872702,
+          0.04795574064648777
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 26,
+      "metrics": {
+        "rmse": 0.0873588260426737,
+        "rmse_coordinates": [
+          0.07323056386955867,
+          0.04763243645773971
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 27,
+      "metrics": {
+        "rmse": 0.07883360824152577,
+        "rmse_coordinates": [
+          0.0622114574768197,
+          0.04841975162047214
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 28,
+      "metrics": {
+        "rmse": 0.11956494777723488,
+        "rmse_coordinates": [
+          0.09019292057400284,
+          0.07849212581720869
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 29,
+      "metrics": {
+        "rmse": 0.0983405240218902,
+        "rmse_coordinates": [
+          0.07400705568152299,
+          0.0647596662611221
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 30,
+      "metrics": {
+        "rmse": 0.10103112412514435,
+        "rmse_coordinates": [
+          0.06722057331164728,
+          0.07542335557135985
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 31,
+      "metrics": {
+        "rmse": 0.07652803341281457,
+        "rmse_coordinates": [
+          0.05918161520313975,
+          0.04851882438786373
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 32,
+      "metrics": {
+        "rmse": 0.09258624840536216,
+        "rmse_coordinates": [
+          0.05684745833585542,
+          0.07307927116859204
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 33,
+      "metrics": {
+        "rmse": 0.0697334882744985,
+        "rmse_coordinates": [
+          0.04813242674361348,
+          0.05045818945127045
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 34,
+      "metrics": {
+        "rmse": 0.08745016570794106,
+        "rmse_coordinates": [
+          0.06388661667981456,
+          0.05971625985904333
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 35,
+      "metrics": {
+        "rmse": 0.082407717809685,
+        "rmse_coordinates": [
+          0.06136582667956959,
+          0.055002429678457844
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 36,
+      "metrics": {
+        "rmse": 0.07334581361623932,
+        "rmse_coordinates": [
+          0.04904822412383523,
+          0.05453329336585263
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 37,
+      "metrics": {
+        "rmse": 0.13458918452420443,
+        "rmse_coordinates": [
+          0.09679166551424033,
+          0.0935180307634296
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 38,
+      "metrics": {
+        "rmse": 0.10591843779814374,
+        "rmse_coordinates": [
+          0.07303464689991619,
+          0.07671151033452416
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 39,
+      "metrics": {
+        "rmse": 0.09491750952869016,
+        "rmse_coordinates": [
+          0.06047493690279963,
+          0.07315815485461201
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 40,
+      "metrics": {
+        "rmse": 0.1150746982011813,
+        "rmse_coordinates": [
+          0.08398155380004386,
+          0.07867200764835798
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 41,
+      "metrics": {
+        "rmse": 0.11007664027720182,
+        "rmse_coordinates": [
+          0.07497220020384918,
+          0.08059798962325579
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 42,
+      "metrics": {
+        "rmse": 0.096877752639804,
+        "rmse_coordinates": [
+          0.06985262781548124,
+          0.06712607052264347
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 43,
+      "metrics": {
+        "rmse": 0.14625702978726418,
+        "rmse_coordinates": [
+          0.1065345986410834,
+          0.10020727545730376
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 44,
+      "metrics": {
+        "rmse": 0.10188665522372285,
+        "rmse_coordinates": [
+          0.07941732801119764,
+          0.06382615862042472
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 45,
+      "metrics": {
+        "rmse": 0.07824908189298455,
+        "rmse_coordinates": [
+          0.05375957985872548,
+          0.056857949228830966
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 46,
+      "metrics": {
+        "rmse": 0.09133098605070986,
+        "rmse_coordinates": [
+          0.06517408822186213,
+          0.06398192899126981
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 47,
+      "metrics": {
+        "rmse": 0.0846659426055031,
+        "rmse_coordinates": [
+          0.059664740624113706,
+          0.060070296849071586
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 48,
+      "metrics": {
+        "rmse": 0.08276605483928387,
+        "rmse_coordinates": [
+          0.0537282918947061,
+          0.06295625849537602
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": 49,
+      "metrics": {
+        "rmse": 0.10858800095304402,
+        "rmse_coordinates": [
+          0.07612564279953538,
+          0.07743539539084072
+        ],
+        "samples": 97
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    }
+  ],
+  "scope": "classical data-integration validation; no trained neural scores",
+  "mode_accuracy": null
+}

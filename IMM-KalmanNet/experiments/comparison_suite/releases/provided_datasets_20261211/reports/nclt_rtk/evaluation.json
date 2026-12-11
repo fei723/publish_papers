@@ -1,0 +1,314 @@
+{
+  "summary": {
+    "EKF_calibrated": {
+      "mean_trajectory_rmse": 9.92464418720222,
+      "failed": 0,
+      "trajectories": 3,
+      "units": "m"
+    },
+    "IMM_EKF_calibrated": {
+      "mean_trajectory_rmse": 9.854020017112147,
+      "failed": 0,
+      "trajectories": 3,
+      "units": "m"
+    },
+    "IMM_EKF_adaptive": {
+      "mean_trajectory_rmse": 9.793622678618528,
+      "failed": 0,
+      "trajectories": 3,
+      "units": "m"
+    },
+    "IMM_EKF_mismatched": {
+      "mean_trajectory_rmse": 9.891157294457122,
+      "failed": 0,
+      "trajectories": 3,
+      "units": "m"
+    },
+    "GPS_hold": {
+      "mean_trajectory_rmse": 37.63282766206704,
+      "failed": 0,
+      "trajectories": 3,
+      "units": "m"
+    },
+    "wheel_IMU_dead_reckoning": {
+      "mean_trajectory_rmse": 133.2955239662118,
+      "failed": 0,
+      "trajectories": 3,
+      "units": "m"
+    }
+  },
+  "rows": [
+    {
+      "method": "EKF_calibrated",
+      "trajectory": "2012-11-04",
+      "metrics": {
+        "rmse": 12.04058929979281,
+        "rmse_coordinates": [
+          10.908262480266215,
+          5.097607315976924
+        ],
+        "samples": 4832
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": "2012-11-04",
+      "metrics": {
+        "rmse": 12.200847480091348,
+        "rmse_coordinates": [
+          10.809516940079556,
+          5.658181930141915
+        ],
+        "samples": 4832
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": "2012-11-04",
+      "metrics": {
+        "rmse": 12.384537957880354,
+        "rmse_coordinates": [
+          10.727128458308256,
+          6.1891433550316535
+        ],
+        "samples": 4832
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": "2012-11-04",
+      "metrics": {
+        "rmse": 12.453608105614068,
+        "rmse_coordinates": [
+          11.220509776386757,
+          5.403009828440592
+        ],
+        "samples": 4832
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "GPS_hold",
+      "trajectory": "2012-11-04",
+      "metrics": {
+        "rmse": 41.23370250316975,
+        "rmse_coordinates": [
+          8.603665771022841,
+          40.32611012012487
+        ],
+        "samples": 4832
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "wheel_IMU_dead_reckoning",
+      "trajectory": "2012-11-04",
+      "metrics": {
+        "rmse": 166.37895119855253,
+        "rmse_coordinates": [
+          68.89527087037439,
+          151.44436950123986
+        ],
+        "samples": 4832
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": "2012-11-16",
+      "metrics": {
+        "rmse": 8.757271455094308,
+        "rmse_coordinates": [
+          7.81611085169838,
+          3.9494574933998727
+        ],
+        "samples": 4915
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": "2012-11-16",
+      "metrics": {
+        "rmse": 8.73565753318619,
+        "rmse_coordinates": [
+          7.84582361061967,
+          3.841193096962915
+        ],
+        "samples": 4915
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": "2012-11-16",
+      "metrics": {
+        "rmse": 8.576016211000582,
+        "rmse_coordinates": [
+          7.549373025622249,
+          4.068786179114348
+        ],
+        "samples": 4915
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": "2012-11-16",
+      "metrics": {
+        "rmse": 8.665694428578696,
+        "rmse_coordinates": [
+          7.732400910545449,
+          3.912062894189687
+        ],
+        "samples": 4915
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "GPS_hold",
+      "trajectory": "2012-11-16",
+      "metrics": {
+        "rmse": 31.61452447220005,
+        "rmse_coordinates": [
+          5.475515941987363,
+          31.136744896863867
+        ],
+        "samples": 4915
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "wheel_IMU_dead_reckoning",
+      "trajectory": "2012-11-16",
+      "metrics": {
+        "rmse": 115.09361152460988,
+        "rmse_coordinates": [
+          78.56945854059313,
+          84.10338636711265
+        ],
+        "samples": 4915
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "EKF_calibrated",
+      "trajectory": "2013-04-05",
+      "metrics": {
+        "rmse": 8.976071806719544,
+        "rmse_coordinates": [
+          7.589074858744975,
+          4.793308655589621
+        ],
+        "samples": 4180
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_calibrated",
+      "trajectory": "2013-04-05",
+      "metrics": {
+        "rmse": 8.625555038058897,
+        "rmse_coordinates": [
+          7.134389484814433,
+          4.847750652988711
+        ],
+        "samples": 4180
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_adaptive",
+      "trajectory": "2013-04-05",
+      "metrics": {
+        "rmse": 8.42031386697465,
+        "rmse_coordinates": [
+          7.178780695056386,
+          4.40077190395632
+        ],
+        "samples": 4180
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "IMM_EKF_mismatched",
+      "trajectory": "2013-04-05",
+      "metrics": {
+        "rmse": 8.554169349178602,
+        "rmse_coordinates": [
+          6.697773747871708,
+          5.321056293326284
+        ],
+        "samples": 4180
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "GPS_hold",
+      "trajectory": "2013-04-05",
+      "metrics": {
+        "rmse": 40.050256010831305,
+        "rmse_coordinates": [
+          7.187699864502327,
+          39.39999971054521
+        ],
+        "samples": 4180
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    },
+    {
+      "method": "wheel_IMU_dead_reckoning",
+      "trajectory": "2013-04-05",
+      "metrics": {
+        "rmse": 118.41400917547294,
+        "rmse_coordinates": [
+          77.73421111299233,
+          89.32675966164747
+        ],
+        "samples": 4180
+      },
+      "failure": null,
+      "failure_step": -1,
+      "skipped_source_prefix": 0
+    }
+  ],
+  "scope": "classical data-integration validation; no trained neural scores",
+  "mode_accuracy": null
+}

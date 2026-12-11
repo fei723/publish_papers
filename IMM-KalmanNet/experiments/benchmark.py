@@ -43,7 +43,7 @@ def main():
     entries = {'train': ('run.py', 'train'), 'evaluate': ('run.py', 'evaluate'),
                'candidate': ('run_candidate.py',), 'classical': ('run_classical.py',),
                'matrix': ('run_matrix.py',), 'select': ('select_checkpoints.py',),
-               'verify': ('verify.py',), 'lorenz': ('lorenz.py',), 'report': ('report.py',)}
+               'verify': ('verify.py',), 'lorenz': ('lorenz.py',), 'datasets': ('sensor_datasets.py',), 'report': ('report.py',)}
     parser = argparse.ArgumentParser(description=__doc__, epilog=(
         'Examples: python benchmark.py check; python benchmark.py report --output /tmp/imm_figures; '
         'python benchmark.py candidate --help. See README.md.'))

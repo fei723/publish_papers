@@ -28,3 +28,5 @@ python3 benchmark.py check       # 标准库核验，不要求安装 PyTorch
 英文稿在 `manuscript_springer/` 下用 `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex`；中文稿在 `manuscript_zh/` 下用 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main_zh.tex`。
 
 不要把历史实验、当前探索性结果与论文已引用结果混为一组。修改实验不自动同步正文；只有明确决定替换论文结果后再执行同步。
+
+补充数据入口：`python3 IMM-KalmanNet/experiments/benchmark.py datasets --help`。已搬入来源可追溯的NCLT GPS/RTK、Lorenz多噪声与NL-UCM多噪声数据；只做数据接入和传统滤波验证，未整合FilterNet神经方法，未训练新网络。

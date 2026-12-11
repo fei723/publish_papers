@@ -107,3 +107,7 @@ python report.py --runs releases/pilot_20261211/selected \
 ## Lorenz-63 补充扩展
 
 实现位于 `tasks/lorenz/`，配置为 `configs/lorenz.json`，入口为 `lorenz.py`（或上级 `benchmark.py lorenz`）。这是无量纲非线性状态估计任务：独立生成数据、传统EKF/IMM-EKF验证、官方神经网络非线性接口以及IMM-KN工厂接口；本次不训练、不将随机网络作为对比结果。详见 `tasks/lorenz/README.md`。原五类对照只在线性主任务内保持原协议，本扩展的IMM使用EKF传播。
+
+## 提供数据的独立导入
+
+已将FilterNet仓库实际提供的三类数据搬入 `inputs/filternet_datasets_v1/`，共14组设置。只整合数据，不整合FilterNet神经方法。原文件、来源提交、时间对齐处理和NPZ分别保存，参见 `tasks/sensor_datasets/README.md`。传统滤波验证与图表位于 `releases/provided_datasets_20261211/reports/`，入口 `python sensor_datasets.py --help`。

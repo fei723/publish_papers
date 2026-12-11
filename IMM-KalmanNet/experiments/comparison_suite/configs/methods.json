@@ -48,6 +48,17 @@
       "config": "configs/lorenz.json",
       "neural_training": false,
       "scope": "nonlinear supplementary task; IMM variants use EKF and fixed rho hypotheses"
+    },
+    {
+      "task": "filternet_provided_data_aligned_v1",
+      "entry": "sensor_datasets.py",
+      "families": [
+        "lorenz",
+        "nl_ucm",
+        "nclt"
+      ],
+      "neural_training": false,
+      "source": "inputs/filternet_datasets_v1/INDEX.json"
     }
   ]
 }
