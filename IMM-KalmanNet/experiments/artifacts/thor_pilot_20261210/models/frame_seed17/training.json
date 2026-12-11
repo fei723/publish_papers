@@ -1,0 +1,837 @@
+{
+  "protocol": {
+    "dataset": "thor",
+    "source": {
+      "dataset": "THOR",
+      "processed_sha256": "f835a84bf61326b7680f358e6391804f5e2726082bc34517fcb2adb7e21a6813",
+      "manifest_sha256": "1dfa529f52301ad3ce4257d6d6126b2f22b006ee71b6f829747608ce6bd926d8",
+      "protocol": {
+        "status": "frozen before model training or holdout scoring",
+        "experiment": "THOR indoor pedestrian state estimation pilot",
+        "reference": "Official 6D helmet rigid-body center, not per-frame visible-marker mean",
+        "source": "https://zenodo.org/records/3382145",
+        "splits": {
+          "train": [
+            "Exp_1_run_1",
+            "Exp_1_run_2",
+            "Exp_2_run_1",
+            "Exp_2_run_3"
+          ],
+          "validation": [
+            "Exp_1_run_3",
+            "Exp_2_run_4"
+          ],
+          "test": [
+            "Exp_1_run_4",
+            "Exp_2_run_5"
+          ]
+        },
+        "data_rules": {
+          "helmets": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "raw_hz": 100,
+          "evaluation_hz": 10,
+          "position_scale_to_m": 0.001,
+          "invalid": "nonfinite or all-zero position; negative/nonfinite rigid-body residual or residual > 10 mm",
+          "downsample": "one frame per 10 raw frames; all raw frames in the bin must be valid; no gap interpolation",
+          "split_on_step_speed_m_s_above": 5.0,
+          "minimum_segment_s": 20,
+          "maximum_segment_s": 40,
+          "segment_policy": "all qualifying non-overlapping segments; use >=20 s tails, drop shorter tails; no performance-based selection",
+          "velocity_reference": "backward position difference at 10Hz; offline teacher labels only; never supplied to inference"
+        },
+        "state": [
+          "x",
+          "vx",
+          "y",
+          "vy"
+        ],
+        "observation": [
+          "x",
+          "y"
+        ],
+        "models": {
+          "CV": true,
+          "CT_rates_rad_s": [
+            1.0,
+            -1.0
+          ],
+          "damping_velocity_diagonal": 0.2
+        },
+        "primary_observation_noise_sigma_m": 0.05,
+        "sensitivity_sigma_m": [
+          0.02,
+          0.05,
+          0.1
+        ],
+        "noise_repeats": 3,
+        "test_noise_seed_start": 81000,
+        "training_noise_seed_start": 21000,
+        "validation_noise_seed_start": 31000,
+        "test_R_policy": "all methods retain nominal 0.05^2 I; no actual sensitivity-test sigma passed to their filter parameters",
+        "training_seeds": [
+          17,
+          29,
+          41
+        ],
+        "window_length": 10,
+        "single_frame_seed": 17,
+        "updates_per_head": 1200,
+        "checkpoint_selection": "supervised validation loss, following current manuscript implementation",
+        "baseline_selection": "train residual calibration; validation-only q multiplier [0.1,1,10] and transition stay [0.8,0.95,0.995]",
+        "methods": [
+          "Measurement",
+          "calibrated IMM",
+          "innovation-adaptive IMM",
+          "Mix",
+          "Cov",
+          "Full",
+          "single-frame"
+        ],
+        "initialization": "two noisy position observations; unobserved velocity zero; exclude first two samples",
+        "neural_inference": "CPU scalar recursion to avoid batch arithmetic perturbation amplification",
+        "statistics": "average repeats/training seeds within segment; average segments within person-recording, then persons within recording; only 2 independent heldout recordings, no population significance claim",
+        "mode_accuracy": "not reported: no official CV/CT/damping ground-truth labels",
+        "manuscript": "do not edit manuscript; report pilot results first"
+      },
+      "counts": {
+        "train": 26,
+        "validation": 13,
+        "test": 32
+      },
+      "mode_labels": "No official CV/CT/damping labels; not scored",
+      "reference": "official helmet rigid-body position"
+    },
+    "family": "legacy",
+    "seed": 17,
+    "include_covariance_context": true,
+    "target_scaling": "training RMS",
+    "steps": 1200,
+    "window": 1,
+    "device": "cuda:0",
+    "teacher": "causal analytic IMM; trajectory-specific offline residual Q; injected R known only to teacher",
+    "runtime_input": "observations only; no true-state initialization; independent causal buffers",
+    "training_seconds": 12.719770853989758
+  },
+  "networks": {
+    "Q": {
+      "input": 4,
+      "output": 16,
+      "window": 1,
+      "scale": 0.0017823593265874483,
+      "validation_loss": 0.18669549375772476,
+      "best_step": 1200,
+      "parameter_count": 76880,
+      "history": [
+        {
+          "step": 100,
+          "train_loss": 0.3571127653121948,
+          "validation_loss": 0.2154171857982874
+        },
+        {
+          "step": 200,
+          "train_loss": 0.37206369638442993,
+          "validation_loss": 0.20373947359621525
+        },
+        {
+          "step": 300,
+          "train_loss": 0.31750816106796265,
+          "validation_loss": 0.20520088076591492
+        },
+        {
+          "step": 400,
+          "train_loss": 0.32691484689712524,
+          "validation_loss": 0.19719523936510086
+        },
+        {
+          "step": 500,
+          "train_loss": 0.28167489171028137,
+          "validation_loss": 0.1971898190677166
+        },
+        {
+          "step": 600,
+          "train_loss": 0.2946014702320099,
+          "validation_loss": 0.19438396953046322
+        },
+        {
+          "step": 700,
+          "train_loss": 0.2532486021518707,
+          "validation_loss": 0.19123665243387222
+        },
+        {
+          "step": 800,
+          "train_loss": 0.2851029932498932,
+          "validation_loss": 0.19595427066087723
+        },
+        {
+          "step": 900,
+          "train_loss": 0.23100629448890686,
+          "validation_loss": 0.1931704729795456
+        },
+        {
+          "step": 1000,
+          "train_loss": 0.24118191003799438,
+          "validation_loss": 0.19166244380176067
+        },
+        {
+          "step": 1100,
+          "train_loss": 0.25080665946006775,
+          "validation_loss": 0.18894333951175213
+        },
+        {
+          "step": 1200,
+          "train_loss": 0.2270798236131668,
+          "validation_loss": 0.18669549375772476
+        }
+      ]
+    },
+    "mu": {
+      "input": 4,
+      "output": 16,
+      "window": 1,
+      "scale": 0.08041222274134326,
+      "validation_loss": 0.00012517434879555367,
+      "best_step": 1200,
+      "parameter_count": 2704,
+      "history": [
+        {
+          "step": 100,
+          "train_loss": 0.04940525442361832,
+          "validation_loss": 0.050946776289492846
+        },
+        {
+          "step": 200,
+          "train_loss": 0.003085627220571041,
+          "validation_loss": 0.0034058600140269846
+        },
+        {
+          "step": 300,
+          "train_loss": 0.0008225548081099987,
+          "validation_loss": 0.0009483665053267032
+        },
+        {
+          "step": 400,
+          "train_loss": 0.00044198462273925543,
+          "validation_loss": 0.0005571272631641477
+        },
+        {
+          "step": 500,
+          "train_loss": 0.0003004442260134965,
+          "validation_loss": 0.0003984265131293796
+        },
+        {
+          "step": 600,
+          "train_loss": 0.00022560445358976722,
+          "validation_loss": 0.00030915327806724235
+        },
+        {
+          "step": 700,
+          "train_loss": 0.00018905018805526197,
+          "validation_loss": 0.0002483145599398995
+        },
+        {
+          "step": 800,
+          "train_loss": 0.00019767414778470993,
+          "validation_loss": 0.00021139686577953398
+        },
+        {
+          "step": 900,
+          "train_loss": 0.00013877326273359358,
+          "validation_loss": 0.00018188806461694185
+        },
+        {
+          "step": 1000,
+          "train_loss": 0.00013631186448037624,
+          "validation_loss": 0.00015846248606976587
+        },
+        {
+          "step": 1100,
+          "train_loss": 0.0001029454724630341,
+          "validation_loss": 0.00014051300058781635
+        },
+        {
+          "step": 1200,
+          "train_loss": 0.00013794506958220154,
+          "validation_loss": 0.00012517434879555367
+        }
+      ]
+    },
+    "P0": {
+      "input": 36,
+      "output": 16,
+      "window": 1,
+      "scale": 0.0381870901074932,
+      "validation_loss": 0.0014821288459643256,
+      "best_step": 1200,
+      "parameter_count": 78928,
+      "history": [
+        {
+          "step": 100,
+          "train_loss": 0.5661249160766602,
+          "validation_loss": 0.4302545142127201
+        },
+        {
+          "step": 200,
+          "train_loss": 0.2130214124917984,
+          "validation_loss": 0.23337316408287734
+        },
+        {
+          "step": 300,
+          "train_loss": 0.03579026833176613,
+          "validation_loss": 0.12436609419819433
+        },
+        {
+          "step": 400,
+          "train_loss": 0.09267468750476837,
+          "validation_loss": 0.0816247798356926
+        },
+        {
+          "step": 500,
+          "train_loss": 0.1349700540304184,
+          "validation_loss": 0.04920824711007299
+        },
+        {
+          "step": 600,
+          "train_loss": 0.059338703751564026,
+          "validation_loss": 0.028316310548689216
+        },
+        {
+          "step": 700,
+          "train_loss": 0.014823954552412033,
+          "validation_loss": 0.016643701241264353
+        },
+        {
+          "step": 800,
+          "train_loss": 0.008870593272149563,
+          "validation_loss": 0.010518266921280883
+        },
+        {
+          "step": 900,
+          "train_loss": 0.010111656971275806,
+          "validation_loss": 0.006421988673537271
+        },
+        {
+          "step": 1000,
+          "train_loss": 0.00011273607378825545,
+          "validation_loss": 0.004066583383973921
+        },
+        {
+          "step": 1100,
+          "train_loss": 0.0009028755594044924,
+          "validation_loss": 0.0023602838009537663
+        },
+        {
+          "step": 1200,
+          "train_loss": 0.001868832390755415,
+          "validation_loss": 0.0014821288459643256
+        }
+      ]
+    },
+    "S0": {
+      "input": 20,
+      "output": 4,
+      "window": 1,
+      "scale": 0.04138215296024166,
+      "validation_loss": 0.09427668222826924,
+      "best_step": 1200,
+      "parameter_count": 40196,
+      "history": [
+        {
+          "step": 100,
+          "train_loss": 0.00012345414143055677,
+          "validation_loss": 0.6979974737496377
+        },
+        {
+          "step": 200,
+          "train_loss": 3.227506399154663,
+          "validation_loss": 0.6042828927302253
+        },
+        {
+          "step": 300,
+          "train_loss": 4.282888403395191e-05,
+          "validation_loss": 0.5156455639853448
+        },
+        {
+          "step": 400,
+          "train_loss": 1.7810633182525635,
+          "validation_loss": 0.44457360392925693
+        },
+        {
+          "step": 500,
+          "train_loss": 0.4917455017566681,
+          "validation_loss": 0.3680232666461052
+        },
+        {
+          "step": 600,
+          "train_loss": 1.754385812091641e-05,
+          "validation_loss": 0.31296426650646936
+        },
+        {
+          "step": 700,
+          "train_loss": 0.3428051769733429,
+          "validation_loss": 0.25655094515241217
+        },
+        {
+          "step": 800,
+          "train_loss": 1.0430147995066363e-05,
+          "validation_loss": 0.21573685403268428
+        },
+        {
+          "step": 900,
+          "train_loss": 0.2381998747587204,
+          "validation_loss": 0.178371779349618
+        },
+        {
+          "step": 1000,
+          "train_loss": 0.18890045583248138,
+          "validation_loss": 0.1414505604407168
+        },
+        {
+          "step": 1100,
+          "train_loss": 1.6419991879956797e-05,
+          "validation_loss": 0.11707597458257624
+        },
+        {
+          "step": 1200,
+          "train_loss": 0.25196659564971924,
+          "validation_loss": 0.09427668222826924
+        }
+      ]
+    },
+    "P1": {
+      "input": 36,
+      "output": 16,
+      "window": 1,
+      "scale": 0.0391261165118081,
+      "validation_loss": 0.0011304771614959463,
+      "best_step": 1200,
+      "parameter_count": 78928,
+      "history": [
+        {
+          "step": 100,
+          "train_loss": 0.6744012236595154,
+          "validation_loss": 0.35012847231701016
+        },
+        {
+          "step": 200,
+          "train_loss": 0.36502063274383545,
+          "validation_loss": 0.16829345002770424
+        },
+        {
+          "step": 300,
+          "train_loss": 0.12262992560863495,
+          "validation_loss": 0.09990685553930234
+        },
+        {
+          "step": 400,
+          "train_loss": 0.0957643911242485,
+          "validation_loss": 0.057530247257091105
+        },
+        {
+          "step": 500,
+          "train_loss": 0.02698112651705742,
+          "validation_loss": 0.03577061931719072
+        },
+        {
+          "step": 600,
+          "train_loss": 0.02300233766436577,
+          "validation_loss": 0.020675870749983005
+        },
+        {
+          "step": 700,
+          "train_loss": 0.0058866096660494804,
+          "validation_loss": 0.012987903319299221
+        },
+        {
+          "step": 800,
+          "train_loss": 0.010834618471562862,
+          "validation_loss": 0.008129805828502867
+        },
+        {
+          "step": 900,
+          "train_loss": 0.004461188800632954,
+          "validation_loss": 0.0046928694064263254
+        },
+        {
+          "step": 1000,
+          "train_loss": 0.001030785497277975,
+          "validation_loss": 0.0027043356021749787
+        },
+        {
+          "step": 1100,
+          "train_loss": 0.0029428252018988132,
+          "validation_loss": 0.0016685419686837122
+        },
+        {
+          "step": 1200,
+          "train_loss": 0.0002911568444687873,
+          "validation_loss": 0.0011304771614959463
+        }
+      ]
+    },
+    "S1": {
+      "input": 20,
+      "output": 4,
+      "window": 1,
+      "scale": 0.04138647928103264,
+      "validation_loss": 0.06814918404211312,
+      "best_step": 1200,
+      "parameter_count": 40196,
+      "history": [
+        {
+          "step": 100,
+          "train_loss": 0.00018573873967397958,
+          "validation_loss": 1.0072186789439002
+        },
+        {
+          "step": 200,
+          "train_loss": 2.20601749420166,
+          "validation_loss": 0.825360507295045
+        },
+        {
+          "step": 300,
+          "train_loss": 5.38547319592908e-05,
+          "validation_loss": 0.7022837973427158
+        },
+        {
+          "step": 400,
+          "train_loss": 0.5119048357009888,
+          "validation_loss": 0.5748033963059243
+        },
+        {
+          "step": 500,
+          "train_loss": 0.8236299753189087,
+          "validation_loss": 0.46261496645274747
+        },
+        {
+          "step": 600,
+          "train_loss": 2.92184813588392e-05,
+          "validation_loss": 0.3706081587997687
+        },
+        {
+          "step": 700,
+          "train_loss": 1.964200782822445e-05,
+          "validation_loss": 0.2915087848193707
+        },
+        {
+          "step": 800,
+          "train_loss": 0.4225950241088867,
+          "validation_loss": 0.23714692116959668
+        },
+        {
+          "step": 900,
+          "train_loss": 0.1600411832332611,
+          "validation_loss": 0.17960944170613402
+        },
+        {
+          "step": 1000,
+          "train_loss": 1.8529812223277986e-05,
+          "validation_loss": 0.13509263436367291
+        },
+        {
+          "step": 1100,
+          "train_loss": 0.16721752285957336,
+          "validation_loss": 0.09376148395040218
+        },
+        {
+          "step": 1200,
+          "train_loss": 0.24349132180213928,
+          "validation_loss": 0.06814918404211312
+        }
+      ]
+    },
+    "P2": {
+      "input": 36,
+      "output": 16,
+      "window": 1,
+      "scale": 0.039180388378979844,
+      "validation_loss": 0.0022358449205057696,
+      "best_step": 1200,
+      "parameter_count": 78928,
+      "history": [
+        {
+          "step": 100,
+          "train_loss": 0.7950180172920227,
+          "validation_loss": 0.5107526043429971
+        },
+        {
+          "step": 200,
+          "train_loss": 0.7676407694816589,
+          "validation_loss": 0.27780800126492977
+        },
+        {
+          "step": 300,
+          "train_loss": 0.02960611879825592,
+          "validation_loss": 0.18009650078602135
+        },
+        {
+          "step": 400,
+          "train_loss": 0.3014405071735382,
+          "validation_loss": 0.12127660168334842
+        },
+        {
+          "step": 500,
+          "train_loss": 0.06666798144578934,
+          "validation_loss": 0.06853749067522585
+        },
+        {
+          "step": 600,
+          "train_loss": 0.0006172693683765829,
+          "validation_loss": 0.041898276773281395
+        },
+        {
+          "step": 700,
+          "train_loss": 0.00042676200973801315,
+          "validation_loss": 0.02544854674488306
+        },
+        {
+          "step": 800,
+          "train_loss": 0.0005011858302168548,
+          "validation_loss": 0.01577107363846153
+        },
+        {
+          "step": 900,
+          "train_loss": 0.00946738664060831,
+          "validation_loss": 0.009536489436868578
+        },
+        {
+          "step": 1000,
+          "train_loss": 0.00794118270277977,
+          "validation_loss": 0.006062785891117528
+        },
+        {
+          "step": 1100,
+          "train_loss": 0.007922589778900146,
+          "validation_loss": 0.003624969336669892
+        },
+        {
+          "step": 1200,
+          "train_loss": 0.00023929201415739954,
+          "validation_loss": 0.0022358449205057696
+        }
+      ]
+    },
+    "S2": {
+      "input": 20,
+      "output": 4,
+      "window": 1,
+      "scale": 0.0413866467360893,
+      "validation_loss": 0.17078511843783417,
+      "best_step": 1200,
+      "parameter_count": 40196,
+      "history": [
+        {
+          "step": 100,
+          "train_loss": 1.8669672012329102,
+          "validation_loss": 1.1648708232969511
+        },
+        {
+          "step": 200,
+          "train_loss": 0.8019237518310547,
+          "validation_loss": 1.0004726580209535
+        },
+        {
+          "step": 300,
+          "train_loss": 3.6532954254653305e-05,
+          "validation_loss": 0.8513645190405441
+        },
+        {
+          "step": 400,
+          "train_loss": 0.5872484445571899,
+          "validation_loss": 0.7324223660934877
+        },
+        {
+          "step": 500,
+          "train_loss": 0.5157921314239502,
+          "validation_loss": 0.6438697836763367
+        },
+        {
+          "step": 600,
+          "train_loss": 0.440897136926651,
+          "validation_loss": 0.5500083597598859
+        },
+        {
+          "step": 700,
+          "train_loss": 0.3730062246322632,
+          "validation_loss": 0.4652406092438923
+        },
+        {
+          "step": 800,
+          "train_loss": 0.3028261959552765,
+          "validation_loss": 0.37800180345402623
+        },
+        {
+          "step": 900,
+          "train_loss": 0.5056294202804565,
+          "validation_loss": 0.31549242468679495
+        },
+        {
+          "step": 1000,
+          "train_loss": 0.20697084069252014,
+          "validation_loss": 0.2582019263215898
+        },
+        {
+          "step": 1100,
+          "train_loss": 6.5324838942615315e-06,
+          "validation_loss": 0.20954539266085703
+        },
+        {
+          "step": 1200,
+          "train_loss": 0.1370604783296585,
+          "validation_loss": 0.17078511843783417
+        }
+      ]
+    },
+    "P3": {
+      "input": 36,
+      "output": 16,
+      "window": 1,
+      "scale": 0.020839841244126044,
+      "validation_loss": 0.06084115001431201,
+      "best_step": 1200,
+      "parameter_count": 78928,
+      "history": [
+        {
+          "step": 100,
+          "train_loss": 0.918321967124939,
+          "validation_loss": 0.8027349865878932
+        },
+        {
+          "step": 200,
+          "train_loss": 0.00019815703853964806,
+          "validation_loss": 0.6629972110677045
+        },
+        {
+          "step": 300,
+          "train_loss": 0.00014293636195361614,
+          "validation_loss": 0.5621882344112237
+        },
+        {
+          "step": 400,
+          "train_loss": 0.5042534470558167,
+          "validation_loss": 0.44025584044902644
+        },
+        {
+          "step": 500,
+          "train_loss": 6.80828743497841e-05,
+          "validation_loss": 0.3551928458655311
+        },
+        {
+          "step": 600,
+          "train_loss": 0.6648449897766113,
+          "validation_loss": 0.2905002594798134
+        },
+        {
+          "step": 700,
+          "train_loss": 0.26316601037979126,
+          "validation_loss": 0.22957871918697492
+        },
+        {
+          "step": 800,
+          "train_loss": 5.0097383791580796e-05,
+          "validation_loss": 0.17611304230376845
+        },
+        {
+          "step": 900,
+          "train_loss": 0.15692348778247833,
+          "validation_loss": 0.1370607003409532
+        },
+        {
+          "step": 1000,
+          "train_loss": 0.12312646955251694,
+          "validation_loss": 0.10747804794846161
+        },
+        {
+          "step": 1100,
+          "train_loss": 0.29253098368644714,
+          "validation_loss": 0.08513238921295851
+        },
+        {
+          "step": 1200,
+          "train_loss": 0.06966953724622726,
+          "validation_loss": 0.06084115001431201
+        }
+      ]
+    },
+    "S3": {
+      "input": 20,
+      "output": 4,
+      "window": 1,
+      "scale": 0.04139171683828674,
+      "validation_loss": 0.12217285650444865,
+      "best_step": 1200,
+      "parameter_count": 40196,
+      "history": [
+        {
+          "step": 100,
+          "train_loss": 0.00011969533079536632,
+          "validation_loss": 0.8297743289604114
+        },
+        {
+          "step": 200,
+          "train_loss": 7.186869333963841e-05,
+          "validation_loss": 0.7331943476301603
+        },
+        {
+          "step": 300,
+          "train_loss": 0.7358157634735107,
+          "validation_loss": 0.6428239850029058
+        },
+        {
+          "step": 400,
+          "train_loss": 1.2482060194015503,
+          "validation_loss": 0.5450577891592729
+        },
+        {
+          "step": 500,
+          "train_loss": 2.6539577447692864e-05,
+          "validation_loss": 0.46352020487165646
+        },
+        {
+          "step": 600,
+          "train_loss": 0.9151138067245483,
+          "validation_loss": 0.3996478728577131
+        },
+        {
+          "step": 700,
+          "train_loss": 0.3921464681625366,
+          "validation_loss": 0.34249650375340934
+        },
+        {
+          "step": 800,
+          "train_loss": 0.3230959475040436,
+          "validation_loss": 0.2821695544500926
+        },
+        {
+          "step": 900,
+          "train_loss": 0.26950690150260925,
+          "validation_loss": 0.23522964105472965
+        },
+        {
+          "step": 1000,
+          "train_loss": 1.3161241440684535e-05,
+          "validation_loss": 0.19549333461782226
+        },
+        {
+          "step": 1100,
+          "train_loss": 0.3558635115623474,
+          "validation_loss": 0.15529798804914208
+        },
+        {
+          "step": 1200,
+          "train_loss": 8.694247298990376e-06,
+          "validation_loss": 0.12217285650444865
+        }
+      ]
+    }
+  }
+}

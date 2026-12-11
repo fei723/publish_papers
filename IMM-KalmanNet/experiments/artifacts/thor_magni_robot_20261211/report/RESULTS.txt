@@ -1,0 +1,178 @@
+THOR-MAGNI机器人状态估计实验
+主测试：180522 Scenario3，4轮录制/16段；外域：300922 Scenario4/5，12轮录制/59段。
+真实机器人QTM刚体轨迹+人工位置噪声；不是机器人IMU/轮速融合；无官方瞬时运动类别标签。
+训练/验证/测试按日期分开；沿用原四模型内部参数学习路线，没有根据测试表现修改结构。
+统计：噪声/训练种子在片段内平均→录制内片段平均→录制等权；所有失败均报告。
+
+primary_SC3
+sigma(cm) | 方法 | RMSE(cm) | 失败/运行
+2 | Measurement | 2.8335 | 0/48
+2 | Calibrated IMM | 2.2192 | 0/48
+2 | Adaptive IMM | 1.8816 | 0/48
+2 | Mixing only | 2.1535 | 0/144
+2 | Full (IMM-KN) | 3.0949 | 0/144
+2 | Covariance only | 2.3060 | 0/48
+2 | Single-frame | 2.4022 | 0/48
+5 | Measurement | 7.0837 | 0/48
+5 | Calibrated IMM | 3.5698 | 0/48
+5 | Adaptive IMM | 3.6373 | 0/48
+5 | Mixing only | 3.7522 | 0/144
+5 | Full (IMM-KN) | 4.5153 | 0/144
+5 | Covariance only | 4.8095 | 0/48
+5 | Single-frame | 3.9823 | 0/48
+10 | Measurement | 14.1674 | 0/48
+10 | Calibrated IMM | 6.9014 | 0/48
+10 | Adaptive IMM | 6.2532 | 0/48
+10 | Mixing only | 6.9723 | 0/144
+10 | Full (IMM-KN) | 10.1395 | 0/144
+10 | Covariance only | 10.0060 | 0/48
+10 | Single-frame | 10.4586 | 0/48
+
+SC3A
+sigma(cm) | 方法 | RMSE(cm) | 失败/运行
+2 | Measurement | 2.8348 | 0/21
+2 | Calibrated IMM | 2.1449 | 0/21
+2 | Adaptive IMM | 1.7607 | 0/21
+2 | Mixing only | 2.0056 | 0/63
+2 | Full (IMM-KN) | 3.0858 | 0/63
+2 | Covariance only | 2.2633 | 0/21
+2 | Single-frame | 2.2976 | 0/21
+5 | Measurement | 7.0871 | 0/21
+5 | Calibrated IMM | 3.5090 | 0/21
+5 | Adaptive IMM | 3.5678 | 0/21
+5 | Mixing only | 3.7344 | 0/63
+5 | Full (IMM-KN) | 4.6600 | 0/63
+5 | Covariance only | 4.9277 | 0/21
+5 | Single-frame | 4.0010 | 0/21
+10 | Measurement | 14.1741 | 0/21
+10 | Calibrated IMM | 6.9887 | 0/21
+10 | Adaptive IMM | 6.2517 | 0/21
+10 | Mixing only | 7.1374 | 0/63
+10 | Full (IMM-KN) | 10.2504 | 0/63
+10 | Covariance only | 10.2774 | 0/21
+10 | Single-frame | 10.5887 | 0/21
+
+SC3B
+sigma(cm) | 方法 | RMSE(cm) | 失败/运行
+2 | Measurement | 2.8321 | 0/27
+2 | Calibrated IMM | 2.2935 | 0/27
+2 | Adaptive IMM | 2.0026 | 0/27
+2 | Mixing only | 2.3014 | 0/81
+2 | Full (IMM-KN) | 3.1041 | 0/81
+2 | Covariance only | 2.3488 | 0/27
+2 | Single-frame | 2.5068 | 0/27
+5 | Measurement | 7.0803 | 0/27
+5 | Calibrated IMM | 3.6307 | 0/27
+5 | Adaptive IMM | 3.7069 | 0/27
+5 | Mixing only | 3.7699 | 0/81
+5 | Full (IMM-KN) | 4.3705 | 0/81
+5 | Covariance only | 4.6912 | 0/27
+5 | Single-frame | 3.9636 | 0/27
+10 | Measurement | 14.1607 | 0/27
+10 | Calibrated IMM | 6.8141 | 0/27
+10 | Adaptive IMM | 6.2548 | 0/27
+10 | Mixing only | 6.8071 | 0/81
+10 | Full (IMM-KN) | 10.0286 | 0/81
+10 | Covariance only | 9.7347 | 0/27
+10 | Single-frame | 10.3284 | 0/27
+
+external
+sigma(cm) | 方法 | RMSE(cm) | 失败/运行
+2 | Measurement | 2.8286 | 0/177
+2 | Calibrated IMM | 1.9079 | 0/177
+2 | Adaptive IMM | 1.6058 | 0/177
+2 | Mixing only | 1.9145 | 0/531
+2 | Full (IMM-KN) | 2.4404 | 0/531
+2 | Covariance only | 1.8780 | 0/177
+2 | Single-frame | 2.0316 | 0/177
+5 | Measurement | 7.0714 | 0/177
+5 | Calibrated IMM | 3.0338 | 0/177
+5 | Adaptive IMM | 3.0721 | 0/177
+5 | Mixing only | 3.4489 | 0/531
+5 | Full (IMM-KN) | 4.0133 | 0/531
+5 | Covariance only | 3.8546 | 0/177
+5 | Single-frame | 3.6213 | 0/177
+10 | Measurement | 14.1428 | 0/177
+10 | Calibrated IMM | 6.2928 | 0/177
+10 | Adaptive IMM | 5.3471 | 0/177
+10 | Mixing only | 6.5314 | 0/531
+10 | Full (IMM-KN) | 9.9469 | 0/531
+10 | Covariance only | 9.6453 | 0/177
+10 | Single-frame | 10.2666 | 0/177
+
+SC4A
+sigma(cm) | 方法 | RMSE(cm) | 失败/运行
+2 | Measurement | 2.8130 | 0/60
+2 | Calibrated IMM | 1.8828 | 0/60
+2 | Adaptive IMM | 1.5579 | 0/60
+2 | Mixing only | 1.8783 | 0/180
+2 | Full (IMM-KN) | 2.3255 | 0/180
+2 | Covariance only | 1.8715 | 0/60
+2 | Single-frame | 1.9835 | 0/60
+5 | Measurement | 7.0325 | 0/60
+5 | Calibrated IMM | 2.9769 | 0/60
+5 | Adaptive IMM | 3.0176 | 0/60
+5 | Mixing only | 3.4022 | 0/180
+5 | Full (IMM-KN) | 3.9707 | 0/180
+5 | Covariance only | 3.8726 | 0/60
+5 | Single-frame | 3.5929 | 0/60
+10 | Measurement | 14.0649 | 0/60
+10 | Calibrated IMM | 6.2124 | 0/60
+10 | Adaptive IMM | 5.2753 | 0/60
+10 | Mixing only | 6.4722 | 0/180
+10 | Full (IMM-KN) | 9.8632 | 0/180
+10 | Covariance only | 9.5907 | 0/60
+10 | Single-frame | 10.1868 | 0/60
+
+SC4B
+sigma(cm) | 方法 | RMSE(cm) | 失败/运行
+2 | Measurement | 2.8484 | 0/54
+2 | Calibrated IMM | 2.1921 | 0/54
+2 | Adaptive IMM | 1.7988 | 0/54
+2 | Mixing only | 2.1527 | 0/162
+2 | Full (IMM-KN) | 2.6164 | 0/162
+2 | Covariance only | 2.0418 | 0/54
+2 | Single-frame | 2.2814 | 0/54
+5 | Measurement | 7.1210 | 0/54
+5 | Calibrated IMM | 3.3242 | 0/54
+5 | Adaptive IMM | 3.3660 | 0/54
+5 | Mixing only | 3.6337 | 0/162
+5 | Full (IMM-KN) | 4.1875 | 0/162
+5 | Covariance only | 4.0380 | 0/54
+5 | Single-frame | 3.7863 | 0/54
+10 | Measurement | 14.2421 | 0/54
+10 | Calibrated IMM | 6.5706 | 0/54
+10 | Adaptive IMM | 5.7945 | 0/54
+10 | Mixing only | 6.7132 | 0/162
+10 | Full (IMM-KN) | 10.1101 | 0/162
+10 | Covariance only | 9.6815 | 0/54
+10 | Single-frame | 10.3886 | 0/54
+
+SC5
+sigma(cm) | 方法 | RMSE(cm) | 失败/运行
+2 | Measurement | 2.8243 | 0/63
+2 | Calibrated IMM | 1.6487 | 0/63
+2 | Adaptive IMM | 1.4609 | 0/63
+2 | Mixing only | 1.7126 | 0/189
+2 | Full (IMM-KN) | 2.3792 | 0/189
+2 | Covariance only | 1.7209 | 0/63
+2 | Single-frame | 1.8299 | 0/63
+5 | Measurement | 7.0608 | 0/63
+5 | Calibrated IMM | 2.8003 | 0/63
+5 | Adaptive IMM | 2.8328 | 0/63
+5 | Mixing only | 3.3107 | 0/189
+5 | Full (IMM-KN) | 3.8818 | 0/189
+5 | Covariance only | 3.6531 | 0/63
+5 | Single-frame | 3.4848 | 0/63
+10 | Measurement | 14.1215 | 0/63
+10 | Calibrated IMM | 6.0956 | 0/63
+10 | Adaptive IMM | 4.9716 | 0/63
+10 | Mixing only | 6.4087 | 0/189
+10 | Full (IMM-KN) | 9.8675 | 0/189
+10 | Covariance only | 9.6636 | 0/63
+10 | Single-frame | 10.2244 | 0/63
+
+曲线示例均是各工况预定的首个合格测试片段，不按效果挑选。0.5s均值仅用于显示，统计不平滑。
+Mix/Full三个训练种子；Cov/Frame仅种子17，消融图统一种子17。
+原始3B训练录制120522_SC3B_R2无合格连续片段，预处理审计保留排除原因。
+主测试仅一个日期，外域测试也只有一个日期；不宣称跨多机器人或广泛人群显著优势。

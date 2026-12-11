@@ -1,0 +1,35 @@
+{
+  "metric_counterexample": {
+    "trajectory_length": 1200,
+    "true_rmse": 0.20000000000000004,
+    "current_table_formula": 6.9282032302755105
+  },
+  "S_regularization_counterexample": {
+    "S_eigenvalues": [
+      -0.999999,
+      2.000001
+    ],
+    "positive_definite": false,
+    "abs_det_hides_indefiniteness": 1.999998999999
+  },
+  "mixing_marginal_counterexample": {
+    "mu_previous": [
+      0.8,
+      0.2
+    ],
+    "arbitrary_positive_D_global_sum": 1.0000000000000002,
+    "D_row_sums": [
+      0.20000000000000004,
+      0.8
+    ],
+    "valid_markov_joint_requires_row_sums_equal_mu": false
+  },
+  "percentage_arithmetic": {
+    "cvct_x": 31.94911550665983,
+    "cvct_y": 31.58290875405281,
+    "rml_x": 38.57332057979546,
+    "rml_y": 40.476121268494026,
+    "mujoco_rounded": 23.616236162361627
+  },
+  "audit_scope": "Static source/PDF review and numerical counterexamples; no full experimental rerun"
+}

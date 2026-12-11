@@ -1,0 +1,1535 @@
+{
+  "protocol": {
+    "status": "frozen before model training or holdout scoring",
+    "experiment": "THOR indoor pedestrian state estimation pilot",
+    "reference": "Official 6D helmet rigid-body center, not per-frame visible-marker mean",
+    "source": "https://zenodo.org/records/3382145",
+    "splits": {
+      "train": [
+        "Exp_1_run_1",
+        "Exp_1_run_2",
+        "Exp_2_run_1",
+        "Exp_2_run_3"
+      ],
+      "validation": [
+        "Exp_1_run_3",
+        "Exp_2_run_4"
+      ],
+      "test": [
+        "Exp_1_run_4",
+        "Exp_2_run_5"
+      ]
+    },
+    "data_rules": {
+      "helmets": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "raw_hz": 100,
+      "evaluation_hz": 10,
+      "position_scale_to_m": 0.001,
+      "invalid": "nonfinite or all-zero position; negative/nonfinite rigid-body residual or residual > 10 mm",
+      "downsample": "one frame per 10 raw frames; all raw frames in the bin must be valid; no gap interpolation",
+      "split_on_step_speed_m_s_above": 5.0,
+      "minimum_segment_s": 20,
+      "maximum_segment_s": 40,
+      "segment_policy": "all qualifying non-overlapping segments; use >=20 s tails, drop shorter tails; no performance-based selection",
+      "velocity_reference": "backward position difference at 10Hz; offline teacher labels only; never supplied to inference"
+    },
+    "state": [
+      "x",
+      "vx",
+      "y",
+      "vy"
+    ],
+    "observation": [
+      "x",
+      "y"
+    ],
+    "models": {
+      "CV": true,
+      "CT_rates_rad_s": [
+        1.0,
+        -1.0
+      ],
+      "damping_velocity_diagonal": 0.2
+    },
+    "primary_observation_noise_sigma_m": 0.05,
+    "sensitivity_sigma_m": [
+      0.02,
+      0.05,
+      0.1
+    ],
+    "noise_repeats": 3,
+    "test_noise_seed_start": 81000,
+    "training_noise_seed_start": 21000,
+    "validation_noise_seed_start": 31000,
+    "test_R_policy": "all methods retain nominal 0.05^2 I; no actual sensitivity-test sigma passed to their filter parameters",
+    "training_seeds": [
+      17,
+      29,
+      41
+    ],
+    "window_length": 10,
+    "single_frame_seed": 17,
+    "updates_per_head": 1200,
+    "checkpoint_selection": "supervised validation loss, following current manuscript implementation",
+    "baseline_selection": "train residual calibration; validation-only q multiplier [0.1,1,10] and transition stay [0.8,0.95,0.995]",
+    "methods": [
+      "Measurement",
+      "calibrated IMM",
+      "innovation-adaptive IMM",
+      "Mix",
+      "Cov",
+      "Full",
+      "single-frame"
+    ],
+    "initialization": "two noisy position observations; unobserved velocity zero; exclude first two samples",
+    "neural_inference": "CPU scalar recursion to avoid batch arithmetic perturbation amplification",
+    "statistics": "average repeats/training seeds within segment; average segments within person-recording, then persons within recording; only 2 independent heldout recordings, no population significance claim",
+    "mode_accuracy": "not reported: no official CV/CT/damping ground-truth labels",
+    "manuscript": "do not edit manuscript; report pilot results first"
+  },
+  "records": [
+    {
+      "id": "Exp_1_run_1:Helmet_2:8881",
+      "key": "r0000",
+      "session": "Exp_1_run_1",
+      "helmet": "Helmet_2",
+      "split": "train",
+      "samples": 242,
+      "start_frame": 8881,
+      "start_s": 88.8,
+      "end_s": 112.9,
+      "duration_s": 24.1
+    },
+    {
+      "id": "Exp_1_run_1:Helmet_2:20101",
+      "key": "r0001",
+      "session": "Exp_1_run_1",
+      "helmet": "Helmet_2",
+      "split": "train",
+      "samples": 246,
+      "start_frame": 20101,
+      "start_s": 201.0,
+      "end_s": 225.5,
+      "duration_s": 24.5
+    },
+    {
+      "id": "Exp_1_run_1:Helmet_9:1551",
+      "key": "r0002",
+      "session": "Exp_1_run_1",
+      "helmet": "Helmet_9",
+      "split": "train",
+      "samples": 401,
+      "start_frame": 1551,
+      "start_s": 15.5,
+      "end_s": 55.5,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_1_run_1:Helmet_9:5561",
+      "key": "r0003",
+      "session": "Exp_1_run_1",
+      "helmet": "Helmet_9",
+      "split": "train",
+      "samples": 401,
+      "start_frame": 5561,
+      "start_s": 55.6,
+      "end_s": 95.6,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_1_run_1:Helmet_10:5641",
+      "key": "r0004",
+      "session": "Exp_1_run_1",
+      "helmet": "Helmet_10",
+      "split": "train",
+      "samples": 334,
+      "start_frame": 5641,
+      "start_s": 56.4,
+      "end_s": 89.7,
+      "duration_s": 33.300000000000004
+    },
+    {
+      "id": "Exp_1_run_1:Helmet_10:9981",
+      "key": "r0005",
+      "session": "Exp_1_run_1",
+      "helmet": "Helmet_10",
+      "split": "train",
+      "samples": 239,
+      "start_frame": 9981,
+      "start_s": 99.8,
+      "end_s": 123.6,
+      "duration_s": 23.8
+    },
+    {
+      "id": "Exp_1_run_1:Helmet_10:21741",
+      "key": "r0006",
+      "session": "Exp_1_run_1",
+      "helmet": "Helmet_10",
+      "split": "train",
+      "samples": 340,
+      "start_frame": 21741,
+      "start_s": 217.4,
+      "end_s": 251.3,
+      "duration_s": 33.9
+    },
+    {
+      "id": "Exp_1_run_2:Helmet_2:5071",
+      "key": "r0007",
+      "session": "Exp_1_run_2",
+      "helmet": "Helmet_2",
+      "split": "train",
+      "samples": 290,
+      "start_frame": 5071,
+      "start_s": 50.7,
+      "end_s": 79.6,
+      "duration_s": 28.900000000000002
+    },
+    {
+      "id": "Exp_1_run_2:Helmet_5:4941",
+      "key": "r0008",
+      "session": "Exp_1_run_2",
+      "helmet": "Helmet_5",
+      "split": "train",
+      "samples": 299,
+      "start_frame": 4941,
+      "start_s": 49.4,
+      "end_s": 79.2,
+      "duration_s": 29.8
+    },
+    {
+      "id": "Exp_1_run_2:Helmet_9:1",
+      "key": "r0009",
+      "session": "Exp_1_run_2",
+      "helmet": "Helmet_9",
+      "split": "train",
+      "samples": 260,
+      "start_frame": 1,
+      "start_s": 0.0,
+      "end_s": 25.9,
+      "duration_s": 25.900000000000002
+    },
+    {
+      "id": "Exp_1_run_2:Helmet_9:5821",
+      "key": "r0010",
+      "session": "Exp_1_run_2",
+      "helmet": "Helmet_9",
+      "split": "train",
+      "samples": 219,
+      "start_frame": 5821,
+      "start_s": 58.2,
+      "end_s": 80.0,
+      "duration_s": 21.8
+    },
+    {
+      "id": "Exp_1_run_2:Helmet_9:11191",
+      "key": "r0011",
+      "session": "Exp_1_run_2",
+      "helmet": "Helmet_9",
+      "split": "train",
+      "samples": 220,
+      "start_frame": 11191,
+      "start_s": 111.9,
+      "end_s": 133.8,
+      "duration_s": 21.900000000000002
+    },
+    {
+      "id": "Exp_1_run_2:Helmet_9:15751",
+      "key": "r0012",
+      "session": "Exp_1_run_2",
+      "helmet": "Helmet_9",
+      "split": "train",
+      "samples": 374,
+      "start_frame": 15751,
+      "start_s": 157.5,
+      "end_s": 194.8,
+      "duration_s": 37.300000000000004
+    },
+    {
+      "id": "Exp_1_run_2:Helmet_10:1",
+      "key": "r0013",
+      "session": "Exp_1_run_2",
+      "helmet": "Helmet_10",
+      "split": "train",
+      "samples": 401,
+      "start_frame": 1,
+      "start_s": 0.0,
+      "end_s": 40.0,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_1_run_2:Helmet_10:12531",
+      "key": "r0014",
+      "session": "Exp_1_run_2",
+      "helmet": "Helmet_10",
+      "split": "train",
+      "samples": 373,
+      "start_frame": 12531,
+      "start_s": 125.3,
+      "end_s": 162.5,
+      "duration_s": 37.2
+    },
+    {
+      "id": "Exp_1_run_2:Helmet_10:20071",
+      "key": "r0015",
+      "session": "Exp_1_run_2",
+      "helmet": "Helmet_10",
+      "split": "train",
+      "samples": 401,
+      "start_frame": 20071,
+      "start_s": 200.7,
+      "end_s": 240.7,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_2_run_1:Helmet_8:9801",
+      "key": "r0016",
+      "session": "Exp_2_run_1",
+      "helmet": "Helmet_8",
+      "split": "train",
+      "samples": 401,
+      "start_frame": 9801,
+      "start_s": 98.0,
+      "end_s": 138.0,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_2_run_1:Helmet_8:13811",
+      "key": "r0017",
+      "session": "Exp_2_run_1",
+      "helmet": "Helmet_8",
+      "split": "train",
+      "samples": 241,
+      "start_frame": 13811,
+      "start_s": 138.1,
+      "end_s": 162.1,
+      "duration_s": 24.0
+    },
+    {
+      "id": "Exp_2_run_1:Helmet_8:21871",
+      "key": "r0018",
+      "session": "Exp_2_run_1",
+      "helmet": "Helmet_8",
+      "split": "train",
+      "samples": 401,
+      "start_frame": 21871,
+      "start_s": 218.7,
+      "end_s": 258.7,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_2_run_1:Helmet_8:25881",
+      "key": "r0019",
+      "session": "Exp_2_run_1",
+      "helmet": "Helmet_8",
+      "split": "train",
+      "samples": 228,
+      "start_frame": 25881,
+      "start_s": 258.8,
+      "end_s": 281.5,
+      "duration_s": 22.700000000000003
+    },
+    {
+      "id": "Exp_2_run_1:Helmet_9:13231",
+      "key": "r0020",
+      "session": "Exp_2_run_1",
+      "helmet": "Helmet_9",
+      "split": "train",
+      "samples": 320,
+      "start_frame": 13231,
+      "start_s": 132.3,
+      "end_s": 164.2,
+      "duration_s": 31.900000000000002
+    },
+    {
+      "id": "Exp_2_run_1:Helmet_10:24341",
+      "key": "r0021",
+      "session": "Exp_2_run_1",
+      "helmet": "Helmet_10",
+      "split": "train",
+      "samples": 222,
+      "start_frame": 24341,
+      "start_s": 243.4,
+      "end_s": 265.5,
+      "duration_s": 22.1
+    },
+    {
+      "id": "Exp_2_run_3:Helmet_3:21651",
+      "key": "r0022",
+      "session": "Exp_2_run_3",
+      "helmet": "Helmet_3",
+      "split": "train",
+      "samples": 221,
+      "start_frame": 21651,
+      "start_s": 216.5,
+      "end_s": 238.5,
+      "duration_s": 22.0
+    },
+    {
+      "id": "Exp_2_run_3:Helmet_8:17081",
+      "key": "r0023",
+      "session": "Exp_2_run_3",
+      "helmet": "Helmet_8",
+      "split": "train",
+      "samples": 343,
+      "start_frame": 17081,
+      "start_s": 170.8,
+      "end_s": 205.0,
+      "duration_s": 34.2
+    },
+    {
+      "id": "Exp_2_run_3:Helmet_9:17831",
+      "key": "r0024",
+      "session": "Exp_2_run_3",
+      "helmet": "Helmet_9",
+      "split": "train",
+      "samples": 201,
+      "start_frame": 17831,
+      "start_s": 178.3,
+      "end_s": 198.3,
+      "duration_s": 20.0
+    },
+    {
+      "id": "Exp_2_run_3:Helmet_10:7431",
+      "key": "r0025",
+      "session": "Exp_2_run_3",
+      "helmet": "Helmet_10",
+      "split": "train",
+      "samples": 267,
+      "start_frame": 7431,
+      "start_s": 74.3,
+      "end_s": 100.9,
+      "duration_s": 26.6
+    },
+    {
+      "id": "Exp_1_run_3:Helmet_2:1881",
+      "key": "r0026",
+      "session": "Exp_1_run_3",
+      "helmet": "Helmet_2",
+      "split": "validation",
+      "samples": 284,
+      "start_frame": 1881,
+      "start_s": 18.8,
+      "end_s": 47.1,
+      "duration_s": 28.3
+    },
+    {
+      "id": "Exp_1_run_3:Helmet_7:19441",
+      "key": "r0027",
+      "session": "Exp_1_run_3",
+      "helmet": "Helmet_7",
+      "split": "validation",
+      "samples": 276,
+      "start_frame": 19441,
+      "start_s": 194.4,
+      "end_s": 221.9,
+      "duration_s": 27.5
+    },
+    {
+      "id": "Exp_1_run_3:Helmet_9:2871",
+      "key": "r0028",
+      "session": "Exp_1_run_3",
+      "helmet": "Helmet_9",
+      "split": "validation",
+      "samples": 312,
+      "start_frame": 2871,
+      "start_s": 28.7,
+      "end_s": 59.8,
+      "duration_s": 31.1
+    },
+    {
+      "id": "Exp_1_run_3:Helmet_9:8431",
+      "key": "r0029",
+      "session": "Exp_1_run_3",
+      "helmet": "Helmet_9",
+      "split": "validation",
+      "samples": 271,
+      "start_frame": 8431,
+      "start_s": 84.3,
+      "end_s": 111.3,
+      "duration_s": 27.0
+    },
+    {
+      "id": "Exp_1_run_3:Helmet_9:14311",
+      "key": "r0030",
+      "session": "Exp_1_run_3",
+      "helmet": "Helmet_9",
+      "split": "validation",
+      "samples": 401,
+      "start_frame": 14311,
+      "start_s": 143.1,
+      "end_s": 183.1,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_1_run_3:Helmet_10:2061",
+      "key": "r0031",
+      "session": "Exp_1_run_3",
+      "helmet": "Helmet_10",
+      "split": "validation",
+      "samples": 212,
+      "start_frame": 2061,
+      "start_s": 20.6,
+      "end_s": 41.7,
+      "duration_s": 21.1
+    },
+    {
+      "id": "Exp_1_run_3:Helmet_10:17851",
+      "key": "r0032",
+      "session": "Exp_1_run_3",
+      "helmet": "Helmet_10",
+      "split": "validation",
+      "samples": 279,
+      "start_frame": 17851,
+      "start_s": 178.5,
+      "end_s": 206.3,
+      "duration_s": 27.8
+    },
+    {
+      "id": "Exp_1_run_3:Helmet_10:21701",
+      "key": "r0033",
+      "session": "Exp_1_run_3",
+      "helmet": "Helmet_10",
+      "split": "validation",
+      "samples": 245,
+      "start_frame": 21701,
+      "start_s": 217.0,
+      "end_s": 241.4,
+      "duration_s": 24.400000000000002
+    },
+    {
+      "id": "Exp_2_run_4:Helmet_9:10391",
+      "key": "r0034",
+      "session": "Exp_2_run_4",
+      "helmet": "Helmet_9",
+      "split": "validation",
+      "samples": 240,
+      "start_frame": 10391,
+      "start_s": 103.9,
+      "end_s": 127.8,
+      "duration_s": 23.900000000000002
+    },
+    {
+      "id": "Exp_2_run_4:Helmet_10:5021",
+      "key": "r0035",
+      "session": "Exp_2_run_4",
+      "helmet": "Helmet_10",
+      "split": "validation",
+      "samples": 232,
+      "start_frame": 5021,
+      "start_s": 50.2,
+      "end_s": 73.3,
+      "duration_s": 23.1
+    },
+    {
+      "id": "Exp_2_run_4:Helmet_10:8441",
+      "key": "r0036",
+      "session": "Exp_2_run_4",
+      "helmet": "Helmet_10",
+      "split": "validation",
+      "samples": 266,
+      "start_frame": 8441,
+      "start_s": 84.4,
+      "end_s": 110.9,
+      "duration_s": 26.5
+    },
+    {
+      "id": "Exp_2_run_4:Helmet_10:16531",
+      "key": "r0037",
+      "session": "Exp_2_run_4",
+      "helmet": "Helmet_10",
+      "split": "validation",
+      "samples": 204,
+      "start_frame": 16531,
+      "start_s": 165.3,
+      "end_s": 185.6,
+      "duration_s": 20.3
+    },
+    {
+      "id": "Exp_2_run_4:Helmet_10:21451",
+      "key": "r0038",
+      "session": "Exp_2_run_4",
+      "helmet": "Helmet_10",
+      "split": "validation",
+      "samples": 401,
+      "start_frame": 21451,
+      "start_s": 214.5,
+      "end_s": 254.5,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_2:26741",
+      "key": "r0039",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_2",
+      "split": "test",
+      "samples": 401,
+      "start_frame": 26741,
+      "start_s": 267.4,
+      "end_s": 307.4,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_5:26511",
+      "key": "r0040",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_5",
+      "split": "test",
+      "samples": 401,
+      "start_frame": 26511,
+      "start_s": 265.1,
+      "end_s": 305.1,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_6:27041",
+      "key": "r0041",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_6",
+      "split": "test",
+      "samples": 222,
+      "start_frame": 27041,
+      "start_s": 270.4,
+      "end_s": 292.5,
+      "duration_s": 22.1
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_7:27241",
+      "key": "r0042",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_7",
+      "split": "test",
+      "samples": 401,
+      "start_frame": 27241,
+      "start_s": 272.4,
+      "end_s": 312.4,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_8:5981",
+      "key": "r0043",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_8",
+      "split": "test",
+      "samples": 220,
+      "start_frame": 5981,
+      "start_s": 59.8,
+      "end_s": 81.7,
+      "duration_s": 21.900000000000002
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_8:26431",
+      "key": "r0044",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_8",
+      "split": "test",
+      "samples": 401,
+      "start_frame": 26431,
+      "start_s": 264.3,
+      "end_s": 304.3,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_9:751",
+      "key": "r0045",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_9",
+      "split": "test",
+      "samples": 397,
+      "start_frame": 751,
+      "start_s": 7.5,
+      "end_s": 47.1,
+      "duration_s": 39.6
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_9:7811",
+      "key": "r0046",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_9",
+      "split": "test",
+      "samples": 357,
+      "start_frame": 7811,
+      "start_s": 78.1,
+      "end_s": 113.7,
+      "duration_s": 35.6
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_9:14361",
+      "key": "r0047",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_9",
+      "split": "test",
+      "samples": 279,
+      "start_frame": 14361,
+      "start_s": 143.6,
+      "end_s": 171.4,
+      "duration_s": 27.8
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_9:20621",
+      "key": "r0048",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_9",
+      "split": "test",
+      "samples": 387,
+      "start_frame": 20621,
+      "start_s": 206.2,
+      "end_s": 244.8,
+      "duration_s": 38.6
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_9:27011",
+      "key": "r0049",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_9",
+      "split": "test",
+      "samples": 401,
+      "start_frame": 27011,
+      "start_s": 270.1,
+      "end_s": 310.1,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_10:201",
+      "key": "r0050",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_10",
+      "split": "test",
+      "samples": 285,
+      "start_frame": 201,
+      "start_s": 2.0,
+      "end_s": 30.4,
+      "duration_s": 28.400000000000002
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_10:3621",
+      "key": "r0051",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_10",
+      "split": "test",
+      "samples": 219,
+      "start_frame": 3621,
+      "start_s": 36.2,
+      "end_s": 58.0,
+      "duration_s": 21.8
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_10:15911",
+      "key": "r0052",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_10",
+      "split": "test",
+      "samples": 245,
+      "start_frame": 15911,
+      "start_s": 159.1,
+      "end_s": 183.5,
+      "duration_s": 24.400000000000002
+    },
+    {
+      "id": "Exp_1_run_4:Helmet_10:20971",
+      "key": "r0053",
+      "session": "Exp_1_run_4",
+      "helmet": "Helmet_10",
+      "split": "test",
+      "samples": 259,
+      "start_frame": 20971,
+      "start_s": 209.7,
+      "end_s": 235.5,
+      "duration_s": 25.8
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_3:16661",
+      "key": "r0054",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_3",
+      "split": "test",
+      "samples": 246,
+      "start_frame": 16661,
+      "start_s": 166.6,
+      "end_s": 191.1,
+      "duration_s": 24.5
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_3:33001",
+      "key": "r0055",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_3",
+      "split": "test",
+      "samples": 293,
+      "start_frame": 33001,
+      "start_s": 330.0,
+      "end_s": 359.2,
+      "duration_s": 29.200000000000003
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_3:39621",
+      "key": "r0056",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_3",
+      "split": "test",
+      "samples": 208,
+      "start_frame": 39621,
+      "start_s": 396.2,
+      "end_s": 416.9,
+      "duration_s": 20.700000000000003
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_6:17031",
+      "key": "r0057",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_6",
+      "split": "test",
+      "samples": 211,
+      "start_frame": 17031,
+      "start_s": 170.3,
+      "end_s": 191.3,
+      "duration_s": 21.0
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_8:8421",
+      "key": "r0058",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_8",
+      "split": "test",
+      "samples": 229,
+      "start_frame": 8421,
+      "start_s": 84.2,
+      "end_s": 107.0,
+      "duration_s": 22.8
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_8:12911",
+      "key": "r0059",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_8",
+      "split": "test",
+      "samples": 352,
+      "start_frame": 12911,
+      "start_s": 129.1,
+      "end_s": 164.2,
+      "duration_s": 35.1
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_8:20471",
+      "key": "r0060",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_8",
+      "split": "test",
+      "samples": 312,
+      "start_frame": 20471,
+      "start_s": 204.7,
+      "end_s": 235.8,
+      "duration_s": 31.1
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_8:23661",
+      "key": "r0061",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_8",
+      "split": "test",
+      "samples": 337,
+      "start_frame": 23661,
+      "start_s": 236.6,
+      "end_s": 270.2,
+      "duration_s": 33.6
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_8:35321",
+      "key": "r0062",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_8",
+      "split": "test",
+      "samples": 237,
+      "start_frame": 35321,
+      "start_s": 353.2,
+      "end_s": 376.8,
+      "duration_s": 23.6
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_9:5581",
+      "key": "r0063",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_9",
+      "split": "test",
+      "samples": 207,
+      "start_frame": 5581,
+      "start_s": 55.8,
+      "end_s": 76.4,
+      "duration_s": 20.6
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_10:6781",
+      "key": "r0064",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_10",
+      "split": "test",
+      "samples": 401,
+      "start_frame": 6781,
+      "start_s": 67.8,
+      "end_s": 107.8,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_10:10791",
+      "key": "r0065",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_10",
+      "split": "test",
+      "samples": 245,
+      "start_frame": 10791,
+      "start_s": 107.9,
+      "end_s": 132.3,
+      "duration_s": 24.400000000000002
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_10:16021",
+      "key": "r0066",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_10",
+      "split": "test",
+      "samples": 401,
+      "start_frame": 16021,
+      "start_s": 160.2,
+      "end_s": 200.2,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_10:25001",
+      "key": "r0067",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_10",
+      "split": "test",
+      "samples": 323,
+      "start_frame": 25001,
+      "start_s": 250.0,
+      "end_s": 282.2,
+      "duration_s": 32.2
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_10:29571",
+      "key": "r0068",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_10",
+      "split": "test",
+      "samples": 308,
+      "start_frame": 29571,
+      "start_s": 295.7,
+      "end_s": 326.4,
+      "duration_s": 30.700000000000003
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_10:37591",
+      "key": "r0069",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_10",
+      "split": "test",
+      "samples": 401,
+      "start_frame": 37591,
+      "start_s": 375.9,
+      "end_s": 415.9,
+      "duration_s": 40.0
+    },
+    {
+      "id": "Exp_2_run_5:Helmet_10:44991",
+      "key": "r0070",
+      "session": "Exp_2_run_5",
+      "helmet": "Helmet_10",
+      "split": "test",
+      "samples": 319,
+      "start_frame": 44991,
+      "start_s": 449.9,
+      "end_s": 481.7,
+      "duration_s": 31.8
+    }
+  ],
+  "audit": [
+    {
+      "session": "Exp_1_run_1",
+      "split": "train",
+      "frames": 33897,
+      "md5": "07d27e615760b52a44b8e6f29f7a843a",
+      "sha256": "75b3630ff04c91bd664fdd5147a0f5713bdd1d3ef98d2a6b298303be3d06ce13",
+      "people": [
+        {
+          "helmet": "Helmet_2",
+          "valid_raw_fraction": 0.40687966486709737,
+          "valid_bins": 1347,
+          "jump_splits": 0,
+          "selected_clips": 2
+        },
+        {
+          "helmet": "Helmet_3",
+          "valid_raw_fraction": 0.1550874708676284,
+          "valid_bins": 500,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_4",
+          "valid_raw_fraction": 0.2953358704310116,
+          "valid_bins": 949,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_5",
+          "valid_raw_fraction": 0.27055491636428003,
+          "valid_bins": 879,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_6",
+          "valid_raw_fraction": 0.3476708853290852,
+          "valid_bins": 1127,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_7",
+          "valid_raw_fraction": 0.34637283535416113,
+          "valid_bins": 1124,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_8",
+          "valid_raw_fraction": 0.3659910906569903,
+          "valid_bins": 1180,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_9",
+          "valid_raw_fraction": 0.7553175797268195,
+          "valid_bins": 2524,
+          "jump_splits": 0,
+          "selected_clips": 2
+        },
+        {
+          "helmet": "Helmet_10",
+          "valid_raw_fraction": 0.42797297695961295,
+          "valid_bins": 1419,
+          "jump_splits": 0,
+          "selected_clips": 3
+        }
+      ]
+    },
+    {
+      "session": "Exp_1_run_2",
+      "split": "train",
+      "frames": 25703,
+      "md5": "917f578199d6e899b94d04093c3658c4",
+      "sha256": "c0d06147e6c433978d7697d739b5041a8e139baa51151c310d4f0d15dc519dca",
+      "people": [
+        {
+          "helmet": "Helmet_2",
+          "valid_raw_fraction": 0.44706843559117615,
+          "valid_bins": 1125,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_3",
+          "valid_raw_fraction": 0.11037622067462942,
+          "valid_bins": 271,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_4",
+          "valid_raw_fraction": 0.2966579776679765,
+          "valid_bins": 714,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_5",
+          "valid_raw_fraction": 0.5391199470878886,
+          "valid_bins": 1338,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_6",
+          "valid_raw_fraction": 0.4319340154845738,
+          "valid_bins": 1061,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_7",
+          "valid_raw_fraction": 0.4414659767342334,
+          "valid_bins": 1071,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_8",
+          "valid_raw_fraction": 0.267245068669027,
+          "valid_bins": 661,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_9",
+          "valid_raw_fraction": 0.7718554254367195,
+          "valid_bins": 1953,
+          "jump_splits": 0,
+          "selected_clips": 4
+        },
+        {
+          "helmet": "Helmet_10",
+          "valid_raw_fraction": 0.7662918725440611,
+          "valid_bins": 1943,
+          "jump_splits": 0,
+          "selected_clips": 3
+        }
+      ]
+    },
+    {
+      "session": "Exp_2_run_1",
+      "split": "train",
+      "frames": 28164,
+      "md5": "c8ca6ab922036601e95de083d4fa387b",
+      "sha256": "202951ac4a7df0d1fc719da9e25d1fd74b278311c1c64acfa71394112e6f7890",
+      "people": [
+        {
+          "helmet": "Helmet_2",
+          "valid_raw_fraction": 0.06987643800596506,
+          "valid_bins": 188,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_3",
+          "valid_raw_fraction": 0.3132012498224684,
+          "valid_bins": 858,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_4",
+          "valid_raw_fraction": 0.30404061923022296,
+          "valid_bins": 800,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_5",
+          "valid_raw_fraction": 0.42635989206078684,
+          "valid_bins": 1129,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_6",
+          "valid_raw_fraction": 0.4329640676040335,
+          "valid_bins": 1154,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_7",
+          "valid_raw_fraction": 0.35147706291719927,
+          "valid_bins": 945,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_8",
+          "valid_raw_fraction": 0.702101974151399,
+          "valid_bins": 1940,
+          "jump_splits": 0,
+          "selected_clips": 4
+        },
+        {
+          "helmet": "Helmet_9",
+          "valid_raw_fraction": 0.42351938645078824,
+          "valid_bins": 1166,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_10",
+          "valid_raw_fraction": 0.5723973867348388,
+          "valid_bins": 1579,
+          "jump_splits": 0,
+          "selected_clips": 1
+        }
+      ]
+    },
+    {
+      "session": "Exp_2_run_3",
+      "split": "train",
+      "frames": 28659,
+      "md5": "c8e5bb88c35dc1bb5a6c573b21bf2326",
+      "sha256": "8a3705d8d74dcbca35ddbcce19254e7a2439d15ccf6a9705d629697e8c39d448",
+      "people": [
+        {
+          "helmet": "Helmet_2",
+          "valid_raw_fraction": 0.06200495481349663,
+          "valid_bins": 172,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_3",
+          "valid_raw_fraction": 0.3982344115286646,
+          "valid_bins": 1118,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_4",
+          "valid_raw_fraction": 0.35904951324191353,
+          "valid_bins": 982,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_5",
+          "valid_raw_fraction": 0.41602986845319095,
+          "valid_bins": 1136,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_6",
+          "valid_raw_fraction": 0.40859764820824174,
+          "valid_bins": 1114,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_7",
+          "valid_raw_fraction": 0.35859590355560206,
+          "valid_bins": 968,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_8",
+          "valid_raw_fraction": 0.5507519452876932,
+          "valid_bins": 1506,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_9",
+          "valid_raw_fraction": 0.4555288042150808,
+          "valid_bins": 1273,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_10",
+          "valid_raw_fraction": 0.6695278969957081,
+          "valid_bins": 1870,
+          "jump_splits": 0,
+          "selected_clips": 1
+        }
+      ]
+    },
+    {
+      "session": "Exp_1_run_3",
+      "split": "validation",
+      "frames": 27575,
+      "md5": "498b11b242877a11be0ee6c68f0b676c",
+      "sha256": "17365ff64cfa0a4958a2fb2bc3264c804e5fc5aaf2061665040f3d40c582f0da",
+      "people": [
+        {
+          "helmet": "Helmet_2",
+          "valid_raw_fraction": 0.4114959202175884,
+          "valid_bins": 1113,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_3",
+          "valid_raw_fraction": 0.188649138712602,
+          "valid_bins": 510,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_4",
+          "valid_raw_fraction": 0.39825929283771533,
+          "valid_bins": 1025,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_5",
+          "valid_raw_fraction": 0.46411604714415233,
+          "valid_bins": 1221,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_6",
+          "valid_raw_fraction": 0.38694469628286493,
+          "valid_bins": 998,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_7",
+          "valid_raw_fraction": 0.40232094288304626,
+          "valid_bins": 1056,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_8",
+          "valid_raw_fraction": 0.35220308250226656,
+          "valid_bins": 922,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_9",
+          "valid_raw_fraction": 0.6983136899365368,
+          "valid_bins": 1902,
+          "jump_splits": 0,
+          "selected_clips": 3
+        },
+        {
+          "helmet": "Helmet_10",
+          "valid_raw_fraction": 0.5358476881233001,
+          "valid_bins": 1449,
+          "jump_splits": 0,
+          "selected_clips": 3
+        }
+      ]
+    },
+    {
+      "session": "Exp_2_run_4",
+      "split": "validation",
+      "frames": 27902,
+      "md5": "4df7fcd3bf23c1ce7886d1b2beb0b169",
+      "sha256": "29ff91f5f3df6104c6fa363918b29ccdd0e3e5021b8e5b5926656fbfd8bc183d",
+      "people": [
+        {
+          "helmet": "Helmet_2",
+          "valid_raw_fraction": 0.10902444269228012,
+          "valid_bins": 299,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_3",
+          "valid_raw_fraction": 0.46824600387069026,
+          "valid_bins": 1266,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_4",
+          "valid_raw_fraction": 0.43219124077127086,
+          "valid_bins": 1163,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_5",
+          "valid_raw_fraction": 0.46021790552648556,
+          "valid_bins": 1238,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_6",
+          "valid_raw_fraction": 0.42667192315963015,
+          "valid_bins": 1136,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_7",
+          "valid_raw_fraction": 0.4282130313239194,
+          "valid_bins": 1117,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_8",
+          "valid_raw_fraction": 0.3016271235036915,
+          "valid_bins": 821,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_9",
+          "valid_raw_fraction": 0.49580675220414305,
+          "valid_bins": 1370,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_10",
+          "valid_raw_fraction": 0.7443194036269801,
+          "valid_bins": 2032,
+          "jump_splits": 0,
+          "selected_clips": 4
+        }
+      ]
+    },
+    {
+      "session": "Exp_1_run_4",
+      "split": "test",
+      "frames": 31597,
+      "md5": "46594cfc5a5067de30d99804c352fb81",
+      "sha256": "40f09d5951ad577e504e1536819e2d27f95fc17ab7453ba1505cf34fabc32ecb",
+      "people": [
+        {
+          "helmet": "Helmet_2",
+          "valid_raw_fraction": 0.5051112447384245,
+          "valid_bins": 1554,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_3",
+          "valid_raw_fraction": 0.15061556476880716,
+          "valid_bins": 466,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_4",
+          "valid_raw_fraction": 0.5433110738361236,
+          "valid_bins": 1607,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_5",
+          "valid_raw_fraction": 0.5484697914358958,
+          "valid_bins": 1669,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_6",
+          "valid_raw_fraction": 0.4817545969554072,
+          "valid_bins": 1461,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_7",
+          "valid_raw_fraction": 0.5015033072760072,
+          "valid_bins": 1525,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_8",
+          "valid_raw_fraction": 0.595372978447321,
+          "valid_bins": 1836,
+          "jump_splits": 0,
+          "selected_clips": 2
+        },
+        {
+          "helmet": "Helmet_9",
+          "valid_raw_fraction": 0.8130518720131658,
+          "valid_bins": 2538,
+          "jump_splits": 0,
+          "selected_clips": 5
+        },
+        {
+          "helmet": "Helmet_10",
+          "valid_raw_fraction": 0.6067981137449758,
+          "valid_bins": 1880,
+          "jump_splits": 0,
+          "selected_clips": 4
+        }
+      ]
+    },
+    {
+      "session": "Exp_2_run_5",
+      "split": "test",
+      "frames": 49569,
+      "md5": "7781a25bfcce06cbefe72110c024c25b",
+      "sha256": "cf5d711ec35843fcaff3b24dbb9078fba4260cf5aebd1fb1e0deeb091fc745d2",
+      "people": [
+        {
+          "helmet": "Helmet_2",
+          "valid_raw_fraction": 0.09132724081583247,
+          "valid_bins": 438,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_3",
+          "valid_raw_fraction": 0.4789888841816458,
+          "valid_bins": 2319,
+          "jump_splits": 0,
+          "selected_clips": 3
+        },
+        {
+          "helmet": "Helmet_4",
+          "valid_raw_fraction": 0.40815832475942626,
+          "valid_bins": 1872,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_5",
+          "valid_raw_fraction": 0.20054873005305734,
+          "valid_bins": 952,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_6",
+          "valid_raw_fraction": 0.44489499485565576,
+          "valid_bins": 2078,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_7",
+          "valid_raw_fraction": 0.3082773507635821,
+          "valid_bins": 1450,
+          "jump_splits": 0,
+          "selected_clips": 0
+        },
+        {
+          "helmet": "Helmet_8",
+          "valid_raw_fraction": 0.7233351489842442,
+          "valid_bins": 3453,
+          "jump_splits": 0,
+          "selected_clips": 5
+        },
+        {
+          "helmet": "Helmet_9",
+          "valid_raw_fraction": 0.4300671790837015,
+          "valid_bins": 2076,
+          "jump_splits": 0,
+          "selected_clips": 1
+        },
+        {
+          "helmet": "Helmet_10",
+          "valid_raw_fraction": 0.6756642256248865,
+          "valid_bins": 3308,
+          "jump_splits": 0,
+          "selected_clips": 7
+        }
+      ]
+    }
+  ],
+  "units": "meters; rigid-body centers from official 6D TSV, residuals filtered at 10mm",
+  "mode_labels": null,
+  "reference_velocity": "backward differences; initial velocity reference zero; offline only"
+}

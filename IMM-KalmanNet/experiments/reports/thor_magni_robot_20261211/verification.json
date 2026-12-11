@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "train": 36,
+    "validation": 18,
+    "test": 16,
+    "external_test": 59
+  },
+  "recordings": {
+    "train": 7,
+    "validation": 4,
+    "test": 4,
+    "external_test": 12
+  },
+  "date_disjoint": true,
+  "recording_disjoint": true,
+  "robot_only": true,
+  "official_schema_verified": true,
+  "method_run_records": 7425,
+  "numerical_failures": 0,
+  "saved_example_max_abs": 0.0,
+  "causal_prefix_max_abs": 0.0,
+  "torch": "2.14.0+cu130",
+  "numpy": "2.2.6",
+  "checks": "passed; inspect numerical failure count separately"
+}

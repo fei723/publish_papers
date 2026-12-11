@@ -43,7 +43,7 @@ class Predictor:
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--dataset',choices=['rml','cvct','mujoco'],required=True);ap.add_argument('--data',type=Path);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--steps',type=int,default=1200);ap.add_argument('--window',type=int,default=10);ap.add_argument('--seed',type=int,default=17);ap.add_argument('--device',default='cuda:0');ap.add_argument('--family',choices=['legacy','physical_heading'],default='legacy');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--dataset',choices=['rml','cvct','mujoco','thor','thor_magni_robot'],required=True);ap.add_argument('--data',type=Path);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--steps',type=int,default=1200);ap.add_argument('--window',type=int,default=10);ap.add_argument('--seed',type=int,default=17);ap.add_argument('--device',default='cuda:0');ap.add_argument('--family',choices=['legacy','physical_heading'],default='legacy');a=ap.parse_args()
     a.output.mkdir(parents=True,exist_ok=False);torch.set_num_threads(1);torch.manual_seed(a.seed);rng=np.random.default_rng(a.seed)
     spec,train,val,_,source=dataset(a.dataset,a.data,1,a.family);spec=calibration(spec,train)
     tr=records(train,spec,21000);va=records(val,spec,31000);torch.manual_seed(a.seed);entries={};started=time.perf_counter()

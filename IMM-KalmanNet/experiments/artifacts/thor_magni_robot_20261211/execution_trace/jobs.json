@@ -1,0 +1,102 @@
+[
+  {
+    "name": "window_seed17",
+    "pid": 2220432,
+    "command": [
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/.venv/bin/python",
+      "revision/train_causal.py",
+      "--dataset",
+      "thor_magni_robot",
+      "--data",
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/IMM-KalmanNet/experiments/data/thor_magni_robot_v1",
+      "--output",
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/IMM-KalmanNet/experiments/runs/thor_magni_robot_v1/models/window_seed17",
+      "--steps",
+      "1200",
+      "--window",
+      "10",
+      "--seed",
+      "17",
+      "--device",
+      "cuda:0"
+    ]
+  },
+  {
+    "name": "window_seed29",
+    "pid": 2220438,
+    "command": [
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/.venv/bin/python",
+      "revision/train_causal.py",
+      "--dataset",
+      "thor_magni_robot",
+      "--data",
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/IMM-KalmanNet/experiments/data/thor_magni_robot_v1",
+      "--output",
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/IMM-KalmanNet/experiments/runs/thor_magni_robot_v1/models/window_seed29",
+      "--steps",
+      "1200",
+      "--window",
+      "10",
+      "--seed",
+      "29",
+      "--device",
+      "cuda:0"
+    ]
+  },
+  {
+    "name": "window_seed41",
+    "pid": 2220439,
+    "command": [
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/.venv/bin/python",
+      "revision/train_causal.py",
+      "--dataset",
+      "thor_magni_robot",
+      "--data",
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/IMM-KalmanNet/experiments/data/thor_magni_robot_v1",
+      "--output",
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/IMM-KalmanNet/experiments/runs/thor_magni_robot_v1/models/window_seed41",
+      "--steps",
+      "1200",
+      "--window",
+      "10",
+      "--seed",
+      "41",
+      "--device",
+      "cuda:0"
+    ]
+  },
+  {
+    "name": "frame_seed17",
+    "pid": 2220440,
+    "command": [
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/.venv/bin/python",
+      "revision/train_causal.py",
+      "--dataset",
+      "thor_magni_robot",
+      "--data",
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/IMM-KalmanNet/experiments/data/thor_magni_robot_v1",
+      "--output",
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/IMM-KalmanNet/experiments/runs/thor_magni_robot_v1/models/frame_seed17",
+      "--steps",
+      "1200",
+      "--window",
+      "1",
+      "--seed",
+      "17",
+      "--device",
+      "cuda:0"
+    ]
+  },
+  {
+    "name": "calibration",
+    "pid": 2220441,
+    "command": [
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/.venv/bin/python",
+      "thor_magni_robot/calibrate.py",
+      "--data",
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/IMM-KalmanNet/experiments/data/thor_magni_robot_v1",
+      "--output",
+      "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_revision_20261210/IMM-KalmanNet/experiments/runs/thor_magni_robot_v1/calibration.json"
+    ]
+  }
+]

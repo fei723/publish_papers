@@ -1,0 +1,2504 @@
+{
+  "statistics": "mean repeats/seeds per segment -> segment mean per recording -> equal recording mean; only one held-out date for each domain",
+  "results": [
+    {
+      "group": "primary_SC3",
+      "method": "Origin",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.8334794683716824,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.028098704589064136,
+        "180522_SC3A_R2": 0.02859776117593425,
+        "180522_SC3B_R1": 0.028445564830707287,
+        "180522_SC3B_R2": 0.02819714813916163
+      }
+    },
+    {
+      "group": "SC3A",
+      "method": "Origin",
+      "sigma_m": 0.02,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.834823288249919,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.028098704589064136,
+        "180522_SC3A_R2": 0.02859776117593425
+      }
+    },
+    {
+      "group": "SC3B",
+      "method": "Origin",
+      "sigma_m": 0.02,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.832135648493446,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.028445564830707287,
+        "180522_SC3B_R2": 0.02819714813916163
+      }
+    },
+    {
+      "group": "external",
+      "method": "Origin",
+      "sigma_m": 0.02,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.828567111575576,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.02836048720023814,
+        "300922_SC4A_R2": 0.02807511847848209,
+        "300922_SC4A_R3": 0.02796662673514268,
+        "300922_SC4A_R4": 0.028116993566306158,
+        "300922_SC4B_R1": 0.028194975338648,
+        "300922_SC4B_R2": 0.02852319834555676,
+        "300922_SC4B_R3": 0.028670270849650265,
+        "300922_SC4B_R4": 0.028548003006457802,
+        "300922_SC5_R1": 0.028117241051762824,
+        "300922_SC5_R2": 0.028020475861962785,
+        "300922_SC5_R3": 0.028723618765244534,
+        "300922_SC5_R4": 0.028111044189617088
+      }
+    },
+    {
+      "group": "SC4A",
+      "method": "Origin",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.812980649504227,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.02836048720023814,
+        "300922_SC4A_R2": 0.02807511847848209,
+        "300922_SC4A_R3": 0.02796662673514268,
+        "300922_SC4A_R4": 0.028116993566306158
+      }
+    },
+    {
+      "group": "SC4B",
+      "method": "Origin",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.8484111885078205,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.028194975338648,
+        "300922_SC4B_R2": 0.02852319834555676,
+        "300922_SC4B_R3": 0.028670270849650265,
+        "300922_SC4B_R4": 0.028548003006457802
+      }
+    },
+    {
+      "group": "SC5",
+      "method": "Origin",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.824309496714681,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.028117241051762824,
+        "300922_SC5_R2": 0.028020475861962785,
+        "300922_SC5_R3": 0.028723618765244534,
+        "300922_SC5_R4": 0.028111044189617088
+      }
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.2191862794010255,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.021219323817412136,
+        "180522_SC3A_R2": 0.021678519961050496,
+        "180522_SC3B_R1": 0.027687579974909993,
+        "180522_SC3B_R2": 0.018182027422668404
+      }
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.02,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.144892188923132,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.021219323817412136,
+        "180522_SC3A_R2": 0.021678519961050496
+      }
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.02,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.2934803698789197,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.027687579974909993,
+        "180522_SC3B_R2": 0.018182027422668404
+      }
+    },
+    {
+      "group": "external",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.02,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.907891894868523,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.019734232558048286,
+        "300922_SC4A_R2": 0.02131356109023857,
+        "300922_SC4A_R3": 0.01868834987728843,
+        "300922_SC4A_R4": 0.015577499512229087,
+        "300922_SC4B_R1": 0.021711133157284946,
+        "300922_SC4B_R2": 0.021168604341071515,
+        "300922_SC4B_R3": 0.019880342039649924,
+        "300922_SC4B_R4": 0.02492475560360191,
+        "300922_SC5_R1": 0.01533490862342107,
+        "300922_SC5_R2": 0.016280983705866694,
+        "300922_SC5_R3": 0.01694884831551556,
+        "300922_SC5_R4": 0.01738380856000678
+      }
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.8828410759451093,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.019734232558048286,
+        "300922_SC4A_R2": 0.02131356109023857,
+        "300922_SC4A_R3": 0.01868834987728843,
+        "300922_SC4A_R4": 0.015577499512229087
+      }
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.1921208785402073,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.021711133157284946,
+        "300922_SC4B_R2": 0.021168604341071515,
+        "300922_SC4B_R3": 0.019880342039649924,
+        "300922_SC4B_R4": 0.02492475560360191
+      }
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.6487137301202528,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.01533490862342107,
+        "300922_SC5_R2": 0.016280983705866694,
+        "300922_SC5_R3": 0.01694884831551556,
+        "300922_SC5_R4": 0.01738380856000678
+      }
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.8816489793103015,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.017870280164321472,
+        "180522_SC3A_R2": 0.017343976371807675,
+        "180522_SC3B_R1": 0.022628743933550608,
+        "180522_SC3B_R2": 0.0174229587027323
+      }
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.02,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.7607128268064574,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.017870280164321472,
+        "180522_SC3A_R2": 0.017343976371807675
+      }
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.02,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.0025851318141457,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.022628743933550608,
+        "180522_SC3B_R2": 0.0174229587027323
+      }
+    },
+    {
+      "group": "external",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.02,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.6058414806116024,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.016146444927265913,
+        "300922_SC4A_R2": 0.017551907536687582,
+        "300922_SC4A_R3": 0.014722219475904366,
+        "300922_SC4A_R4": 0.013893981553454332,
+        "300922_SC4B_R1": 0.01726372007804991,
+        "300922_SC4B_R2": 0.01724665693504612,
+        "300922_SC4B_R3": 0.017418939280880764,
+        "300922_SC4B_R4": 0.020020790857251856,
+        "300922_SC5_R1": 0.014759963520231139,
+        "300922_SC5_R2": 0.014623748887792411,
+        "300922_SC5_R3": 0.014436058725289958,
+        "300922_SC5_R4": 0.014616545895537935
+      }
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.5578638373328049,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.016146444927265913,
+        "300922_SC4A_R2": 0.017551907536687582,
+        "300922_SC4A_R3": 0.014722219475904366,
+        "300922_SC4A_R4": 0.013893981553454332
+      }
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.7987526787807164,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.01726372007804991,
+        "300922_SC4B_R2": 0.01724665693504612,
+        "300922_SC4B_R3": 0.017418939280880764,
+        "300922_SC4B_R4": 0.020020790857251856
+      }
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.460907925721286,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.014759963520231139,
+        "300922_SC5_R2": 0.014623748887792411,
+        "300922_SC5_R3": 0.014436058725289958,
+        "300922_SC5_R4": 0.014616545895537935
+      }
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 144,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.153485557407007,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.019980311140895355,
+        "180522_SC3A_R2": 0.020131996164490896,
+        "180522_SC3B_R1": 0.02664792213980545,
+        "180522_SC3B_R2": 0.019379192851088595
+      }
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.02,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.0056153652693127,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.019980311140895355,
+        "180522_SC3A_R2": 0.020131996164490896
+      }
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.02,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 81,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.301355749544702,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.02664792213980545,
+        "180522_SC3B_R2": 0.019379192851088595
+      }
+    },
+    {
+      "group": "external",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.02,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 531,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.9145383886791922,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.019538798179610406,
+        "300922_SC4A_R2": 0.020572849100282356,
+        "300922_SC4A_R3": 0.018481015852100918,
+        "300922_SC4A_R4": 0.016538845964963363,
+        "300922_SC4B_R1": 0.021314798382118357,
+        "300922_SC4B_R2": 0.020489778267861292,
+        "300922_SC4B_R3": 0.019939975929829296,
+        "300922_SC4B_R4": 0.02436409433720995,
+        "300922_SC5_R1": 0.016182967311592297,
+        "300922_SC5_R2": 0.016972634911473026,
+        "300922_SC5_R3": 0.017644098766318585,
+        "300922_SC5_R4": 0.017704749638143266
+      }
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 180,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.878287727423926,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.019538798179610406,
+        "300922_SC4A_R2": 0.020572849100282356,
+        "300922_SC4A_R3": 0.018481015852100918,
+        "300922_SC4A_R4": 0.016538845964963363
+      }
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 162,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.152716172925472,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.021314798382118357,
+        "300922_SC4B_R2": 0.020489778267861292,
+        "300922_SC4B_R3": 0.019939975929829296,
+        "300922_SC4B_R4": 0.02436409433720995
+      }
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 189,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.7126112656881793,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.016182967311592297,
+        "300922_SC5_R2": 0.016972634911473026,
+        "300922_SC5_R3": 0.017644098766318585,
+        "300922_SC5_R4": 0.017704749638143266
+      }
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_KN",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 144,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.094920545704978,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.033740450185025875,
+        "180522_SC3A_R2": 0.02797520405091966,
+        "180522_SC3B_R1": 0.0328602480537469,
+        "180522_SC3B_R2": 0.0292209195385067
+      },
+      "effective_R_projection_fraction": 0.02943104224139618
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_KN",
+      "sigma_m": 0.02,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.0857827117972767,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.033740450185025875,
+        "180522_SC3A_R2": 0.02797520405091966
+      },
+      "effective_R_projection_fraction": 0.034454470877768664
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_KN",
+      "sigma_m": 0.02,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 81,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.10405837961268,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.0328602480537469,
+        "180522_SC3B_R2": 0.0292209195385067
+      },
+      "effective_R_projection_fraction": 0.025652233535602868
+    },
+    {
+      "group": "external",
+      "method": "IMM_KN",
+      "sigma_m": 0.02,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 531,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.4403618384816292,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.022970766484530263,
+        "300922_SC4A_R2": 0.0249758859801386,
+        "300922_SC4A_R3": 0.023678629899979965,
+        "300922_SC4A_R4": 0.02139535386364633,
+        "300922_SC4B_R1": 0.02467512335550512,
+        "300922_SC4B_R2": 0.026739174196869376,
+        "300922_SC4B_R3": 0.025405251361202995,
+        "300922_SC4B_R4": 0.02783485573532441,
+        "300922_SC5_R1": 0.020331785736257883,
+        "300922_SC5_R2": 0.02268629020905082,
+        "300922_SC5_R3": 0.028209825356344448,
+        "300922_SC5_R4": 0.02394047843894528
+      },
+      "effective_R_projection_fraction": 0.019819090668458453
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_KN",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 180,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.3255159057073786,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.022970766484530263,
+        "300922_SC4A_R2": 0.0249758859801386,
+        "300922_SC4A_R3": 0.023678629899979965,
+        "300922_SC4A_R4": 0.02139535386364633
+      },
+      "effective_R_projection_fraction": 0.01897584408871863
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_KN",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 162,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.616360116222547,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.02467512335550512,
+        "300922_SC4B_R2": 0.026739174196869376,
+        "300922_SC4B_R3": 0.025405251361202995,
+        "300922_SC4B_R4": 0.02783485573532441
+      },
+      "effective_R_projection_fraction": 0.02158338698228759
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_KN",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 189,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.379209493514961,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.020331785736257883,
+        "300922_SC5_R2": 0.02268629020905082,
+        "300922_SC5_R3": 0.028209825356344448,
+        "300922_SC5_R4": 0.02394047843894528
+      },
+      "effective_R_projection_fraction": 0.019085630314443873
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.3060483512874947,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.02284437003558203,
+        "180522_SC3A_R2": 0.022422246842779724,
+        "180522_SC3B_R1": 0.026497626573739348,
+        "180522_SC3B_R2": 0.020477690599398694
+      },
+      "effective_R_projection_fraction": 0.025547338146387273
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.02,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.2633308439180877,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.02284437003558203,
+        "180522_SC3A_R2": 0.022422246842779724
+      },
+      "effective_R_projection_fraction": 0.03100218758545256
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.02,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.3487658586569022,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.026497626573739348,
+        "180522_SC3B_R2": 0.020477690599398694
+      },
+      "effective_R_projection_fraction": 0.02144399876581302
+    },
+    {
+      "group": "external",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.02,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.8780489525070931,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.018752109067846853,
+        "300922_SC4A_R2": 0.02057026625373419,
+        "300922_SC4A_R3": 0.01885705893154683,
+        "300922_SC4A_R4": 0.016678917331414588,
+        "300922_SC4B_R1": 0.019998446035386034,
+        "300922_SC4B_R2": 0.019986435395923315,
+        "300922_SC4B_R3": 0.01951802537665254,
+        "300922_SC4B_R4": 0.02216876448561865,
+        "300922_SC5_R1": 0.01573947196836055,
+        "300922_SC5_R2": 0.017382475956236428,
+        "300922_SC5_R3": 0.01744177509434988,
+        "300922_SC5_R4": 0.018272128403781295
+      },
+      "effective_R_projection_fraction": 0.01733629588907214
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.8714587896135615,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.018752109067846853,
+        "300922_SC4A_R2": 0.02057026625373419,
+        "300922_SC4A_R3": 0.01885705893154683,
+        "300922_SC4A_R4": 0.016678917331414588
+      },
+      "effective_R_projection_fraction": 0.016463720527203903
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.0417917823395135,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.019998446035386034,
+        "300922_SC4B_R2": 0.019986435395923315,
+        "300922_SC4B_R3": 0.01951802537665254,
+        "300922_SC4B_R4": 0.02216876448561865
+      },
+      "effective_R_projection_fraction": 0.018075570742336452
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.720896285568204,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.01573947196836055,
+        "300922_SC5_R2": 0.017382475956236428,
+        "300922_SC5_R3": 0.01744177509434988,
+        "300922_SC5_R4": 0.018272128403781295
+      },
+      "effective_R_projection_fraction": 0.017516264338298237
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_frame",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.40218179845833,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.02359139888692262,
+        "180522_SC3A_R2": 0.02235972510804801,
+        "180522_SC3B_R1": 0.028243466636497225,
+        "180522_SC3B_R2": 0.02189268130686534
+      },
+      "effective_R_projection_fraction": 0.006852732288548454
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_frame",
+      "sigma_m": 0.02,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.2975561997485316,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.02359139888692262,
+        "180522_SC3A_R2": 0.02235972510804801
+      },
+      "effective_R_projection_fraction": 0.006733661471151217
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_frame",
+      "sigma_m": 0.02,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.506807397168128,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.028243466636497225,
+        "180522_SC3B_R2": 0.02189268130686534
+      },
+      "effective_R_projection_fraction": 0.006942301758716445
+    },
+    {
+      "group": "external",
+      "method": "IMM_frame",
+      "sigma_m": 0.02,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.031603731071657,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.020424439945863675,
+        "300922_SC4A_R2": 0.021689824093860163,
+        "300922_SC4A_R3": 0.019737512778180887,
+        "300922_SC4A_R4": 0.017489686365464045,
+        "300922_SC4B_R1": 0.021244507594572002,
+        "300922_SC4B_R2": 0.022423294350294803,
+        "300922_SC4B_R3": 0.02123115201584606,
+        "300922_SC4B_R4": 0.026356588622443354,
+        "300922_SC5_R1": 0.016866197896809428,
+        "300922_SC5_R2": 0.017963134707806347,
+        "300922_SC5_R3": 0.01950082994927971,
+        "300922_SC5_R4": 0.018865279408178334
+      },
+      "effective_R_projection_fraction": 0.00619617005680777
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_frame",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.9835365795842193,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.020424439945863675,
+        "300922_SC4A_R2": 0.021689824093860163,
+        "300922_SC4A_R3": 0.019737512778180887,
+        "300922_SC4A_R4": 0.017489686365464045
+      },
+      "effective_R_projection_fraction": 0.006327815022574908
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_frame",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.281388564578905,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.021244507594572002,
+        "300922_SC4B_R2": 0.022423294350294803,
+        "300922_SC4B_R3": 0.02123115201584606,
+        "300922_SC4B_R4": 0.026356588622443354
+      },
+      "effective_R_projection_fraction": 0.0061655028970435295
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_frame",
+      "sigma_m": 0.02,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 1.8298860490518456,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.016866197896809428,
+        "300922_SC5_R2": 0.017963134707806347,
+        "300922_SC5_R3": 0.01950082994927971,
+        "300922_SC5_R4": 0.018865279408178334
+      },
+      "effective_R_projection_fraction": 0.006099126861838726
+    },
+    {
+      "group": "primary_SC3",
+      "method": "Origin",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 7.083698670929206,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.07024676147266035,
+        "180522_SC3A_R2": 0.07149440293983562,
+        "180522_SC3B_R1": 0.07111391207676822,
+        "180522_SC3B_R2": 0.07049287034790407
+      }
+    },
+    {
+      "group": "SC3A",
+      "method": "Origin",
+      "sigma_m": 0.05,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 7.087058220624797,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.07024676147266035,
+        "180522_SC3A_R2": 0.07149440293983562
+      }
+    },
+    {
+      "group": "SC3B",
+      "method": "Origin",
+      "sigma_m": 0.05,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 7.080339121233614,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.07111391207676822,
+        "180522_SC3B_R2": 0.07049287034790407
+      }
+    },
+    {
+      "group": "external",
+      "method": "Origin",
+      "sigma_m": 0.05,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 7.071417778938939,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.07090121800059535,
+        "300922_SC4A_R2": 0.07018779619620523,
+        "300922_SC4A_R3": 0.0699165668378567,
+        "300922_SC4A_R4": 0.0702924839157654,
+        "300922_SC4B_R1": 0.07048743834661998,
+        "300922_SC4B_R2": 0.07130799586389192,
+        "300922_SC4B_R3": 0.07167567712412566,
+        "300922_SC4B_R4": 0.0713700075161445,
+        "300922_SC5_R1": 0.07029310262940705,
+        "300922_SC5_R2": 0.07005118965490696,
+        "300922_SC5_R3": 0.07180904691311134,
+        "300922_SC5_R4": 0.07027761047404273
+      }
+    },
+    {
+      "group": "SC4A",
+      "method": "Origin",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 7.032451623760566,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.07090121800059535,
+        "300922_SC4A_R2": 0.07018779619620523,
+        "300922_SC4A_R3": 0.0699165668378567,
+        "300922_SC4A_R4": 0.0702924839157654
+      }
+    },
+    {
+      "group": "SC4B",
+      "method": "Origin",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 7.12102797126955,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.07048743834661998,
+        "300922_SC4B_R2": 0.07130799586389192,
+        "300922_SC4B_R3": 0.07167567712412566,
+        "300922_SC4B_R4": 0.0713700075161445
+      }
+    },
+    {
+      "group": "SC5",
+      "method": "Origin",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 7.0607737417867025,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.07029310262940705,
+        "300922_SC5_R2": 0.07005118965490696,
+        "300922_SC5_R3": 0.07180904691311134,
+        "300922_SC5_R4": 0.07027761047404273
+      }
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.5698368446109927,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.035655277374291014,
+        "180522_SC3A_R2": 0.034524590323864436,
+        "180522_SC3B_R1": 0.03938397462390055,
+        "180522_SC3B_R2": 0.03322963146238369
+      }
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.05,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.508993384907773,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.035655277374291014,
+        "180522_SC3A_R2": 0.034524590323864436
+      }
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.05,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.630680304314212,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.03938397462390055,
+        "180522_SC3B_R2": 0.03322963146238369
+      }
+    },
+    {
+      "group": "external",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.05,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.0338059052326973,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.030565368791080027,
+        "300922_SC4A_R2": 0.03203496233821634,
+        "300922_SC4A_R3": 0.02963398954592006,
+        "300922_SC4A_R4": 0.026841817505487066,
+        "300922_SC4B_R1": 0.031667427509854296,
+        "300922_SC4B_R2": 0.03285655224677075,
+        "300922_SC4B_R3": 0.03308222501893014,
+        "300922_SC4B_R4": 0.03536253528680855,
+        "300922_SC5_R1": 0.02708475540951431,
+        "300922_SC5_R2": 0.02789502111816821,
+        "300922_SC5_R3": 0.029075020690619124,
+        "300922_SC5_R4": 0.027957033166554807
+      }
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.9769034545175868,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.030565368791080027,
+        "300922_SC4A_R2": 0.03203496233821634,
+        "300922_SC4A_R3": 0.02963398954592006,
+        "300922_SC4A_R4": 0.026841817505487066
+      }
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.324218501559094,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.031667427509854296,
+        "300922_SC4B_R2": 0.03285655224677075,
+        "300922_SC4B_R3": 0.03308222501893014,
+        "300922_SC4B_R4": 0.03536253528680855
+      }
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.8002957596214113,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.02708475540951431,
+        "300922_SC5_R2": 0.02789502111816821,
+        "300922_SC5_R3": 0.029075020690619124,
+        "300922_SC5_R4": 0.027957033166554807
+      }
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.637346530904594,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.03621524134373841,
+        "180522_SC3A_R2": 0.03513983148220593,
+        "180522_SC3B_R1": 0.040879098986235034,
+        "180522_SC3B_R2": 0.033259689424004396
+      }
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.05,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.567753641297217,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.03621524134373841,
+        "180522_SC3A_R2": 0.03513983148220593
+      }
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.05,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.7069394205119717,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.040879098986235034,
+        "180522_SC3B_R2": 0.033259689424004396
+      }
+    },
+    {
+      "group": "external",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.05,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.0721068402995195,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.03100676145967881,
+        "300922_SC4A_R2": 0.032307472024487006,
+        "300922_SC4A_R3": 0.03011499899489043,
+        "300922_SC4A_R4": 0.027273930644628474,
+        "300922_SC4B_R1": 0.032156797073626904,
+        "300922_SC4B_R2": 0.03343621986770851,
+        "300922_SC4B_R3": 0.03326114553626254,
+        "300922_SC4B_R4": 0.035783881917513014,
+        "300922_SC5_R1": 0.027283019709999756,
+        "300922_SC5_R2": 0.028226145905368656,
+        "300922_SC5_R3": 0.029225151011724102,
+        "300922_SC5_R4": 0.02857729669005417
+      }
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.017579078092118,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.03100676145967881,
+        "300922_SC4A_R2": 0.032307472024487006,
+        "300922_SC4A_R3": 0.03011499899489043,
+        "300922_SC4A_R4": 0.027273930644628474
+      }
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.365951109877774,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.032156797073626904,
+        "300922_SC4B_R2": 0.03343621986770851,
+        "300922_SC4B_R3": 0.03326114553626254,
+        "300922_SC4B_R4": 0.035783881917513014
+      }
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 2.832790332928667,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.027283019709999756,
+        "300922_SC5_R2": 0.028226145905368656,
+        "300922_SC5_R3": 0.029225151011724102,
+        "300922_SC5_R4": 0.02857729669005417
+      }
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 144,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.7521524061547824,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.03786081174038117,
+        "180522_SC3A_R2": 0.03682688566896519,
+        "180522_SC3B_R1": 0.04081044715184787,
+        "180522_SC3B_R2": 0.03458795168499705
+      }
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.05,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.734384870467318,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.03786081174038117,
+        "180522_SC3A_R2": 0.03682688566896519
+      }
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.05,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 81,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.7699199418422458,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.04081044715184787,
+        "180522_SC3B_R2": 0.03458795168499705
+      }
+    },
+    {
+      "group": "external",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.05,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 531,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.4488529202610843,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.03440458159423078,
+        "300922_SC4A_R2": 0.03524032680437024,
+        "300922_SC4A_R3": 0.0341573794272648,
+        "300922_SC4A_R4": 0.03228511787787518,
+        "300922_SC4B_R1": 0.035304040668534604,
+        "300922_SC4B_R2": 0.036252985503679495,
+        "300922_SC4B_R3": 0.03632444254793621,
+        "300922_SC4B_R4": 0.037467134906793,
+        "300922_SC5_R1": 0.03278255876994333,
+        "300922_SC5_R2": 0.032513309624472124,
+        "300922_SC5_R3": 0.034257259617824304,
+        "300922_SC5_R4": 0.03287321308840607
+      }
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 180,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.4021851425935252,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.03440458159423078,
+        "300922_SC4A_R2": 0.03524032680437024,
+        "300922_SC4A_R3": 0.0341573794272648,
+        "300922_SC4A_R4": 0.03228511787787518
+      }
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 162,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.6337150906735824,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.035304040668534604,
+        "300922_SC4B_R2": 0.036252985503679495,
+        "300922_SC4B_R3": 0.03632444254793621,
+        "300922_SC4B_R4": 0.037467134906793
+      }
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 189,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.3106585275161455,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.03278255876994333,
+        "300922_SC5_R2": 0.032513309624472124,
+        "300922_SC5_R3": 0.034257259617824304,
+        "300922_SC5_R4": 0.03287321308840607
+      }
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_KN",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 144,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 4.515252170276372,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.047410838322233195,
+        "180522_SC3A_R2": 0.045789175494323216,
+        "180522_SC3B_R1": 0.04728868655253147,
+        "180522_SC3B_R2": 0.04012138644196704
+      },
+      "effective_R_projection_fraction": 0.09427520494609772
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_KN",
+      "sigma_m": 0.05,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 4.66000069082782,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.047410838322233195,
+        "180522_SC3A_R2": 0.045789175494323216
+      },
+      "effective_R_projection_fraction": 0.11714975845410629
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_KN",
+      "sigma_m": 0.05,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 81,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 4.370503649724926,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.04728868655253147,
+        "180522_SC3B_R2": 0.04012138644196704
+      },
+      "effective_R_projection_fraction": 0.07706812026466454
+    },
+    {
+      "group": "external",
+      "method": "IMM_KN",
+      "sigma_m": 0.05,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 531,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 4.013346998184506,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.038871195411462264,
+        "300922_SC4A_R2": 0.04190888166310018,
+        "300922_SC4A_R3": 0.040386714950929645,
+        "300922_SC4A_R4": 0.0376622656998553,
+        "300922_SC4B_R1": 0.039952842934930344,
+        "300922_SC4B_R2": 0.04285153864207993,
+        "300922_SC4B_R3": 0.04300414443187918,
+        "300922_SC4B_R4": 0.041693257409610066,
+        "300922_SC5_R1": 0.03867520274402543,
+        "300922_SC5_R2": 0.03742432644465005,
+        "300922_SC5_R3": 0.04080917931573111,
+        "300922_SC5_R4": 0.03836209013388727
+      },
+      "effective_R_projection_fraction": 0.06403599861543786
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_KN",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 180,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.970726443133685,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.038871195411462264,
+        "300922_SC4A_R2": 0.04190888166310018,
+        "300922_SC4A_R3": 0.040386714950929645,
+        "300922_SC4A_R4": 0.0376622656998553
+      },
+      "effective_R_projection_fraction": 0.06192517596266399
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_KN",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 162,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 4.187544585462488,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.039952842934930344,
+        "300922_SC4B_R2": 0.04285153864207993,
+        "300922_SC4B_R3": 0.04300414443187918,
+        "300922_SC4B_R4": 0.041693257409610066
+      },
+      "effective_R_projection_fraction": 0.06937635154096304
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_KN",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 189,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.8817699659573464,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.03867520274402543,
+        "300922_SC5_R2": 0.03742432644465005,
+        "300922_SC5_R3": 0.04080917931573111,
+        "300922_SC5_R4": 0.03836209013388727
+      },
+      "effective_R_projection_fraction": 0.061401443816698056
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 4.809473224772152,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.05093222781838833,
+        "180522_SC3A_R2": 0.04762206563656062,
+        "180522_SC3B_R1": 0.04843584452188565,
+        "180522_SC3B_R2": 0.045388791014051466
+      },
+      "effective_R_projection_fraction": 0.08915888947584669
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.05,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 4.927714672747448,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.05093222781838833,
+        "180522_SC3A_R2": 0.04762206563656062
+      },
+      "effective_R_projection_fraction": 0.1062687995624829
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.05,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 4.691231776796856,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.04843584452188565,
+        "180522_SC3B_R2": 0.045388791014051466
+      },
+      "effective_R_projection_fraction": 0.07628818265967294
+    },
+    {
+      "group": "external",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.05,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.854552105557141,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.037432526281672554,
+        "300922_SC4A_R2": 0.04105323356572921,
+        "300922_SC4A_R3": 0.039560563895807435,
+        "300922_SC4A_R4": 0.03685763680555519,
+        "300922_SC4B_R1": 0.03680079315641183,
+        "300922_SC4B_R2": 0.04146169691037139,
+        "300922_SC4B_R3": 0.04309524764699029,
+        "300922_SC4B_R4": 0.04016088842675988,
+        "300922_SC5_R1": 0.03561330807972361,
+        "300922_SC5_R2": 0.03537630040285712,
+        "300922_SC5_R3": 0.0394431737143119,
+        "300922_SC5_R4": 0.03569088378066651
+      },
+      "effective_R_projection_fraction": 0.053528342801294974
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.8725990137191095,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.037432526281672554,
+        "300922_SC4A_R2": 0.04105323356572921,
+        "300922_SC4A_R3": 0.039560563895807435,
+        "300922_SC4A_R4": 0.03685763680555519
+      },
+      "effective_R_projection_fraction": 0.055126100241711135
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 4.037965653513335,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.03680079315641183,
+        "300922_SC4B_R2": 0.04146169691037139,
+        "300922_SC4B_R3": 0.04309524764699029,
+        "300922_SC4B_R4": 0.04016088842675988
+      },
+      "effective_R_projection_fraction": 0.055947605605903034
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.653091649438979,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.03561330807972361,
+        "300922_SC5_R2": 0.03537630040285712,
+        "300922_SC5_R3": 0.0394431737143119,
+        "300922_SC5_R4": 0.03569088378066651
+      },
+      "effective_R_projection_fraction": 0.04993793870912515
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_frame",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.9823000690739665,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.040669863829079625,
+        "180522_SC3A_R2": 0.03935018332594495,
+        "180522_SC3B_R1": 0.04261304260853411,
+        "180522_SC3B_R2": 0.03665891299939997
+      },
+      "effective_R_projection_fraction": 0.01944297704995011
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_frame",
+      "sigma_m": 0.05,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 4.001002357751228,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.040669863829079625,
+        "180522_SC3A_R2": 0.03935018332594495
+      },
+      "effective_R_projection_fraction": 0.020474432595023243
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_frame",
+      "sigma_m": 0.05,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.9635977803967033,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.04261304260853411,
+        "180522_SC3B_R2": 0.03665891299939997
+      },
+      "effective_R_projection_fraction": 0.018667078062326443
+    },
+    {
+      "group": "external",
+      "method": "IMM_frame",
+      "sigma_m": 0.05,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.621343903633244,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.03629466224699328,
+        "300922_SC4A_R2": 0.03675820697779588,
+        "300922_SC4A_R3": 0.036449133121768985,
+        "300922_SC4A_R4": 0.034213461858491924,
+        "300922_SC4B_R1": 0.03660828602838953,
+        "300922_SC4B_R2": 0.038121992658214136,
+        "300922_SC4B_R3": 0.03820952084310236,
+        "300922_SC4B_R4": 0.03851291145891673,
+        "300922_SC5_R1": 0.03434976131142083,
+        "300922_SC5_R2": 0.03382264471519004,
+        "300922_SC5_R3": 0.036714180257873825,
+        "300922_SC5_R4": 0.034506506957831924
+      },
+      "effective_R_projection_fraction": 0.013342954004031519
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_frame",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.5928866051262514,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.03629466224699328,
+        "300922_SC4A_R2": 0.03675820697779588,
+        "300922_SC4A_R3": 0.036449133121768985,
+        "300922_SC4A_R4": 0.034213461858491924
+      },
+      "effective_R_projection_fraction": 0.013419528435262462
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_frame",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.786317774715569,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.03660828602838953,
+        "300922_SC4B_R2": 0.038121992658214136,
+        "300922_SC4B_R3": 0.03820952084310236,
+        "300922_SC4B_R4": 0.03851291145891673
+      },
+      "effective_R_projection_fraction": 0.014930916654286138
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_frame",
+      "sigma_m": 0.05,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 3.484827331057915,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.03434976131142083,
+        "300922_SC5_R2": 0.03382264471519004,
+        "300922_SC5_R3": 0.036714180257873825,
+        "300922_SC5_R4": 0.034506506957831924
+      },
+      "effective_R_projection_fraction": 0.011898647491867831
+    },
+    {
+      "group": "primary_SC3",
+      "method": "Origin",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 14.167397341858411,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.1404935229453207,
+        "180522_SC3A_R2": 0.14298880587967125,
+        "180522_SC3B_R1": 0.14222782415353644,
+        "180522_SC3B_R2": 0.14098574069580813
+      }
+    },
+    {
+      "group": "SC3A",
+      "method": "Origin",
+      "sigma_m": 0.1,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 14.174116441249595,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.1404935229453207,
+        "180522_SC3A_R2": 0.14298880587967125
+      }
+    },
+    {
+      "group": "SC3B",
+      "method": "Origin",
+      "sigma_m": 0.1,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 14.160678242467228,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.14222782415353644,
+        "180522_SC3B_R2": 0.14098574069580813
+      }
+    },
+    {
+      "group": "external",
+      "method": "Origin",
+      "sigma_m": 0.1,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 14.142835557877879,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.1418024360011907,
+        "300922_SC4A_R2": 0.14037559239241046,
+        "300922_SC4A_R3": 0.13983313367571337,
+        "300922_SC4A_R4": 0.1405849678315308,
+        "300922_SC4B_R1": 0.14097487669323996,
+        "300922_SC4B_R2": 0.14261599172778383,
+        "300922_SC4B_R3": 0.14335135424825135,
+        "300922_SC4B_R4": 0.142740015032289,
+        "300922_SC5_R1": 0.1405862052588141,
+        "300922_SC5_R2": 0.14010237930981392,
+        "300922_SC5_R3": 0.1436180938262227,
+        "300922_SC5_R4": 0.14055522094808542
+      }
+    },
+    {
+      "group": "SC4A",
+      "method": "Origin",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 14.064903247521132,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.1418024360011907,
+        "300922_SC4A_R2": 0.14037559239241046,
+        "300922_SC4A_R3": 0.13983313367571337,
+        "300922_SC4A_R4": 0.1405849678315308
+      }
+    },
+    {
+      "group": "SC4B",
+      "method": "Origin",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 14.242055942539103,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.14097487669323996,
+        "300922_SC4B_R2": 0.14261599172778383,
+        "300922_SC4B_R3": 0.14335135424825135,
+        "300922_SC4B_R4": 0.142740015032289
+      }
+    },
+    {
+      "group": "SC5",
+      "method": "Origin",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 14.121547483573405,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.1405862052588141,
+        "300922_SC5_R2": 0.14010237930981392,
+        "300922_SC5_R3": 0.1436180938262227,
+        "300922_SC5_R4": 0.14055522094808542
+      }
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.901395456446346,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.0715551771209216,
+        "180522_SC3A_R2": 0.06821815761657683,
+        "180522_SC3B_R1": 0.07109444959115069,
+        "180522_SC3B_R2": 0.06518803392920476
+      }
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.1,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.988666736874921,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.0715551771209216,
+        "180522_SC3A_R2": 0.06821815761657683
+      }
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.1,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.8141241760177715,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.07109444959115069,
+        "180522_SC3B_R2": 0.06518803392920476
+      }
+    },
+    {
+      "group": "external",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.1,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.292838999560417,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.06267520466430428,
+        "300922_SC4A_R2": 0.06379062693446971,
+        "300922_SC4A_R3": 0.06236441090088289,
+        "300922_SC4A_R4": 0.059665237143098994,
+        "300922_SC4B_R1": 0.06275705855944508,
+        "300922_SC4B_R2": 0.06599494300691487,
+        "300922_SC4B_R3": 0.06754295333048235,
+        "300922_SC4B_R4": 0.06652817506687982,
+        "300922_SC5_R1": 0.06115551143965176,
+        "300922_SC5_R2": 0.05970405393845664,
+        "300922_SC5_R3": 0.06346580079906804,
+        "300922_SC5_R4": 0.05949670416359545
+      }
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.212386991068898,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.06267520466430428,
+        "300922_SC4A_R2": 0.06379062693446971,
+        "300922_SC4A_R3": 0.06236441090088289,
+        "300922_SC4A_R4": 0.059665237143098994
+      }
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.570578249093054,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.06275705855944508,
+        "300922_SC4B_R2": 0.06599494300691487,
+        "300922_SC4B_R3": 0.06754295333048235,
+        "300922_SC4B_R4": 0.06652817506687982
+      }
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_calibrated",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.0955517585192975,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.06115551143965176,
+        "300922_SC5_R2": 0.05970405393845664,
+        "300922_SC5_R3": 0.06346580079906804,
+        "300922_SC5_R4": 0.05949670416359545
+      }
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.253241269731603,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.06390960639079578,
+        "180522_SC3A_R2": 0.06112346422638495,
+        "180522_SC3B_R1": 0.06751420165672505,
+        "180522_SC3B_R2": 0.05758237851535835
+      }
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.1,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.251653530859036,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.06390960639079578,
+        "180522_SC3A_R2": 0.06112346422638495
+      }
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.1,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.25482900860417,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.06751420165672505,
+        "180522_SC3B_R2": 0.05758237851535835
+      }
+    },
+    {
+      "group": "external",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.1,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 5.347099345785248,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.053398460474011665,
+        "300922_SC4A_R2": 0.05516273217738218,
+        "300922_SC4A_R3": 0.05399564345550113,
+        "300922_SC4A_R4": 0.04845352954258272,
+        "300922_SC4B_R1": 0.055171493394159936,
+        "300922_SC4B_R2": 0.05868459614845508,
+        "300922_SC4B_R3": 0.0576165700868804,
+        "300922_SC4B_R4": 0.0603060988623455,
+        "300922_SC5_R1": 0.04884217750514337,
+        "300922_SC5_R2": 0.04901618757198541,
+        "300922_SC5_R3": 0.05179314179268768,
+        "300922_SC5_R4": 0.049211290483094604
+      }
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 5.275259141236942,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.053398460474011665,
+        "300922_SC4A_R2": 0.05516273217738218,
+        "300922_SC4A_R3": 0.05399564345550113,
+        "300922_SC4A_R4": 0.04845352954258272
+      }
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 5.7944689622960235,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.055171493394159936,
+        "300922_SC4B_R2": 0.05868459614845508,
+        "300922_SC4B_R3": 0.0576165700868804,
+        "300922_SC4B_R4": 0.0603060988623455
+      }
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_adaptive",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 4.971569933822777,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.04884217750514337,
+        "300922_SC5_R2": 0.04901618757198541,
+        "300922_SC5_R3": 0.05179314179268768,
+        "300922_SC5_R4": 0.049211290483094604
+      }
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 144,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.972252451222438,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.07273981018521294,
+        "180522_SC3A_R2": 0.07000887233477057,
+        "180522_SC3B_R1": 0.07166420879670447,
+        "180522_SC3B_R2": 0.06447720673220951
+      }
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.1,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 7.137434125999176,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.07273981018521294,
+        "180522_SC3A_R2": 0.07000887233477057
+      }
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.1,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 81,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.807070776445699,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.07166420879670447,
+        "180522_SC3B_R2": 0.06447720673220951
+      }
+    },
+    {
+      "group": "external",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.1,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 531,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.5313763006076,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.06466846481963814,
+        "300922_SC4A_R2": 0.06571270781620166,
+        "300922_SC4A_R3": 0.06550396841443513,
+        "300922_SC4A_R4": 0.06300481423635168,
+        "300922_SC4B_R1": 0.06438900480251429,
+        "300922_SC4B_R2": 0.06817187959807457,
+        "300922_SC4B_R3": 0.06888553771513248,
+        "300922_SC4B_R4": 0.06708111717395474,
+        "300922_SC5_R1": 0.06428244632159288,
+        "300922_SC5_R2": 0.06252082244628479,
+        "300922_SC5_R3": 0.06643750380472296,
+        "300922_SC5_R4": 0.06310688892400872
+      }
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 180,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.472248882165665,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.06466846481963814,
+        "300922_SC4A_R2": 0.06571270781620166,
+        "300922_SC4A_R3": 0.06550396841443513,
+        "300922_SC4A_R4": 0.06300481423635168
+      }
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 162,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.713188482241902,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.06438900480251429,
+        "300922_SC4B_R2": 0.06817187959807457,
+        "300922_SC4B_R3": 0.06888553771513248,
+        "300922_SC4B_R4": 0.06708111717395474
+      }
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_prob_only",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 189,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 6.408691537415234,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.06428244632159288,
+        "300922_SC5_R2": 0.06252082244628479,
+        "300922_SC5_R3": 0.06643750380472296,
+        "300922_SC5_R4": 0.06310688892400872
+      }
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_KN",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 144,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 10.139477616676615,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.10258311172224144,
+        "180522_SC3A_R2": 0.10242438936429754,
+        "180522_SC3B_R1": 0.10140083547873584,
+        "180522_SC3B_R2": 0.09917076810178975
+      },
+      "effective_R_projection_fraction": 0.29773434290074546
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_KN",
+      "sigma_m": 0.1,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 10.250375054326948,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.10258311172224144,
+        "180522_SC3A_R2": 0.10242438936429754
+      },
+      "effective_R_projection_fraction": 0.3030717345729651
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_KN",
+      "sigma_m": 0.1,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 81,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 10.02858017902628,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.10140083547873584,
+        "180522_SC3B_R2": 0.09917076810178975
+      },
+      "effective_R_projection_fraction": 0.2937193595940896
+    },
+    {
+      "group": "external",
+      "method": "IMM_KN",
+      "sigma_m": 0.1,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 531,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 9.946929050061907,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.09849969015170881,
+        "300922_SC4A_R2": 0.0992849393215484,
+        "300922_SC4A_R3": 0.09932386806327408,
+        "300922_SC4A_R4": 0.09742128925416996,
+        "300922_SC4B_R1": 0.09860059780851366,
+        "300922_SC4B_R2": 0.10177833806350012,
+        "300922_SC4B_R3": 0.10294409132438279,
+        "300922_SC4B_R4": 0.10107988157455697,
+        "300922_SC5_R1": 0.09848813556364171,
+        "300922_SC5_R2": 0.0974538317854769,
+        "300922_SC5_R3": 0.10096859936061722,
+        "300922_SC5_R4": 0.09778822373603842
+      },
+      "effective_R_projection_fraction": 0.2833860179585853
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_KN",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 180,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 9.863244669767532,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.09849969015170881,
+        "300922_SC4A_R2": 0.0992849393215484,
+        "300922_SC4A_R3": 0.09932386806327408,
+        "300922_SC4A_R4": 0.09742128925416996
+      },
+      "effective_R_projection_fraction": 0.2804457214089175
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_KN",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 162,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 10.110072719273838,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.09860059780851366,
+        "300922_SC4B_R2": 0.10177833806350012,
+        "300922_SC4B_R3": 0.10294409132438279,
+        "300922_SC4B_R4": 0.10107988157455697
+      },
+      "effective_R_projection_fraction": 0.2855197345614817
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_KN",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 189,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 9.867469761144356,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.09848813556364171,
+        "300922_SC5_R2": 0.0974538317854769,
+        "300922_SC5_R3": 0.10096859936061722,
+        "300922_SC5_R4": 0.09778822373603842
+      },
+      "effective_R_projection_fraction": 0.2843013468013468
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 10.006022770859394,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.1005096244630209,
+        "180522_SC3A_R2": 0.10503769882390342,
+        "180522_SC3B_R1": 0.10001501132607292,
+        "180522_SC3B_R2": 0.0946785762213785
+      },
+      "effective_R_projection_fraction": 0.24077008863062746
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.1,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 10.277366164346216,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.1005096244630209,
+        "180522_SC3A_R2": 0.10503769882390342
+      },
+      "effective_R_projection_fraction": 0.2536573694284933
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.1,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 9.73467937737257,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.10001501132607292,
+        "180522_SC3B_R2": 0.0946785762213785
+      },
+      "effective_R_projection_fraction": 0.2310757996503137
+    },
+    {
+      "group": "external",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.1,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 9.645256006705349,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.09688086951457232,
+        "300922_SC4A_R2": 0.09538975185370649,
+        "300922_SC4A_R3": 0.0947864711919779,
+        "300922_SC4A_R4": 0.09656998928987497,
+        "300922_SC4B_R1": 0.09319998199233766,
+        "300922_SC4B_R2": 0.09696379803025156,
+        "300922_SC4B_R3": 0.09885194738988089,
+        "300922_SC4B_R4": 0.09824518224749634,
+        "300922_SC5_R1": 0.09641460365437174,
+        "300922_SC5_R2": 0.09664029966389219,
+        "300922_SC5_R3": 0.09990338275322364,
+        "300922_SC5_R4": 0.09358444322305633
+      },
+      "effective_R_projection_fraction": 0.2217144646020402
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 9.590677046253294,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.09688086951457232,
+        "300922_SC4A_R2": 0.09538975185370649,
+        "300922_SC4A_R3": 0.0947864711919779,
+        "300922_SC4A_R4": 0.09656998928987497
+      },
+      "effective_R_projection_fraction": 0.21988872166735077
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 9.681522741499162,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.09319998199233766,
+        "300922_SC4B_R2": 0.09696379803025156,
+        "300922_SC4B_R3": 0.09885194738988089,
+        "300922_SC4B_R4": 0.09824518224749634
+      },
+      "effective_R_projection_fraction": 0.22556083791412865
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_cov_only",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 9.663568232363597,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.09641460365437174,
+        "300922_SC5_R2": 0.09664029966389219,
+        "300922_SC5_R3": 0.09990338275322364,
+        "300922_SC5_R4": 0.09358444322305633
+      },
+      "effective_R_projection_fraction": 0.2201035781544256
+    },
+    {
+      "group": "primary_SC3",
+      "method": "IMM_frame",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 16,
+      "runs": 48,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 10.458572192383185,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.10354101792239079,
+        "180522_SC3A_R2": 0.10823374569281115,
+        "180522_SC3B_R1": 0.1059055812414622,
+        "180522_SC3B_R2": 0.10066254283866329
+      },
+      "effective_R_projection_fraction": 0.23102658918823737
+    },
+    {
+      "group": "SC3A",
+      "method": "IMM_frame",
+      "sigma_m": 0.1,
+      "recordings": 2,
+      "clips": 7,
+      "runs": 21,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 10.588738180760096,
+      "recording_rmse_m": {
+        "180522_SC3A_R1": 0.10354101792239079,
+        "180522_SC3A_R2": 0.10823374569281115
+      },
+      "effective_R_projection_fraction": 0.2418649165983046
+    },
+    {
+      "group": "SC3B",
+      "method": "IMM_frame",
+      "sigma_m": 0.1,
+      "recordings": 2,
+      "clips": 9,
+      "runs": 27,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 10.328406204006274,
+      "recording_rmse_m": {
+        "180522_SC3B_R1": 0.1059055812414622,
+        "180522_SC3B_R2": 0.10066254283866329
+      },
+      "effective_R_projection_fraction": 0.2228735986835339
+    },
+    {
+      "group": "external",
+      "method": "IMM_frame",
+      "sigma_m": 0.1,
+      "recordings": 12,
+      "clips": 59,
+      "runs": 177,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 10.26660040589446,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.10237655852297727,
+        "300922_SC4A_R2": 0.10199584648124797,
+        "300922_SC4A_R3": 0.10266078540796901,
+        "300922_SC4A_R4": 0.10043862669720897,
+        "300922_SC4B_R1": 0.10205309093309646,
+        "300922_SC4B_R2": 0.10253581817201808,
+        "300922_SC4B_R3": 0.10598214615418486,
+        "300922_SC4B_R4": 0.10497336615858056,
+        "300922_SC5_R1": 0.10180038040015119,
+        "300922_SC5_R2": 0.10002632224920797,
+        "300922_SC5_R3": 0.1057216677779243,
+        "300922_SC5_R4": 0.10142743975276836
+      },
+      "effective_R_projection_fraction": 0.21442642477551768
+    },
+    {
+      "group": "SC4A",
+      "method": "IMM_frame",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 20,
+      "runs": 60,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 10.186795427735081,
+      "recording_rmse_m": {
+        "300922_SC4A_R1": 0.10237655852297727,
+        "300922_SC4A_R2": 0.10199584648124797,
+        "300922_SC4A_R3": 0.10266078540796901,
+        "300922_SC4A_R4": 0.10043862669720897
+      },
+      "effective_R_projection_fraction": 0.21510010489351028
+    },
+    {
+      "group": "SC4B",
+      "method": "IMM_frame",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 18,
+      "runs": 54,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 10.388610535446999,
+      "recording_rmse_m": {
+        "300922_SC4B_R1": 0.10205309093309646,
+        "300922_SC4B_R2": 0.10253581817201808,
+        "300922_SC4B_R3": 0.10598214615418486,
+        "300922_SC4B_R4": 0.10497336615858056
+      },
+      "effective_R_projection_fraction": 0.21352696478977864
+    },
+    {
+      "group": "SC5",
+      "method": "IMM_frame",
+      "sigma_m": 0.1,
+      "recordings": 4,
+      "clips": 21,
+      "runs": 63,
+      "failures": 0,
+      "recording_balanced_rmse_cm": 10.224395254501296,
+      "recording_rmse_m": {
+        "300922_SC5_R1": 0.10180038040015119,
+        "300922_SC5_R2": 0.10002632224920797,
+        "300922_SC5_R3": 0.1057216677779243,
+        "300922_SC5_R4": 0.10142743975276836
+      },
+      "effective_R_projection_fraction": 0.21457156308851225
+    }
+  ]
+}

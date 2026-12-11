@@ -1,0 +1,359 @@
+{
+  "dataset": {
+    "dataset": "THOR",
+    "processed_sha256": "f835a84bf61326b7680f358e6391804f5e2726082bc34517fcb2adb7e21a6813",
+    "manifest_sha256": "1dfa529f52301ad3ce4257d6d6126b2f22b006ee71b6f829747608ce6bd926d8",
+    "protocol": {
+      "status": "frozen before model training or holdout scoring",
+      "experiment": "THOR indoor pedestrian state estimation pilot",
+      "reference": "Official 6D helmet rigid-body center, not per-frame visible-marker mean",
+      "source": "https://zenodo.org/records/3382145",
+      "splits": {
+        "train": [
+          "Exp_1_run_1",
+          "Exp_1_run_2",
+          "Exp_2_run_1",
+          "Exp_2_run_3"
+        ],
+        "validation": [
+          "Exp_1_run_3",
+          "Exp_2_run_4"
+        ],
+        "test": [
+          "Exp_1_run_4",
+          "Exp_2_run_5"
+        ]
+      },
+      "data_rules": {
+        "helmets": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "raw_hz": 100,
+        "evaluation_hz": 10,
+        "position_scale_to_m": 0.001,
+        "invalid": "nonfinite or all-zero position; negative/nonfinite rigid-body residual or residual > 10 mm",
+        "downsample": "one frame per 10 raw frames; all raw frames in the bin must be valid; no gap interpolation",
+        "split_on_step_speed_m_s_above": 5.0,
+        "minimum_segment_s": 20,
+        "maximum_segment_s": 40,
+        "segment_policy": "all qualifying non-overlapping segments; use >=20 s tails, drop shorter tails; no performance-based selection",
+        "velocity_reference": "backward position difference at 10Hz; offline teacher labels only; never supplied to inference"
+      },
+      "state": [
+        "x",
+        "vx",
+        "y",
+        "vy"
+      ],
+      "observation": [
+        "x",
+        "y"
+      ],
+      "models": {
+        "CV": true,
+        "CT_rates_rad_s": [
+          1.0,
+          -1.0
+        ],
+        "damping_velocity_diagonal": 0.2
+      },
+      "primary_observation_noise_sigma_m": 0.05,
+      "sensitivity_sigma_m": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "noise_repeats": 3,
+      "test_noise_seed_start": 81000,
+      "training_noise_seed_start": 21000,
+      "validation_noise_seed_start": 31000,
+      "test_R_policy": "all methods retain nominal 0.05^2 I; no actual sensitivity-test sigma passed to their filter parameters",
+      "training_seeds": [
+        17,
+        29,
+        41
+      ],
+      "window_length": 10,
+      "single_frame_seed": 17,
+      "updates_per_head": 1200,
+      "checkpoint_selection": "supervised validation loss, following current manuscript implementation",
+      "baseline_selection": "train residual calibration; validation-only q multiplier [0.1,1,10] and transition stay [0.8,0.95,0.995]",
+      "methods": [
+        "Measurement",
+        "calibrated IMM",
+        "innovation-adaptive IMM",
+        "Mix",
+        "Cov",
+        "Full",
+        "single-frame"
+      ],
+      "initialization": "two noisy position observations; unobserved velocity zero; exclude first two samples",
+      "neural_inference": "CPU scalar recursion to avoid batch arithmetic perturbation amplification",
+      "statistics": "average repeats/training seeds within segment; average segments within person-recording, then persons within recording; only 2 independent heldout recordings, no population significance claim",
+      "mode_accuracy": "not reported: no official CV/CT/damping ground-truth labels",
+      "manuscript": "do not edit manuscript; report pilot results first"
+    },
+    "counts": {
+      "train": 26,
+      "validation": 13,
+      "test": 32
+    },
+    "mode_labels": "No official CV/CT/damping labels; not scored",
+    "reference": "official helmet rigid-body position"
+  },
+  "calibration": {
+    "selected": {
+      "q_multiplier": 1.0,
+      "stay": 0.95,
+      "recording_balanced_rmse_m": 0.04755917902580252
+    },
+    "grid": [
+      {
+        "q_multiplier": 0.1,
+        "stay": 0.8,
+        "recording_balanced_rmse_m": 0.054073808011396426
+      },
+      {
+        "q_multiplier": 0.1,
+        "stay": 0.95,
+        "recording_balanced_rmse_m": 0.05567146313648984
+      },
+      {
+        "q_multiplier": 0.1,
+        "stay": 0.995,
+        "recording_balanced_rmse_m": 0.06103833950255104
+      },
+      {
+        "q_multiplier": 1.0,
+        "stay": 0.8,
+        "recording_balanced_rmse_m": 0.04879943871599002
+      },
+      {
+        "q_multiplier": 1.0,
+        "stay": 0.95,
+        "recording_balanced_rmse_m": 0.04755917902580252
+      },
+      {
+        "q_multiplier": 1.0,
+        "stay": 0.995,
+        "recording_balanced_rmse_m": 0.048366495396685326
+      },
+      {
+        "q_multiplier": 10.0,
+        "stay": 0.8,
+        "recording_balanced_rmse_m": 0.05136682924049965
+      },
+      {
+        "q_multiplier": 10.0,
+        "stay": 0.95,
+        "recording_balanced_rmse_m": 0.05061366371824802
+      },
+      {
+        "q_multiplier": 10.0,
+        "stay": 0.995,
+        "recording_balanced_rmse_m": 0.05032414879466161
+      }
+    ],
+    "q": [
+      [
+        3.2804729312870275e-05,
+        0.0002532527677708707,
+        6.745319835655222e-06,
+        7.978195585874594e-05
+      ],
+      [
+        0.00025325276777087073,
+        0.0025166054898933207,
+        7.801674415368857e-05,
+        0.0005447519455216514
+      ],
+      [
+        6.745319835655224e-06,
+        7.801674415368857e-05,
+        4.87873064333892e-05,
+        0.0004313378564600688
+      ],
+      [
+        7.978195585874594e-05,
+        0.0005447519455216512,
+        0.0004313378564600688,
+        0.004477489645582765
+      ]
+    ],
+    "r": [
+      [
+        0.0025000000000000005,
+        0.0
+      ],
+      [
+        0.0,
+        0.0025000000000000005
+      ]
+    ],
+    "transition": [
+      [
+        0.95,
+        0.01666666666666668,
+        0.01666666666666668,
+        0.01666666666666668
+      ],
+      [
+        0.01666666666666668,
+        0.95,
+        0.01666666666666668,
+        0.01666666666666668
+      ],
+      [
+        0.01666666666666668,
+        0.01666666666666668,
+        0.95,
+        0.01666666666666668
+      ],
+      [
+        0.01666666666666668,
+        0.01666666666666668,
+        0.01666666666666668,
+        0.95
+      ]
+    ],
+    "source": {
+      "dataset": "THOR",
+      "processed_sha256": "f835a84bf61326b7680f358e6391804f5e2726082bc34517fcb2adb7e21a6813",
+      "manifest_sha256": "1dfa529f52301ad3ce4257d6d6126b2f22b006ee71b6f829747608ce6bd926d8",
+      "protocol": {
+        "status": "frozen before model training or holdout scoring",
+        "experiment": "THOR indoor pedestrian state estimation pilot",
+        "reference": "Official 6D helmet rigid-body center, not per-frame visible-marker mean",
+        "source": "https://zenodo.org/records/3382145",
+        "splits": {
+          "train": [
+            "Exp_1_run_1",
+            "Exp_1_run_2",
+            "Exp_2_run_1",
+            "Exp_2_run_3"
+          ],
+          "validation": [
+            "Exp_1_run_3",
+            "Exp_2_run_4"
+          ],
+          "test": [
+            "Exp_1_run_4",
+            "Exp_2_run_5"
+          ]
+        },
+        "data_rules": {
+          "helmets": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "raw_hz": 100,
+          "evaluation_hz": 10,
+          "position_scale_to_m": 0.001,
+          "invalid": "nonfinite or all-zero position; negative/nonfinite rigid-body residual or residual > 10 mm",
+          "downsample": "one frame per 10 raw frames; all raw frames in the bin must be valid; no gap interpolation",
+          "split_on_step_speed_m_s_above": 5.0,
+          "minimum_segment_s": 20,
+          "maximum_segment_s": 40,
+          "segment_policy": "all qualifying non-overlapping segments; use >=20 s tails, drop shorter tails; no performance-based selection",
+          "velocity_reference": "backward position difference at 10Hz; offline teacher labels only; never supplied to inference"
+        },
+        "state": [
+          "x",
+          "vx",
+          "y",
+          "vy"
+        ],
+        "observation": [
+          "x",
+          "y"
+        ],
+        "models": {
+          "CV": true,
+          "CT_rates_rad_s": [
+            1.0,
+            -1.0
+          ],
+          "damping_velocity_diagonal": 0.2
+        },
+        "primary_observation_noise_sigma_m": 0.05,
+        "sensitivity_sigma_m": [
+          0.02,
+          0.05,
+          0.1
+        ],
+        "noise_repeats": 3,
+        "test_noise_seed_start": 81000,
+        "training_noise_seed_start": 21000,
+        "validation_noise_seed_start": 31000,
+        "test_R_policy": "all methods retain nominal 0.05^2 I; no actual sensitivity-test sigma passed to their filter parameters",
+        "training_seeds": [
+          17,
+          29,
+          41
+        ],
+        "window_length": 10,
+        "single_frame_seed": 17,
+        "updates_per_head": 1200,
+        "checkpoint_selection": "supervised validation loss, following current manuscript implementation",
+        "baseline_selection": "train residual calibration; validation-only q multiplier [0.1,1,10] and transition stay [0.8,0.95,0.995]",
+        "methods": [
+          "Measurement",
+          "calibrated IMM",
+          "innovation-adaptive IMM",
+          "Mix",
+          "Cov",
+          "Full",
+          "single-frame"
+        ],
+        "initialization": "two noisy position observations; unobserved velocity zero; exclude first two samples",
+        "neural_inference": "CPU scalar recursion to avoid batch arithmetic perturbation amplification",
+        "statistics": "average repeats/training seeds within segment; average segments within person-recording, then persons within recording; only 2 independent heldout recordings, no population significance claim",
+        "mode_accuracy": "not reported: no official CV/CT/damping ground-truth labels",
+        "manuscript": "do not edit manuscript; report pilot results first"
+      },
+      "counts": {
+        "train": 26,
+        "validation": 13,
+        "test": 32
+      },
+      "mode_labels": "No official CV/CT/damping labels; not scored",
+      "reference": "official helmet rigid-body position"
+    }
+  },
+  "training_seed": 29,
+  "sigma": 0.02,
+  "nominal_filter_r": [
+    [
+      0.0025000000000000005,
+      0.0
+    ],
+    [
+      0.0,
+      0.0025000000000000005
+    ]
+  ],
+  "noise_repeats": 3,
+  "execution": "CPU scalar neural recursion; FP32 network, FP64 algebra",
+  "weight_sha256": "ced3dcd865ee87533e7202431d0b5bdcb44ba0d2f00cd731e02239092d722b1a",
+  "source_sha256": {
+    "evaluate.py": "f1120c2d14f424113d2d062246abf3aca3474f1c0820f81b7c07802c7bffc93a",
+    "consistent_imm.py": "82fe87dbda2d18044c3cd2f20a0838f6c11eb53abbe9eb84a2a7a38e2cd8a4ae",
+    "train_causal.py": "87054f2a82b2f2bb96abafb01da5f4f31c772a83cc733d2e72caf1424844f9a9",
+    "dataset.py": "8d78bad4a09f011efceadfc49db6defe92864d5c6ad3ea2d639d3796f37819b7"
+  }
+}

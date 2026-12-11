@@ -1,0 +1,2280 @@
+{
+  "root": "/Users/shifei/Documents/git/dataset/THOR",
+  "scope": "Read-only raw-file audit; no training or paper edits; available markers are not detector recall",
+  "unit_assessment": "Values divided by 1000 for scale diagnostics; raw TSV omits unit header; verify against official 6D reference before formal use",
+  "duration_minutes": 42.17633333333333,
+  "frames": 253066,
+  "files": [
+    {
+      "file": "Exp_1_run_1.tsv",
+      "size_bytes": 34807230,
+      "md5": "194c74b1767a1741c677ce3b86f22c7a",
+      "matches_official_md5": true,
+      "frames": 33897,
+      "declared_frames": 33897,
+      "frequency_hz": 100.0,
+      "time_start_s": 0.0,
+      "time_end_s": 338.96,
+      "duration_s": 338.96,
+      "actual_dt_median_s": 0.009999999999990905,
+      "timestamp_nonincreasing": 0,
+      "marker_count": 45,
+      "marker_groups": [
+        "Helmet_2",
+        "Helmet_3",
+        "Helmet_4",
+        "Helmet_5",
+        "Helmet_6",
+        "Helmet_7",
+        "Helmet_8",
+        "Helmet_9",
+        "Helmet_10",
+        "Velodyne"
+      ],
+      "humans": [
+        {
+          "helmet": "Helmet_2",
+          "marker_count": 4,
+          "any_marker_coverage": 0.49219694958255894,
+          "three_marker_coverage": 0.4100067852612326,
+          "first_presence_s": 3.94,
+          "last_presence_s": 337.23,
+          "continuous_3marker_segments_ge10s": 8,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 25.08,
+          "fixed_marker_name": "Helmet_2 - 3",
+          "fixed_marker_coverage": 0.46732749210844615,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9148067911051861,
+            1.1752458887601485,
+            1.2813975411152658
+          ],
+          "raw_xyz_min": [
+            -5492.695,
+            -6107.565,
+            1866.724
+          ],
+          "raw_xyz_max": [
+            6386.444,
+            8961.241,
+            2070.919
+          ]
+        },
+        {
+          "helmet": "Helmet_3",
+          "marker_count": 4,
+          "any_marker_coverage": 0.1853851373277871,
+          "three_marker_coverage": 0.17712481930554327,
+          "first_presence_s": 80.72,
+          "last_presence_s": 338.96,
+          "continuous_3marker_segments_ge10s": 5,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 16.44,
+          "fixed_marker_name": "Helmet_3 - 3",
+          "fixed_marker_coverage": 0.18441159984659408,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.1045751877079257,
+            1.332035216491384,
+            1.3860781874235153
+          ],
+          "raw_xyz_min": [
+            -590.416,
+            3415.502,
+            1033.428
+          ],
+          "raw_xyz_max": [
+            5933.395,
+            5147.597,
+            1968.258
+          ]
+        },
+        {
+          "helmet": "Helmet_4",
+          "marker_count": 5,
+          "any_marker_coverage": 0.40331002743605626,
+          "three_marker_coverage": 0.3615954214237248,
+          "first_presence_s": 67.92,
+          "last_presence_s": 336.19,
+          "continuous_3marker_segments_ge10s": 8,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 21.06,
+          "fixed_marker_name": "Helmet_4 - 4",
+          "fixed_marker_coverage": 0.3900935186004661,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9614317296918439,
+            1.167742136894771,
+            1.2319451612850885
+          ],
+          "raw_xyz_min": [
+            -5778.012,
+            -5773.471,
+            1742.231
+          ],
+          "raw_xyz_max": [
+            6457.513,
+            7946.049,
+            1971.958
+          ]
+        },
+        {
+          "helmet": "Helmet_5",
+          "marker_count": 5,
+          "any_marker_coverage": 0.4162315249137092,
+          "three_marker_coverage": 0.36132991120158126,
+          "first_presence_s": 48.22,
+          "last_presence_s": 315.72,
+          "continuous_3marker_segments_ge10s": 8,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 22.78,
+          "fixed_marker_name": "Helmet_5 - 1",
+          "fixed_marker_coverage": 0.3980588252647727,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9587872959687451,
+            1.1706718688495632,
+            1.2671799667833459
+          ],
+          "raw_xyz_min": [
+            -5218.119,
+            -6143.112,
+            1546.604
+          ],
+          "raw_xyz_max": [
+            6641.473,
+            8526.321,
+            1779.733
+          ]
+        },
+        {
+          "helmet": "Helmet_6",
+          "marker_count": 5,
+          "any_marker_coverage": 0.42006667256689384,
+          "three_marker_coverage": 0.3614774168805499,
+          "first_presence_s": 42.36,
+          "last_presence_s": 314.92,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 23.42,
+          "fixed_marker_name": "Helmet_6 - 2",
+          "fixed_marker_coverage": 0.38855945953919224,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9812290306039675,
+            1.1845086323960892,
+            1.292430240464198
+          ],
+          "raw_xyz_min": [
+            -4985.926,
+            -5971.873,
+            1682.324
+          ],
+          "raw_xyz_max": [
+            6776.638,
+            7466.727,
+            1849.378
+          ]
+        },
+        {
+          "helmet": "Helmet_7",
+          "marker_count": 5,
+          "any_marker_coverage": 0.40835472165678377,
+          "three_marker_coverage": 0.3624214532259492,
+          "first_presence_s": 48.19,
+          "last_presence_s": 316.63,
+          "continuous_3marker_segments_ge10s": 8,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 22.95,
+          "fixed_marker_name": "Helmet_7 - 2",
+          "fixed_marker_coverage": 0.3826002301088592,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.0037778730166944,
+            1.2251728421058607,
+            1.3673291608214233
+          ],
+          "raw_xyz_min": [
+            -5235.608,
+            -6080.608,
+            1715.094
+          ],
+          "raw_xyz_max": [
+            6355.476,
+            8383.895,
+            1875.581
+          ]
+        },
+        {
+          "helmet": "Helmet_8",
+          "marker_count": 5,
+          "any_marker_coverage": 0.4719886715638552,
+          "three_marker_coverage": 0.41755907602442693,
+          "first_presence_s": 8.52,
+          "last_presence_s": 334.68,
+          "continuous_3marker_segments_ge10s": 8,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 28.47,
+          "fixed_marker_name": "Helmet_8 - 2",
+          "fixed_marker_coverage": 0.4355252677228073,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9413952203302574,
+            1.1388777465186415,
+            1.224786604299067
+          ],
+          "raw_xyz_min": [
+            -5041.665,
+            -5665.35,
+            1728.342
+          ],
+          "raw_xyz_max": [
+            6879.541,
+            8798.471,
+            1971.486
+          ]
+        },
+        {
+          "helmet": "Helmet_9",
+          "marker_count": 4,
+          "any_marker_coverage": 0.8391303065168009,
+          "three_marker_coverage": 0.7870313007050771,
+          "first_presence_s": 0.0,
+          "last_presence_s": 338.96,
+          "continuous_3marker_segments_ge10s": 8,
+          "continuous_3marker_segments_ge20s": 3,
+          "longest_3marker_segment_s": 106.67,
+          "fixed_marker_name": "Helmet_9 - 4",
+          "fixed_marker_coverage": 0.8184205091896039,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.3079993519473726,
+            1.3582858839360723,
+            1.4791934963285713
+          ],
+          "raw_xyz_min": [
+            -295.802,
+            -3196.818,
+            1179.28
+          ],
+          "raw_xyz_max": [
+            4778.652,
+            8667.89,
+            1811.308
+          ]
+        },
+        {
+          "helmet": "Helmet_10",
+          "marker_count": 4,
+          "any_marker_coverage": 0.6264861197156091,
+          "three_marker_coverage": 0.5688999026462519,
+          "first_presence_s": 54.24,
+          "last_presence_s": 338.96,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 4,
+          "longest_3marker_segment_s": 37.12,
+          "fixed_marker_name": "Helmet_10 - 1",
+          "fixed_marker_coverage": 0.6073398825854796,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8558290424534437,
+            1.2072153532587666,
+            1.4280178621121684
+          ],
+          "raw_xyz_min": [
+            -5238.026,
+            -5573.863,
+            1645.323
+          ],
+          "raw_xyz_max": [
+            6636.576,
+            8545.85,
+            1818.709
+          ]
+        }
+      ],
+      "coordinate_triples_all_zero": 799348,
+      "coordinate_triples_nonfinite": 0
+    },
+    {
+      "file": "Exp_1_run_2.tsv",
+      "size_bytes": 27045138,
+      "md5": "85c3fe1c57c7a9b969d564731b626672",
+      "matches_official_md5": true,
+      "frames": 25703,
+      "declared_frames": 25703,
+      "frequency_hz": 100.0,
+      "time_start_s": 0.0,
+      "time_end_s": 257.02,
+      "duration_s": 257.02,
+      "actual_dt_median_s": 0.00999999999999801,
+      "timestamp_nonincreasing": 0,
+      "marker_count": 45,
+      "marker_groups": [
+        "Helmet_2",
+        "Helmet_3",
+        "Helmet_4",
+        "Helmet_5",
+        "Helmet_6",
+        "Helmet_7",
+        "Helmet_8",
+        "Helmet_9",
+        "Helmet_10",
+        "Velodyne"
+      ],
+      "humans": [
+        {
+          "helmet": "Helmet_2",
+          "marker_count": 4,
+          "any_marker_coverage": 0.5062444072676341,
+          "three_marker_coverage": 0.46052989923355253,
+          "first_presence_s": 0.0,
+          "last_presence_s": 239.28,
+          "continuous_3marker_segments_ge10s": 5,
+          "continuous_3marker_segments_ge20s": 4,
+          "longest_3marker_segment_s": 29.53,
+          "fixed_marker_name": "Helmet_2 - 3",
+          "fixed_marker_coverage": 0.4812667781970976,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8704790919224394,
+            1.2550215355117993,
+            1.3821674787547031
+          ],
+          "raw_xyz_min": [
+            -4769.18,
+            -5915.85,
+            1864.072
+          ],
+          "raw_xyz_max": [
+            6246.494,
+            8222.689,
+            2072.553
+          ]
+        },
+        {
+          "helmet": "Helmet_3",
+          "marker_count": 4,
+          "any_marker_coverage": 0.18083492199354162,
+          "three_marker_coverage": 0.1648056647083998,
+          "first_presence_s": 34.76,
+          "last_presence_s": 215.24,
+          "continuous_3marker_segments_ge10s": 4,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 11.12,
+          "fixed_marker_name": "Helmet_3 - 1",
+          "fixed_marker_coverage": 0.1787729058864724,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.1574074937117007,
+            1.3409994925607351,
+            1.4436600100491
+          ],
+          "raw_xyz_min": [
+            -627.341,
+            3408.253,
+            977.863
+          ],
+          "raw_xyz_max": [
+            6519.281,
+            4653.092,
+            1965.67
+          ]
+        },
+        {
+          "helmet": "Helmet_4",
+          "marker_count": 5,
+          "any_marker_coverage": 0.38937089055752244,
+          "three_marker_coverage": 0.3324514648095553,
+          "first_presence_s": 33.77,
+          "last_presence_s": 257.02,
+          "continuous_3marker_segments_ge10s": 5,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 13.9,
+          "fixed_marker_name": "Helmet_4 - 4",
+          "fixed_marker_coverage": 0.3757927090222931,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.0322285667912898,
+            1.2909057360540346,
+            1.530928979993878
+          ],
+          "raw_xyz_min": [
+            -5433.031,
+            -5182.208,
+            1605.299
+          ],
+          "raw_xyz_max": [
+            5662.696,
+            8459.415,
+            1973.621
+          ]
+        },
+        {
+          "helmet": "Helmet_5",
+          "marker_count": 5,
+          "any_marker_coverage": 0.602303233085632,
+          "three_marker_coverage": 0.57187876901529,
+          "first_presence_s": 0.0,
+          "last_presence_s": 241.89,
+          "continuous_3marker_segments_ge10s": 6,
+          "continuous_3marker_segments_ge20s": 4,
+          "longest_3marker_segment_s": 34.28,
+          "fixed_marker_name": "Helmet_5 - 3",
+          "fixed_marker_coverage": 0.5928879897288254,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8171615063131641,
+            1.1164235020872768,
+            1.241161859090893
+          ],
+          "raw_xyz_min": [
+            -5030.613,
+            -6133.125,
+            1578.71
+          ],
+          "raw_xyz_max": [
+            6987.572,
+            8858.055,
+            1781.331
+          ]
+        },
+        {
+          "helmet": "Helmet_6",
+          "marker_count": 5,
+          "any_marker_coverage": 0.5106796871960472,
+          "three_marker_coverage": 0.4540715091623546,
+          "first_presence_s": 0.0,
+          "last_presence_s": 240.35,
+          "continuous_3marker_segments_ge10s": 6,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 28.84,
+          "fixed_marker_name": "Helmet_6 - 2",
+          "fixed_marker_coverage": 0.49573979691086645,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8889380052433137,
+            1.1697702903276899,
+            1.3033010827255813
+          ],
+          "raw_xyz_min": [
+            -5196.378,
+            -6045.873,
+            1622.426
+          ],
+          "raw_xyz_max": [
+            6827.359,
+            8384.632,
+            1860.876
+          ]
+        },
+        {
+          "helmet": "Helmet_7",
+          "marker_count": 5,
+          "any_marker_coverage": 0.514259035910205,
+          "three_marker_coverage": 0.4802552231257052,
+          "first_presence_s": 0.0,
+          "last_presence_s": 241.37,
+          "continuous_3marker_segments_ge10s": 6,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 29.21,
+          "fixed_marker_name": "Helmet_7 - 4",
+          "fixed_marker_coverage": 0.49531183130373885,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.924357691329763,
+            1.3336432510247451,
+            1.495599566380792
+          ],
+          "raw_xyz_min": [
+            -5217.185,
+            -6307.903,
+            1689.114
+          ],
+          "raw_xyz_max": [
+            6812.065,
+            8377.017,
+            1872.339
+          ]
+        },
+        {
+          "helmet": "Helmet_8",
+          "marker_count": 5,
+          "any_marker_coverage": 0.44274987355561607,
+          "three_marker_coverage": 0.3878924639147181,
+          "first_presence_s": 34.47,
+          "last_presence_s": 257.02,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 16.25,
+          "fixed_marker_name": "Helmet_8 - 4",
+          "fixed_marker_coverage": 0.4125977512352644,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.019031487737257,
+            1.2058579323034266,
+            1.252047203193725
+          ],
+          "raw_xyz_min": [
+            -5110.463,
+            -6075.982,
+            1711.11
+          ],
+          "raw_xyz_max": [
+            6626.489,
+            8860.319,
+            1960.56
+          ]
+        },
+        {
+          "helmet": "Helmet_9",
+          "marker_count": 4,
+          "any_marker_coverage": 0.8275687662918726,
+          "three_marker_coverage": 0.7777302260436525,
+          "first_presence_s": 0.0,
+          "last_presence_s": 251.01,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 5,
+          "longest_3marker_segment_s": 42.97,
+          "fixed_marker_name": "Helmet_9 - 4",
+          "fixed_marker_coverage": 0.8197875734350076,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.6131233691517557,
+            1.292862308629148,
+            1.3954770170784152
+          ],
+          "raw_xyz_min": [
+            -377.873,
+            -3155.244,
+            1114.493
+          ],
+          "raw_xyz_max": [
+            5233.435,
+            8905.024,
+            1827.315
+          ]
+        },
+        {
+          "helmet": "Helmet_10",
+          "marker_count": 4,
+          "any_marker_coverage": 0.8304478076489126,
+          "three_marker_coverage": 0.7729836984009648,
+          "first_presence_s": 0.0,
+          "last_presence_s": 245.51,
+          "continuous_3marker_segments_ge10s": 6,
+          "continuous_3marker_segments_ge20s": 3,
+          "longest_3marker_segment_s": 55.89,
+          "fixed_marker_name": "Helmet_10 - 1",
+          "fixed_marker_coverage": 0.8183091467922032,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8358721837697436,
+            1.243142283526449,
+            1.3751837269056866
+          ],
+          "raw_xyz_min": [
+            -5192.822,
+            -5486.285,
+            1672.564
+          ],
+          "raw_xyz_max": [
+            6563.565,
+            8679.494,
+            1825.304
+          ]
+        }
+      ],
+      "coordinate_triples_all_zero": 533022,
+      "coordinate_triples_nonfinite": 0
+    },
+    {
+      "file": "Exp_1_run_3.tsv",
+      "size_bytes": 28774788,
+      "md5": "1865a74593b55d5e6dd06d010b3b598c",
+      "matches_official_md5": true,
+      "frames": 27575,
+      "declared_frames": 27575,
+      "frequency_hz": 100.0,
+      "time_start_s": 0.0,
+      "time_end_s": 275.74,
+      "duration_s": 275.74,
+      "actual_dt_median_s": 0.00999999999999801,
+      "timestamp_nonincreasing": 0,
+      "marker_count": 45,
+      "marker_groups": [
+        "Helmet_2",
+        "Helmet_3",
+        "Helmet_4",
+        "Helmet_5",
+        "Helmet_6",
+        "Helmet_7",
+        "Helmet_8",
+        "Helmet_9",
+        "Helmet_10",
+        "Velodyne"
+      ],
+      "humans": [
+        {
+          "helmet": "Helmet_2",
+          "marker_count": 4,
+          "any_marker_coverage": 0.48924750679963736,
+          "three_marker_coverage": 0.42197642792384404,
+          "first_presence_s": 18.31,
+          "last_presence_s": 275.74,
+          "continuous_3marker_segments_ge10s": 6,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 29.49,
+          "fixed_marker_name": "Helmet_2 - 3",
+          "fixed_marker_coverage": 0.47064369900271985,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.1625992263028566,
+            1.3804001349534385,
+            1.4541074021563234
+          ],
+          "raw_xyz_min": [
+            -5351.377,
+            -6028.006,
+            1680.492
+          ],
+          "raw_xyz_max": [
+            6491.043,
+            8903.073,
+            2073.948
+          ]
+        },
+        {
+          "helmet": "Helmet_3",
+          "marker_count": 4,
+          "any_marker_coverage": 0.200181323662738,
+          "three_marker_coverage": 0.1929283771532185,
+          "first_presence_s": 13.64,
+          "last_presence_s": 275.74,
+          "continuous_3marker_segments_ge10s": 5,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 11.01,
+          "fixed_marker_name": "Helmet_3 - 1",
+          "fixed_marker_coverage": 0.19757026291931096,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.129542038172992,
+            1.3503184741435754,
+            1.4117100363258048
+          ],
+          "raw_xyz_min": [
+            -518.097,
+            3444.574,
+            946.937
+          ],
+          "raw_xyz_max": [
+            6588.285,
+            4629.744,
+            1965.382
+          ]
+        },
+        {
+          "helmet": "Helmet_4",
+          "marker_count": 5,
+          "any_marker_coverage": 0.5202901178603808,
+          "three_marker_coverage": 0.45914777878513147,
+          "first_presence_s": 0.0,
+          "last_presence_s": 275.74,
+          "continuous_3marker_segments_ge10s": 8,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 26.85,
+          "fixed_marker_name": "Helmet_4 - 4",
+          "fixed_marker_coverage": 0.5073073436083408,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.0269852292715789,
+            1.2196354862859367,
+            1.3712837682437267
+          ],
+          "raw_xyz_min": [
+            -5382.523,
+            -6008.906,
+            1778.261
+          ],
+          "raw_xyz_max": [
+            6984.612,
+            8961.858,
+            1977.039
+          ]
+        },
+        {
+          "helmet": "Helmet_5",
+          "marker_count": 5,
+          "any_marker_coverage": 0.5209428830462375,
+          "three_marker_coverage": 0.5017951042611061,
+          "first_presence_s": 0.0,
+          "last_presence_s": 275.74,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 26.08,
+          "fixed_marker_name": "Helmet_5 - 1",
+          "fixed_marker_coverage": 0.5137987307343609,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.0259437772375533,
+            1.209514332376319,
+            1.303529219380259
+          ],
+          "raw_xyz_min": [
+            -5132.148,
+            -5733.269,
+            1561.864
+          ],
+          "raw_xyz_max": [
+            6712.748,
+            8898.835,
+            1781.962
+          ]
+        },
+        {
+          "helmet": "Helmet_6",
+          "marker_count": 5,
+          "any_marker_coverage": 0.5328377153218495,
+          "three_marker_coverage": 0.4377878513145966,
+          "first_presence_s": 0.0,
+          "last_presence_s": 252.52,
+          "continuous_3marker_segments_ge10s": 6,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 35.39,
+          "fixed_marker_name": "Helmet_6 - 2",
+          "fixed_marker_coverage": 0.465312783318223,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8942578131565873,
+            1.2157593768731925,
+            1.299049012638535
+          ],
+          "raw_xyz_min": [
+            -5266.961,
+            -6187.078,
+            1526.458
+          ],
+          "raw_xyz_max": [
+            6895.458,
+            8496.871,
+            1852.134
+          ]
+        },
+        {
+          "helmet": "Helmet_7",
+          "marker_count": 5,
+          "any_marker_coverage": 0.48163191296464186,
+          "three_marker_coverage": 0.439818676337262,
+          "first_presence_s": 8.53,
+          "last_presence_s": 250.6,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 32.3,
+          "fixed_marker_name": "Helmet_7 - 2",
+          "fixed_marker_coverage": 0.46215775158658207,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.925601805707426,
+            1.3545831649074143,
+            1.4566849707730578
+          ],
+          "raw_xyz_min": [
+            -5691.868,
+            -5940.428,
+            1703.243
+          ],
+          "raw_xyz_max": [
+            6929.201,
+            8820.7,
+            1871.946
+          ]
+        },
+        {
+          "helmet": "Helmet_8",
+          "marker_count": 5,
+          "any_marker_coverage": 0.48210335448776065,
+          "three_marker_coverage": 0.4517860380779692,
+          "first_presence_s": 8.84,
+          "last_presence_s": 252.18,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 33.83,
+          "fixed_marker_name": "Helmet_8 - 2",
+          "fixed_marker_coverage": 0.46629193109700817,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9624436272134114,
+            1.2222958547931568,
+            1.3527129371218143
+          ],
+          "raw_xyz_min": [
+            -4914.262,
+            -6030.986,
+            1713.811
+          ],
+          "raw_xyz_max": [
+            6618.439,
+            8641.917,
+            1896.095
+          ]
+        },
+        {
+          "helmet": "Helmet_9",
+          "marker_count": 4,
+          "any_marker_coverage": 0.8124388032638259,
+          "three_marker_coverage": 0.7196736174070716,
+          "first_presence_s": 14.66,
+          "last_presence_s": 275.74,
+          "continuous_3marker_segments_ge10s": 6,
+          "continuous_3marker_segments_ge20s": 4,
+          "longest_3marker_segment_s": 52.44,
+          "fixed_marker_name": "Helmet_9 - 2",
+          "fixed_marker_coverage": 0.7977515865820489,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.4754063393905043,
+            1.2596121855041331,
+            1.4021841311280854
+          ],
+          "raw_xyz_min": [
+            -403.016,
+            -3226.686,
+            1130.312
+          ],
+          "raw_xyz_max": [
+            5051.803,
+            8945.708,
+            1803.472
+          ]
+        },
+        {
+          "helmet": "Helmet_10",
+          "marker_count": 4,
+          "any_marker_coverage": 0.6232094288304624,
+          "three_marker_coverage": 0.5465457842248413,
+          "first_presence_s": 15.83,
+          "last_presence_s": 275.74,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 4,
+          "longest_3marker_segment_s": 29.86,
+          "fixed_marker_name": "Helmet_10 - 1",
+          "fixed_marker_coverage": 0.6,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9121384032042501,
+            1.2344856450225659,
+            1.330142946682472
+          ],
+          "raw_xyz_min": [
+            -5358.806,
+            -5919.725,
+            1668.559
+          ],
+          "raw_xyz_max": [
+            6428.246,
+            8828.846,
+            1816.954
+          ]
+        }
+      ],
+      "coordinate_triples_all_zero": 595156,
+      "coordinate_triples_nonfinite": 0
+    },
+    {
+      "file": "Exp_1_run_4.tsv",
+      "size_bytes": 34091499,
+      "md5": "a7a4c6fd66bdb979dda602398eb431ab",
+      "matches_official_md5": true,
+      "frames": 31597,
+      "declared_frames": 31597,
+      "frequency_hz": 100.0,
+      "time_start_s": 0.0,
+      "time_end_s": 315.96,
+      "duration_s": 315.96,
+      "actual_dt_median_s": 0.009999999999990905,
+      "timestamp_nonincreasing": 0,
+      "marker_count": 45,
+      "marker_groups": [
+        "Helmet_2",
+        "Helmet_3",
+        "Helmet_4",
+        "Helmet_5",
+        "Helmet_6",
+        "Helmet_7",
+        "Helmet_8",
+        "Helmet_9",
+        "Helmet_10",
+        "Velodyne"
+      ],
+      "humans": [
+        {
+          "helmet": "Helmet_2",
+          "marker_count": 4,
+          "any_marker_coverage": 0.5941703326265152,
+          "three_marker_coverage": 0.5140044940975409,
+          "first_presence_s": 0.0,
+          "last_presence_s": 315.96,
+          "continuous_3marker_segments_ge10s": 9,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 51.18,
+          "fixed_marker_name": "Helmet_2 - 2",
+          "fixed_marker_coverage": 0.5557173149349621,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8926143736239053,
+            1.1868202094943678,
+            1.2968901416881373
+          ],
+          "raw_xyz_min": [
+            -5485.245,
+            -6039.543,
+            1726.381
+          ],
+          "raw_xyz_max": [
+            6465.197,
+            9308.967,
+            2078.266
+          ]
+        },
+        {
+          "helmet": "Helmet_3",
+          "marker_count": 4,
+          "any_marker_coverage": 0.17409880684875145,
+          "three_marker_coverage": 0.15431844795391966,
+          "first_presence_s": 0.0,
+          "last_presence_s": 257.53,
+          "continuous_3marker_segments_ge10s": 2,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 10.64,
+          "fixed_marker_name": "Helmet_3 - 3",
+          "fixed_marker_coverage": 0.16656644618159952,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.113809078118869,
+            1.3467124117642961,
+            1.3990034443570614
+          ],
+          "raw_xyz_min": [
+            -546.48,
+            3427.805,
+            937.761
+          ],
+          "raw_xyz_max": [
+            6643.118,
+            4876.478,
+            1962.181
+          ]
+        },
+        {
+          "helmet": "Helmet_4",
+          "marker_count": 5,
+          "any_marker_coverage": 0.6235402095135614,
+          "three_marker_coverage": 0.584074437446593,
+          "first_presence_s": 0.0,
+          "last_presence_s": 315.96,
+          "continuous_3marker_segments_ge10s": 9,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 36.51,
+          "fixed_marker_name": "Helmet_4 - 4",
+          "fixed_marker_coverage": 0.6141722315409691,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8161779248423708,
+            1.1835735585032512,
+            1.3499118184560543
+          ],
+          "raw_xyz_min": [
+            -5033.928,
+            -5999.647,
+            1731.319
+          ],
+          "raw_xyz_max": [
+            6590.513,
+            9158.982,
+            1970.372
+          ]
+        },
+        {
+          "helmet": "Helmet_5",
+          "marker_count": 5,
+          "any_marker_coverage": 0.6328132417634585,
+          "three_marker_coverage": 0.5962274899515777,
+          "first_presence_s": 0.0,
+          "last_presence_s": 315.96,
+          "continuous_3marker_segments_ge10s": 9,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 54.57,
+          "fixed_marker_name": "Helmet_5 - 1",
+          "fixed_marker_coverage": 0.6177485204291546,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8517267829533116,
+            1.0948260995128625,
+            1.1840617495360655
+          ],
+          "raw_xyz_min": [
+            -5143.208,
+            -5946.16,
+            1594.168
+          ],
+          "raw_xyz_max": [
+            6776.674,
+            8983.682,
+            1772.929
+          ]
+        },
+        {
+          "helmet": "Helmet_6",
+          "marker_count": 5,
+          "any_marker_coverage": 0.5499572744247871,
+          "three_marker_coverage": 0.5090989650916227,
+          "first_presence_s": 0.25,
+          "last_presence_s": 315.96,
+          "continuous_3marker_segments_ge10s": 9,
+          "continuous_3marker_segments_ge20s": 4,
+          "longest_3marker_segment_s": 22.49,
+          "fixed_marker_name": "Helmet_6 - 3",
+          "fixed_marker_coverage": 0.5299553755103332,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.0678673477213216,
+            1.2963811352289762,
+            1.3646125122720656
+          ],
+          "raw_xyz_min": [
+            -5139.217,
+            -5747.997,
+            1659.038
+          ],
+          "raw_xyz_max": [
+            6836.235,
+            8597.339,
+            1864.1
+          ]
+        },
+        {
+          "helmet": "Helmet_7",
+          "marker_count": 5,
+          "any_marker_coverage": 0.5908472323321834,
+          "three_marker_coverage": 0.538911922017913,
+          "first_presence_s": 0.0,
+          "last_presence_s": 315.96,
+          "continuous_3marker_segments_ge10s": 8,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 51.08,
+          "fixed_marker_name": "Helmet_7 - 1",
+          "fixed_marker_coverage": 0.5788840712725891,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8800770557172829,
+            1.1867367077436781,
+            1.2700003297329137
+          ],
+          "raw_xyz_min": [
+            -5448.337,
+            -6067.596,
+            1685.401
+          ],
+          "raw_xyz_max": [
+            6965.278,
+            8486.424,
+            1879.973
+          ]
+        },
+        {
+          "helmet": "Helmet_8",
+          "marker_count": 5,
+          "any_marker_coverage": 0.6368642592651201,
+          "three_marker_coverage": 0.6124948571066874,
+          "first_presence_s": 0.0,
+          "last_presence_s": 315.96,
+          "continuous_3marker_segments_ge10s": 9,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 54.53,
+          "fixed_marker_name": "Helmet_8 - 2",
+          "fixed_marker_coverage": 0.6224325094154508,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8638331623229301,
+            1.123000048944938,
+            1.2071768586785483
+          ],
+          "raw_xyz_min": [
+            -4945.337,
+            -6222.361,
+            1714.804
+          ],
+          "raw_xyz_max": [
+            6985.612,
+            8929.839,
+            1900.723
+          ]
+        },
+        {
+          "helmet": "Helmet_9",
+          "marker_count": 4,
+          "any_marker_coverage": 0.8753046175269804,
+          "three_marker_coverage": 0.8335917966895592,
+          "first_presence_s": 0.0,
+          "last_presence_s": 315.96,
+          "continuous_3marker_segments_ge10s": 8,
+          "continuous_3marker_segments_ge20s": 5,
+          "longest_3marker_segment_s": 63.67,
+          "fixed_marker_name": "Helmet_9 - 2",
+          "fixed_marker_coverage": 0.8715700857676362,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.3900528402645171,
+            1.2189978477891628,
+            1.3492661339119532
+          ],
+          "raw_xyz_min": [
+            -419.892,
+            -3201.406,
+            1113.063
+          ],
+          "raw_xyz_max": [
+            5098.669,
+            8732.554,
+            1807.562
+          ]
+        },
+        {
+          "helmet": "Helmet_10",
+          "marker_count": 4,
+          "any_marker_coverage": 0.7616862360350666,
+          "three_marker_coverage": 0.7099408171661866,
+          "first_presence_s": 0.0,
+          "last_presence_s": 315.96,
+          "continuous_3marker_segments_ge10s": 8,
+          "continuous_3marker_segments_ge20s": 5,
+          "longest_3marker_segment_s": 31.18,
+          "fixed_marker_name": "Helmet_10 - 2",
+          "fixed_marker_coverage": 0.7281703959236636,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.7956909895807548,
+            1.1792022523699752,
+            1.2499844434025185
+          ],
+          "raw_xyz_min": [
+            -5121.475,
+            -6099.401,
+            1656.926
+          ],
+          "raw_xyz_max": [
+            6789.142,
+            8652.877,
+            1816.749
+          ]
+        }
+      ],
+      "coordinate_triples_all_zero": 556060,
+      "coordinate_triples_nonfinite": 0
+    },
+    {
+      "file": "Exp_2_run_1.tsv",
+      "size_bytes": 33109158,
+      "md5": "4ad9a8459735f154e967231cc3bc3ef1",
+      "matches_official_md5": true,
+      "frames": 28164,
+      "declared_frames": 28164,
+      "frequency_hz": 100.0,
+      "time_start_s": 0.0,
+      "time_end_s": 281.63,
+      "duration_s": 281.63,
+      "actual_dt_median_s": 0.00999999999999801,
+      "timestamp_nonincreasing": 0,
+      "marker_count": 50,
+      "marker_groups": [
+        "Helmet_2",
+        "Helmet_3",
+        "Helmet_4",
+        "Helmet_5",
+        "Helmet_6",
+        "Helmet_7",
+        "Helmet_8",
+        "Helmet_9",
+        "Helmet_10",
+        "Velodyne",
+        "Citi_1"
+      ],
+      "humans": [
+        {
+          "helmet": "Helmet_2",
+          "marker_count": 4,
+          "any_marker_coverage": 0.07765232211333617,
+          "three_marker_coverage": 0.07292998153671354,
+          "first_presence_s": 110.67,
+          "last_presence_s": 245.12,
+          "continuous_3marker_segments_ge10s": 2,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 10.42,
+          "fixed_marker_name": "Helmet_2 - 4",
+          "fixed_marker_coverage": 0.07669365146996165,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.0705433695406081,
+            1.3215659381236717,
+            1.4120585508918957
+          ],
+          "raw_xyz_min": [
+            11.192,
+            3985.135,
+            1046.084
+          ],
+          "raw_xyz_max": [
+            5443.947,
+            5051.425,
+            2075.505
+          ]
+        },
+        {
+          "helmet": "Helmet_3",
+          "marker_count": 4,
+          "any_marker_coverage": 0.3650404772049425,
+          "three_marker_coverage": 0.3232140320977134,
+          "first_presence_s": 60.37,
+          "last_presence_s": 251.2,
+          "continuous_3marker_segments_ge10s": 6,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 17.56,
+          "fixed_marker_name": "Helmet_3 - 2",
+          "fixed_marker_coverage": 0.34611560857832696,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.031377644496866,
+            1.2302547423033365,
+            1.3230867370650277
+          ],
+          "raw_xyz_min": [
+            -4966.454,
+            -5952.114,
+            1764.053
+          ],
+          "raw_xyz_max": [
+            6521.756,
+            8749.448,
+            1969.332
+          ]
+        },
+        {
+          "helmet": "Helmet_4",
+          "marker_count": 5,
+          "any_marker_coverage": 0.47376082942763814,
+          "three_marker_coverage": 0.4157790086635421,
+          "first_presence_s": 43.56,
+          "last_presence_s": 268.15,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 18.65,
+          "fixed_marker_name": "Helmet_4 - 4",
+          "fixed_marker_coverage": 0.44088197699190457,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.0427650376055815,
+            1.3602594578126033,
+            1.529059569649268
+          ],
+          "raw_xyz_min": [
+            -5249.823,
+            -5208.904,
+            1770.21
+          ],
+          "raw_xyz_max": [
+            6689.343,
+            9404.197,
+            1978.226
+          ]
+        },
+        {
+          "helmet": "Helmet_5",
+          "marker_count": 5,
+          "any_marker_coverage": 0.5013492401647494,
+          "three_marker_coverage": 0.4617596932253941,
+          "first_presence_s": 46.23,
+          "last_presence_s": 281.63,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 19.89,
+          "fixed_marker_name": "Helmet_5 - 4",
+          "fixed_marker_coverage": 0.48427070018463286,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9832295598689048,
+            1.1644405392909474,
+            1.254241196611299
+          ],
+          "raw_xyz_min": [
+            -5185.151,
+            -5758.943,
+            1577.366
+          ],
+          "raw_xyz_max": [
+            6774.893,
+            8689.603,
+            1994.195
+          ]
+        },
+        {
+          "helmet": "Helmet_6",
+          "marker_count": 5,
+          "any_marker_coverage": 0.5344766368413577,
+          "three_marker_coverage": 0.46584292003976707,
+          "first_presence_s": 47.71,
+          "last_presence_s": 265.8,
+          "continuous_3marker_segments_ge10s": 8,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 21.95,
+          "fixed_marker_name": "Helmet_6 - 2",
+          "fixed_marker_coverage": 0.5009231643232496,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9581842198686799,
+            1.2133685288941827,
+            1.2950230617159293
+          ],
+          "raw_xyz_min": [
+            -5087.65,
+            -6195.721,
+            1632.752
+          ],
+          "raw_xyz_max": [
+            6901.42,
+            8115.551,
+            1838.853
+          ]
+        },
+        {
+          "helmet": "Helmet_7",
+          "marker_count": 5,
+          "any_marker_coverage": 0.4647422241158926,
+          "three_marker_coverage": 0.3827581309473086,
+          "first_presence_s": 62.46,
+          "last_presence_s": 281.63,
+          "continuous_3marker_segments_ge10s": 6,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 20.45,
+          "fixed_marker_name": "Helmet_7 - 1",
+          "fixed_marker_coverage": 0.4381479903422809,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8939359219205797,
+            1.1878181941290697,
+            1.2720378865321096
+          ],
+          "raw_xyz_min": [
+            -4734.636,
+            -6130.044,
+            1715.78
+          ],
+          "raw_xyz_max": [
+            6357.479,
+            8523.624,
+            1867.819
+          ]
+        },
+        {
+          "helmet": "Helmet_8",
+          "marker_count": 5,
+          "any_marker_coverage": 0.7261042465558869,
+          "three_marker_coverage": 0.7225181082232638,
+          "first_presence_s": 67.42,
+          "last_presence_s": 281.63,
+          "continuous_3marker_segments_ge10s": 3,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 100.1,
+          "fixed_marker_name": "Helmet_8 - 2",
+          "fixed_marker_coverage": 0.7252165885527624,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.17106051560778282,
+            1.3186276953593816,
+            1.486734426599224
+          ],
+          "raw_xyz_min": [
+            251.699,
+            -3422.236,
+            1002.2
+          ],
+          "raw_xyz_max": [
+            4656.821,
+            8609.152,
+            1893.977
+          ]
+        },
+        {
+          "helmet": "Helmet_9",
+          "marker_count": 4,
+          "any_marker_coverage": 0.4512143161482744,
+          "three_marker_coverage": 0.42653742366141173,
+          "first_presence_s": 63.08,
+          "last_presence_s": 281.63,
+          "continuous_3marker_segments_ge10s": 6,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 32.05,
+          "fixed_marker_name": "Helmet_9 - 2",
+          "fixed_marker_coverage": 0.4412370401931544,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8864570814814607,
+            1.2325485844446455,
+            1.3698604869620779
+          ],
+          "raw_xyz_min": [
+            -4679.23,
+            -5709.395,
+            1611.06
+          ],
+          "raw_xyz_max": [
+            6865.114,
+            8780.2,
+            1809.223
+          ]
+        },
+        {
+          "helmet": "Helmet_10",
+          "marker_count": 4,
+          "any_marker_coverage": 0.6287104104530606,
+          "three_marker_coverage": 0.5906121289589547,
+          "first_presence_s": 46.33,
+          "last_presence_s": 281.63,
+          "continuous_3marker_segments_ge10s": 9,
+          "continuous_3marker_segments_ge20s": 4,
+          "longest_3marker_segment_s": 22.83,
+          "fixed_marker_name": "Helmet_10 - 1",
+          "fixed_marker_coverage": 0.6086848459025707,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9704716511573065,
+            1.2273823485762407,
+            1.389288256762486
+          ],
+          "raw_xyz_min": [
+            -5375.812,
+            -5416.398,
+            1668.816
+          ],
+          "raw_xyz_max": [
+            6700.675,
+            8743.469,
+            1815.824
+          ]
+        }
+      ],
+      "coordinate_triples_all_zero": 639200,
+      "coordinate_triples_nonfinite": 0
+    },
+    {
+      "file": "Exp_2_run_3.tsv",
+      "size_bytes": 33808695,
+      "md5": "10700da6296cde9a7c314e98da3203cc",
+      "matches_official_md5": true,
+      "frames": 28659,
+      "declared_frames": 28659,
+      "frequency_hz": 100.0,
+      "time_start_s": 0.0,
+      "time_end_s": 286.58,
+      "duration_s": 286.58,
+      "actual_dt_median_s": 0.00999999999999801,
+      "timestamp_nonincreasing": 0,
+      "marker_count": 50,
+      "marker_groups": [
+        "Helmet_2",
+        "Helmet_3",
+        "Helmet_4",
+        "Helmet_5",
+        "Helmet_6",
+        "Helmet_7",
+        "Helmet_8",
+        "Helmet_9",
+        "Helmet_10",
+        "Velodyne",
+        "Citi_1"
+      ],
+      "humans": [
+        {
+          "helmet": "Helmet_2",
+          "marker_count": 4,
+          "any_marker_coverage": 0.07732300498970655,
+          "three_marker_coverage": 0.06462193377298579,
+          "first_presence_s": 78.15,
+          "last_presence_s": 195.41,
+          "continuous_3marker_segments_ge10s": 0,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 9.02,
+          "fixed_marker_name": "Helmet_2 - 3",
+          "fixed_marker_coverage": 0.07306605254893751,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.1448083320146663,
+            1.420895402429494,
+            1.4863547591668071
+          ],
+          "raw_xyz_min": [
+            117.411,
+            4071.899,
+            1040.526
+          ],
+          "raw_xyz_max": [
+            5767.645,
+            5321.181,
+            2080.08
+          ]
+        },
+        {
+          "helmet": "Helmet_3",
+          "marker_count": 4,
+          "any_marker_coverage": 0.44338602184305104,
+          "three_marker_coverage": 0.40919083010572593,
+          "first_presence_s": 39.36,
+          "last_presence_s": 277.69,
+          "continuous_3marker_segments_ge10s": 8,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 22.57,
+          "fixed_marker_name": "Helmet_3 - 4",
+          "fixed_marker_coverage": 0.4237412331204857,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.1446732028400082,
+            1.320252980473716,
+            1.3861782458429202
+          ],
+          "raw_xyz_min": [
+            -5670.623,
+            -5762.306,
+            1735.993
+          ],
+          "raw_xyz_max": [
+            6632.236,
+            8940.734,
+            1956.229
+          ]
+        },
+        {
+          "helmet": "Helmet_4",
+          "marker_count": 5,
+          "any_marker_coverage": 0.49610942461355945,
+          "three_marker_coverage": 0.4627516661432709,
+          "first_presence_s": 23.76,
+          "last_presence_s": 286.58,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 22.88,
+          "fixed_marker_name": "Helmet_4 - 3",
+          "fixed_marker_coverage": 0.4751038068320597,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.0414503771183707,
+            1.2426973485061943,
+            1.3471623532466415
+          ],
+          "raw_xyz_min": [
+            -5192.301,
+            -5867.69,
+            1745.881
+          ],
+          "raw_xyz_max": [
+            6688.311,
+            8919.622,
+            1972.817
+          ]
+        },
+        {
+          "helmet": "Helmet_5",
+          "marker_count": 5,
+          "any_marker_coverage": 0.46976516975470184,
+          "three_marker_coverage": 0.43843120834641824,
+          "first_presence_s": 47.53,
+          "last_presence_s": 286.58,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 23.69,
+          "fixed_marker_name": "Helmet_5 - 2",
+          "fixed_marker_coverage": 0.45249310862207337,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9393613566673931,
+            1.1135952066051216,
+            1.1830800779253565
+          ],
+          "raw_xyz_min": [
+            -5098.216,
+            -6115.167,
+            1171.57
+          ],
+          "raw_xyz_max": [
+            6575.632,
+            6863.454,
+            1814.795
+          ]
+        },
+        {
+          "helmet": "Helmet_6",
+          "marker_count": 5,
+          "any_marker_coverage": 0.48082626749014273,
+          "three_marker_coverage": 0.43155727694616003,
+          "first_presence_s": 26.68,
+          "last_presence_s": 286.51,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 21.83,
+          "fixed_marker_name": "Helmet_6 - 2",
+          "fixed_marker_coverage": 0.46222827035137304,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9992196377673963,
+            1.2194038379507977,
+            1.2960546070922128
+          ],
+          "raw_xyz_min": [
+            -4996.711,
+            -6107.25,
+            1647.585
+          ],
+          "raw_xyz_max": [
+            7067.287,
+            7630.113,
+            1850.287
+          ]
+        },
+        {
+          "helmet": "Helmet_7",
+          "marker_count": 5,
+          "any_marker_coverage": 0.5139048815380858,
+          "three_marker_coverage": 0.46508950068041455,
+          "first_presence_s": 47.36,
+          "last_presence_s": 286.58,
+          "continuous_3marker_segments_ge10s": 6,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 22.22,
+          "fixed_marker_name": "Helmet_7 - 1",
+          "fixed_marker_coverage": 0.4883980599462647,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8931807813091326,
+            1.2215397682272755,
+            1.4304965849417086
+          ],
+          "raw_xyz_min": [
+            -5106.053,
+            -5986.027,
+            1690.153
+          ],
+          "raw_xyz_max": [
+            6602.552,
+            8841.024,
+            1866.79
+          ]
+        },
+        {
+          "helmet": "Helmet_8",
+          "marker_count": 5,
+          "any_marker_coverage": 0.5903555602079626,
+          "three_marker_coverage": 0.587110506298196,
+          "first_presence_s": 41.3,
+          "last_presence_s": 286.58,
+          "continuous_3marker_segments_ge10s": 4,
+          "continuous_3marker_segments_ge20s": 3,
+          "longest_3marker_segment_s": 81.91,
+          "fixed_marker_name": "Helmet_8 - 2",
+          "fixed_marker_coverage": 0.5886109075683031,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.234879964296083,
+            1.3802099340258167,
+            1.53929010827537
+          ],
+          "raw_xyz_min": [
+            -3574.295,
+            -3306.685,
+            1070.884
+          ],
+          "raw_xyz_max": [
+            5785.438,
+            8668.405,
+            1886.082
+          ]
+        },
+        {
+          "helmet": "Helmet_9",
+          "marker_count": 4,
+          "any_marker_coverage": 0.5109389720506647,
+          "three_marker_coverage": 0.46069297602847276,
+          "first_presence_s": 48.45,
+          "last_presence_s": 286.58,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 22.15,
+          "fixed_marker_name": "Helmet_9 - 3",
+          "fixed_marker_coverage": 0.48801423636553964,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8731593303965921,
+            1.1999647483792102,
+            1.3594092454894575
+          ],
+          "raw_xyz_min": [
+            -5093.638,
+            -6032.559,
+            1581.014
+          ],
+          "raw_xyz_max": [
+            6793.773,
+            9132.517,
+            1810.236
+          ]
+        },
+        {
+          "helmet": "Helmet_10",
+          "marker_count": 4,
+          "any_marker_coverage": 0.7501308489479744,
+          "three_marker_coverage": 0.6843923374856066,
+          "first_presence_s": 29.77,
+          "last_presence_s": 286.58,
+          "continuous_3marker_segments_ge10s": 10,
+          "continuous_3marker_segments_ge20s": 3,
+          "longest_3marker_segment_s": 32.88,
+          "fixed_marker_name": "Helmet_10 - 1",
+          "fixed_marker_coverage": 0.7205415401793502,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9611554301984682,
+            1.2525779273199102,
+            1.3682751774261062
+          ],
+          "raw_xyz_min": [
+            -5959.818,
+            -6062.793,
+            1611.292
+          ],
+          "raw_xyz_max": [
+            6733.708,
+            7650.348,
+            1812.847
+          ]
+        }
+      ],
+      "coordinate_triples_all_zero": 636814,
+      "coordinate_triples_nonfinite": 0
+    },
+    {
+      "file": "Exp_2_run_4.tsv",
+      "size_bytes": 32950856,
+      "md5": "2e2b9cc92990ac79e63806796547ff04",
+      "matches_official_md5": true,
+      "frames": 27902,
+      "declared_frames": 27902,
+      "frequency_hz": 100.0,
+      "time_start_s": 0.0,
+      "time_end_s": 279.01,
+      "duration_s": 279.01,
+      "actual_dt_median_s": 0.00999999999999801,
+      "timestamp_nonincreasing": 0,
+      "marker_count": 50,
+      "marker_groups": [
+        "Helmet_2",
+        "Helmet_3",
+        "Helmet_4",
+        "Helmet_5",
+        "Helmet_6",
+        "Helmet_7",
+        "Helmet_8",
+        "Helmet_9",
+        "Helmet_10",
+        "Velodyne",
+        "Citi_1"
+      ],
+      "humans": [
+        {
+          "helmet": "Helmet_2",
+          "marker_count": 4,
+          "any_marker_coverage": 0.12063651351157623,
+          "three_marker_coverage": 0.1107805892050749,
+          "first_presence_s": 8.65,
+          "last_presence_s": 215.56,
+          "continuous_3marker_segments_ge10s": 1,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 12.12,
+          "fixed_marker_name": "Helmet_2 - 3",
+          "fixed_marker_coverage": 0.11242921654361694,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.0911091439156433,
+            1.3502298618115962,
+            1.4902860049052729
+          ],
+          "raw_xyz_min": [
+            -3475.18,
+            -5492.626,
+            987.662
+          ],
+          "raw_xyz_max": [
+            6590.492,
+            5153.481,
+            2082.173
+          ]
+        },
+        {
+          "helmet": "Helmet_3",
+          "marker_count": 4,
+          "any_marker_coverage": 0.5269514730126873,
+          "three_marker_coverage": 0.47849616514945165,
+          "first_presence_s": 17.82,
+          "last_presence_s": 257.79,
+          "continuous_3marker_segments_ge10s": 9,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 20.07,
+          "fixed_marker_name": "Helmet_3 - 2",
+          "fixed_marker_coverage": 0.5037631710988459,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8964609156566727,
+            1.0915021495200121,
+            1.1650830531946066
+          ],
+          "raw_xyz_min": [
+            -4913.149,
+            -6214.35,
+            1670.741
+          ],
+          "raw_xyz_max": [
+            6486.273,
+            8735.995,
+            1963.842
+          ]
+        },
+        {
+          "helmet": "Helmet_4",
+          "marker_count": 5,
+          "any_marker_coverage": 0.5106085585262705,
+          "three_marker_coverage": 0.4686760805677012,
+          "first_presence_s": 22.71,
+          "last_presence_s": 267.5,
+          "continuous_3marker_segments_ge10s": 8,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 19.89,
+          "fixed_marker_name": "Helmet_4 - 4",
+          "fixed_marker_coverage": 0.48656010321840726,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.1199750849911663,
+            1.303030970572364,
+            1.413043851666292
+          ],
+          "raw_xyz_min": [
+            -5180.135,
+            -5679.804,
+            1778.274
+          ],
+          "raw_xyz_max": [
+            6570.658,
+            9310.782,
+            1971.871
+          ]
+        },
+        {
+          "helmet": "Helmet_5",
+          "marker_count": 5,
+          "any_marker_coverage": 0.534155257687621,
+          "three_marker_coverage": 0.49132678661027884,
+          "first_presence_s": 14.27,
+          "last_presence_s": 256.05,
+          "continuous_3marker_segments_ge10s": 9,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 17.73,
+          "fixed_marker_name": "Helmet_5 - 3",
+          "fixed_marker_coverage": 0.5088882517382266,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9314135470885019,
+            1.1192486742818193,
+            1.2076756857312658
+          ],
+          "raw_xyz_min": [
+            -5107.119,
+            -6149.504,
+            1547.93
+          ],
+          "raw_xyz_max": [
+            6741.755,
+            8473.955,
+            1772.962
+          ]
+        },
+        {
+          "helmet": "Helmet_6",
+          "marker_count": 5,
+          "any_marker_coverage": 0.509174969536234,
+          "three_marker_coverage": 0.456275535803885,
+          "first_presence_s": 16.44,
+          "last_presence_s": 254.78,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 17.78,
+          "fixed_marker_name": "Helmet_6 - 2",
+          "fixed_marker_coverage": 0.479177119919719,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9799197686545632,
+            1.1449771438766794,
+            1.2193478051616002
+          ],
+          "raw_xyz_min": [
+            -5130.065,
+            -5757.92,
+            1687.949
+          ],
+          "raw_xyz_max": [
+            6851.516,
+            8738.499,
+            1852.833
+          ]
+        },
+        {
+          "helmet": "Helmet_7",
+          "marker_count": 5,
+          "any_marker_coverage": 0.5914629775643323,
+          "three_marker_coverage": 0.4722242133180417,
+          "first_presence_s": 19.08,
+          "last_presence_s": 279.01,
+          "continuous_3marker_segments_ge10s": 9,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 17.73,
+          "fixed_marker_name": "Helmet_7 - 2",
+          "fixed_marker_coverage": 0.523331660812845,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9372907641175202,
+            1.2916048096485542,
+            1.460703867083115
+          ],
+          "raw_xyz_min": [
+            -5038.992,
+            -5531.995,
+            1612.162
+          ],
+          "raw_xyz_max": [
+            6764.576,
+            8149.008,
+            1868.411
+          ]
+        },
+        {
+          "helmet": "Helmet_8",
+          "marker_count": 5,
+          "any_marker_coverage": 0.3341337538527704,
+          "three_marker_coverage": 0.3117339258834492,
+          "first_presence_s": 30.66,
+          "last_presence_s": 279.01,
+          "continuous_3marker_segments_ge10s": 3,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 38.55,
+          "fixed_marker_name": "Helmet_8 - 3",
+          "fixed_marker_coverage": 0.3264998924808257,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.7483503535797529,
+            1.3832057973335392,
+            1.4920900338046137
+          ],
+          "raw_xyz_min": [
+            -5034.463,
+            -5931.044,
+            1074.883
+          ],
+          "raw_xyz_max": [
+            6543.96,
+            8759.921,
+            1894.599
+          ]
+        },
+        {
+          "helmet": "Helmet_9",
+          "marker_count": 4,
+          "any_marker_coverage": 0.5169880295319332,
+          "three_marker_coverage": 0.4973837000931833,
+          "first_presence_s": 19.83,
+          "last_presence_s": 257.09,
+          "continuous_3marker_segments_ge10s": 7,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 33.16,
+          "fixed_marker_name": "Helmet_9 - 4",
+          "fixed_marker_coverage": 0.5077413805461974,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.971401668673924,
+            1.2777870151727644,
+            1.3867675939449218
+          ],
+          "raw_xyz_min": [
+            -3903.977,
+            -6228.433,
+            1629.017
+          ],
+          "raw_xyz_max": [
+            6661.625,
+            8906.847,
+            1805.053
+          ]
+        },
+        {
+          "helmet": "Helmet_10",
+          "marker_count": 4,
+          "any_marker_coverage": 0.8230234391799871,
+          "three_marker_coverage": 0.7794423338828758,
+          "first_presence_s": 5.87,
+          "last_presence_s": 279.01,
+          "continuous_3marker_segments_ge10s": 9,
+          "continuous_3marker_segments_ge20s": 4,
+          "longest_3marker_segment_s": 52.23,
+          "fixed_marker_name": "Helmet_10 - 1",
+          "fixed_marker_coverage": 0.807648197261845,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9717913496219206,
+            1.226470110882712,
+            1.3108699543930455
+          ],
+          "raw_xyz_min": [
+            -5067.722,
+            -5577.912,
+            1658.928
+          ],
+          "raw_xyz_max": [
+            6798.849,
+            7491.778,
+            1814.894
+          ]
+        }
+      ],
+      "coordinate_triples_all_zero": 621052,
+      "coordinate_triples_nonfinite": 0
+    },
+    {
+      "file": "Exp_2_run_5.tsv",
+      "size_bytes": 58328205,
+      "md5": "aa75966a3b9f4702a30c81dc9c2f2e04",
+      "matches_official_md5": true,
+      "frames": 49569,
+      "declared_frames": 49569,
+      "frequency_hz": 100.0,
+      "time_start_s": 0.0,
+      "time_end_s": 495.68,
+      "duration_s": 495.68,
+      "actual_dt_median_s": 0.009999999999990905,
+      "timestamp_nonincreasing": 0,
+      "marker_count": 50,
+      "marker_groups": [
+        "Helmet_2",
+        "Helmet_3",
+        "Helmet_4",
+        "Helmet_5",
+        "Helmet_6",
+        "Helmet_7",
+        "Helmet_8",
+        "Helmet_9",
+        "Helmet_10",
+        "Velodyne",
+        "Citi_1"
+      ],
+      "humans": [
+        {
+          "helmet": "Helmet_2",
+          "marker_count": 4,
+          "any_marker_coverage": 0.10322984123141479,
+          "three_marker_coverage": 0.09253767475640017,
+          "first_presence_s": 100.59,
+          "last_presence_s": 495.68,
+          "continuous_3marker_segments_ge10s": 3,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 11.73,
+          "fixed_marker_name": "Helmet_2 - 4",
+          "fixed_marker_coverage": 0.09762149730678449,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.0674283084591663,
+            1.3480612723987506,
+            1.4062780918768283
+          ],
+          "raw_xyz_min": [
+            -4516.487,
+            -4509.619,
+            1033.95
+          ],
+          "raw_xyz_max": [
+            6708.515,
+            5458.463,
+            2086.692
+          ]
+        },
+        {
+          "helmet": "Helmet_3",
+          "marker_count": 4,
+          "any_marker_coverage": 0.5286771974419496,
+          "three_marker_coverage": 0.48778470414977104,
+          "first_presence_s": 48.79,
+          "last_presence_s": 493.96,
+          "continuous_3marker_segments_ge10s": 13,
+          "continuous_3marker_segments_ge20s": 3,
+          "longest_3marker_segment_s": 34.08,
+          "fixed_marker_name": "Helmet_3 - 4",
+          "fixed_marker_coverage": 0.5095321672819706,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9171652853764563,
+            1.1398576862761938,
+            1.2014172850477942
+          ],
+          "raw_xyz_min": [
+            -5096.04,
+            -6150.607,
+            1506.965
+          ],
+          "raw_xyz_max": [
+            6606.975,
+            9133.001,
+            1961.024
+          ]
+        },
+        {
+          "helmet": "Helmet_4",
+          "marker_count": 5,
+          "any_marker_coverage": 0.5122556436482479,
+          "three_marker_coverage": 0.4589965502632694,
+          "first_presence_s": 53.18,
+          "last_presence_s": 481.23,
+          "continuous_3marker_segments_ge10s": 13,
+          "continuous_3marker_segments_ge20s": 2,
+          "longest_3marker_segment_s": 23.67,
+          "fixed_marker_name": "Helmet_4 - 4",
+          "fixed_marker_coverage": 0.48419375012608684,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.0319180411738142,
+            1.2756772306529658,
+            1.402329980910342
+          ],
+          "raw_xyz_min": [
+            -5736.841,
+            -6088.332,
+            1751.248
+          ],
+          "raw_xyz_max": [
+            6615.68,
+            8596.402,
+            1974.038
+          ]
+        },
+        {
+          "helmet": "Helmet_5",
+          "marker_count": 5,
+          "any_marker_coverage": 0.44997881740604007,
+          "three_marker_coverage": 0.39540842058544656,
+          "first_presence_s": 61.59,
+          "last_presence_s": 473.35,
+          "continuous_3marker_segments_ge10s": 13,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 18.77,
+          "fixed_marker_name": "Helmet_5 - 1",
+          "fixed_marker_coverage": 0.413000060521697,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.039952111397443,
+            1.216304944766854,
+            1.3256983426805096
+          ],
+          "raw_xyz_min": [
+            -5155.332,
+            -6102.598,
+            1562.526
+          ],
+          "raw_xyz_max": [
+            7645.134,
+            9605.222,
+            1791.122
+          ]
+        },
+        {
+          "helmet": "Helmet_6",
+          "marker_count": 5,
+          "any_marker_coverage": 0.5121346002541911,
+          "three_marker_coverage": 0.4768101030886239,
+          "first_presence_s": 50.05,
+          "last_presence_s": 493.44,
+          "continuous_3marker_segments_ge10s": 12,
+          "continuous_3marker_segments_ge20s": 3,
+          "longest_3marker_segment_s": 24.53,
+          "fixed_marker_name": "Helmet_6 - 2",
+          "fixed_marker_coverage": 0.4929088744981743,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.9508742358937939,
+            1.183907191279748,
+            1.2704940524755013
+          ],
+          "raw_xyz_min": [
+            -5225.926,
+            -6180.378,
+            1639.979
+          ],
+          "raw_xyz_max": [
+            6927.584,
+            8398.217,
+            1861.249
+          ]
+        },
+        {
+          "helmet": "Helmet_7",
+          "marker_count": 5,
+          "any_marker_coverage": 0.4097318888821643,
+          "three_marker_coverage": 0.3488470616716093,
+          "first_presence_s": 64.82,
+          "last_presence_s": 475.91,
+          "continuous_3marker_segments_ge10s": 11,
+          "continuous_3marker_segments_ge20s": 0,
+          "longest_3marker_segment_s": 15.69,
+          "fixed_marker_name": "Helmet_7 - 1",
+          "fixed_marker_coverage": 0.3726724364017834,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.048170829677125,
+            1.2934040951051824,
+            1.4381210474605157
+          ],
+          "raw_xyz_min": [
+            -5317.705,
+            -5013.907,
+            1678.053
+          ],
+          "raw_xyz_max": [
+            6508.42,
+            9169.564,
+            1868.681
+          ]
+        },
+        {
+          "helmet": "Helmet_8",
+          "marker_count": 5,
+          "any_marker_coverage": 0.7893037987451835,
+          "three_marker_coverage": 0.7514575642034336,
+          "first_presence_s": 58.83,
+          "last_presence_s": 495.68,
+          "continuous_3marker_segments_ge10s": 6,
+          "continuous_3marker_segments_ge20s": 4,
+          "longest_3marker_segment_s": 108.41,
+          "fixed_marker_name": "Helmet_8 - 2",
+          "fixed_marker_coverage": 0.7725594625673304,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.19116090735294045,
+            1.3608714430466946,
+            1.5379616464625385
+          ],
+          "raw_xyz_min": [
+            -370.558,
+            -3063.004,
+            1089.128
+          ],
+          "raw_xyz_max": [
+            6459.09,
+            8760.027,
+            1902.675
+          ]
+        },
+        {
+          "helmet": "Helmet_9",
+          "marker_count": 4,
+          "any_marker_coverage": 0.47491375658173457,
+          "three_marker_coverage": 0.4367850874538522,
+          "first_presence_s": 51.18,
+          "last_presence_s": 481.98,
+          "continuous_3marker_segments_ge10s": 12,
+          "continuous_3marker_segments_ge20s": 1,
+          "longest_3marker_segment_s": 25.19,
+          "fixed_marker_name": "Helmet_9 - 2",
+          "fixed_marker_coverage": 0.45593011761383123,
+          "fixed_marker_speed_m_s_quantiles": [
+            1.0997074460826064,
+            1.4146451902524113,
+            1.569150574882113
+          ],
+          "raw_xyz_min": [
+            -5675.127,
+            -5850.649,
+            1561.141
+          ],
+          "raw_xyz_max": [
+            6880.71,
+            8961.723,
+            1823.967
+          ]
+        },
+        {
+          "helmet": "Helmet_10",
+          "marker_count": 4,
+          "any_marker_coverage": 0.740503137041296,
+          "three_marker_coverage": 0.6851056103613146,
+          "first_presence_s": 44.4,
+          "last_presence_s": 483.59,
+          "continuous_3marker_segments_ge10s": 10,
+          "continuous_3marker_segments_ge20s": 6,
+          "longest_3marker_segment_s": 66.03,
+          "fixed_marker_name": "Helmet_10 - 1",
+          "fixed_marker_coverage": 0.7234561923783009,
+          "fixed_marker_speed_m_s_quantiles": [
+            0.8293167940231481,
+            1.1803399991593837,
+            1.277602052426719
+          ],
+          "raw_xyz_min": [
+            -5206.312,
+            -5699.705,
+            1612.692
+          ],
+          "raw_xyz_max": [
+            6259.039,
+            8244.773,
+            1816.613
+          ]
+        }
+      ],
+      "coordinate_triples_all_zero": 1105123,
+      "coordinate_triples_nonfinite": 0
+    }
+  ],
+  "helmet_recording_pairs": 72,
+  "continuous_3marker_segments_ge20s": 128,
+  "statistical_note": "Helmets and segments in the same recording are correlated; segments are not independent participants or sessions"
+}

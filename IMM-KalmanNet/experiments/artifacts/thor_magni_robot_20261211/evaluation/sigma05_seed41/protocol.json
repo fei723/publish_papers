@@ -1,0 +1,315 @@
+{
+  "dataset": {
+    "dataset": "THOR-MAGNI DARKO_Robot",
+    "processed_sha256": "992db1157b5fbed1f363c9d29340ee54fed361c3cfaf8aeda096fcb804da3e71",
+    "manifest_sha256": "e9e89623db4a6a71b7981a87c03e2fa080443bada24f3b41bf962d072dae7aa3",
+    "protocol": {
+      "status": "frozen before training and holdout evaluation",
+      "dataset": "THOR-MAGNI DARKO_Robot",
+      "task": "semi-synthetic planar position estimation on actual mobile robot trajectories",
+      "agent": "DARKO_Robot",
+      "reference": "official QTM rigid-body Centroid_X/Y, not visible-marker average or base COM",
+      "splits": {
+        "train": {
+          "scenario": "3",
+          "dates": [
+            "120522",
+            "130522"
+          ]
+        },
+        "validation": {
+          "scenario": "3",
+          "dates": [
+            "170522"
+          ]
+        },
+        "test": {
+          "scenario": "3",
+          "dates": [
+            "180522"
+          ]
+        },
+        "external_test": {
+          "scenarios": [
+            "4",
+            "5"
+          ],
+          "date": "300922"
+        }
+      },
+      "excluded": "Scenarios 1/2 have stationary robot; never treat people or eye-tracker IMU as robot measurements",
+      "preprocessing": {
+        "units": "raw positions mm -> m; timestamp seconds",
+        "duplicate_frames": "keep first, following official tools",
+        "frequency": "100Hz -> 10Hz; bin of 10 consecutive valid raw frames; use first pose",
+        "valid": "finite nonzero centroid and finite near-orthogonal proper rotation matrix; Frobenius orthogonality error <=0.05; abs(det-1)<=0.05",
+        "discontinuities": "break at missing data, time gaps or planar 10Hz step >0.3m",
+        "interpolation": false,
+        "reference_smoothing": false,
+        "segments": "all consecutive nonoverlapping 201..401 samples (20..40s); tails <201 discarded; stationary portions retained"
+      },
+      "model": "unchanged CV/CT(+1rad/s)/CT(-1rad/s)/damping(.2), dt=.1, state [x,vx,y,vy], position-only H",
+      "training": {
+        "seeds": [
+          17,
+          29,
+          41
+        ],
+        "single_frame_seed": 17,
+        "updates_per_head": 1200,
+        "window": 10,
+        "sigma_m": 0.05,
+        "checkpoint": "training-normalized internal-parameter validation loss, current manuscript pipeline"
+      },
+      "baseline": "training-only residual Q; validation-only q multiplier [.1,1,10] x stay [.8,.95,.995]; nominal R=.05^2 I",
+      "evaluation": {
+        "sigma_m": [
+          0.02,
+          0.05,
+          0.1
+        ],
+        "noise_repeats": 3,
+        "noise_seed_base": 91000,
+        "same_observations_all_methods": true,
+        "actual_test_sigma_given_to_filter": false,
+        "inference": "CPU scalar causal recursion, position observations only; zero velocity initialization; exclude first 2 samples"
+      },
+      "statistics": "noise/training seeds mean per segment -> segments mean per recording -> equal recording mean; report SC3A/SC3B/SC4A/SC4B/SC5 separately and primary SC3 mean; no pooling humans; no significance claim from four primary recordings sharing one test date",
+      "mode_labels": "role identifies drive mode, not instantaneous CV/CT ground truth; do not score model-probability accuracy",
+      "failure": "nonfinite inference or peak error >1000m; report all failures and suppress primary RMSE if any failure",
+      "paper": "do not edit manuscript or original figures"
+    },
+    "counts": {
+      "train": 36,
+      "validation": 18,
+      "test": 16
+    },
+    "mode_labels": "No official CV/CT/damping labels; not scored",
+    "reference": "Official robot rigid-body centroid; semi-synthetic position observations"
+  },
+  "calibration": {
+    "selected": {
+      "q_multiplier": 1.0,
+      "stay": 0.995,
+      "recording_balanced_rmse_m": 0.03613083845479603
+    },
+    "grid": [
+      {
+        "q_multiplier": 0.1,
+        "stay": 0.8,
+        "recording_balanced_rmse_m": 0.0422099568938386
+      },
+      {
+        "q_multiplier": 0.1,
+        "stay": 0.95,
+        "recording_balanced_rmse_m": 0.03931131419871997
+      },
+      {
+        "q_multiplier": 0.1,
+        "stay": 0.995,
+        "recording_balanced_rmse_m": 0.04127908290159192
+      },
+      {
+        "q_multiplier": 1.0,
+        "stay": 0.8,
+        "recording_balanced_rmse_m": 0.040637788402132086
+      },
+      {
+        "q_multiplier": 1.0,
+        "stay": 0.95,
+        "recording_balanced_rmse_m": 0.037252480799256575
+      },
+      {
+        "q_multiplier": 1.0,
+        "stay": 0.995,
+        "recording_balanced_rmse_m": 0.03613083845479603
+      },
+      {
+        "q_multiplier": 10.0,
+        "stay": 0.8,
+        "recording_balanced_rmse_m": 0.04169335598503922
+      },
+      {
+        "q_multiplier": 10.0,
+        "stay": 0.95,
+        "recording_balanced_rmse_m": 0.04038989605416229
+      },
+      {
+        "q_multiplier": 10.0,
+        "stay": 0.995,
+        "recording_balanced_rmse_m": 0.03926680687556152
+      }
+    ],
+    "q": [
+      [
+        5.806908936870458e-06,
+        3.731819381742377e-05,
+        1.783786400747658e-07,
+        2.7166112723072703e-06
+      ],
+      [
+        3.731819381742377e-05,
+        0.0004486033421083302,
+        2.7949523653200305e-06,
+        1.407938072538387e-05
+      ],
+      [
+        1.7837864007476577e-07,
+        2.7949523653200305e-06,
+        2.5259101647310795e-06,
+        1.2124800392833655e-05
+      ],
+      [
+        2.7166112723072703e-06,
+        1.4079380725383869e-05,
+        1.2124800392833657e-05,
+        0.00015483643821144214
+      ]
+    ],
+    "r": [
+      [
+        0.0025000000000000005,
+        0.0
+      ],
+      [
+        0.0,
+        0.0025000000000000005
+      ]
+    ],
+    "transition": [
+      [
+        0.995,
+        0.001666666666666668,
+        0.001666666666666668,
+        0.001666666666666668
+      ],
+      [
+        0.001666666666666668,
+        0.995,
+        0.001666666666666668,
+        0.001666666666666668
+      ],
+      [
+        0.001666666666666668,
+        0.001666666666666668,
+        0.995,
+        0.001666666666666668
+      ],
+      [
+        0.001666666666666668,
+        0.001666666666666668,
+        0.001666666666666668,
+        0.995
+      ]
+    ],
+    "source": {
+      "dataset": "THOR-MAGNI DARKO_Robot",
+      "processed_sha256": "992db1157b5fbed1f363c9d29340ee54fed361c3cfaf8aeda096fcb804da3e71",
+      "manifest_sha256": "e9e89623db4a6a71b7981a87c03e2fa080443bada24f3b41bf962d072dae7aa3",
+      "protocol": {
+        "status": "frozen before training and holdout evaluation",
+        "dataset": "THOR-MAGNI DARKO_Robot",
+        "task": "semi-synthetic planar position estimation on actual mobile robot trajectories",
+        "agent": "DARKO_Robot",
+        "reference": "official QTM rigid-body Centroid_X/Y, not visible-marker average or base COM",
+        "splits": {
+          "train": {
+            "scenario": "3",
+            "dates": [
+              "120522",
+              "130522"
+            ]
+          },
+          "validation": {
+            "scenario": "3",
+            "dates": [
+              "170522"
+            ]
+          },
+          "test": {
+            "scenario": "3",
+            "dates": [
+              "180522"
+            ]
+          },
+          "external_test": {
+            "scenarios": [
+              "4",
+              "5"
+            ],
+            "date": "300922"
+          }
+        },
+        "excluded": "Scenarios 1/2 have stationary robot; never treat people or eye-tracker IMU as robot measurements",
+        "preprocessing": {
+          "units": "raw positions mm -> m; timestamp seconds",
+          "duplicate_frames": "keep first, following official tools",
+          "frequency": "100Hz -> 10Hz; bin of 10 consecutive valid raw frames; use first pose",
+          "valid": "finite nonzero centroid and finite near-orthogonal proper rotation matrix; Frobenius orthogonality error <=0.05; abs(det-1)<=0.05",
+          "discontinuities": "break at missing data, time gaps or planar 10Hz step >0.3m",
+          "interpolation": false,
+          "reference_smoothing": false,
+          "segments": "all consecutive nonoverlapping 201..401 samples (20..40s); tails <201 discarded; stationary portions retained"
+        },
+        "model": "unchanged CV/CT(+1rad/s)/CT(-1rad/s)/damping(.2), dt=.1, state [x,vx,y,vy], position-only H",
+        "training": {
+          "seeds": [
+            17,
+            29,
+            41
+          ],
+          "single_frame_seed": 17,
+          "updates_per_head": 1200,
+          "window": 10,
+          "sigma_m": 0.05,
+          "checkpoint": "training-normalized internal-parameter validation loss, current manuscript pipeline"
+        },
+        "baseline": "training-only residual Q; validation-only q multiplier [.1,1,10] x stay [.8,.95,.995]; nominal R=.05^2 I",
+        "evaluation": {
+          "sigma_m": [
+            0.02,
+            0.05,
+            0.1
+          ],
+          "noise_repeats": 3,
+          "noise_seed_base": 91000,
+          "same_observations_all_methods": true,
+          "actual_test_sigma_given_to_filter": false,
+          "inference": "CPU scalar causal recursion, position observations only; zero velocity initialization; exclude first 2 samples"
+        },
+        "statistics": "noise/training seeds mean per segment -> segments mean per recording -> equal recording mean; report SC3A/SC3B/SC4A/SC4B/SC5 separately and primary SC3 mean; no pooling humans; no significance claim from four primary recordings sharing one test date",
+        "mode_labels": "role identifies drive mode, not instantaneous CV/CT ground truth; do not score model-probability accuracy",
+        "failure": "nonfinite inference or peak error >1000m; report all failures and suppress primary RMSE if any failure",
+        "paper": "do not edit manuscript or original figures"
+      },
+      "counts": {
+        "train": 36,
+        "validation": 18,
+        "test": 16
+      },
+      "mode_labels": "No official CV/CT/damping labels; not scored",
+      "reference": "Official robot rigid-body centroid; semi-synthetic position observations"
+    }
+  },
+  "training_seed": 41,
+  "sigma": 0.05,
+  "nominal_R": [
+    [
+      0.0025000000000000005,
+      0.0
+    ],
+    [
+      0.0,
+      0.0025000000000000005
+    ]
+  ],
+  "noise_repeats": 3,
+  "weight_sha256": "4528a3af4a1ec6a13cf8e1fde3018bad0397269e8e20ddddd094e0b37c20bff5",
+  "execution": "CPU scalar, FP32 network and FP64 filter",
+  "source_sha256": {
+    "thor_magni_robot/evaluate.py": "c109eebcc3f046bcbe787783a8fe64f230f16a016e9917ca9fb7a75c1cbb2306",
+    "revision/consistent_imm.py": "82fe87dbda2d18044c3cd2f20a0838f6c11eb53abbe9eb84a2a7a38e2cd8a4ae",
+    "revision/train_causal.py": "81c8a878cbf637e95aa8003029b4dbb7253712db249e59f7e5e3a22c60acd79c",
+    "thor_magni_robot/dataset.py": "3d40719caa7b1ceafa298499813fdb39d01c421d906eb1df57002447279230ac"
+  }
+}

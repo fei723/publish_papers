@@ -1,0 +1,315 @@
+{
+  "protocol": "Frozen 4/2/2 session split; 2 held-out recordings; semi-synthetic observations; nominal R fixed at 5 cm",
+  "statistics": "Repeat/seed mean per segment -> segment mean per person-recording -> person mean per recording -> mean of 2 recordings; no population significance claim",
+  "conditions": {
+    "0.02": {
+      "Origin": {
+        "method": "Origin",
+        "sigma_m": 0.02,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.028334165062276418,
+          "Exp_2_run_5": 0.028036280195775098
+        },
+        "recording_balanced_rmse_m": 0.028185222629025758,
+        "segment_mean_rmse_m": 0.02826554800590949,
+        "recording_balanced_p95_m": 0.048847563423304444
+      },
+      "IMM_calibrated": {
+        "method": "IMM_calibrated",
+        "sigma_m": 0.02,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.024535014535852058,
+          "Exp_2_run_5": 0.02692224993921058
+        },
+        "recording_balanced_rmse_m": 0.02572863223753132,
+        "segment_mean_rmse_m": 0.026956611961555917,
+        "recording_balanced_p95_m": 0.047678567944455415
+      },
+      "IMM_adaptive": {
+        "method": "IMM_adaptive",
+        "sigma_m": 0.02,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.02207501507814073,
+          "Exp_2_run_5": 0.02314031009540872
+        },
+        "recording_balanced_rmse_m": 0.022607662586774727,
+        "segment_mean_rmse_m": 0.023264488470738236,
+        "recording_balanced_p95_m": 0.04081949458988851
+      },
+      "IMM_prob_only": {
+        "method": "IMM_prob_only",
+        "sigma_m": 0.02,
+        "successful_runs": 288,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.02413825475015643,
+          "Exp_2_run_5": 0.02642372564615955
+        },
+        "recording_balanced_rmse_m": 0.025280990198157993,
+        "segment_mean_rmse_m": 0.026330787466670738,
+        "recording_balanced_p95_m": 0.045989516536611263
+      },
+      "IMM_KN": {
+        "method": "IMM_KN",
+        "sigma_m": 0.02,
+        "successful_runs": 288,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.024669294899608722,
+          "Exp_2_run_5": 0.028134527643356826
+        },
+        "recording_balanced_rmse_m": 0.026401911271482774,
+        "segment_mean_rmse_m": 0.02766469371754935,
+        "recording_balanced_p95_m": 0.048145238260579135,
+        "effective_R_projection_fraction": 0.13543960076324674
+      },
+      "IMM_cov_only": {
+        "method": "IMM_cov_only",
+        "sigma_m": 0.02,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.024584789712441768,
+          "Exp_2_run_5": 0.02720763662613525
+        },
+        "recording_balanced_rmse_m": 0.025896213169288508,
+        "segment_mean_rmse_m": 0.027157805996257556,
+        "recording_balanced_p95_m": 0.04688390532432492,
+        "effective_R_projection_fraction": 0.10221691562510585
+      },
+      "IMM_frame": {
+        "method": "IMM_frame",
+        "sigma_m": 0.02,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.024422281953136667,
+          "Exp_2_run_5": 0.026822779731232642
+        },
+        "recording_balanced_rmse_m": 0.025622530842184653,
+        "segment_mean_rmse_m": 0.02665125178782419,
+        "recording_balanced_p95_m": 0.04700610362259949,
+        "effective_R_projection_fraction": 0.04074789147444365
+      }
+    },
+    "0.05": {
+      "Origin": {
+        "method": "Origin",
+        "sigma_m": 0.05,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.07083541265569104,
+          "Exp_2_run_5": 0.07009070048943775
+        },
+        "recording_balanced_rmse_m": 0.0704630565725644,
+        "segment_mean_rmse_m": 0.07066387001477373,
+        "recording_balanced_p95_m": 0.1221189085582611
+      },
+      "IMM_calibrated": {
+        "method": "IMM_calibrated",
+        "sigma_m": 0.05,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.04132433415963186,
+          "Exp_2_run_5": 0.04579606642904559
+        },
+        "recording_balanced_rmse_m": 0.04356020029433873,
+        "segment_mean_rmse_m": 0.04493326768275467,
+        "recording_balanced_p95_m": 0.07841599665920837
+      },
+      "IMM_adaptive": {
+        "method": "IMM_adaptive",
+        "sigma_m": 0.05,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.041949626426790364,
+          "Exp_2_run_5": 0.045969360244120315
+        },
+        "recording_balanced_rmse_m": 0.04395949333545534,
+        "segment_mean_rmse_m": 0.04537948664980376,
+        "recording_balanced_p95_m": 0.07935346720613255
+      },
+      "IMM_prob_only": {
+        "method": "IMM_prob_only",
+        "sigma_m": 0.05,
+        "successful_runs": 288,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.04427735408407894,
+          "Exp_2_run_5": 0.04786850751536601
+        },
+        "recording_balanced_rmse_m": 0.04607293079972248,
+        "segment_mean_rmse_m": 0.04718573957882244,
+        "recording_balanced_p95_m": 0.08099661337327557
+      },
+      "IMM_KN": {
+        "method": "IMM_KN",
+        "sigma_m": 0.05,
+        "successful_runs": 288,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.052072326100596415,
+          "Exp_2_run_5": 0.05548217843372949
+        },
+        "recording_balanced_rmse_m": 0.053777252267162956,
+        "segment_mean_rmse_m": 0.054846284208597086,
+        "recording_balanced_p95_m": 0.0947091750323107,
+        "effective_R_projection_fraction": 0.27509625263918525
+      },
+      "IMM_cov_only": {
+        "method": "IMM_cov_only",
+        "sigma_m": 0.05,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.045070189015136194,
+          "Exp_2_run_5": 0.052316936652387104
+        },
+        "recording_balanced_rmse_m": 0.04869356283376165,
+        "segment_mean_rmse_m": 0.05023269991676778,
+        "recording_balanced_p95_m": 0.0879315127348817,
+        "effective_R_projection_fraction": 0.18672729736137927
+      },
+      "IMM_frame": {
+        "method": "IMM_frame",
+        "sigma_m": 0.05,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.04843644863284702,
+          "Exp_2_run_5": 0.052715662193952
+        },
+        "recording_balanced_rmse_m": 0.050576055413399504,
+        "segment_mean_rmse_m": 0.0515663824198314,
+        "recording_balanced_p95_m": 0.0895474434495276,
+        "effective_R_projection_fraction": 0.1311689191477831
+      }
+    },
+    "0.1": {
+      "Origin": {
+        "method": "Origin",
+        "sigma_m": 0.1,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.1416708253113821,
+          "Exp_2_run_5": 0.1401814009788755
+        },
+        "recording_balanced_rmse_m": 0.1409261131451288,
+        "segment_mean_rmse_m": 0.14132774002954746,
+        "recording_balanced_p95_m": 0.2442378171165222
+      },
+      "IMM_calibrated": {
+        "method": "IMM_calibrated",
+        "sigma_m": 0.1,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.07981142092090601,
+          "Exp_2_run_5": 0.08876028064423475
+        },
+        "recording_balanced_rmse_m": 0.08428585078257038,
+        "segment_mean_rmse_m": 0.08648743937163086,
+        "recording_balanced_p95_m": 0.15114499782725768
+      },
+      "IMM_adaptive": {
+        "method": "IMM_adaptive",
+        "sigma_m": 0.1,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.07205687020880266,
+          "Exp_2_run_5": 0.08153705629247668
+        },
+        "recording_balanced_rmse_m": 0.07679696325063967,
+        "segment_mean_rmse_m": 0.07927641689554787,
+        "recording_balanced_p95_m": 0.13882784750505694
+      },
+      "IMM_prob_only": {
+        "method": "IMM_prob_only",
+        "sigma_m": 0.1,
+        "successful_runs": 288,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.08307330184877008,
+          "Exp_2_run_5": 0.08963966252213171
+        },
+        "recording_balanced_rmse_m": 0.08635648218545089,
+        "segment_mean_rmse_m": 0.08806594560591133,
+        "recording_balanced_p95_m": 0.15118812380477015
+      },
+      "IMM_KN": {
+        "method": "IMM_KN",
+        "sigma_m": 0.1,
+        "successful_runs": 288,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.11812504914423505,
+          "Exp_2_run_5": 0.11894559712201365
+        },
+        "recording_balanced_rmse_m": 0.11853532313312434,
+        "segment_mean_rmse_m": 0.1193975680419413,
+        "recording_balanced_p95_m": 0.2083267325104282,
+        "effective_R_projection_fraction": 0.4656538969616909
+      },
+      "IMM_cov_only": {
+        "method": "IMM_cov_only",
+        "sigma_m": 0.1,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.1116692578210596,
+          "Exp_2_run_5": 0.11591949293043155
+        },
+        "recording_balanced_rmse_m": 0.11379437537574558,
+        "segment_mean_rmse_m": 0.11488335791822324,
+        "recording_balanced_p95_m": 0.20142520936735742,
+        "effective_R_projection_fraction": 0.3781204484639095
+      },
+      "IMM_frame": {
+        "method": "IMM_frame",
+        "sigma_m": 0.1,
+        "successful_runs": 96,
+        "failed_runs": 0,
+        "fully_scored_segments": 32,
+        "recording_means_m": {
+          "Exp_1_run_4": 0.12199153586541318,
+          "Exp_2_run_5": 0.12346894045320908
+        },
+        "recording_balanced_rmse_m": 0.12273023815931114,
+        "segment_mean_rmse_m": 0.12298137545743212,
+        "recording_balanced_p95_m": 0.21621942836991,
+        "effective_R_projection_fraction": 0.4609626392981743
+      }
+    }
+  }
+}

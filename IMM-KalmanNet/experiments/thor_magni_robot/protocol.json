@@ -1,0 +1,32 @@
+{
+  "status": "frozen before training and holdout evaluation",
+  "dataset": "THOR-MAGNI DARKO_Robot",
+  "task": "semi-synthetic planar position estimation on actual mobile robot trajectories",
+  "agent": "DARKO_Robot",
+  "reference": "official QTM rigid-body Centroid_X/Y, not visible-marker average or base COM",
+  "splits": {
+    "train": {"scenario": "3", "dates": ["120522", "130522"]},
+    "validation": {"scenario": "3", "dates": ["170522"]},
+    "test": {"scenario": "3", "dates": ["180522"]},
+    "external_test": {"scenarios": ["4", "5"], "date": "300922"}
+  },
+  "excluded": "Scenarios 1/2 have stationary robot; never treat people or eye-tracker IMU as robot measurements",
+  "preprocessing": {
+    "units": "raw positions mm -> m; timestamp seconds",
+    "duplicate_frames": "keep first, following official tools",
+    "frequency": "100Hz -> 10Hz; bin of 10 consecutive valid raw frames; use first pose",
+    "valid": "finite nonzero centroid and finite near-orthogonal proper rotation matrix; Frobenius orthogonality error <=0.05; abs(det-1)<=0.05",
+    "discontinuities": "break at missing data, time gaps or planar 10Hz step >0.3m",
+    "interpolation": false,
+    "reference_smoothing": false,
+    "segments": "all consecutive nonoverlapping 201..401 samples (20..40s); tails <201 discarded; stationary portions retained"
+  },
+  "model": "unchanged CV/CT(+1rad/s)/CT(-1rad/s)/damping(.2), dt=.1, state [x,vx,y,vy], position-only H",
+  "training": {"seeds": [17,29,41], "single_frame_seed": 17, "updates_per_head": 1200, "window": 10, "sigma_m": 0.05, "checkpoint": "training-normalized internal-parameter validation loss, current manuscript pipeline"},
+  "baseline": "training-only residual Q; validation-only q multiplier [.1,1,10] x stay [.8,.95,.995]; nominal R=.05^2 I",
+  "evaluation": {"sigma_m": [0.02,0.05,0.10], "noise_repeats": 3, "noise_seed_base": 91000, "same_observations_all_methods": true, "actual_test_sigma_given_to_filter": false, "inference": "CPU scalar causal recursion, position observations only; zero velocity initialization; exclude first 2 samples"},
+  "statistics": "noise/training seeds mean per segment -> segments mean per recording -> equal recording mean; report SC3A/SC3B/SC4A/SC4B/SC5 separately and primary SC3 mean; no pooling humans; no significance claim from four primary recordings sharing one test date",
+  "mode_labels": "role identifies drive mode, not instantaneous CV/CT ground truth; do not score model-probability accuracy",
+  "failure": "nonfinite inference or peak error >1000m; report all failures and suppress primary RMSE if any failure",
+  "paper": "do not edit manuscript or original figures"
+}

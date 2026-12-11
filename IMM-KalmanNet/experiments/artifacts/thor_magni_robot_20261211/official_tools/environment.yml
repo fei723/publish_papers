@@ -1,0 +1,16 @@
+name: thor-magni-tools
+channels:
+  - conda-forge
+dependencies:
+  - pip=22.3.1=pyhd8ed1ab_0
+  - python=3.10.8=hf452327_0_cpython
+  - pip:
+    - altair==4.2.0
+    - numpy==1.24.1
+    - opencv-python==4.10.0.84
+    - pandas==1.5.3
+    - streamlit==1.18.1
+    - plotly==5.12.0
+    - ray==2.5.1
+    - matplotlib==3.10.0
+    - scipy==-1.15.2

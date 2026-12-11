@@ -41,6 +41,12 @@ def read_robot(path):
 
 
 def dataset(kind,path,cases,family="legacy",test_start=None):
+    if kind=="thor_magni_robot":
+        from thor_magni_robot.dataset import load_dataset
+        return load_dataset(path)
+    if kind=="thor":
+        from thor.dataset import load_dataset
+        return load_dataset(path)
     if kind=='cvct':
         a,h=cc.make_models();a=np.array(a);h=h[0];p=np.array([[.9,.1],[.1,.9]])
         def make(seed):

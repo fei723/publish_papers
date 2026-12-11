@@ -1,0 +1,32 @@
+THOR先导实验结果
+
+测试为预先留出的2轮录制，共32段；重复噪声/训练种子不增加独立录制数。
+主要指标：先按片段、人物、录制逐级平均，最后对两轮录制取均值。
+训练观测标准差5cm；全部方法在测试时保持标称R=(5cm)^2 I，不向滤波器传入敏感性条件的实际噪声。
+
+观测噪声 | 方法 | 录制平衡平均RMSE(cm) | 失败/运行数
+2cm | Measurement | 2.8185 | 0/96
+2cm | Calibrated IMM | 2.5729 | 0/96
+2cm | Adaptive IMM | 2.2608 | 0/96
+2cm | Mixing only | 2.5281 | 0/288
+2cm | Full (IMM-KN) | 2.6402 | 0/288
+2cm | Covariance only | 2.5896 | 0/96
+2cm | Single-frame | 2.5623 | 0/96
+5cm | Measurement | 7.0463 | 0/96
+5cm | Calibrated IMM | 4.3560 | 0/96
+5cm | Adaptive IMM | 4.3959 | 0/96
+5cm | Mixing only | 4.6073 | 0/288
+5cm | Full (IMM-KN) | 5.3777 | 0/288
+5cm | Covariance only | 4.8694 | 0/96
+5cm | Single-frame | 5.0576 | 0/96
+10cm | Measurement | 14.0926 | 0/96
+10cm | Calibrated IMM | 8.4286 | 0/96
+10cm | Adaptive IMM | 7.6797 | 0/96
+10cm | Mixing only | 8.6356 | 0/288
+10cm | Full (IMM-KN) | 11.8535 | 0/288
+10cm | Covariance only | 11.3794 | 0/96
+10cm | Single-frame | 12.2730 | 0/96
+
+图像说明：thor_tracking为预定首条测试轨迹；thor_error_distribution为片段分布，散点不等于独立录制；thor_noise_sensitivity为录制平衡均值；thor_ablation只比较种子17；thor_model_weights仅作定性诊断，没有CV/CT真值。
+图中0.5s平滑为10Hz下5帧，原始误差同时保留；全部误差统计未经显示平滑。
+这里使用官方头盔刚体参考位置+人工观测噪声，不是RGB-D检测或真实传感器融合结果。
