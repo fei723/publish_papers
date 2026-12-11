@@ -76,3 +76,7 @@ python3 benchmark.py report --candidate-root runs/my_candidate \
 ## 搬入的公开/合成数据
 
 `python3 benchmark.py datasets --help` 管理 FilterNet 仓库提供的 NCLT GPS/RTK、Lorenz 5档、NL-UCM 7档数据。原始提供文件与修正时间对齐的NPZ分开保存；说明在 `comparison_suite/tasks/sensor_datasets/README.md`。本轮只跑传统对照，结果与自建RK4 Lorenz分开归档。
+
+## 独立论文重实现
+
+[Mari & Snidaro 2026：EnsKNets / AttEnsKNets](reproductions/mari_snidaro_2026/README.md) 单独保存论文结构、参数、假设、两阶段训练及留出评估；不替换IMM-KN。当前为按公开描述的重实现，作者源码和原始数据尚不可用，不能称为完全相同数值复现。

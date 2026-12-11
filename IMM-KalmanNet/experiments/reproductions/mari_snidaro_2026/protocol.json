@@ -1,0 +1,106 @@
+{
+  "paper": {
+    "title": "Ensemble of KalmanNets with innovation-based attention for robust target tracking",
+    "authors": [
+      "Marco Mari",
+      "Lauro Snidaro"
+    ],
+    "doi": "10.1016/j.inffus.2025.103777",
+    "url": "https://www.sciencedirect.com/science/article/pii/S1566253525008395"
+  },
+  "status": "independent equation-level reimplementation, not author code or identical numerical reproduction",
+  "models": [
+    "CV",
+    "CTmax(+10deg/s)",
+    "CTmin(-10deg/s)"
+  ],
+  "state_order": [
+    "px",
+    "vx",
+    "py",
+    "vy"
+  ],
+  "dt": 1.0,
+  "nominal_sigma_q": 10.0,
+  "nominal_sigma_r": 35.35533905932738,
+  "expert_architecture": "KalmanNet configuration 1, single GRU; NOT repository TSP three-GRU configuration2",
+  "expert_hidden": 200,
+  "expert_fc1": 480,
+  "expert_fc2": 32,
+  "expert_features": [
+    "L2-normalized innovation F2",
+    "L2-normalized previous correction F4"
+  ],
+  "expert_epochs": 10,
+  "expert_batch": 128,
+  "expert_lr": 0.0001,
+  "weight_decay": 0.01,
+  "fusion_hidden": 64,
+  "fusion_layers": 2,
+  "dropout": 0.2,
+  "fusion_lr": 0.0005,
+  "lambda_ce": 0.1,
+  "attention_default": "paper_positive_nis",
+  "attention_sensitivity": "negative_half_nis (separate interpretation, not the printed Eq13)",
+  "ct_default": "standard physical CT; printed Eq26 first-row fourth-entry lacks -1; literal option retained",
+  "instance_norm": "per-frame feature-axis IN after FC; author axes unspecified; no future samples",
+  "expert_initialization": "measurement-only position, zero velocity; gain output weights zero and bias nominal steady-KF gain; implementation assumption, not reported by authors",
+  "expert_covariance": "nominal Q/R, Joseph update with expert's learned gain; nominal diagnostic S only, no calibrated fused covariance claim",
+  "fusion_training": "freeze pretrained experts and cache outputs; author freezing/joint-finetuning schedule not fully specified",
+  "loss": "MSE(state vector sum)/MSE(uniform uncorrected experts) + 0.1*CE/log(M); denominator fitted on training data only; both terms averaged over batch/time",
+  "metrics": "exclude first10 frames; report Euclidean position/velocity RMSE plus per-coordinate RMSE and mode accuracy; paper table position aggregation ambiguous",
+  "seed": 17,
+  "unit_scale": 500.0,
+  "profiles": {
+    "smoke": {
+      "train": 128,
+      "validation": 32,
+      "test": 0,
+      "frames": 200,
+      "expert_epochs": 2,
+      "fusion_epochs": 5
+    },
+    "pilot": {
+      "train": 2048,
+      "validation": 256,
+      "test": 0,
+      "frames": 200,
+      "expert_epochs": 10,
+      "fusion_epochs": 50
+    },
+    "paper_settings": {
+      "train": 50000,
+      "validation": 5000,
+      "test": 1000,
+      "frames": 200,
+      "expert_epochs": 10,
+      "fusion_epochs": 500
+    }
+  },
+  "data": "regenerated radar range/azimuth measurements using published parameter ranges; not authors' data; seed offsets train210000,val310000,test410000",
+  "missing_published_details": [
+    "original dataset and exact seeds",
+    "expert pretraining sample/model allocation",
+    "FC widths and normalization axes",
+    "optimizer batch for fusion",
+    "expert freezing schedule",
+    "initial covariance/gain/hidden state",
+    "turn-rate sampling and switch-time law",
+    "missing-observation branch behavior"
+  ],
+  "ood_ranges": {
+    "frames": 400,
+    "switches": [
+      4,
+      8
+    ],
+    "speed_mps": [
+      400,
+      600
+    ],
+    "turn_rate_degps": [
+      -20,
+      20
+    ]
+  }
+}
