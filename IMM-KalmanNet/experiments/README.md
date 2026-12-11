@@ -1,5 +1,7 @@
 # 实验工作区
 
+论文实验规划见 [EXPERIMENT_PLAN.md](EXPERIMENT_PLAN.md)：四组正文实验＋可选扩展，区分当前结果与待实施项目。
+
 当前唯一主入口是 `benchmark.py`，不再在本层堆放训练脚本和模型目录。
 
 ```text

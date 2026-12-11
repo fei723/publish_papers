@@ -13,6 +13,8 @@
 | `IMM-KalmanNet/experiments/reports/` | 历史报告，原位置保留 |
 | `IMM-KalmanNet/review/`、`revision/` | 审稿与研究修订记录 |
 
+实验设计主文档：[论文核心实验框架](IMM-KalmanNet/experiments/EXPERIMENT_PLAN.md)。包含正文四组实验、消融选择、公平协议、NCLT缺测设计及执行清单。
+
 ## 快速入口
 
 ```bash
