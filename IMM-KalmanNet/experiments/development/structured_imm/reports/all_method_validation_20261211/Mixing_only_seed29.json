@@ -1,0 +1,52 @@
+{
+  "mean_rmse_600_m": 10.263027222227814,
+  "mean_rmse_2500_m": 10.337901344348666,
+  "finite": true,
+  "rows": [
+    {
+      "trajectory": 0,
+      "rmse_600_m": 8.886361329120064,
+      "rmse_2500_m": 9.663697749154927
+    },
+    {
+      "trajectory": 1,
+      "rmse_600_m": 9.51486670244419,
+      "rmse_2500_m": 9.754098532324331
+    },
+    {
+      "trajectory": 2,
+      "rmse_600_m": 10.456752051083036,
+      "rmse_2500_m": 10.08827052756941
+    },
+    {
+      "trajectory": 3,
+      "rmse_600_m": 10.423670407338305,
+      "rmse_2500_m": 10.982145230363386
+    },
+    {
+      "trajectory": 4,
+      "rmse_600_m": 12.21140351840337,
+      "rmse_2500_m": 11.805162370977104
+    },
+    {
+      "trajectory": 5,
+      "rmse_600_m": 11.467805983359762,
+      "rmse_2500_m": 11.061242180517402
+    },
+    {
+      "trajectory": 6,
+      "rmse_600_m": 8.496494972670938,
+      "rmse_2500_m": 8.277367440572023
+    },
+    {
+      "trajectory": 7,
+      "rmse_600_m": 10.646862813402848,
+      "rmse_2500_m": 11.071226723310732
+    }
+  ],
+  "method": "Mixing_only",
+  "seed": 29,
+  "checkpoint_sha256": "036e782d0eee2b532006a742c9ad45edcfe74ec3851d087c313c5d7d68075726",
+  "execution": "CPU numpy double + torch FP32 batched independent trajectories",
+  "prefix_difference_from_original_scalar_m": 3.0799061079278545e-09
+}

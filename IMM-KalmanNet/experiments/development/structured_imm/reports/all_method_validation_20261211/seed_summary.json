@@ -1,0 +1,141 @@
+[
+  {
+    "method": "Calibrated_IMM",
+    "name": "标定 IMM",
+    "completed_training_seeds": [],
+    "mean_600_m": 10.263355701896824,
+    "seed_sd_600_m": null,
+    "mean_2500_m": 10.338167283342479,
+    "seed_sd_2500_m": null
+  },
+  {
+    "method": "Adaptive_IMM",
+    "name": "自适应 IMM",
+    "completed_training_seeds": [],
+    "mean_600_m": 10.386571019170102,
+    "seed_sd_600_m": null,
+    "mean_2500_m": 10.36644132249775,
+    "seed_sd_2500_m": null
+  },
+  {
+    "method": "Mismatched_IMM",
+    "name": "失配 IMM",
+    "completed_training_seeds": [],
+    "mean_600_m": 12.385739080233527,
+    "seed_sd_600_m": null,
+    "mean_2500_m": 13.079484753848611,
+    "seed_sd_2500_m": null
+  },
+  {
+    "method": "KalmanNet",
+    "name": "KalmanNet",
+    "completed_training_seeds": [
+      17,
+      29,
+      41
+    ],
+    "mean_600_m": 10.08947344447631,
+    "seed_sd_600_m": 0.03654548266204344,
+    "mean_2500_m": 10.614422984223006,
+    "seed_sd_2500_m": 0.0527685109151038
+  },
+  {
+    "method": "Split_KalmanNet",
+    "name": "Split（修复后）",
+    "completed_training_seeds": [
+      17,
+      29,
+      41
+    ],
+    "mean_600_m": 10.55975304804241,
+    "seed_sd_600_m": 0.05453630974258188,
+    "mean_2500_m": 10.981522670919588,
+    "seed_sd_2500_m": 0.06770170257900496
+  },
+  {
+    "method": "Full_window10",
+    "name": "原 IMM-KN（窗口10）",
+    "completed_training_seeds": [
+      17,
+      29,
+      41
+    ],
+    "mean_600_m": 11.239831719157811,
+    "seed_sd_600_m": 0.2657356220359943,
+    "mean_2500_m": 10.907640025772091,
+    "seed_sd_2500_m": 0.05877451466506627
+  },
+  {
+    "method": "Full_frame1",
+    "name": "原 IMM-KN（单帧）",
+    "completed_training_seeds": [
+      17,
+      29,
+      41
+    ],
+    "mean_600_m": 14.957297883057018,
+    "seed_sd_600_m": 1.8841490724827763,
+    "mean_2500_m": 13.700109548500466,
+    "seed_sd_2500_m": 1.2640951913790852
+  },
+  {
+    "method": "Mixing_only",
+    "name": "原方案：Mixing-only",
+    "completed_training_seeds": [
+      17,
+      29,
+      41
+    ],
+    "mean_600_m": 10.263093473151075,
+    "seed_sd_600_m": 0.00016122173354337556,
+    "mean_2500_m": 10.33806392631798,
+    "seed_sd_2500_m": 0.00039847341817732045
+  },
+  {
+    "method": "Cov_only",
+    "name": "原方案：Cov-only",
+    "completed_training_seeds": [
+      17,
+      29,
+      41
+    ],
+    "mean_600_m": 11.243443278470105,
+    "seed_sd_600_m": 0.2642913255410305,
+    "mean_2500_m": 10.904487166450942,
+    "seed_sd_2500_m": 0.06054739693278879
+  },
+  {
+    "method": "Structured_joint",
+    "name": "新版：联合学习",
+    "completed_training_seeds": [
+      17,
+      29
+    ],
+    "mean_600_m": 10.168230596919852,
+    "seed_sd_600_m": 0.012668892765352185,
+    "mean_2500_m": 10.312255364227994,
+    "seed_sd_2500_m": 0.008083958847777059
+  },
+  {
+    "method": "Structured_noise",
+    "name": "新版：仅学 Q/R",
+    "completed_training_seeds": [
+      17
+    ],
+    "mean_600_m": 10.161013013134717,
+    "seed_sd_600_m": null,
+    "mean_2500_m": 10.335465482290944,
+    "seed_sd_2500_m": null
+  },
+  {
+    "method": "Structured_transition",
+    "name": "新版：仅学转移先验",
+    "completed_training_seeds": [
+      17
+    ],
+    "mean_600_m": 10.254552538221557,
+    "seed_sd_600_m": null,
+    "mean_2500_m": 10.312556718632829,
+    "seed_sd_2500_m": null
+  }
+]

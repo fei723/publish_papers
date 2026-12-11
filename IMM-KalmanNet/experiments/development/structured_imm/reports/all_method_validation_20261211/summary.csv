@@ -1,0 +1,26 @@
+method,seed,mean_rmse_600_m,mean_rmse_2500_m,finite,execution
+Calibrated_IMM,,10.263355701896824,10.338167283342479,True,CPU numpy float64 independent trajectories batched
+Adaptive_IMM,,10.386571019170102,10.36644132249775,True,CPU numpy float64 independent trajectories batched
+Mismatched_IMM,,12.385739080233527,13.079484753848611,True,CPU numpy float64 independent trajectories batched
+Mixing_only,17,10.262975931566736,10.337772448751881,True,CPU numpy double + torch FP32 batched independent trajectories
+Cov_only,17,11.296668491891184,10.926561766868296,True,CPU numpy double + torch FP32 batched independent trajectories
+Full_window10,17,11.2913931694208,10.926698836798371,True,CPU numpy double + torch FP32 batched independent trajectories
+Full_frame1,17,14.49724322945495,13.407985233330992,True,CPU numpy double + torch FP32 batched independent trajectories
+Mixing_only,29,10.263027222227814,10.337901344348666,True,CPU numpy double + torch FP32 batched independent trajectories
+Cov_only,29,11.477071353145941,10.950900029755061,True,CPU numpy double + torch FP32 batched independent trajectories
+Full_window10,29,11.476008019994204,10.954519971131056,True,CPU numpy double + torch FP32 batched independent trajectories
+Full_frame1,29,13.345782374594094,12.607650736851014,True,CPU numpy double + torch FP32 batched independent trajectories
+Mixing_only,41,10.26327726565868,10.338517985853397,True,CPU numpy double + torch FP32 batched independent trajectories
+Cov_only,41,10.956589990373189,10.835999702729465,True,CPU numpy double + torch FP32 batched independent trajectories
+Full_window10,41,10.952093968058431,10.841701269386842,True,CPU numpy double + torch FP32 batched independent trajectories
+Full_frame1,41,17.02886804512201,15.084692675319396,True,CPU numpy double + torch FP32 batched independent trajectories
+KalmanNet,17,10.050920301629489,10.570972020256047,True,CPU FP32 scalar trajectory
+KalmanNet,29,10.123609816890184,10.673142060813579,True,CPU FP32 scalar trajectory
+KalmanNet,41,10.093890214909257,10.599154871599392,True,CPU FP32 scalar trajectory
+Split_KalmanNet,17,10.507067848959174,10.903489959176383,True,existing CPU FP32 scalar full verification
+Split_KalmanNet,29,10.556222391509259,11.02462466696105,True,existing CPU FP32 scalar full verification
+Split_KalmanNet,41,10.615968903658796,11.016453386621329,True,existing CPU FP32 scalar full verification
+Structured_joint,17,10.177188856904356,10.31797158634809,True,CPU FP64 full validation of completed training checkpoint
+Structured_joint,29,10.159272336935345,10.306539142107898,True,CPU FP64 full validation of completed training checkpoint
+Structured_noise,17,10.161013013134717,10.335465482290944,True,CPU FP64 full validation of completed training checkpoint
+Structured_transition,17,10.254552538221557,10.312556718632829,True,CPU FP64 full validation of completed training checkpoint

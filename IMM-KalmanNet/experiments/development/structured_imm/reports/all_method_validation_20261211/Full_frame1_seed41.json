@@ -1,0 +1,52 @@
+{
+  "mean_rmse_600_m": 17.02886804512201,
+  "mean_rmse_2500_m": 15.084692675319396,
+  "finite": true,
+  "rows": [
+    {
+      "trajectory": 0,
+      "rmse_600_m": 11.761325493972443,
+      "rmse_2500_m": 12.21744756757647
+    },
+    {
+      "trajectory": 1,
+      "rmse_600_m": 20.196961694447626,
+      "rmse_2500_m": 15.9808271139261
+    },
+    {
+      "trajectory": 2,
+      "rmse_600_m": 18.64854202783949,
+      "rmse_2500_m": 17.884267186115952
+    },
+    {
+      "trajectory": 3,
+      "rmse_600_m": 14.472399019038487,
+      "rmse_2500_m": 14.312839890614653
+    },
+    {
+      "trajectory": 4,
+      "rmse_600_m": 20.708528286414207,
+      "rmse_2500_m": 17.291243197946816
+    },
+    {
+      "trajectory": 5,
+      "rmse_600_m": 17.089663975633382,
+      "rmse_2500_m": 16.25313903803155
+    },
+    {
+      "trajectory": 6,
+      "rmse_600_m": 15.45906894280756,
+      "rmse_2500_m": 12.43145966174684
+    },
+    {
+      "trajectory": 7,
+      "rmse_600_m": 17.89445492082287,
+      "rmse_2500_m": 14.306317746596799
+    }
+  ],
+  "method": "Full_frame1",
+  "seed": 41,
+  "checkpoint_sha256": "9e196aad7ab4ed648cf82bd778f9adc7333578bf7cc9793628fdc2cae2dc9de9",
+  "execution": "CPU numpy double + torch FP32 batched independent trajectories",
+  "prefix_difference_from_original_scalar_m": 1.4096764324733613e-06
+}
