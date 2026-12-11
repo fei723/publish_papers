@@ -1,0 +1,47 @@
+{
+  "config": {
+    "experiment": "exp1_cvct_ensknets_matched_v1_20261211",
+    "cache_source": "exp1_cvct_development_20261211",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "expert_updates": 1500,
+    "fusion_updates": 1500,
+    "batch": 16,
+    "learning_rate_expert": 0.0001,
+    "learning_rate_fusion": 0.0005,
+    "weight_decay": 0.01,
+    "curriculum": [
+      {
+        "until": 300,
+        "length": 16
+      },
+      {
+        "until": 600,
+        "length": 32
+      },
+      {
+        "until": 1000,
+        "length": 64
+      },
+      {
+        "until": 1500,
+        "length": 128
+      }
+    ],
+    "validation_frames": 600,
+    "selection": "mean per-trajectory position RMSE, exclude first2 observations; whole-model selection",
+    "scope": "development controlled comparison, not published radar-paper reproduction or final test ranking",
+    "model_adaptation": "two experts using the exact existing CV/CT matrices; paper-style configuration1 GRU experts and plain EnsKNets fusion",
+    "initialization": "first two noisy observations, zero velocity, raw covariance I, first observed position translation centering; same as current IMMKN development",
+    "normalization": "uniform reversible nominal observation std, same state/observation units",
+    "targets": "full-state supervised expert loss, normalized full-state MSE + 0.1*CE/log2 fusion loss; true modes regenerated for training labels only",
+    "limitations": "same data and inference priors, but architectures/objectives and total pretraining budgets differ; log all and do not claim compute-matched final ranking"
+  },
+  "seed": 41,
+  "smoke": false,
+  "cache_sha256": "e1b8b40755a35b879e1b983176e66be78476db6f26de1e367c3a0a6516a1b110",
+  "test_evaluated": false
+}

@@ -1,0 +1,110 @@
+{
+  "scope": "same data/priors/initialization development validation, NOT compute-matched test ranking",
+  "rows": [
+    {
+      "method": "Original_IMMKN",
+      "seed": 17,
+      "prefix600_rmse_m": 11.2913931694208,
+      "full2500_rmse_m": 10.926698836798371
+    },
+    {
+      "method": "Structured_IMMKN",
+      "seed": 17,
+      "prefix600_rmse_m": 10.177188856904356,
+      "full2500_rmse_m": 10.31797158634809
+    },
+    {
+      "method": "EnsKNets_CVCT_2model",
+      "seed": 17,
+      "prefix600_rmse_m": 10.054388523101807,
+      "full2500_rmse_m": 10.526540040969849
+    },
+    {
+      "method": "Original_IMMKN",
+      "seed": 29,
+      "prefix600_rmse_m": 11.476008019994204,
+      "full2500_rmse_m": 10.954519971131056
+    },
+    {
+      "method": "Structured_IMMKN",
+      "seed": 29,
+      "prefix600_rmse_m": 10.159272336935345,
+      "full2500_rmse_m": 10.306539142107898
+    },
+    {
+      "method": "EnsKNets_CVCT_2model",
+      "seed": 29,
+      "prefix600_rmse_m": 10.02591359615326,
+      "full2500_rmse_m": 10.553335428237915
+    },
+    {
+      "method": "Original_IMMKN",
+      "seed": 41,
+      "prefix600_rmse_m": 10.952093968058431,
+      "full2500_rmse_m": 10.841701269386842
+    },
+    {
+      "method": "Structured_IMMKN",
+      "seed": 41,
+      "prefix600_rmse_m": 10.199356688037376,
+      "full2500_rmse_m": 10.297923980273051
+    },
+    {
+      "method": "EnsKNets_CVCT_2model",
+      "seed": 41,
+      "prefix600_rmse_m": 10.06031882762909,
+      "full2500_rmse_m": 10.553354620933533
+    }
+  ],
+  "summary": [
+    {
+      "method": "Original_IMMKN",
+      "seeds": [
+        17,
+        29,
+        41
+      ],
+      "prefix600_rmse_m_mean": 11.239831719157811,
+      "prefix600_rmse_m_seed_sd": 0.2657356220359943,
+      "full2500_rmse_m_mean": 10.907640025772091,
+      "full2500_rmse_m_seed_sd": 0.05877451466506627
+    },
+    {
+      "method": "Structured_IMMKN",
+      "seeds": [
+        17,
+        29,
+        41
+      ],
+      "prefix600_rmse_m_mean": 10.178605960625694,
+      "prefix600_rmse_m_seed_sd": 0.020079714590488996,
+      "full2500_rmse_m_mean": 10.307478236243012,
+      "full2500_rmse_m_seed_sd": 0.010056741553850368
+    },
+    {
+      "method": "EnsKNets_CVCT_2model",
+      "seeds": [
+        17,
+        29,
+        41
+      ],
+      "prefix600_rmse_m_mean": 10.046873648961386,
+      "prefix600_rmse_m_seed_sd": 0.01839252533602019,
+      "full2500_rmse_m_mean": 10.544410030047098,
+      "full2500_rmse_m_seed_sd": 0.015475867481523332
+    }
+  ],
+  "test_evaluated": false,
+  "parameter_counts": {
+    "Original_IMMKN": 316028,
+    "Structured_IMMKN": 15704,
+    "EnsKNets_CVCT_2model": 973050
+  },
+  "comparison_script_sha256": "772ece8f8fa06086ddafa108e490c8375a9f25e76f5a5ee12a72ed20ff341cb0",
+  "caveats": [
+    "Original uses internal-head teacher selection, others position-error selection.",
+    "Ens has two expert pretraining stages plus fusion; total budgets differ.",
+    "Ens consumes training true-mode labels as auxiliary supervision.",
+    "Paper three-model radar reproduction is separate; no comparison of raw cross-dataset RMSE."
+  ]
+}

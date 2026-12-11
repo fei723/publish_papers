@@ -1,0 +1,777 @@
+{
+  "scope": "same 8 validation trajectories; no test evaluation",
+  "results": [
+    {
+      "method": "Original_IMMKN",
+      "seed": 17,
+      "rows": [
+        {
+          "trajectory": 0,
+          "position_rmse_600_m": 10.71284191602706,
+          "velocity_rmse_600_mps": 2.961675252073182,
+          "position_rmse_2500_m": 10.144173526584057,
+          "velocity_rmse_2500_mps": 3.2172688870812474,
+          "mode_accuracy": 0.6204963971176941
+        },
+        {
+          "trajectory": 1,
+          "position_rmse_600_m": 12.29404743911246,
+          "velocity_rmse_600_mps": 3.984222019438096,
+          "position_rmse_2500_m": 11.122604044820797,
+          "velocity_rmse_2500_mps": 4.5052760602539195,
+          "mode_accuracy": 0.6389111289031225
+        },
+        {
+          "trajectory": 2,
+          "position_rmse_600_m": 10.747541191349105,
+          "velocity_rmse_600_mps": 3.5927075678059417,
+          "position_rmse_2500_m": 10.913725922310299,
+          "velocity_rmse_2500_mps": 3.5325309315769644,
+          "mode_accuracy": 0.611689351481185
+        },
+        {
+          "trajectory": 3,
+          "position_rmse_600_m": 10.35092375794978,
+          "velocity_rmse_600_mps": 2.5624379694217736,
+          "position_rmse_2500_m": 11.161070844179562,
+          "velocity_rmse_2500_mps": 3.3624843463313168,
+          "mode_accuracy": 0.6176941553242594
+        },
+        {
+          "trajectory": 4,
+          "position_rmse_600_m": 12.919091888668724,
+          "velocity_rmse_600_mps": 3.7270771704121213,
+          "position_rmse_2500_m": 12.12540519457636,
+          "velocity_rmse_2500_mps": 4.163343410471063,
+          "mode_accuracy": 0.6244995996797438
+        },
+        {
+          "trajectory": 5,
+          "position_rmse_600_m": 11.55079791444822,
+          "velocity_rmse_600_mps": 3.523941363260549,
+          "position_rmse_2500_m": 11.357684370462874,
+          "velocity_rmse_2500_mps": 3.4285296579391296,
+          "mode_accuracy": 0.6176941553242594
+        },
+        {
+          "trajectory": 6,
+          "position_rmse_600_m": 10.263362473911434,
+          "velocity_rmse_600_mps": 2.486222193830285,
+          "position_rmse_2500_m": 9.26893105303519,
+          "velocity_rmse_2500_mps": 2.681267057884023,
+          "mode_accuracy": 0.5844675740592474
+        },
+        {
+          "trajectory": 7,
+          "position_rmse_600_m": 11.492538773899614,
+          "velocity_rmse_600_mps": 4.200417235705633,
+          "position_rmse_2500_m": 11.319995738417838,
+          "velocity_rmse_2500_mps": 4.623445175372791,
+          "mode_accuracy": 0.6533226581265013
+        }
+      ],
+      "means": {
+        "position_rmse_600_m": 11.2913931694208,
+        "velocity_rmse_600_mps": 3.3798375964934477,
+        "position_rmse_2500_m": 10.926698836798371,
+        "velocity_rmse_2500_mps": 3.6892681908638068,
+        "mode_accuracy": 0.6210968775020016
+      }
+    },
+    {
+      "method": "Structured_IMMKN",
+      "seed": 17,
+      "rows": [
+        {
+          "trajectory": 0,
+          "position_rmse_600_m": 8.619321280949533,
+          "velocity_rmse_600_mps": 2.730247062733692,
+          "position_rmse_2500_m": 9.536283742925129,
+          "velocity_rmse_2500_mps": 3.0452068384950106,
+          "mode_accuracy": 0.6373098478783027
+        },
+        {
+          "trajectory": 1,
+          "position_rmse_600_m": 9.805696704942411,
+          "velocity_rmse_600_mps": 3.5609956434819976,
+          "position_rmse_2500_m": 9.815559495102587,
+          "velocity_rmse_2500_mps": 4.206408549571201,
+          "mode_accuracy": 0.6501200960768615
+        },
+        {
+          "trajectory": 2,
+          "position_rmse_600_m": 10.178631580649915,
+          "velocity_rmse_600_mps": 3.5263147300621713,
+          "position_rmse_2500_m": 10.17517600976807,
+          "velocity_rmse_2500_mps": 3.4095806179048296,
+          "mode_accuracy": 0.5876701361088871
+        },
+        {
+          "trajectory": 3,
+          "position_rmse_600_m": 10.184074395716461,
+          "velocity_rmse_600_mps": 2.48983462322933,
+          "position_rmse_2500_m": 10.880787823318649,
+          "velocity_rmse_2500_mps": 3.193779672618908,
+          "mode_accuracy": 0.6216973578863091
+        },
+        {
+          "trajectory": 4,
+          "position_rmse_600_m": 12.436093939106296,
+          "velocity_rmse_600_mps": 3.608597522674994,
+          "position_rmse_2500_m": 11.974976315370068,
+          "velocity_rmse_2500_mps": 4.116137561796465,
+          "mode_accuracy": 0.6192954363490792
+        },
+        {
+          "trajectory": 5,
+          "position_rmse_600_m": 11.284958612336895,
+          "velocity_rmse_600_mps": 3.4357795611476796,
+          "position_rmse_2500_m": 10.96696179918785,
+          "velocity_rmse_2500_mps": 3.3229584298212567,
+          "mode_accuracy": 0.6385108086469176
+        },
+        {
+          "trajectory": 6,
+          "position_rmse_600_m": 8.226705657166582,
+          "velocity_rmse_600_mps": 2.218470156048962,
+          "position_rmse_2500_m": 8.21161137837291,
+          "velocity_rmse_2500_mps": 2.50273561246903,
+          "mode_accuracy": 0.599279423538831
+        },
+        {
+          "trajectory": 7,
+          "position_rmse_600_m": 10.682028684366754,
+          "velocity_rmse_600_mps": 4.033329570570268,
+          "position_rmse_2500_m": 10.982416126739459,
+          "velocity_rmse_2500_mps": 4.5089521411945155,
+          "mode_accuracy": 0.6549239391513211
+        }
+      ],
+      "means": {
+        "position_rmse_600_m": 10.177188856904356,
+        "velocity_rmse_600_mps": 3.2004461087436367,
+        "position_rmse_2500_m": 10.31797158634809,
+        "velocity_rmse_2500_mps": 3.538219927983902,
+        "mode_accuracy": 0.6261008807045636
+      }
+    },
+    {
+      "method": "Original_IMMKN",
+      "seed": 29,
+      "rows": [
+        {
+          "trajectory": 0,
+          "position_rmse_600_m": 9.256951308078825,
+          "velocity_rmse_600_mps": 2.8366795441945625,
+          "position_rmse_2500_m": 9.743276940416617,
+          "velocity_rmse_2500_mps": 3.1639409117439965,
+          "mode_accuracy": 0.6216973578863091
+        },
+        {
+          "trajectory": 1,
+          "position_rmse_600_m": 11.518081218587543,
+          "velocity_rmse_600_mps": 3.74377123831259,
+          "position_rmse_2500_m": 10.823592381977491,
+          "velocity_rmse_2500_mps": 4.416328524277068,
+          "mode_accuracy": 0.6405124099279423
+        },
+        {
+          "trajectory": 2,
+          "position_rmse_600_m": 11.14554849022756,
+          "velocity_rmse_600_mps": 3.7480715446989854,
+          "position_rmse_2500_m": 11.145376769189594,
+          "velocity_rmse_2500_mps": 3.5865191583837452,
+          "mode_accuracy": 0.5908726981585268
+        },
+        {
+          "trajectory": 3,
+          "position_rmse_600_m": 11.859352945767979,
+          "velocity_rmse_600_mps": 2.6781844363479794,
+          "position_rmse_2500_m": 11.413273973730083,
+          "velocity_rmse_2500_mps": 3.307216795876066,
+          "mode_accuracy": 0.6152922337870296
+        },
+        {
+          "trajectory": 4,
+          "position_rmse_600_m": 13.515208148924609,
+          "velocity_rmse_600_mps": 3.7172268733087432,
+          "position_rmse_2500_m": 12.489556822194144,
+          "velocity_rmse_2500_mps": 4.176232307977776,
+          "mode_accuracy": 0.6365092073658927
+        },
+        {
+          "trajectory": 5,
+          "position_rmse_600_m": 11.782760237308638,
+          "velocity_rmse_600_mps": 3.5262993831069602,
+          "position_rmse_2500_m": 11.4106598530445,
+          "velocity_rmse_2500_mps": 3.4213640126236915,
+          "mode_accuracy": 0.6192954363490792
+        },
+        {
+          "trajectory": 6,
+          "position_rmse_600_m": 11.23382741696224,
+          "velocity_rmse_600_mps": 2.5389306319684133,
+          "position_rmse_2500_m": 9.33069983165289,
+          "velocity_rmse_2500_mps": 2.6479273530965663,
+          "mode_accuracy": 0.589271417133707
+        },
+        {
+          "trajectory": 7,
+          "position_rmse_600_m": 11.496334394096236,
+          "velocity_rmse_600_mps": 4.2247521989478285,
+          "position_rmse_2500_m": 11.279723196843117,
+          "velocity_rmse_2500_mps": 4.61702879437243,
+          "mode_accuracy": 0.6661329063250601
+        }
+      ],
+      "means": {
+        "position_rmse_600_m": 11.476008019994204,
+        "velocity_rmse_600_mps": 3.376739481360758,
+        "position_rmse_2500_m": 10.954519971131056,
+        "velocity_rmse_2500_mps": 3.6670697322939176,
+        "mode_accuracy": 0.6224479583666934
+      }
+    },
+    {
+      "method": "Structured_IMMKN",
+      "seed": 29,
+      "rows": [
+        {
+          "trajectory": 0,
+          "position_rmse_600_m": 8.695831830743076,
+          "velocity_rmse_600_mps": 2.7324985032976734,
+          "position_rmse_2500_m": 9.569132143335986,
+          "velocity_rmse_2500_mps": 3.0503657315044026,
+          "mode_accuracy": 0.6425140112089672
+        },
+        {
+          "trajectory": 1,
+          "position_rmse_600_m": 9.599831153844377,
+          "velocity_rmse_600_mps": 3.516403115342265,
+          "position_rmse_2500_m": 9.727831431746717,
+          "velocity_rmse_2500_mps": 4.193055520314906,
+          "mode_accuracy": 0.6561248999199359
+        },
+        {
+          "trajectory": 2,
+          "position_rmse_600_m": 10.255133015417202,
+          "velocity_rmse_600_mps": 3.497907523100833,
+          "position_rmse_2500_m": 10.10172045686521,
+          "velocity_rmse_2500_mps": 3.3837642107416395,
+          "mode_accuracy": 0.599279423538831
+        },
+        {
+          "trajectory": 3,
+          "position_rmse_600_m": 10.294603825275134,
+          "velocity_rmse_600_mps": 2.5205779194186153,
+          "position_rmse_2500_m": 10.94460462810887,
+          "velocity_rmse_2500_mps": 3.2206903278884225,
+          "mode_accuracy": 0.6164931945556446
+        },
+        {
+          "trajectory": 4,
+          "position_rmse_600_m": 12.198875945954702,
+          "velocity_rmse_600_mps": 3.582119518070731,
+          "position_rmse_2500_m": 11.880775269574803,
+          "velocity_rmse_2500_mps": 4.093135371052062,
+          "mode_accuracy": 0.6293034427542034
+        },
+        {
+          "trajectory": 5,
+          "position_rmse_600_m": 11.397740050373693,
+          "velocity_rmse_600_mps": 3.4696252108544474,
+          "position_rmse_2500_m": 11.013808255264687,
+          "velocity_rmse_2500_mps": 3.3409567949577,
+          "mode_accuracy": 0.6405124099279423
+        },
+        {
+          "trajectory": 6,
+          "position_rmse_600_m": 8.283165422467771,
+          "velocity_rmse_600_mps": 2.2181821760856826,
+          "position_rmse_2500_m": 8.217923431914365,
+          "velocity_rmse_2500_mps": 2.4937962288820823,
+          "mode_accuracy": 0.600480384307446
+        },
+        {
+          "trajectory": 7,
+          "position_rmse_600_m": 10.548997451406809,
+          "velocity_rmse_600_mps": 3.987980455122126,
+          "position_rmse_2500_m": 10.99651752005255,
+          "velocity_rmse_2500_mps": 4.508477638808365,
+          "mode_accuracy": 0.6593274619695757
+        }
+      ],
+      "means": {
+        "position_rmse_600_m": 10.159272336935345,
+        "velocity_rmse_600_mps": 3.1906618026615465,
+        "position_rmse_2500_m": 10.306539142107898,
+        "velocity_rmse_2500_mps": 3.5355302280186978,
+        "mode_accuracy": 0.6305044035228182
+      }
+    },
+    {
+      "method": "Original_IMMKN",
+      "seed": 41,
+      "rows": [
+        {
+          "trajectory": 0,
+          "position_rmse_600_m": 8.81569383037936,
+          "velocity_rmse_600_mps": 2.7922532118122296,
+          "position_rmse_2500_m": 9.686558839428319,
+          "velocity_rmse_2500_mps": 3.1684049994521892,
+          "mode_accuracy": 0.6216973578863091
+        },
+        {
+          "trajectory": 1,
+          "position_rmse_600_m": 11.565907640303825,
+          "velocity_rmse_600_mps": 3.8105984439053877,
+          "position_rmse_2500_m": 10.979571603296701,
+          "velocity_rmse_2500_mps": 4.476326200851055,
+          "mode_accuracy": 0.6417133706965572
+        },
+        {
+          "trajectory": 2,
+          "position_rmse_600_m": 11.06401092741757,
+          "velocity_rmse_600_mps": 3.699552620968391,
+          "position_rmse_2500_m": 11.18600963833553,
+          "velocity_rmse_2500_mps": 3.6092692196204594,
+          "mode_accuracy": 0.5904723779023219
+        },
+        {
+          "trajectory": 3,
+          "position_rmse_600_m": 10.354051553527599,
+          "velocity_rmse_600_mps": 2.531387546807443,
+          "position_rmse_2500_m": 11.080888833702723,
+          "velocity_rmse_2500_mps": 3.2856917826042067,
+          "mode_accuracy": 0.6200960768614892
+        },
+        {
+          "trajectory": 4,
+          "position_rmse_600_m": 13.515219134701294,
+          "velocity_rmse_600_mps": 3.743502780901628,
+          "position_rmse_2500_m": 12.451808164298074,
+          "velocity_rmse_2500_mps": 4.185108656407878,
+          "mode_accuracy": 0.6305044035228182
+        },
+        {
+          "trajectory": 5,
+          "position_rmse_600_m": 11.535972577599418,
+          "velocity_rmse_600_mps": 3.5270740788005472,
+          "position_rmse_2500_m": 11.279950930835195,
+          "velocity_rmse_2500_mps": 3.390575478923078,
+          "mode_accuracy": 0.6405124099279423
+        },
+        {
+          "trajectory": 6,
+          "position_rmse_600_m": 8.808877751659848,
+          "velocity_rmse_600_mps": 2.36060183498115,
+          "position_rmse_2500_m": 8.549714280190676,
+          "velocity_rmse_2500_mps": 2.6232126514280623,
+          "mode_accuracy": 0.5852682145716573
+        },
+        {
+          "trajectory": 7,
+          "position_rmse_600_m": 11.95701832887854,
+          "velocity_rmse_600_mps": 4.396145467218138,
+          "position_rmse_2500_m": 11.519107865007514,
+          "velocity_rmse_2500_mps": 4.714043447296136,
+          "mode_accuracy": 0.6633306645316253
+        }
+      ],
+      "means": {
+        "position_rmse_600_m": 10.952093968058431,
+        "velocity_rmse_600_mps": 3.3576394981743647,
+        "position_rmse_2500_m": 10.841701269386842,
+        "velocity_rmse_2500_mps": 3.6815790545728833,
+        "mode_accuracy": 0.6241993594875901
+      }
+    },
+    {
+      "method": "Structured_IMMKN",
+      "seed": 41,
+      "rows": [
+        {
+          "trajectory": 0,
+          "position_rmse_600_m": 8.798185587096292,
+          "velocity_rmse_600_mps": 2.7430741924198467,
+          "position_rmse_2500_m": 9.61117817264137,
+          "velocity_rmse_2500_mps": 3.0478961457068494,
+          "mode_accuracy": 0.6425140112089672
+        },
+        {
+          "trajectory": 1,
+          "position_rmse_600_m": 9.53883481307788,
+          "velocity_rmse_600_mps": 3.5019854385585907,
+          "position_rmse_2500_m": 9.66230880569008,
+          "velocity_rmse_2500_mps": 4.176227584562371,
+          "mode_accuracy": 0.6565252201761409
+        },
+        {
+          "trajectory": 2,
+          "position_rmse_600_m": 10.33703484443668,
+          "velocity_rmse_600_mps": 3.5084517449365284,
+          "position_rmse_2500_m": 10.07125858251642,
+          "velocity_rmse_2500_mps": 3.3722279626089624,
+          "mode_accuracy": 0.6084867894315452
+        },
+        {
+          "trajectory": 3,
+          "position_rmse_600_m": 10.332436541395422,
+          "velocity_rmse_600_mps": 2.5180362354972794,
+          "position_rmse_2500_m": 10.955282489936216,
+          "velocity_rmse_2500_mps": 3.2116170813809792,
+          "mode_accuracy": 0.6160928742994396
+        },
+        {
+          "trajectory": 4,
+          "position_rmse_600_m": 12.173938299000513,
+          "velocity_rmse_600_mps": 3.585623325437919,
+          "position_rmse_2500_m": 11.829517634219345,
+          "velocity_rmse_2500_mps": 4.077376196280499,
+          "mode_accuracy": 0.6273018414731786
+        },
+        {
+          "trajectory": 5,
+          "position_rmse_600_m": 11.450414852266949,
+          "velocity_rmse_600_mps": 3.451690876296562,
+          "position_rmse_2500_m": 11.028937976609152,
+          "velocity_rmse_2500_mps": 3.335103863122634,
+          "mode_accuracy": 0.6405124099279423
+        },
+        {
+          "trajectory": 6,
+          "position_rmse_600_m": 8.394561061598251,
+          "velocity_rmse_600_mps": 2.2284340804472555,
+          "position_rmse_2500_m": 8.270988751301383,
+          "velocity_rmse_2500_mps": 2.5007145643889945,
+          "mode_accuracy": 0.589671737389912
+        },
+        {
+          "trajectory": 7,
+          "position_rmse_600_m": 10.569447505427009,
+          "velocity_rmse_600_mps": 3.990318229770656,
+          "position_rmse_2500_m": 10.953919429270458,
+          "velocity_rmse_2500_mps": 4.479321148711782,
+          "mode_accuracy": 0.6589271417133707
+        }
+      ],
+      "means": {
+        "position_rmse_600_m": 10.199356688037376,
+        "velocity_rmse_600_mps": 3.19095176542058,
+        "position_rmse_2500_m": 10.297923980273053,
+        "velocity_rmse_2500_mps": 3.525060568345384,
+        "mode_accuracy": 0.630004003202562
+      }
+    },
+    {
+      "method": "EnsKNets_CVCT_2model",
+      "seed": 17,
+      "rows": [
+        {
+          "trajectory": 0,
+          "position_rmse_600_m": 8.764608165482166,
+          "velocity_rmse_600_mps": 2.91199267945659,
+          "position_rmse_2500_m": 10.168066287516009,
+          "velocity_rmse_2500_mps": 3.3986821050566447,
+          "mode_accuracy": 0.5716573258606885
+        },
+        {
+          "trajectory": 1,
+          "position_rmse_600_m": 9.088896942387201,
+          "velocity_rmse_600_mps": 3.4764119097173745,
+          "position_rmse_2500_m": 9.600491913290735,
+          "velocity_rmse_2500_mps": 4.398309264486139,
+          "mode_accuracy": 0.5032025620496398
+        },
+        {
+          "trajectory": 2,
+          "position_rmse_600_m": 10.138023743899188,
+          "velocity_rmse_600_mps": 3.595366575491311,
+          "position_rmse_2500_m": 10.04407022412127,
+          "velocity_rmse_2500_mps": 3.50688420282391,
+          "mode_accuracy": 0.522017614091273
+        },
+        {
+          "trajectory": 3,
+          "position_rmse_600_m": 10.320302052343065,
+          "velocity_rmse_600_mps": 2.5917735943338287,
+          "position_rmse_2500_m": 11.179430383054367,
+          "velocity_rmse_2500_mps": 3.3730126703055374,
+          "mode_accuracy": 0.49799839871897517
+        },
+        {
+          "trajectory": 4,
+          "position_rmse_600_m": 12.113825799265683,
+          "velocity_rmse_600_mps": 3.6117316328869338,
+          "position_rmse_2500_m": 12.120003105806438,
+          "velocity_rmse_2500_mps": 4.365642228743458,
+          "mode_accuracy": 0.5384307445956765
+        },
+        {
+          "trajectory": 5,
+          "position_rmse_600_m": 11.576686665307122,
+          "velocity_rmse_600_mps": 3.6402658110256088,
+          "position_rmse_2500_m": 11.41050660116013,
+          "velocity_rmse_2500_mps": 3.6004927676365726,
+          "mode_accuracy": 0.5280224179343475
+        },
+        {
+          "trajectory": 6,
+          "position_rmse_600_m": 8.012243120659985,
+          "velocity_rmse_600_mps": 2.205618237941739,
+          "position_rmse_2500_m": 8.461719642538595,
+          "velocity_rmse_2500_mps": 2.676600450932427,
+          "mode_accuracy": 0.4795836669335468
+        },
+        {
+          "trajectory": 7,
+          "position_rmse_600_m": 10.420506852546229,
+          "velocity_rmse_600_mps": 4.127290788358224,
+          "position_rmse_2500_m": 11.22802406784987,
+          "velocity_rmse_2500_mps": 4.753730307498691,
+          "mode_accuracy": 0.5032025620496398
+        }
+      ],
+      "means": {
+        "position_rmse_600_m": 10.05438666773633,
+        "velocity_rmse_600_mps": 3.2700564036514512,
+        "position_rmse_2500_m": 10.526539028167177,
+        "velocity_rmse_2500_mps": 3.7591692496854225,
+        "mode_accuracy": 0.5180144115292233
+      }
+    },
+    {
+      "method": "EnsKNets_CVCT_2model",
+      "seed": 29,
+      "rows": [
+        {
+          "trajectory": 0,
+          "position_rmse_600_m": 8.54178469865386,
+          "velocity_rmse_600_mps": 2.749711467414116,
+          "position_rmse_2500_m": 10.123815301117991,
+          "velocity_rmse_2500_mps": 3.361787702342252,
+          "mode_accuracy": 0.43915132105684546
+        },
+        {
+          "trajectory": 1,
+          "position_rmse_600_m": 9.20050371498843,
+          "velocity_rmse_600_mps": 3.4966936971655316,
+          "position_rmse_2500_m": 9.653730956230618,
+          "velocity_rmse_2500_mps": 4.386261190368707,
+          "mode_accuracy": 0.5012009607686149
+        },
+        {
+          "trajectory": 2,
+          "position_rmse_600_m": 10.12832137127677,
+          "velocity_rmse_600_mps": 3.5611967382754917,
+          "position_rmse_2500_m": 10.162550998864948,
+          "velocity_rmse_2500_mps": 3.5247095397945047,
+          "mode_accuracy": 0.4731785428342674
+        },
+        {
+          "trajectory": 3,
+          "position_rmse_600_m": 10.162300480520196,
+          "velocity_rmse_600_mps": 2.6001885325131076,
+          "position_rmse_2500_m": 11.199866268184135,
+          "velocity_rmse_2500_mps": 3.425197079554862,
+          "mode_accuracy": 0.5040032025620497
+        },
+        {
+          "trajectory": 4,
+          "position_rmse_600_m": 12.344657504304537,
+          "velocity_rmse_600_mps": 3.7805907932710703,
+          "position_rmse_2500_m": 12.121352596738543,
+          "velocity_rmse_2500_mps": 4.388816099480835,
+          "mode_accuracy": 0.45876701361088873
+        },
+        {
+          "trajectory": 5,
+          "position_rmse_600_m": 11.240177920120294,
+          "velocity_rmse_600_mps": 3.53811359913534,
+          "position_rmse_2500_m": 11.454173713646876,
+          "velocity_rmse_2500_mps": 3.6335583152773405,
+          "mode_accuracy": 0.47838270616493195
+        },
+        {
+          "trajectory": 6,
+          "position_rmse_600_m": 8.004500756114535,
+          "velocity_rmse_600_mps": 2.1858906205938804,
+          "position_rmse_2500_m": 8.386008259420938,
+          "velocity_rmse_2500_mps": 2.6519356907261487,
+          "mode_accuracy": 0.522417934347478
+        },
+        {
+          "trajectory": 7,
+          "position_rmse_600_m": 10.585077403007718,
+          "velocity_rmse_600_mps": 4.185255326183504,
+          "position_rmse_2500_m": 11.325194317978605,
+          "velocity_rmse_2500_mps": 4.782907733646801,
+          "mode_accuracy": 0.49479583666933546
+        }
+      ],
+      "means": {
+        "position_rmse_600_m": 10.025915481123292,
+        "velocity_rmse_600_mps": 3.262205096819005,
+        "position_rmse_2500_m": 10.553336551522833,
+        "velocity_rmse_2500_mps": 3.7693966688989313,
+        "mode_accuracy": 0.48398718975180144
+      }
+    },
+    {
+      "method": "EnsKNets_CVCT_2model",
+      "seed": 41,
+      "rows": [
+        {
+          "trajectory": 0,
+          "position_rmse_600_m": 8.588274012075884,
+          "velocity_rmse_600_mps": 2.8302715150118947,
+          "position_rmse_2500_m": 10.187260388442168,
+          "velocity_rmse_2500_mps": 3.421222866506877,
+          "mode_accuracy": 0.5608486789431545
+        },
+        {
+          "trajectory": 1,
+          "position_rmse_600_m": 9.088954684404044,
+          "velocity_rmse_600_mps": 3.467721118414039,
+          "position_rmse_2500_m": 9.603671758774393,
+          "velocity_rmse_2500_mps": 4.373454587350655,
+          "mode_accuracy": 0.49879903923138513
+        },
+        {
+          "trajectory": 2,
+          "position_rmse_600_m": 10.233061550719059,
+          "velocity_rmse_600_mps": 3.609174405490154,
+          "position_rmse_2500_m": 10.133718586573492,
+          "velocity_rmse_2500_mps": 3.5278077957889704,
+          "mode_accuracy": 0.5268214571657326
+        },
+        {
+          "trajectory": 3,
+          "position_rmse_600_m": 10.255209140850727,
+          "velocity_rmse_600_mps": 2.570216226346026,
+          "position_rmse_2500_m": 11.200695042681627,
+          "velocity_rmse_2500_mps": 3.4113570976711722,
+          "mode_accuracy": 0.4959967974379504
+        },
+        {
+          "trajectory": 4,
+          "position_rmse_600_m": 12.105107490008146,
+          "velocity_rmse_600_mps": 3.6339663771845605,
+          "position_rmse_2500_m": 12.084501700047127,
+          "velocity_rmse_2500_mps": 4.365441392898964,
+          "mode_accuracy": 0.5412329863891113
+        },
+        {
+          "trajectory": 5,
+          "position_rmse_600_m": 11.65050462935743,
+          "velocity_rmse_600_mps": 3.712414760027415,
+          "position_rmse_2500_m": 11.467139293367614,
+          "velocity_rmse_2500_mps": 3.6640131840499803,
+          "mode_accuracy": 0.521617293835068
+        },
+        {
+          "trajectory": 6,
+          "position_rmse_600_m": 8.012219898732452,
+          "velocity_rmse_600_mps": 2.2262602144989003,
+          "position_rmse_2500_m": 8.412796954056024,
+          "velocity_rmse_2500_mps": 2.655205689662776,
+          "mode_accuracy": 0.47758206565252204
+        },
+        {
+          "trajectory": 7,
+          "position_rmse_600_m": 10.549223177346672,
+          "velocity_rmse_600_mps": 4.168165209091495,
+          "position_rmse_2500_m": 11.337076193000053,
+          "velocity_rmse_2500_mps": 4.820587223156594,
+          "mode_accuracy": 0.5052041633306645
+        }
+      ],
+      "means": {
+        "position_rmse_600_m": 10.060319322936802,
+        "velocity_rmse_600_mps": 3.2772737282580606,
+        "position_rmse_2500_m": 10.553357489617813,
+        "velocity_rmse_2500_mps": 3.779886229635749,
+        "mode_accuracy": 0.5160128102481986
+      }
+    }
+  ],
+  "summary": [
+    {
+      "method": "Original_IMMKN",
+      "statistics": {
+        "position_rmse_600_m": {
+          "mean": 11.239831719157811,
+          "seed_sd": 0.2657356220359943
+        },
+        "velocity_rmse_600_mps": {
+          "mean": 3.371405525342857,
+          "seed_sd": 0.012021946903334666
+        },
+        "position_rmse_2500_m": {
+          "mean": 10.907640025772091,
+          "seed_sd": 0.05877451466506627
+        },
+        "velocity_rmse_2500_mps": {
+          "mean": 3.6793056592435356,
+          "seed_sd": 0.011272494642375959
+        },
+        "mode_accuracy": {
+          "mean": 0.622581398452095,
+          "seed_sd": 0.0015555395559159746
+        }
+      }
+    },
+    {
+      "method": "Structured_IMMKN",
+      "statistics": {
+        "position_rmse_600_m": {
+          "mean": 10.178605960625694,
+          "seed_sd": 0.020079714590488996
+        },
+        "velocity_rmse_600_mps": {
+          "mean": 3.194019892275254,
+          "seed_sd": 0.005567154854527352
+        },
+        "position_rmse_2500_m": {
+          "mean": 10.307478236243014,
+          "seed_sd": 0.010056741553849523
+        },
+        "velocity_rmse_2500_mps": {
+          "mean": 3.5329369081159947,
+          "seed_sd": 0.00695242170846113
+        },
+        "mode_accuracy": {
+          "mean": 0.6288697624766479,
+          "seed_sd": 0.0024109396137115976
+        }
+      }
+    },
+    {
+      "method": "EnsKNets_CVCT_2model",
+      "statistics": {
+        "position_rmse_600_m": {
+          "mean": 10.046873823932142,
+          "seed_sd": 0.018391253339613983
+        },
+        "velocity_rmse_600_mps": {
+          "mean": 3.2698450762428393,
+          "seed_sd": 0.007536538185184664
+        },
+        "position_rmse_2500_m": {
+          "mean": 10.544411023102608,
+          "seed_sd": 0.015477605171020556
+        },
+        "velocity_rmse_2500_mps": {
+          "mean": 3.769484049406701,
+          "seed_sd": 0.01035876638796387
+        },
+        "mode_accuracy": {
+          "mean": 0.5060048038430746,
+          "seed_sd": 0.01909405927575951
+        }
+      }
+    }
+  ],
+  "caveat": "Ens mode head has auxiliary true-mode supervision; IMM probability is likelihood posterior. Accuracy definitions agree here because model sets match, but objectives differ.",
+  "source_sha256": "adf1894dcbed644dc8db69718b72eca47c3852650c8186b14e90d0df96504c99"
+}
