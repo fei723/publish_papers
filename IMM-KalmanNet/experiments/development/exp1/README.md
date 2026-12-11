@@ -18,3 +18,17 @@ cat ../../comparison_suite/runs/exp1_cvct_development_20261211/status.json
 ```
 
 本阶段没有NCLT神经训练、人工Outage实验或最终架构定稿。先完成原结构复现／基线收敛，再优化内部参数学习并统一正式选模与预算。
+
+## 首轮与重试记录
+
+v1的原结构window10／frame1三种子训练均完成。官方网络从128步直接起训出现非有限梯度／损失，完整失败记录保存在v1目录，未删除。
+
+v2只重试官方网络，复用相同的观测缓存；使用观测标定标准差确定的统一数值尺度，并按16→32→64→128步递增序列长度。短序列起步与官方示例的训练长度接近，不改变网络结构／增益方程。该策略只解决训练启动与收敛问题，不预设测试性能改善。
+
+当前配置指向 `exp1_cvct_development_v2_20261211`。v1、v2分开保存，不能覆盖或将其混成正式多种子报告。`validate_original.py` 对v1原结构做独立的下游验证诊断，仍不评测测试集。
+
+不依赖PyTorch的进度入口：
+
+```bash
+python3 IMM-KalmanNet/experiments/development/exp1/status.py
+```

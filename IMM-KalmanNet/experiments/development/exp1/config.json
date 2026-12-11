@@ -1,5 +1,5 @@
 {
-  "experiment": "exp1_cvct_development_20261211",
+  "experiment": "exp1_cvct_development_v2_20261211",
   "stage": "training/validation convergence and original-method reproduction; not a final paper ranking",
   "base_commit": "89fa9d9",
   "dataset": "fixed CV/CT train20/validation8; test50 not evaluated in this development stage",
@@ -23,7 +23,7 @@
   },
   "official_sequence": 128,
   "official_batch": 16,
-  "official_coordinate_transform": "state scaling from training standard deviations (observed positions use nominal observation std), measurement scaling from nominal observation std; exactly reversible dynamics transform",
+  "official_coordinate_transform": "uniform numerical state/measurement scale from nominal observation std; reversible; no test statistics",
   "official_loss": "author-style MSE (KNet) / SmoothL1 (Split), normalized position coordinates",
   "selection": "development only: original-head validation loss; official validation trajectory position RMSE; selection rules differ and must be aligned before a formal paper comparison",
   "validation": {
@@ -34,5 +34,26 @@
   "jobs": 2,
   "no_test_based_selection": true,
   "final_architecture": "not frozen; reproduce original internal-parameter route before optimization",
-  "paper_modification": false
+  "paper_modification": false,
+  "reuse_cache_from": "exp1_cvct_development_20261211",
+  "queue_original": false,
+  "official_curriculum": [
+    {
+      "until": 300,
+      "length": 16
+    },
+    {
+      "until": 600,
+      "length": 32
+    },
+    {
+      "until": 1000,
+      "length": 64
+    },
+    {
+      "until": 1500,
+      "length": 128
+    }
+  ],
+  "reason_for_v2": "v1 original-route jobs complete; v1 official jobs had long-rollout nonfinite gradients/loss; retain all v1 logs and retry with author-length warm-up curriculum"
 }

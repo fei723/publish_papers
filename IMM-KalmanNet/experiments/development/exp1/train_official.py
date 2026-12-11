@@ -5,7 +5,7 @@ from adapters.official import KalmanNet,SplitKalmanNet
 
 
 def transform(A,H,records,R):
-    scale=np.maximum(np.std(np.concatenate([r['x'] for r in records]),axis=0),1e-3);obs=np.sqrt(np.diag(R))
+    obs=np.sqrt(np.diag(R));scale=np.full(A.shape[0],float(np.exp(np.log(obs).mean())))
     for j in range(len(H)):scale[np.argmax(abs(H[j]))]=obs[j]
     return A*scale[None,:]/scale[:,None],H*scale[None,:]/obs[:,None],scale,obs
 
@@ -36,7 +36,7 @@ def main():
         dump(out/'training.json',dict(method=a.method,seed=a.seed,stage='development only, no test evaluation',history=history,best_step=beststep,learning_rate=lr,sequence=CONFIG['official_sequence'],coordinate_transform=dict(state_scale=scale.tolist(),observation_scale=obs.tolist()),equations='official unchanged',validation_execution='GPU FP32 single trajectory; first600 samples'))
     checkpoint(0)
     for step in range(CONFIG['official_updates']):
-        xx=[];yy=[];T=CONFIG['official_sequence']
+        xx=[];yy=[];T=next(c['length'] for c in CONFIG['official_curriculum'] if step<c['until'])
         for i in rng.integers(0,len(cache['train']),CONFIG['official_batch']):
             r=cache['train'][i];begin=int(rng.integers(0,len(r['x'])-T+1));xx.append(r['x'][begin:begin+T]);yy.append(r['y'][begin:begin+T])
         yn,xn,_=prepare(np.stack(yy),np.stack(xx),H,pos,scale,obs);net.train();est=net.rollout(torch.tensor(yn,dtype=torch.float32,device='cuda'));target=torch.tensor(xn[:,:,pos],dtype=torch.float32,device='cuda')
@@ -46,5 +46,6 @@ def main():
         if not torch.isfinite(norm):dump(out/'FAILURE.json',dict(step=step+1,reason='nonfinite gradient'));return
         opt.step()
         if (step+1)%100==0:checkpoint(step+1,float(loss.detach()))
+    if beststep is None:dump(out/'FAILURE.json',dict(reason='No finite validation checkpoint'));return
     (out/'COMPLETE').write_text('Development convergence run complete; no test evaluated.\n')
 if __name__=='__main__':main()

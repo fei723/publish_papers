@@ -8,12 +8,17 @@ ROOT=Path(__file__).resolve().parent
 def main():
     RUN.mkdir(parents=True,exist_ok=True);guard=(RUN/'.supervisor.lock').open('w');fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB);logdir=RUN/'logs';logdir.mkdir(exist_ok=True);start=time.time()
     dump(RUN/'config.json',CONFIG);dump(RUN/'source.json',{'git_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),'sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in ROOT.iterdir() if p.is_file()}});state={'supervisor_pid':os.getpid(),'started_unix':start,'phase':'prepare shared train/validation cache','test_evaluated':False,'jobs':[]};dump(RUN/'status.json',state)
-    with (logdir/'cache.log.txt').open('w') as log:
-        p=subprocess.Popen([sys.executable,'-u',str(ROOT/'build_cache.py')],stdout=log,stderr=subprocess.STDOUT,cwd=ROOT);state['cache_pid']=p.pid;dump(RUN/'status.json',state);code=p.wait()
-    if code:state.update(phase='cache failed',exit_code=code);dump(RUN/'status.json',state);raise SystemExit(code)
+    if CONFIG.get('reuse_cache_from'):
+        original=RUN.parent/CONFIG['reuse_cache_from']/'training_cache.pt'
+        if not original.is_file():raise FileNotFoundError(original)
+        os.link(original,RUN/'training_cache.pt');state['cache_reused_from']=str(original);dump(RUN/'status.json',state)
+    else:
+        with (logdir/'cache.log.txt').open('w') as log:
+            p=subprocess.Popen([sys.executable,'-u',str(ROOT/'build_cache.py')],stdout=log,stderr=subprocess.STDOUT,cwd=ROOT);state['cache_pid']=p.pid;dump(RUN/'status.json',state);code=p.wait()
+        if code:state.update(phase='cache failed',exit_code=code);dump(RUN/'status.json',state);raise SystemExit(code)
     jobs=[]
     for seed in CONFIG['training_seeds']:
-        for w in [10,1]:jobs.append(dict(name=f'original_window{w}_seed{seed}',args=['train_original.py','--seed',str(seed),'--window',str(w)]))
+        for w in ([10,1] if CONFIG.get('queue_original',True) else []):jobs.append(dict(name=f'original_window{w}_seed{seed}',args=['train_original.py','--seed',str(seed),'--window',str(w)]))
     for seed in CONFIG['training_seeds']:
         for method in ['knet','split']:jobs.append(dict(name=f'{method}_seed{seed}',args=['train_official.py','--seed',str(seed),'--method',method]))
     state['phase']='GPU training and validation';state['jobs']=[dict(name=j['name'],status='queued') for j in jobs];dump(RUN/'status.json',state)
