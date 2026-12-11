@@ -38,7 +38,8 @@ def training_figures(root,output,only=None):
      if points:axes[0,col].plot([r['step'] for r in points],[r.get('loss_mean',r.get('loss')) for r in points],color=color,lw=1.4,label=f'Seed {seed}')
      points=[r for r in h if r.get('validation_rmse_m') is not None]
      if points:axes[1,col].plot([r['step'] for r in points],[r['validation_rmse_m'] for r in points],color=color,lw=1.4,label=f'Seed {seed}')
-    for ax in axes[:,col]:ax.grid(color='#E5E7EB',ls='--',lw=.6);ax.set_axisbelow(True);ax.set_xlabel('Training updates');
+    for ax in axes[:,col]:
+     ax.grid(color='#E5E7EB',ls='--',lw=.6);ax.set_axisbelow(True);ax.set_xlabel('Training updates')
      if ax.get_legend_handles_labels()[0]:ax.legend(frameon=False,fontsize=8)
     axes[0,col].set_title(stage);axes[0,col].set_ylabel('Training loss');axes[1,col].set_ylabel('Full-validation position RMSE / m')
    save(fig,output/f'{dataset}_{method}_training')
