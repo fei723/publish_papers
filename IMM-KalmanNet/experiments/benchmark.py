@@ -32,16 +32,16 @@ def check_layout(all_files=False):
             raise ValueError('Missing shared archive: ' + name)
     methods = json.loads((SUITE / 'configs/methods.json').read_text())
     if {m['id'] for m in methods['fixed_baselines']} != {
-        'IMM_calibrated', 'IMM_adaptive', 'IMM_mismatch', 'knet', 'split'
+        'IMM_calibrated', 'IMM_adaptive', 'IMM_mismatch', 'knet', 'split', 'ensknets'
     }:
         raise ValueError('Fixed baseline registry changed')
-    print('Verified', len(manifest), 'files; five baselines; legacy paths valid.')
+    print('Verified', len(manifest), 'files; six baselines; legacy paths valid.')
     print('Optional legacy raw data/runs may be absent in a fresh clone.')
 
 
 def main():
     entries = {'train': ('run.py', 'train'), 'evaluate': ('run.py', 'evaluate'),
-               'candidate': ('run_candidate.py',), 'classical': ('run_classical.py',),
+               'ensknets': ('run_ensknets.py',), 'candidate': ('run_candidate.py',), 'classical': ('run_classical.py',),
                'matrix': ('run_matrix.py',), 'select': ('select_checkpoints.py',),
                'verify': ('verify.py',), 'lorenz': ('lorenz.py',), 'datasets': ('sensor_datasets.py',), 'report': ('report.py',)}
     parser = argparse.ArgumentParser(description=__doc__, epilog=(

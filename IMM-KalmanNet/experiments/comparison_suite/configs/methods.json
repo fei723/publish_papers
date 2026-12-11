@@ -29,6 +29,23 @@
       "name": "Split-KalmanNet",
       "entry": "run.py",
       "source": "vendor/Split-KalmanNet"
+    },
+    {
+      "id": "ensknets",
+      "name": "EnsKNets",
+      "entry": "run_ensknets.py",
+      "source": "independent plain EnsKNets adaptation of Mari & Snidaro; not author code",
+      "datasets": [
+        "cvct",
+        "mujoco"
+      ],
+      "mode_supervision": "CV/CT true training labels; MuJoCo state regression only",
+      "completed_validation": "development/ensknets_cvct/reports/completed_comparison_20261211",
+      "status": "CV/CT three-seed validation complete; MuJoCo integration smoke; no new test scores",
+      "pending_datasets": {
+        "rml": "existing task uses 5D state, 4D observations; requires separate dimension/initialization adaptation",
+        "nclt": "nonlinear propagation and missing-observation interface pending"
+      }
     }
   ],
   "candidates": [

@@ -1,0 +1,13 @@
+{
+  "scope": "integration only; one gradient update smoke is not a performance benchmark",
+  "tests": "35 passed",
+  "test_set_evaluated": false,
+  "cvct_archive_seed17_full_validation_rmse_m": 10.526539855698594,
+  "cvct_previous_rmse_m": 10.526540040969849,
+  "mujoco_one_update_train_and_validation_complete": true,
+  "mujoco_validation_trajectories": 6,
+  "unsupported_datasets": [
+    "rml:5D state/4D observations",
+    "nclt:nonlinear/missing observations"
+  ]
+}

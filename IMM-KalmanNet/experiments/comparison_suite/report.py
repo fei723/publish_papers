@@ -7,8 +7,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from common import ROOT
-NAMES={'knet':'KalmanNet','split':'Split-KalmanNet','Joint_QR':'Joint-QR IMM','IMM_calibrated':'Calibrated IMM','IMM_adaptive':'Adaptive IMM','IMM_mismatch':'Mismatched IMM'}
-COLORS={'knet':'#C84B31','split':'#2A9D8F','Joint_QR':'#0F4C81','IMM_calibrated':'#CA933E','IMM_adaptive':'#8973A8','IMM_mismatch':'#8A8D93'}
+NAMES={'ensknets':'EnsKNets','knet':'KalmanNet','split':'Split-KalmanNet','Joint_QR':'Joint-QR IMM','IMM_calibrated':'Calibrated IMM','IMM_adaptive':'Adaptive IMM','IMM_mismatch':'Mismatched IMM'}
+COLORS={'ensknets':'#76532E','knet':'#C84B31','split':'#2A9D8F','Joint_QR':'#0F4C81','IMM_calibrated':'#CA933E','IMM_adaptive':'#8973A8','IMM_mismatch':'#8A8D93'}
 
 def group(rows,method=None,official=False):
     values=defaultdict(list);failed=0
@@ -23,8 +23,8 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--runs',type=Path,default=ROOT/'runs');p.add_argument('--candidate-root',type=Path);p.add_argument('--candidate-label',default='Joint-QR IMM');p.add_argument('--output',type=Path,default=ROOT/'reports/pilot_20261211');a=p.parse_args();NAMES['Joint_QR']=a.candidate_label;a.output.mkdir(parents=True,exist_ok=True);summary=[];allvalues={};plt.rcParams.update({'font.family':'serif','font.serif':['Times New Roman','DejaVu Serif'],'font.size':9,'axes.spines.top':False,'axes.spines.right':False,'axes.labelsize':10,'xtick.labelsize':8,'ytick.labelsize':8,'pdf.fonttype':42})
     for dataset in ['cvct','rml','mujoco']:
         values={};classical=a.runs/f'classical/{dataset}/evaluation.json';old=json.loads((classical if classical.exists() else ROOT/f'inputs/previous/runs/final_{dataset}_seed17/evaluation.json').read_text())['runs'];ref=json.loads((ROOT/f'references/joint_qr/evaluation/{dataset}_seed17/evaluation.json').read_text())['runs']
-        for method in ['IMM_calibrated','IMM_adaptive','IMM_mismatch','Joint_QR','knet','split']:
-            isofficial=method in ['knet','split'];file=a.runs/f'{dataset}_{method}_seed17/evaluation.json'
+        for method in ['IMM_calibrated','IMM_adaptive','IMM_mismatch','Joint_QR','knet','split','ensknets']:
+            isofficial=method in ['knet','split','ensknets'];file=a.runs/f'{dataset}_{method}_seed17/evaluation.json'
             if isofficial and not file.exists():continue
             raw=json.loads(file.read_text())['rows'] if isofficial else ref if method=='Joint_QR' else old
             candidate=(a.candidate_root is not None and method=='Joint_QR')
@@ -55,7 +55,7 @@ def main():
     plt.close(fig)
     fig,axes=plt.subplots(1,3,figsize=(11,3),constrained_layout=True)
     for ax,kind in zip(axes,['cvct','rml','mujoco']):
-        for method in ['knet','split']:
+        for method in ['knet','split','ensknets']:
             f=a.runs/f'{kind}_{method}_seed17/example.npz'
             if not f.exists():continue
             z=np.load(f);pos=z['position'];err=np.linalg.norm(z['estimate'][:,pos]-z['truth'][:,pos],axis=1);ax.plot(np.arange(2,len(err)),err[2:],label=NAMES[method],color=COLORS[method],lw=1,alpha=.8)

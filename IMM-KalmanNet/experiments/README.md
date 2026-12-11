@@ -9,7 +9,7 @@ experiments/
 ├── benchmark.py                  统一命令入口
 ├── comparison_suite/             当前 benchmark，自包含、可复制到其他机器
 │   ├── candidates/               自己的 IMM-KN 候选；日常优化位置
-│   ├── configs/methods.json       五类固定对照与候选注册信息
+│   ├── configs/methods.json       六类固定对照与候选注册信息
 │   ├── adapters/                 官方基线的任务/设备适配
 │   ├── vendor/                   官方原始源码，保持不改
 │   ├── inputs/                   固定数据、划分与原观测协议
@@ -80,3 +80,5 @@ python3 benchmark.py report --candidate-root runs/my_candidate \
 ## 独立论文重实现
 
 [Mari & Snidaro 2026：EnsKNets / AttEnsKNets](reproductions/mari_snidaro_2026/README.md) 单独保存论文结构、参数、假设、两阶段训练及留出评估；不替换IMM-KN。当前为按公开描述的重实现，作者源码和原始数据尚不可用，不能称为完全相同数值复现。
+
+普通 EnsKNets 已注册为第六类 baseline；训练、验证和测试入口及已完成结果见 [接入说明](comparison_suite/docs/ENSKNETS.md)。原冻结五方法历史报告保持原样，不自动填入未完成的结果。
