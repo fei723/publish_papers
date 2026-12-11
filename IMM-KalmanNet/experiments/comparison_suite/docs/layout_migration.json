@@ -1,0 +1,50 @@
+{
+  "base_commit": "78bec95",
+  "legacy_entries_moved": [
+    "EXPERIMENT_NOTES.md",
+    "README_window.md",
+    "REPRODUCE_REVISION.txt",
+    "cvct_core.py",
+    "eval_real_obs_check.py",
+    "function.py",
+    "gen_mj_planar_traj.py",
+    "gen_real_obs_check.py",
+    "generate_english_figures.py",
+    "generate_window_data.py",
+    "model",
+    "model_cvct",
+    "model_mj_planar",
+    "model_mj_planar_trained",
+    "model_mj_sagittal",
+    "new_test.py",
+    "parameters_train.py",
+    "parameters_tst.py",
+    "reproduce_paper.py",
+    "requirements_revision.txt",
+    "results",
+    "revision",
+    "run_mj_planar_trained.py",
+    "run_mujoco_val.py",
+    "run_sim_cvct.py",
+    "run_window_experiment.py",
+    "test_window_imm.py",
+    "tests",
+    "thor",
+    "thor_magni_robot",
+    "train.py",
+    "tst.py",
+    "verify_cpu.py",
+    "window_imm.py"
+  ],
+  "legacy_links": {
+    "artifacts": "../artifacts",
+    "reports": "../reports",
+    "data": "../data",
+    "runs": "../runs/legacy"
+  },
+  "suite_moves": {
+    "candidate_jointqr.py": "candidates/joint_qr/adapter.py (old import retained)",
+    "test_adapters.py": "tests/test_official_adapters.py"
+  },
+  "unchanged": "Official vendor source, frozen inputs, weights, per-run records and manuscript files"
+}

@@ -1,3 +1,7 @@
+# 当前 benchmark 主工作区
+
+统一入口：从 experiments 目录运行 `python benchmark.py --help`。日常优化只修改 candidates 中自己的版本；vendor、reference_code 和 releases 保持冻结。
+
 # 官方神经滤波对比实验（5090 → Mac）
 
 此目录可独立复制，统一保存官方源码、实验输入、适配器、训练权重和结果。论文正文及原有图表不在本次修改范围内。按用户最新要求不整合 FilterNet。
@@ -23,7 +27,7 @@ cd IMM-KalmanNet/experiments/comparison_suite
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest test_adapters.py -q
+python -m pytest tests/ -q
 # 训练要求 CUDA，默认 seed=17，每组 1000 次更新；新输出目录避免覆盖旧权重
 PYTHON_BIN="$PWD/.venv/bin/python" bash run_pilot.sh
 # 单独入口
@@ -76,14 +80,14 @@ python reference_code/joint_qr_bench/evaluate.py --dataset rml \
 
 ### 替换自己的 IMM-KN
 
-`run_candidate.py` 是独立评测接口；工厂函数 `build(checkpoint, spec, device)` 返回 `predict(observations)`，只能接收观测并输出 `(时间, 状态维数)`，不能接收测试真值。示例 `candidate_jointqr.py` 使用现有候选权重，之后可以替换成新的 IMM-KN，五种对照均不随候选一起改动。
+`run_candidate.py` 是独立评测接口；工厂函数 `build(checkpoint, spec, device)` 返回 `predict(observations)`，只能接收观测并输出 `(时间, 状态维数)`，不能接收测试真值。示例 `candidates/joint_qr/adapter.py` 使用现有候选权重，之后可以替换成新的 IMM-KN，五种对照均不随候选一起改动。
 
 ```bash
 # 用现有候选核验入口；--limit 仅冒烟测试，报告禁止把它混入完整对比
 python run_candidate.py --dataset rml --checkpoint references/joint_qr/models/rml_seed17/weights.pt \
   --output runs/smoke_candidate_rml --limit 1
 # 完整候选，三个数据集分别运行；替换 --factory my_immkn:build 与权重即可
-python run_candidate.py --dataset rml --factory candidate_jointqr:build \
+python run_candidate.py --dataset rml --factory candidates.joint_qr.adapter:build \
   --checkpoint references/joint_qr/models/rml_seed17/weights.pt --output runs/my_candidate/rml
 # cvct、mujoco 同理，完成三个数据集后统一绘图
 python report.py --runs releases/pilot_20261211/selected \
@@ -91,3 +95,11 @@ python report.py --runs releases/pilot_20261211/selected \
 ```
 
 以后建议在 `candidates/版本名/` 保存新网络源码/配置，输出放独立运行目录。此阶段先冻结数据与指标，不继续改 IMM-KN 网络，也不修改投稿正文。`reference_code` 保留历史源码原貌，但统一入口会恢复其导入时的旧 `.cuda()` 全局补丁，避免影响后续 GPU 候选模型。
+
+## 日常编辑与冻结边界
+
+- 当前主入口为上级的 `benchmark.py`；原来的直接脚本入口仍可用。
+- 新候选放 `candidates/版本名/`，任务适配放 `adapters/`；不修改 vendor 或 reference_code 来开发自己的方法。
+- `FROZEN_SHA256.json` 核验固定源实现、输入、权重和结果；`SHA256.json` 额外记录当前工作代码检查点。
+- 新归档使用 `python archive.py --name immkn_v2_seed17 --runs runs/my_candidate --reports reports/IMM-KN-v2`，不会覆盖 `pilot_20261211`。新归档的运行数据在其 `runs/` 下；原 pilot 的相对布局为历史版本，保持不变。
+- 原 `candidate_jointqr:build` 继续兼容，实际实现已移入 `candidates.joint_qr.adapter:build`。测试位置改为 `tests/`。

@@ -3,7 +3,7 @@ import copy,json,sys
 from pathlib import Path
 import numpy as np
 import torch
-ROOT=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT))
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from adapters.official import KalmanNet,SplitKalmanNet
 
 

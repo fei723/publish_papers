@@ -103,7 +103,7 @@ def main():
   (a.output/f'mode_results_{lang}.tex').write_text('\n'.join(lines)+'\n')
  if a.sync_manuscripts:
   for directory,lang in [('manuscript_springer','en'),('manuscript_zh','zh')]:
-   destination=ROOT.parent/directory
+   destination=ROOT.parent.parent/directory
    for table in ['main_results','ablation_results','mode_results']:
     shutil.copy2(a.output/f'{table}_{lang}.tex',destination/'tables'/f'{table}.tex')
    shutil.copy2(a.output/'summary_values.tex',destination/'tables/summary_values.tex')

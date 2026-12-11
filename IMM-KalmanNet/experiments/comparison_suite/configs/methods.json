@@ -1,0 +1,44 @@
+{
+  "fixed_baselines": [
+    {
+      "id": "IMM_calibrated",
+      "name": "Calibrated IMM",
+      "entry": "run_classical.py",
+      "parameters": "inputs/previous/runs/final_<dataset>_seed17/protocol.json"
+    },
+    {
+      "id": "IMM_adaptive",
+      "name": "Adaptive IMM",
+      "entry": "run_classical.py",
+      "adaptive": "innovation-based diagonal R update; frozen implementation in reference_code"
+    },
+    {
+      "id": "IMM_mismatch",
+      "name": "Mismatched IMM",
+      "entry": "run_classical.py",
+      "role": "fixed-seed parameter mismatch stress test"
+    },
+    {
+      "id": "knet",
+      "name": "KalmanNet",
+      "entry": "run.py",
+      "source": "vendor/KalmanNet_TSP"
+    },
+    {
+      "id": "split",
+      "name": "Split-KalmanNet",
+      "entry": "run.py",
+      "source": "vendor/Split-KalmanNet"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "joint_qr_reference",
+      "factory": "candidates.joint_qr.adapter:build",
+      "checkpoint": "references/joint_qr/models/<dataset>_seed17/weights.pt",
+      "status": "Frozen exploratory reference; not automatically the manuscript model"
+    }
+  ],
+  "protocol": "protocol.json",
+  "policy": "Keep data, observation seeds, initialization and metrics fixed while replacing the candidate. No FilterNet integration."
+}

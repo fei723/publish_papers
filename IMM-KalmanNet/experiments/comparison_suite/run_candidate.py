@@ -6,7 +6,7 @@ import torch
 from common import ROOT,BASE,load,observation,trajectory_metrics
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--dataset',required=True,choices=['cvct','rml','mujoco']);p.add_argument('--factory',default='candidate_jointqr:build');p.add_argument('--checkpoint',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--name',default='IMMKN_candidate');p.add_argument('--limit',type=int,help='Smoke only; never mix limited results into full benchmark');a=p.parse_args();torch.set_num_threads(1);spec,_,_,test,_=load(a.dataset,BASE);module,entry=a.factory.split(':');predict=getattr(importlib.import_module(module),entry)(a.checkpoint,spec,'cpu');a.output.mkdir(parents=True,exist_ok=False);rows=[];started=time.time();examples={}
+    p=argparse.ArgumentParser();p.add_argument('--dataset',required=True,choices=['cvct','rml','mujoco']);p.add_argument('--factory',default='candidates.joint_qr.adapter:build');p.add_argument('--checkpoint',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--name',default='IMMKN_candidate');p.add_argument('--limit',type=int,help='Smoke only; never mix limited results into full benchmark');a=p.parse_args();torch.set_num_threads(1);spec,_,_,test,_=load(a.dataset,BASE);module,entry=a.factory.split(':');predict=getattr(importlib.import_module(module),entry)(a.checkpoint,spec,'cpu');a.output.mkdir(parents=True,exist_ok=False);rows=[];started=time.time();examples={}
     for i,r in enumerate(test[:a.limit] if a.limit else test):
         for trial in range(3 if a.dataset=='mujoco' else 1):
             y=observation(r,spec,81000+100*i+trial)

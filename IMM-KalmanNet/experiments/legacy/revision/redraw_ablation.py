@@ -27,6 +27,6 @@ def main():
  (a.output/'ablation_plot_data.json').write_text(json.dumps(dict(sampling='One ratio per independent trajectory; seed17; average robot noise repeats first',density='Scott KDE within observed support; each violin normalized to equal maximum width',points='All trajectories; fixed horizontal-only jitter; no trimming',datasets=export),indent=2)+'\n')
  if a.sync_manuscripts:
   for directory in ['manuscript_springer','manuscript_zh']:
-   for ext in ['pdf','png']:shutil.copy2(a.output/f'final_ablation.{ext}',ROOT.parent/directory/'figures/final'/f'final_ablation.{ext}')
+   for ext in ['pdf','png']:shutil.copy2(a.output/f'final_ablation.{ext}',ROOT.parent.parent/directory/'figures/final'/f'final_ablation.{ext}')
  print('Updated module-ablation figure only:',a.output/'final_ablation.png')
 if __name__=='__main__':main()

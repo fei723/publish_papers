@@ -1,15 +1,31 @@
-"""Freeze the completed pilot without deleting earlier experiments or raw failures."""
-import json,hashlib,shutil
+"""Create a named release without overwriting an earlier experiment."""
+import argparse
+import shutil
 from pathlib import Path
-from common import ROOT
+from inventory import ROOT, write_release_manifest, write_inventories
+
 
 def main():
-    release=ROOT/'releases/pilot_20261211';release.mkdir(parents=True,exist_ok=False)
-    for path in (ROOT/'runs').iterdir():
-        if path.is_dir():shutil.copytree(path,release/path.name)
-        elif path.suffix in ['.json','.txt']:shutil.copy2(path,release/path.name)
-    for name in ['protocol.json','SOURCES.json']:shutil.copy2(ROOT/name,release/name)
-    shutil.copytree(ROOT/'reports',release/'reports')
-    manifest={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in ROOT.rglob('*') if f.is_file() and f.relative_to(ROOT).parts[0]!='runs' and '__pycache__' not in f.parts and '.pytest_cache' not in f.parts and f.name!='SHA256.json'}
-    (ROOT/'SHA256.json').write_text(json.dumps(manifest,indent=2)+'\n');print('Archived',len(manifest),'files',release)
-if __name__=='__main__':main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--name', required=True, help='New release directory name, e.g. immkn_v2_seed17')
+    parser.add_argument('--runs', type=Path, default=ROOT / 'runs')
+    parser.add_argument('--reports', type=Path, default=ROOT / 'reports')
+    args = parser.parse_args()
+    if args.name in {'.', '..'} or Path(args.name).name != args.name:
+        parser.error('--name must be a single directory name')
+    if not args.runs.is_dir() or not args.reports.is_dir():
+        parser.error('Both --runs and --reports must exist before archiving')
+    release = ROOT / 'releases' / args.name
+    release.mkdir(parents=True, exist_ok=False)
+    shutil.copytree(args.runs, release / 'runs')
+    shutil.copytree(args.reports, release / 'reports')
+    for name in ['protocol.json', 'SOURCES.json']:
+        shutil.copy2(ROOT / name, release / name)
+    shutil.copytree(ROOT / 'configs', release / 'configs')
+    write_release_manifest(release)
+    frozen, total = write_inventories()
+    print('Archived:', release, '; frozen files:', frozen, '; checkpoint files:', total)
+
+
+if __name__ == '__main__':
+    main()

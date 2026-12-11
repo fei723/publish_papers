@@ -117,7 +117,7 @@ def _generate(runs,output,colors,labels):
 
 def sync(output):
     for directory in ['manuscript_springer','manuscript_zh']:
-        target=ROOT.parent/directory/'figures/final';target.mkdir(exist_ok=True,parents=True)
+        target=ROOT.parent.parent/directory/'figures/final';target.mkdir(exist_ok=True,parents=True)
         for name in OUTPUTS:
             for ext in ['png','pdf']:shutil.copy2(output/f'{name}.{ext}',target/f'{name}.{ext}')
 
