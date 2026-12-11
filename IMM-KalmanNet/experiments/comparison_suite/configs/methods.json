@@ -40,5 +40,14 @@
     }
   ],
   "protocol": "protocol.json",
-  "policy": "Keep data, observation seeds, initialization and metrics fixed while replacing the candidate. No FilterNet integration."
+  "policy": "Keep data, observation seeds, initialization and metrics fixed while replacing the candidate. No FilterNet integration.",
+  "extensions": [
+    {
+      "task": "lorenz63_v1",
+      "entry": "lorenz.py",
+      "config": "configs/lorenz.json",
+      "neural_training": false,
+      "scope": "nonlinear supplementary task; IMM variants use EKF and fixed rho hypotheses"
+    }
+  ]
 }

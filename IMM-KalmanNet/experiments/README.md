@@ -66,3 +66,7 @@ python3 benchmark.py report --candidate-root runs/my_candidate \
 - `legacy/data`、`legacy/runs` 也为内部链接；未下载旧原始数据/未产生运行时，它们可以暂时无目标目录。旧脚本命令在 `legacy/` 下执行。
 - 历史模拟器生成脚本仍依赖其原项目，迁移并不意味着补齐外部模拟器。
 - 当前冻结版本的整体清单为 `comparison_suite/SHA256.json`；`FROZEN_SHA256.json` 专门核验固定源码/输入/权重/结果，允许日常修改自己的候选。`benchmark.py check --all` 额外核验本次重构检查点的活跃文件。
+
+## Lorenz 非线性补充任务
+
+新增入口 `python3 benchmark.py lorenz --help`。生成协议、传统IMM-EKF对照及神经适配说明见 `comparison_suite/tasks/lorenz/README.md`。已提供独立完整轨迹数据和传统滤波验证；不训练神经网络，不改变原线性任务，也不计算不存在的运动模式准确率。

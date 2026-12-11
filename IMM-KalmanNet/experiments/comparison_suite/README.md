@@ -103,3 +103,7 @@ python report.py --runs releases/pilot_20261211/selected \
 - `FROZEN_SHA256.json` 核验固定源实现、输入、权重和结果；`SHA256.json` 额外记录当前工作代码检查点。
 - 新归档使用 `python archive.py --name immkn_v2_seed17 --runs runs/my_candidate --reports reports/IMM-KN-v2`，不会覆盖 `pilot_20261211`。新归档的运行数据在其 `runs/` 下；原 pilot 的相对布局为历史版本，保持不变。
 - 原 `candidate_jointqr:build` 继续兼容，实际实现已移入 `candidates.joint_qr.adapter:build`。测试位置改为 `tests/`。
+
+## Lorenz-63 补充扩展
+
+实现位于 `tasks/lorenz/`，配置为 `configs/lorenz.json`，入口为 `lorenz.py`（或上级 `benchmark.py lorenz`）。这是无量纲非线性状态估计任务：独立生成数据、传统EKF/IMM-EKF验证、官方神经网络非线性接口以及IMM-KN工厂接口；本次不训练、不将随机网络作为对比结果。详见 `tasks/lorenz/README.md`。原五类对照只在线性主任务内保持原协议，本扩展的IMM使用EKF传播。
