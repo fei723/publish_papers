@@ -1,3 +1,5 @@
+> Split修订说明（2026-12-11）：旧Pilot对Split使用了位置损失，结合其状态detach导致速度输出层零梯度。旧结果保留审计，但不能作为有效官方baseline成绩。当前训练入口已恢复全状态监督并检查目标版本；详见上级development/exp1/SPLIT_DIAGNOSIS.md。
+
 # 当前 benchmark 主工作区
 
 统一入口：从 experiments 目录运行 `python benchmark.py --help`。日常优化只修改 candidates 中自己的版本；vendor、reference_code 和 releases 保持冻结。
@@ -111,3 +113,5 @@ python report.py --runs releases/pilot_20261211/selected \
 ## 提供数据的独立导入
 
 已将FilterNet仓库实际提供的三类数据搬入 `inputs/filternet_datasets_v1/`，共14组设置。只整合数据，不整合FilterNet神经方法。原文件、来源提交、时间对齐处理和NPZ分别保存，参见 `tasks/sensor_datasets/README.md`。传统滤波验证与图表位于 `releases/provided_datasets_20261211/reports/`，入口 `python sensor_datasets.py --help`。
+
+修复后重新跑基线时使用新目录，例如 `RUN_ROOT=runs/pilot_fullstate JOBS=2 bash run_pilot.sh`，或 `python run_matrix.py --run-root runs/fullstate_recheck --seeds 17 29 41`。旧Split权重缺少正确目标版本时，训练矩阵、选模与评测会拒绝自动复用，不会覆盖历史文件。新归档的protocol采用configs/active_training_protocol.json，原Pilot协议另存。

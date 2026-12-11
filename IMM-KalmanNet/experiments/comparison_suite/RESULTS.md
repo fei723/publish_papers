@@ -1,3 +1,5 @@
+> Split修订说明（2026-12-11）：旧Pilot对Split使用了位置损失，结合其状态detach导致速度输出层零梯度。旧结果保留审计，但不能作为有效官方baseline成绩。当前训练入口已恢复全状态监督并检查目标版本；详见上级development/exp1/SPLIT_DIAGNOSIS.md。
+
 # Benchmark 工程跑通报告
 
 固定五种对照：Calibrated IMM、Adaptive IMM、Mismatched IMM、KalmanNet、Split-KalmanNet。当前候选为已冻结的探索性 Joint-QR IMM，仅作为 IMM-KN 接口示例。

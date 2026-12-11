@@ -1,0 +1,226 @@
+{
+  "scope": "validation only, not paper ranking",
+  "test_evaluated": false,
+  "execution": "CPU FP32, scalar independent trajectory, full2500frames",
+  "rows": [
+    {
+      "seed": 17,
+      "status": "validation_finite",
+      "selected_step": 1500,
+      "checkpoint_sha256": "e6e704bd1a58dcfc9f0a421622937e5a9389cd9b763967b0fd38e949ef4fc0c1",
+      "P_output_row_weight_change": [
+        0.01573842763900757,
+        0.0270521342754364,
+        0.02634386345744133,
+        0.02654711902141571
+      ],
+      "velocity_output_rows_updated": true,
+      "mean_rmse_first600_m": 10.507067848959174,
+      "mean_rmse_full_m": 10.903489959176383,
+      "trajectories": [
+        {
+          "trajectory": 0,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 9.4231184088442,
+          "rmse_2500_m": 10.503098416930063
+        },
+        {
+          "trajectory": 1,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 9.544156901412025,
+          "rmse_2500_m": 10.004743153305824
+        },
+        {
+          "trajectory": 2,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 10.913213845729038,
+          "rmse_2500_m": 10.43797839220469
+        },
+        {
+          "trajectory": 3,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 10.850713696997472,
+          "rmse_2500_m": 11.670982019533827
+        },
+        {
+          "trajectory": 4,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 12.251157195084597,
+          "rmse_2500_m": 12.564410369486303
+        },
+        {
+          "trajectory": 5,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 11.96385905492747,
+          "rmse_2500_m": 11.775480183328407
+        },
+        {
+          "trajectory": 6,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 8.391265008420051,
+          "rmse_2500_m": 8.706527609265942
+        },
+        {
+          "trajectory": 7,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 10.719058680258549,
+          "rmse_2500_m": 11.564699529356007
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "status": "validation_finite",
+      "selected_step": 1500,
+      "checkpoint_sha256": "17c6498b58a3574e989c3cbbca8e1f80020d5070e39f2211488c5d3af18aef0f",
+      "P_output_row_weight_change": [
+        0.018634967505931854,
+        0.01058356836438179,
+        0.016945451498031616,
+        0.01754084974527359
+      ],
+      "velocity_output_rows_updated": true,
+      "mean_rmse_first600_m": 10.556222391509259,
+      "mean_rmse_full_m": 11.02462466696105,
+      "trajectories": [
+        {
+          "trajectory": 0,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 9.59124075072668,
+          "rmse_2500_m": 10.70965141679017
+        },
+        {
+          "trajectory": 1,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 9.534359802032899,
+          "rmse_2500_m": 10.107323032387104
+        },
+        {
+          "trajectory": 2,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 10.879537767506118,
+          "rmse_2500_m": 10.479086886810936
+        },
+        {
+          "trajectory": 3,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 11.076578416978043,
+          "rmse_2500_m": 11.812541736706388
+        },
+        {
+          "trajectory": 4,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 12.196058588245755,
+          "rmse_2500_m": 12.68420904569838
+        },
+        {
+          "trajectory": 5,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 12.052649437264913,
+          "rmse_2500_m": 11.854916677621373
+        },
+        {
+          "trajectory": 6,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 8.35141324668643,
+          "rmse_2500_m": 8.846184925831327
+        },
+        {
+          "trajectory": 7,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 10.767941122633239,
+          "rmse_2500_m": 11.703083613842708
+        }
+      ]
+    },
+    {
+      "seed": 41,
+      "status": "validation_finite",
+      "selected_step": 1500,
+      "checkpoint_sha256": "5fb80b87273997202f1b4416a7f9e7e5247928611297a274e8378a1f777d5bd2",
+      "P_output_row_weight_change": [
+        0.024559542536735535,
+        0.024823173880577087,
+        0.02489730715751648,
+        0.028228620067238808
+      ],
+      "velocity_output_rows_updated": true,
+      "mean_rmse_first600_m": 10.615968903658796,
+      "mean_rmse_full_m": 11.016453386621329,
+      "trajectories": [
+        {
+          "trajectory": 0,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 9.512083082166242,
+          "rmse_2500_m": 10.591580960460355
+        },
+        {
+          "trajectory": 1,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 9.739208179200583,
+          "rmse_2500_m": 10.30611733151072
+        },
+        {
+          "trajectory": 2,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 10.828994886326917,
+          "rmse_2500_m": 10.428033869176817
+        },
+        {
+          "trajectory": 3,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 11.201852629780335,
+          "rmse_2500_m": 11.776193096403654
+        },
+        {
+          "trajectory": 4,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 12.255084496470744,
+          "rmse_2500_m": 12.60018533166647
+        },
+        {
+          "trajectory": 5,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 12.124989269190491,
+          "rmse_2500_m": 11.845971831394202
+        },
+        {
+          "trajectory": 6,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 8.462347296517958,
+          "rmse_2500_m": 8.834050456065441
+        },
+        {
+          "trajectory": 7,
+          "frames": 2500,
+          "finite": true,
+          "rmse_600_m": 10.8031913896171,
+          "rmse_2500_m": 11.74949421629298
+        }
+      ]
+    }
+  ]
+}

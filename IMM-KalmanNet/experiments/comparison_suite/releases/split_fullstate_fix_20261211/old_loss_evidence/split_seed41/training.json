@@ -1,0 +1,90 @@
+{
+  "method": "split",
+  "seed": 41,
+  "stage": "development only, no test evaluation",
+  "history": [
+    {
+      "step": 0,
+      "loss": null,
+      "validation_position_rmse_m": null,
+      "seconds": 2.0964627265930176
+    },
+    {
+      "step": 100,
+      "loss": 18.40298080444336,
+      "validation_position_rmse_m": null,
+      "seconds": 9.663280963897705
+    },
+    {
+      "step": 200,
+      "loss": 10.430410385131836,
+      "validation_position_rmse_m": null,
+      "seconds": 16.258323669433594
+    },
+    {
+      "step": 300,
+      "loss": 6.565304756164551,
+      "validation_position_rmse_m": null,
+      "seconds": 22.375242710113525
+    },
+    {
+      "step": 400,
+      "loss": 259.0232849121094,
+      "validation_position_rmse_m": null,
+      "seconds": 31.464357137680054
+    },
+    {
+      "step": 500,
+      "loss": 83.6256103515625,
+      "validation_position_rmse_m": null,
+      "seconds": 40.505730628967285
+    },
+    {
+      "step": 600,
+      "loss": 49.2994384765625,
+      "validation_position_rmse_m": null,
+      "seconds": 49.18373990058899
+    },
+    {
+      "step": 700,
+      "loss": 242279.140625,
+      "validation_position_rmse_m": null,
+      "seconds": 63.209898471832275
+    },
+    {
+      "step": 800,
+      "loss": 49459.20703125,
+      "validation_position_rmse_m": null,
+      "seconds": 78.51396059989929
+    },
+    {
+      "step": 900,
+      "loss": 462545.5,
+      "validation_position_rmse_m": null,
+      "seconds": 92.96414828300476
+    },
+    {
+      "step": 1000,
+      "loss": 5083837.0,
+      "validation_position_rmse_m": null,
+      "seconds": 107.62661528587341
+    }
+  ],
+  "best_step": null,
+  "learning_rate": 0.0001,
+  "sequence": 128,
+  "coordinate_transform": {
+    "state_scale": [
+      12.24744871391589,
+      12.247448713915889,
+      12.24744871391589,
+      12.247448713915889
+    ],
+    "observation_scale": [
+      12.24744871391589,
+      12.24744871391589
+    ]
+  },
+  "equations": "official unchanged",
+  "validation_execution": "GPU FP32 single trajectory; first600 samples"
+}

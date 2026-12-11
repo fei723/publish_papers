@@ -2,6 +2,7 @@
 import argparse,json,time,torch,numpy as np
 from common import RUN,SUITE,CONFIG,dump
 from adapters.official import KalmanNet,SplitKalmanNet
+from training_objectives import split_state_loss,SPLIT_OBJECTIVE_VERSION
 
 
 def transform(A,H,records,R):
@@ -19,7 +20,7 @@ def training_loss(method,estimate,target,position):
     if method=='knet':return (estimate[:,8:][:,:,position]-target[:,8:][:,:,position]).square().mean()
     # Split detaches the posterior between timesteps, as the official code does.
     # Position-only loss would leave velocity-gain output rows unsupervised.
-    return torch.nn.functional.smooth_l1_loss(estimate[:,8:],target[:,8:])
+    return split_state_loss(estimate,target)
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--method',required=True,choices=['knet','split']);p.add_argument('--seed',required=True,type=int);a=p.parse_args();torch.set_num_threads(1);torch.manual_seed(a.seed);rng=np.random.default_rng(a.seed)

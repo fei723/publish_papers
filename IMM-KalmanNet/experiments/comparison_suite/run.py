@@ -5,6 +5,7 @@ import numpy as np
 import torch
 from common import ROOT,BASE,load,observation,trajectory_metrics
 from adapters.official import KalmanNet,SplitKalmanNet
+from training_objectives import split_state_loss,SPLIT_OBJECTIVE_VERSION
 from revision.consistent_imm import Spec,filter_imm,spd
 METHODS={'knet':KalmanNet,'split':SplitKalmanNet}
 
@@ -45,15 +46,15 @@ def train(a):
         except (ValueError,FloatingPointError):v=float('inf')
         entry=dict(step=step,loss=loss,validation_rmse_m=v if np.isfinite(v) else None,seconds=time.time()-started);history.append(entry);print(a.dataset,a.method,entry,flush=True)
         if np.isfinite(v) and v<best:
-            best=v;beststep=step;torch.save(dict(state={k:v.detach().cpu().clone() for k,v in net.state_dict().items()},method=a.method,dataset=a.dataset,seed=a.seed,A=A,H=H,selected_step=step,validation_rmse_m=best,translation_centering='first noisy observation position only'),out/'weights.pt')
-        dump(out/'training.json',dict(dataset=a.dataset,method=a.method,seed=a.seed,updates=a.steps,learning_rate=a.learning_rate,best_step=beststep,history=history,normalization='subtract first observed position; losses divided by nominal position variance sum',seconds=time.time()-started))
+            best=v;beststep=step;torch.save(dict(state={k:v.detach().cpu().clone() for k,v in net.state_dict().items()},method=a.method,training_objective=SPLIT_OBJECTIVE_VERSION if a.method=='split' else 'position_mse_v1',dataset=a.dataset,seed=a.seed,A=A,H=H,selected_step=step,validation_rmse_m=best,translation_centering='first noisy observation position only'),out/'weights.pt')
+        dump(out/'training.json',dict(dataset=a.dataset,method=a.method,seed=a.seed,updates=a.steps,training_objective=SPLIT_OBJECTIVE_VERSION if a.method=='split' else 'position_mse_v1',learning_rate=a.learning_rate,best_step=beststep,history=history,normalization='subtract first observed position; losses divided by nominal position variance sum',seconds=time.time()-started))
     checkpoint(0)
     for step in range(a.steps):
         x=[]
         for i in rng.integers(0,len(tr),16):
             xx=tr[i]['x'];begin=int(rng.integers(0,len(xx)-64+1));x.append(xx[begin:begin+64])
-        x=np.stack(x);ff=np.exp(rng.uniform(np.log(.16),np.log(4),(16,2)));factor=np.repeat(ff[:,0,None],64,axis=1);change=rng.random(16)<.5;factor[change,32:]=ff[change,1,None];y=x@H.T+rng.normal(size=(16,64,H.shape[0]))*std[None,None,:]*np.sqrt(factor)[:,:,None];yn,xn,_=normalized(y,x,H,pos);net.train();est=net.rollout(torch.tensor(yn,dtype=torch.float32,device='cuda'));target=torch.tensor(xn[:,:,pos],dtype=torch.float32,device='cuda');err=est[:,8:][:,:,pos]
-        loss=(err-target[:,8:]).square().sum(-1).mean()/denom if a.method=='knet' else torch.nn.functional.smooth_l1_loss(err,target[:,8:])/np.sqrt(denom)
+        x=np.stack(x);ff=np.exp(rng.uniform(np.log(.16),np.log(4),(16,2)));factor=np.repeat(ff[:,0,None],64,axis=1);change=rng.random(16)<.5;factor[change,32:]=ff[change,1,None];y=x@H.T+rng.normal(size=(16,64,H.shape[0]))*std[None,None,:]*np.sqrt(factor)[:,:,None];yn,xn,_=normalized(y,x,H,pos);net.train();est=net.rollout(torch.tensor(yn,dtype=torch.float32,device='cuda'));target=torch.tensor(xn,dtype=torch.float32,device='cuda');err=est[:,8:][:,:,pos]
+        loss=(err-target[:,8:][:,:,pos]).square().sum(-1).mean()/denom if a.method=='knet' else split_state_loss(est,target)/np.sqrt(denom)
         if not torch.isfinite(loss):
             dump(out/'FAILURE.json',dict(step=step+1,reason='nonfinite loss; unchanged official gain retained'));return
         opt=opts[step%len(opts)];opt.zero_grad();loss.backward();norm=torch.nn.utils.clip_grad_norm_(net.parameters(),10)
@@ -64,7 +65,9 @@ def train(a):
     (out/'COMPLETE').write_text('Training complete. Validation-only checkpoint.\n')
 
 def evaluate(a):
-    torch.set_num_threads(1);spec,_,_,test,_=load(a.dataset,BASE);out=a.output_root/f'{a.dataset}_{a.method}_seed{a.seed}';ck=torch.load(out/'weights.pt',map_location='cpu',weights_only=False);net=METHODS[a.method](ck['A'],ck['H']);net.load_state_dict(ck['state']);net.eval();rows=[];examples={};start=time.time();pos=list(spec.position)
+    torch.set_num_threads(1);spec,_,_,test,_=load(a.dataset,BASE);out=a.output_root/f'{a.dataset}_{a.method}_seed{a.seed}';ck=torch.load(out/'weights.pt',map_location='cpu',weights_only=False);
+    if a.method=='split' and ck.get('training_objective')!=SPLIT_OBJECTIVE_VERSION:raise ValueError('Obsolete position-only Split checkpoint; preserve archived scores and retrain into a new --output-root')
+    net=METHODS[a.method](ck['A'],ck['H']);net.load_state_dict(ck['state']);net.eval();rows=[];examples={};start=time.time();pos=list(spec.position)
     with torch.no_grad():
         for i,r in enumerate(test):
             for trial in range(3 if a.dataset=='mujoco' else 1):

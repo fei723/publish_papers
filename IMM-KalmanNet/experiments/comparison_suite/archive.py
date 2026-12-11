@@ -19,8 +19,10 @@ def main():
     release.mkdir(parents=True, exist_ok=False)
     shutil.copytree(args.runs, release / 'runs')
     shutil.copytree(args.reports, release / 'reports')
-    for name in ['protocol.json', 'SOURCES.json']:
-        shutil.copy2(ROOT / name, release / name)
+    shutil.copy2(ROOT / 'SOURCES.json', release / 'SOURCES.json')
+    active=ROOT / 'configs/active_training_protocol.json'
+    shutil.copy2(active if active.exists() else ROOT / 'protocol.json', release / 'protocol.json')
+    shutil.copy2(ROOT / 'protocol.json', release / 'historical_pilot_protocol.json')
     shutil.copytree(ROOT / 'configs', release / 'configs')
     write_release_manifest(release)
     frozen, total = write_inventories()

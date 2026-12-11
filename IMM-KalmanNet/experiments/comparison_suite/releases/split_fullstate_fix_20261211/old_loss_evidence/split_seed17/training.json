@@ -1,0 +1,120 @@
+{
+  "method": "split",
+  "seed": 17,
+  "stage": "development only, no test evaluation",
+  "history": [
+    {
+      "step": 0,
+      "loss": null,
+      "validation_position_rmse_m": 1.0536693496503535e+23,
+      "seconds": 2.664156913757324
+    },
+    {
+      "step": 100,
+      "loss": 3.839053153991699,
+      "validation_position_rmse_m": 2.326740905000633e+25,
+      "seconds": 9.102991342544556
+    },
+    {
+      "step": 200,
+      "loss": 0.745815634727478,
+      "validation_position_rmse_m": 2.431359906644763e+18,
+      "seconds": 15.622101068496704
+    },
+    {
+      "step": 300,
+      "loss": 0.29692715406417847,
+      "validation_position_rmse_m": 6328.98654501853,
+      "seconds": 21.698366165161133
+    },
+    {
+      "step": 400,
+      "loss": 0.3515068292617798,
+      "validation_position_rmse_m": 4631372232606.457,
+      "seconds": 32.43750071525574
+    },
+    {
+      "step": 500,
+      "loss": 0.3320704996585846,
+      "validation_position_rmse_m": 9341689551351.158,
+      "seconds": 44.06802558898926
+    },
+    {
+      "step": 600,
+      "loss": 0.3679755926132202,
+      "validation_position_rmse_m": 2.244307111651997e+23,
+      "seconds": 54.69158983230591
+    },
+    {
+      "step": 700,
+      "loss": 0.9935830235481262,
+      "validation_position_rmse_m": 3.803946009640414e+21,
+      "seconds": 70.36834287643433
+    },
+    {
+      "step": 800,
+      "loss": 0.6905285120010376,
+      "validation_position_rmse_m": 1.8563421891476727e+20,
+      "seconds": 87.82186818122864
+    },
+    {
+      "step": 900,
+      "loss": 1.3565598726272583,
+      "validation_position_rmse_m": 1.3365258837062984e+29,
+      "seconds": 105.44544100761414
+    },
+    {
+      "step": 1000,
+      "loss": 2.435385227203369,
+      "validation_position_rmse_m": null,
+      "seconds": 120.93646478652954
+    },
+    {
+      "step": 1100,
+      "loss": 627851.75,
+      "validation_position_rmse_m": null,
+      "seconds": 149.75679206848145
+    },
+    {
+      "step": 1200,
+      "loss": 31115.791015625,
+      "validation_position_rmse_m": null,
+      "seconds": 175.84353518486023
+    },
+    {
+      "step": 1300,
+      "loss": 13332492288.0,
+      "validation_position_rmse_m": null,
+      "seconds": 206.55118989944458
+    },
+    {
+      "step": 1400,
+      "loss": 14258692685824.0,
+      "validation_position_rmse_m": null,
+      "seconds": 236.91118741035461
+    },
+    {
+      "step": 1500,
+      "loss": 8942084329308160.0,
+      "validation_position_rmse_m": null,
+      "seconds": 265.48220777511597
+    }
+  ],
+  "best_step": 300,
+  "learning_rate": 0.0001,
+  "sequence": 128,
+  "coordinate_transform": {
+    "state_scale": [
+      12.24744871391589,
+      12.247448713915889,
+      12.24744871391589,
+      12.247448713915889
+    ],
+    "observation_scale": [
+      12.24744871391589,
+      12.24744871391589
+    ]
+  },
+  "equations": "official unchanged",
+  "validation_execution": "GPU FP32 single trajectory; first600 samples"
+}

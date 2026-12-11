@@ -1,0 +1,27 @@
+{
+  "reason": "position-only loss removes direct supervision of velocity gain rows when states are detached between steps",
+  "state_order": [
+    "x",
+    "vx",
+    "y",
+    "vy"
+  ],
+  "position_loss_P_row_grad_norm": [
+    0.13573497533798218,
+    0.0,
+    0.22669674456119537,
+    0.0
+  ],
+  "full_state_loss_P_row_grad_norm": [
+    0.06786748766899109,
+    0.048093076795339584,
+    0.11334837228059769,
+    0.05352983996272087
+  ],
+  "checkpoint300_velocity_row_max_weight_change": [
+    0.0,
+    0.0
+  ],
+  "official_objective": "SmoothL1 all state dimensions",
+  "fix": "restore full-state loss, keep official equations and detach semantics"
+}
