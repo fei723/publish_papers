@@ -36,8 +36,8 @@
     "external_test": 181000
   },
   "magni": {
-    "source": "../artifacts/thor_magni_robot_20261211/processed",
-    "calibration": "../artifacts/thor_magni_robot_20261211/calibration.json",
+    "source": "../datasets/thor_magni_robot_v1/benchmark",
+    "calibration": "../datasets/thor_magni_robot_v1/benchmark/calibration.json",
     "dt": 0.1,
     "sigma_m": 0.05,
     "motion_diagnostics": {
@@ -49,8 +49,8 @@
     "mode_supervision": false
   },
   "nclt": {
-    "source": "inputs/filternet_datasets_v1/processed/nclt_gps",
-    "paired_rtk_source": "inputs/filternet_datasets_v1/processed/nclt_rtk",
+    "source": "../datasets/core_v1/nclt",
+    "paired_rtk_source": "../datasets/core_v1/nclt",
     "dt": 1.0,
     "state": [
       "north",
@@ -88,5 +88,6 @@
     "magni": 3,
     "mujoco": 3,
     "nclt": 1
-  }
+  },
+  "data_bundle": "../datasets/core_v1"
 }

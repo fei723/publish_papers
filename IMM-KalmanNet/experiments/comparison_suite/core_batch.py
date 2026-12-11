@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-from common import ROOT
+from suite_paths import ROOT
 from tasks.core_matrix.data import CONFIG
 from tasks.core_matrix.runner import dump,source_hashes
 

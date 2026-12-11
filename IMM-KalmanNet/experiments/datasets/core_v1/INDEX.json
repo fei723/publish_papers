@@ -1,0 +1,43 @@
+{
+  "version": "core_inputs_v1",
+  "datasets": {
+    "cvct": {
+      "folder": "cvct",
+      "counts": {
+        "train": 20,
+        "validation": 8,
+        "test": 50
+      },
+      "state_dim": 4
+    },
+    "magni": {
+      "folder": "../thor_magni_robot_v1/benchmark",
+      "counts": {
+        "train": 36,
+        "validation": 18,
+        "test": 16,
+        "external_test": 59
+      },
+      "state_dim": 4
+    },
+    "mujoco": {
+      "folder": "mujoco",
+      "counts": {
+        "train": 30,
+        "validation": 6,
+        "test": 30
+      },
+      "state_dim": 4
+    },
+    "nclt": {
+      "folder": "nclt",
+      "counts": {
+        "train": 22,
+        "validation": 2,
+        "test": 3
+      },
+      "state_dim": 6
+    }
+  },
+  "policy": "lossless experiment-required arrays only; no raw .pt, teacher features, weights, duplicated sensor references or historical evaluations"
+}

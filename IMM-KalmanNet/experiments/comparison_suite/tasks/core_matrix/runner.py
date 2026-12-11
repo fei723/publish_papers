@@ -8,7 +8,7 @@ from pathlib import Path
 import time
 import numpy as np
 import torch
-from common import ROOT
+from suite_paths import ROOT
 from .data import CONFIG, load_task, audit, observation_for
 from .models import build, normalize
 

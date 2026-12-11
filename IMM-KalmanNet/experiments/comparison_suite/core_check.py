@@ -7,7 +7,7 @@ import subprocess
 import sys
 import time
 import torch
-from common import ROOT
+from suite_paths import ROOT
 from tasks.core_matrix.data import CONFIG
 from tasks.core_matrix.runner import dump
 

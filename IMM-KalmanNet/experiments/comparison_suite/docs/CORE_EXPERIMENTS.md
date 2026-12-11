@@ -105,3 +105,21 @@ python benchmark.py core-summary --runs runs/core_matrix_v1 --output reports/cor
 - NCLT实际缺测掩码、20s人工遮挡、配对RTK输入、DR及单模型EKF已通过最小检查。
 - 测试包含官方网络无控制条件下的方程等价、控制索引、精确雅可比、未来数据不影响历史输出、缺测占位值不影响结果、记录级划分无交叉。
 - 上述检查证明代码接口可运行，不等同于收敛、泛化或性能优势；正式48任务尚未启动。
+
+
+## 7. 精简输入与独立运行包
+
+四任务已切换到`experiments/datasets/core_v1`和相邻的`thor_magni_robot_v1/benchmark`；不再从旧大归档读取运行数据。新数据加载层只依赖NumPy，不会导入旧脚本、修改CUDA方法或加载完整.pt。300条参考状态及原有模式字段与迁移前哈希相同；划分、噪声种子和名义参数保持不变。
+
+MAGNI另有52条完整机器人原频率位姿，约126.6万帧，含静止与短片段，供后续预处理。常规训练只需10Hz实验子集。全部原频率位姿约49MB，不强制放入复现附件。
+
+```bash
+# 在experiments目录；校验四任务实际依赖的数据
+python datasets/tools/verify_core.py
+# 独立导出，默认约17.7MB，含必要算法、输入和Slash生成代码
+python export_minimal.py --output /tmp/immkn_minimal_new
+# 可选增加完整机器人位姿
+python export_minimal.py --include-full-robot --output /tmp/immkn_all_robot_new
+```
+
+导出包不包含Git历史、旧报告、权重、原始ZIP及无关数据。它包含独立入口、SHA256、来源说明和参数文件。新Slash生成器位于`simulations/slash/generate.py`，资源无损压缩；新生成版本不自动替换历史冻结数据。详见`datasets/README.md`。

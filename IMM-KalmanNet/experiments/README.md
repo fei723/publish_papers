@@ -84,3 +84,5 @@ python3 benchmark.py report --candidate-root runs/my_candidate \
 普通 EnsKNets 已注册为第六类 baseline；训练、验证和测试入口及已完成结果见 [接入说明](comparison_suite/docs/ENSKNETS.md)。原冻结五方法历史报告保持原样，不自动填入未完成的结果。
 
 最新正文实验配置为 **CV/CT、THÖR-MAGNI机器人、Slash MuJoCo、NCLT**，见[四组实验与统一命令](comparison_suite/docs/CORE_EXPERIMENTS.md)。`core`负责单项、`core-batch`负责分阶段队列、`core-summary`生成汇总表。正式训练和测试分开执行。
+
+四任务运行数据已精简并独立管理，见[datasets/README.md](datasets/README.md)。可用`python export_minimal.py --output /tmp/immkn_minimal`导出约17.7MB的独立运行包，包含必需数据、baseline、IMM-KN及无头Slash仿真代码。完整52条机器人原频率记录另存，不强制随最小包导出。

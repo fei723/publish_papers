@@ -97,3 +97,5 @@ NCLT所有方法共享相同控制映射及精确雅可比。状态用真实传�
 RML-7保留为车辆轨迹补充。THOR行人不混入MAGNI机器人主表。Lorenz、NL-UCM保留可选扩展，不让强非线性模型误差稀释核心多模型贡献。FilterNet不作为baseline。
 
 旧CV/CT、RML、MuJoCo、MAGNI结果与源代码保留在`artifacts/`、`reports/`、`comparison_suite/releases/`和`development/`。旧普通EnsKNets三种子开发结果可复核，但不得不经重跑就合并到本四任务新协议的正式排名。
+
+数据管理补充：核心输入已迁移到`datasets/core_v1`及机器人`benchmark`子集，数值与原始实验一致。52份完整机器人位姿放在`datasets/thor_magni_robot_v1`，不改变当前36/18/16＋59的主协议。独立最小导出命令与仿真版本边界见`datasets/README.md`。

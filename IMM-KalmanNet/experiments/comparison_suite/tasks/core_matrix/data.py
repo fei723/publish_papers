@@ -4,10 +4,8 @@ from pathlib import Path
 import hashlib
 import json
 import numpy as np
-from common import ROOT, BASE, load, observation
-from revision.consistent_imm import Spec
-from tasks.sensor_datasets.runner import load_records
-from tasks.sensor_datasets.models import Model, calibrate, state_truth
+from suite_paths import ROOT
+from .compact import load_inputs, observation
 
 CONFIG = json.loads((ROOT/'configs/core_matrix.json').read_text())
 
@@ -48,74 +46,11 @@ def motion_labels(x, dt, settings=None):
 
 
 def load_task(name, sensor='gps'):
-    if name in ('cvct','mujoco'):
-        spec,tr,va,te,source = load(name,BASE)
-        splits=dict(train=tr,validation=va,test=te)
+    spec,splits,metadata=load_inputs(name,sensor)
+    if name=='magni':
         for records in splits.values():
             for r in records:
-                r['group']=str(r['id'])
-        metadata=dict(source=source,state_order=['x','vx','y','vy'],reference_velocity='generator state' if name=='cvct' else 'backward position difference, dt=.1')
-    elif name=='magni':
-        folder=(ROOT/CONFIG['magni']['source']).resolve()
-        manifest=json.loads((folder/'records.json').read_text())
-        # Reuse the validated split and fixed model set from the archived adapter.
-        dt=.1
-        cv=np.eye(4);cv[0,1]=cv[2,3]=dt
-        matrices=[cv]
-        for rate in (1.,-1.):
-            sn,cs=np.sin(rate*dt),np.cos(rate*dt)
-            matrices.append(np.array([[1,sn/rate,0,-(1-cs)/rate],[0,cs,0,-sn],[0,(1-cs)/rate,1,sn/rate],[0,sn,0,cs]]))
-        damp=cv.copy();damp[1,1]=damp[3,3]=.2;matrices.append(damp)
-        selected=json.loads((ROOT/CONFIG['magni']['calibration']).read_text())
-        spec=Spec(np.array(matrices),np.eye(4)[[0,2]],np.array(selected['transition']),np.array(selected['q']),np.array(selected['r']),(0,2),'magni')
-        splits={k:[] for k in ('train','validation','test','external_test')}
-        with np.load(folder/'records.npz') as packed:
-            for r in manifest['records']:
-                x=packed[r['key']].copy()
-                if r.get('agent')!='DARKO_Robot':
-                    raise ValueError('Unexpected non-robot agent')
-                splits[r['split']].append(dict(id=r['id'],group=r['session'],x=x,mode=None,reference=r,motion=motion_labels(x,.1)))
-        metadata=dict(source='THOR-MAGNI official robot rigid-body centroid, artificial position noise',
-            npz_sha256=hashlib.sha256((folder/'records.npz').read_bytes()).hexdigest(),
-            calibration_sha256=hashlib.sha256((ROOT/CONFIG['magni']['calibration']).read_bytes()).hexdigest(),
-            reference_velocity=manifest['velocity'],mode_labels='none; motion strata are diagnostic only')
-    elif name=='nclt':
-        if sensor not in ('gps','rtk'):
-            raise ValueError(sensor)
-        folder=ROOT/CONFIG['nclt']['source' if sensor=='gps' else 'paired_rtk_source']
-        p=json.loads((folder/'protocol.json').read_text())
-        records={k:load_records(folder,k) for k in ('train','validation','test')}
-        model=Model(p)
-        gpsfolder=ROOT/CONFIG['nclt']['source']
-        gpsrecords={k:load_records(gpsfolder,k) for k in ('train','validation','test')}
-        rtkfolder=ROOT/CONFIG['nclt']['paired_rtk_source']
-        rtkrecords={k:load_records(rtkfolder,k) for k in ('train','validation','test')}
-        q,r=calibrate(model,gpsrecords['train'])
-        # Exact Jacobian of the supplied wheel/absolute-heading input map.
-        A=np.zeros((3,6,6));A[:,0,0]=A[:,1,1]=1
-        H=np.eye(6)[[0,1]]
-        spec=Spec(A,H,np.eye(3)*.97+np.ones((3,3))*.01,q,r,(0,1),'nclt')
-        splits={}
-        for split,rows in records.items():
-            splits[split]=[]
-            paired_gps={r['date']:r for r in gpsrecords[split]}
-            paired_rtk={r['date']:r for r in rtkrecords[split]}
-            for rec in rows:
-                gps=paired_gps[rec['date']];rtk=paired_rtk[rec['date']]
-                np.testing.assert_array_equal(gps['truth'],rtk['truth'])
-                np.testing.assert_array_equal(gps['controls'],rtk['controls'])
-                common=np.isfinite(gps['observations']).all(-1)&np.isfinite(rtk['observations']).all(-1)
-                indices=np.flatnonzero(common)
-                if not len(indices):
-                    raise ValueError('No GPS initialization: '+rec['date'])
-                begin=int(indices[0])
-                if not np.isfinite(rec['controls'][begin:]).all():
-                    raise ValueError('Nonfinite wheel/IMU controls: '+rec['date'])
-                splits[split].append(dict(id=rec['date'],group=rec['date'],x=state_truth(rec,'nclt')[begin:],
-                    y=rec['observations'][begin:].copy(),controls=rec['controls'][begin:].copy(),mode=None,skipped_prefix=begin))
-        metadata=dict(source=p,sensor=sensor,calibration_sensor='gps',paired_initialization='first jointly valid GPS and RTK; same timestamp for paired comparison',q_r_calibrated_on='GPS training dates only, kept fixed for RTK sensitivity',mode_labels='none',hypotheses=CONFIG['nclt']['hypotheses'])
-    else:
-        raise ValueError(name)
+                r['motion']=motion_labels(r['x'],.1)
     unit=float(np.sqrt(np.exp(np.log(np.diag(spec.r)).mean())))
     return Task(name,spec,splits,metadata,name=='nclt',unit)
 
