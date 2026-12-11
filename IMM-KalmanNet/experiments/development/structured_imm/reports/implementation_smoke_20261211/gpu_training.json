@@ -1,0 +1,113 @@
+{
+  "architecture": "structured_imm_v1",
+  "model_config": {
+    "hidden": 48,
+    "learn_noise": true,
+    "learn_transition": true
+  },
+  "method": "joint",
+  "seed": 17,
+  "unit": 12.247448713915889,
+  "training_config": {
+    "experiment": "exp1_cvct_structured_v1_20261211",
+    "scope": "CV/CT development only, not paper Exp2; no test evaluation or manuscript modification",
+    "cache_source": "exp1_cvct_development_20261211",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "methods": [
+      "joint",
+      "noise",
+      "transition"
+    ],
+    "updates": 600,
+    "batch": 16,
+    "warmup": 16,
+    "curriculum": [
+      {
+        "until": 100,
+        "length": 32
+      },
+      {
+        "until": 250,
+        "length": 64
+      },
+      {
+        "until": 600,
+        "length": 128
+      }
+    ],
+    "hidden": 48,
+    "learning_rate": 0.0003,
+    "gradient_clip": 5.0,
+    "velocity_weight": 0.1,
+    "predictive_nll_weight": 0.01,
+    "modulation_regularization": 0.001,
+    "validation_every": 50,
+    "validation_frames": 600,
+    "full_validation_frames": 2500,
+    "selection": "mean per-trajectory validation position RMSE; no internal-head selection",
+    "initialization": "first two noisy observations; analytic baseline covariance; zero network modulation",
+    "online_features": "normalized per-model innovations, innovation variances, corrections, fused-state increments, measurement increments, posterior probabilities; no truth",
+    "parameter_timing": "current Pi/Q/R use history through t-1; current innovation updates memory after current fusion",
+    "precision": "GPU FP32 training/selection; CPU FP64 full validation",
+    "mode_labels": "not used; no pseudo-labels from fixed transitions",
+    "limits": "linear shared-state/shared-H model set only; NCLT nonlinear EKF propagation not implemented in this candidate"
+  },
+  "cache_sha256": "e1b8b40755a35b879e1b983176e66be78476db6f26de1e367c3a0a6516a1b110",
+  "test_evaluated": false,
+  "trainable_parameters": 15704,
+  "velocity_loss_scale": [
+    2.1688318252563477,
+    2.158237934112549
+  ],
+  "history": [
+    {
+      "step": 0,
+      "loss": null,
+      "components": null,
+      "validation_rmse_m": 10.263359069824219,
+      "per_trajectory_rmse_m": [
+        8.886872291564941,
+        9.515183448791504,
+        10.456491470336914,
+        10.423717498779297,
+        12.212007522583008,
+        11.468611717224121,
+        8.497344970703125,
+        10.646636009216309
+      ],
+      "seconds": 1.9869606494903564
+    },
+    {
+      "step": 2,
+      "loss": 0.4200295954942703,
+      "components": {
+        "position": 0.38545380532741547,
+        "velocity": 0.010481056291610003,
+        "predictive_nll": 3.3527690172195435,
+        "regularization": 4.74837543151807e-06,
+        "averaged_updates": 2
+      },
+      "validation_rmse_m": 10.262039184570312,
+      "per_trajectory_rmse_m": [
+        8.886107444763184,
+        9.513589859008789,
+        10.451921463012695,
+        10.424354553222656,
+        12.210657119750977,
+        11.466057777404785,
+        8.498229026794434,
+        10.645398139953613
+      ],
+      "seconds": 3.5158610343933105
+    }
+  ],
+  "best_step": 2,
+  "completed_updates": 2,
+  "training_finished": true,
+  "convergence": "not_reviewed",
+  "seconds": 3.517319917678833
+}
