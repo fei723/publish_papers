@@ -1,0 +1,238 @@
+{
+  "dataset": "mujoco",
+  "source": {
+    "source": "MuJoCo",
+    "mode_labels": "command categories, not instantaneous dynamics",
+    "data_sha256": {
+      "planar_train.npz": "2b99453339a46242f5ab1712a6c309645b5dbec5d61dca565016f2a2d240ae2b",
+      "planar_validation.npz": "07f74ee487cd8f32f5cf7e58d446a09e507977fb83a3172754fb8df8514c3727",
+      "planar_test.npz": "3228231f6119442b78c50363d9b98c86724ee4e37aabc1755cbf427085fd2f33"
+    }
+  },
+  "training_seed": 41,
+  "training": {
+    "dataset": "mujoco",
+    "source": {
+      "source": "MuJoCo",
+      "mode_labels": "command categories, not instantaneous dynamics",
+      "data_sha256": {
+        "planar_train.npz": "7deb0b27f264eac01428bb2493e61452cc209f88027dbc9b2182f05d7da8be37",
+        "planar_validation.npz": "b62e02688b607d9e014cd59de4cc5c06cc8694b4c119ca0cf7fbfc593e4966ab",
+        "planar_test.npz": "c1bfdd3ede44816a7af6344f53c81a9319969ad37c555e9f0e39298ea8e55e9e"
+      }
+    },
+    "family": "legacy",
+    "seed": 41,
+    "include_covariance_context": true,
+    "target_scaling": "training RMS",
+    "steps": 1200,
+    "window": 10,
+    "device": "cuda:0",
+    "teacher": "causal analytic IMM; trajectory-specific offline residual Q; injected R known only to teacher",
+    "runtime_input": "observations only; no true-state initialization; independent causal buffers",
+    "training_seconds": 18.708382180018816
+  },
+  "weight_sha256": "8f1d95475d4245261dee68d0fdc2026f5520638ec866905ee91023f376fcc36e",
+  "frame_weight_sha256": null,
+  "initialization": "two noisy observations; zero unobserved states; exclude two samples",
+  "execution": "CPU scalar learned recursion, analytical baselines batched and independently checked; not online latency measurement",
+  "device": "cpu",
+  "device_name": "x86_64",
+  "test_trajectories": 30,
+  "noise_trials": 3,
+  "noise_seed": 81000,
+  "q": [
+    [
+      2.314821349584429e-05,
+      4.907960904878882e-05,
+      5.028315090921989e-07,
+      -6.625607652036016e-06
+    ],
+    [
+      4.907960904878882e-05,
+      0.0062350175983061995,
+      -2.7344521385262355e-08,
+      -0.00026938568551716243
+    ],
+    [
+      5.028315090921988e-07,
+      -2.734452138526178e-08,
+      2.1414758572609392e-05,
+      4.157946694708896e-05
+    ],
+    [
+      -6.625607652036017e-06,
+      -0.00026938568551716243,
+      4.157946694708896e-05,
+      0.005141879150469412
+    ]
+  ],
+  "r": [
+    [
+      0.0004,
+      0.0
+    ],
+    [
+      0.0,
+      0.0004
+    ]
+  ],
+  "transition": [
+    [
+      0.95,
+      0.01666666666666668,
+      0.01666666666666668,
+      0.01666666666666668
+    ],
+    [
+      0.01666666666666668,
+      0.95,
+      0.01666666666666668,
+      0.01666666666666668
+    ],
+    [
+      0.01666666666666668,
+      0.01666666666666668,
+      0.95,
+      0.01666666666666668
+    ],
+    [
+      0.01666666666666668,
+      0.01666666666666668,
+      0.01666666666666668,
+      0.95
+    ]
+  ],
+  "a": [
+    [
+      [
+        1.0,
+        0.1,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.1
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.09933466539753061,
+        0.0,
+        -0.009966711079379187
+      ],
+      [
+        0.0,
+        0.9800665778412416,
+        0.0,
+        -0.19866933079506122
+      ],
+      [
+        0.0,
+        0.009966711079379187,
+        1.0,
+        0.09933466539753061
+      ],
+      [
+        0.0,
+        0.19866933079506122,
+        0.0,
+        0.9800665778412416
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.09933466539753061,
+        0.0,
+        0.009966711079379187
+      ],
+      [
+        0.0,
+        0.9800665778412416,
+        0.0,
+        0.19866933079506122
+      ],
+      [
+        0.0,
+        -0.009966711079379187,
+        1.0,
+        0.09933466539753061
+      ],
+      [
+        0.0,
+        -0.19866933079506122,
+        0.0,
+        0.9800665778412416
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.1,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.1
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.2
+      ]
+    ]
+  ],
+  "h": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "source_sha256": {
+    "train_causal.py": "b26db8eaa564a94afad5d9c5b9832c80c90ee1e3ac1d87381d9c421ac91d703d",
+    "summarize_final.py": "7e50cbdec1ce18a61f5f20a9583ceffbd60021832809a01e0261ddc6a50fea93",
+    "plot_rml.py": "0e8ba09e99414c8ed18f38746233b4cfcdd01730b1a7a234269fd3b2d190008a",
+    "verify_release.py": "abc6d302b13f629c4b9b9538c775c5820f147d4e6dd2e8f7e42a477538580489",
+    "consistent_imm.py": "82fe87dbda2d18044c3cd2f20a0838f6c11eb53abbe9eb84a2a7a38e2cd8a4ae",
+    "run_benchmark.py": "b558ce9861e6aa5185bfad51fb227aacd27bc3955ceda7e6c8e22947180039a1",
+    "batched.py": "4e01446b31db8182d6aee80e164feebd8590924d916e75cd5402849f789c9c67",
+    "run_final.py": "0ee90d2f2351dc2b1b58d63ed49188a9eb98b25b8f619335a1e5989d806ad513",
+    "aggregation.py": "bb32af199b585b9d795a2a506e2b5375da75d9222762c0715ae7087047f369e1",
+    "metrics.py": "a11d3dceff01cb0173d6c465bf0a3a66bf5b57f4c8c35b17cb4c33e1277f1664"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "dataset": "rml",
+  "seed": 17,
+  "config": {
+    "m": 4,
+    "n": 5,
+    "dynamic_indices": [
+      2,
+      3
+    ],
+    "dynamic_scale": [
+      5.538840624247732,
+      0.6018209725021416
+    ]
+  },
+  "selected_step": 1200,
+  "baseline_validation_rmse_m": 0.16323390624621806,
+  "best_validation_rmse_m": 0.13503160502163428,
+  "history": [
+    {
+      "step": 0,
+      "validation_rmse_m": 0.16323390624621806
+    },
+    {
+      "step": 100,
+      "loss": 0.18550227582454681,
+      "validation_rmse_m": 0.15380398724106703,
+      "relative_validation": 0.9422306356442444,
+      "seconds": 41.09975748101715
+    },
+    {
+      "step": 200,
+      "loss": 0.2080429494380951,
+      "validation_rmse_m": 0.14484903255715378,
+      "relative_validation": 0.8873709873650087,
+      "seconds": 80.88455672701821
+    },
+    {
+      "step": 300,
+      "loss": 0.23735105991363525,
+      "validation_rmse_m": 0.14134920490236513,
+      "relative_validation": 0.8659304194384555,
+      "seconds": 119.4774288359913
+    },
+    {
+      "step": 400,
+      "loss": 0.17270417511463165,
+      "validation_rmse_m": 0.14010269635542857,
+      "relative_validation": 0.8582940859364173,
+      "seconds": 159.51887966901995
+    },
+    {
+      "step": 500,
+      "loss": 0.2067442089319229,
+      "validation_rmse_m": 0.13928964712959319,
+      "relative_validation": 0.8533132014833491,
+      "seconds": 200.35530413402012
+    },
+    {
+      "step": 600,
+      "loss": 0.2181130051612854,
+      "validation_rmse_m": 0.13890396673499691,
+      "relative_validation": 0.8509504546529539,
+      "seconds": 240.33610369596863
+    },
+    {
+      "step": 700,
+      "loss": 0.24231626093387604,
+      "validation_rmse_m": 0.13836460339125298,
+      "relative_validation": 0.8476462186878452,
+      "seconds": 279.4732090869802
+    },
+    {
+      "step": 800,
+      "loss": 0.2774416506290436,
+      "validation_rmse_m": 0.13824421494079955,
+      "relative_validation": 0.8469086975856311,
+      "seconds": 320.0621931080241
+    },
+    {
+      "step": 900,
+      "loss": 0.19397816061973572,
+      "validation_rmse_m": 0.13790922303773148,
+      "relative_validation": 0.8448564774876646,
+      "seconds": 352.9637410719879
+    },
+    {
+      "step": 1000,
+      "loss": 0.19206257164478302,
+      "validation_rmse_m": 0.137273442524361,
+      "relative_validation": 0.840961572758671,
+      "seconds": 372.79900637699757
+    },
+    {
+      "step": 1100,
+      "loss": 0.2379555106163025,
+      "validation_rmse_m": 0.13609749541031638,
+      "relative_validation": 0.833757511169464,
+      "seconds": 392.16490623599384
+    },
+    {
+      "step": 1200,
+      "loss": 0.15249933302402496,
+      "validation_rmse_m": 0.13503160502163428,
+      "relative_validation": 0.8272276766933206,
+      "seconds": 411.65641961002257
+    }
+  ],
+  "seconds": 411.65685719798785,
+  "protocol": {
+    "base_commit": "3a0240e",
+    "status": "frozen before new training and test scoring",
+    "method": "Generalized Joint-QR recurrent IMM; preserve four-model MAGNI prototype unchanged",
+    "datasets": "Original corrected formal CV/CT, RML-7 physical-heading, MuJoCo planar holdouts from artifacts/revision_20261210/FINAL_PROTOCOL.json",
+    "training_seeds": [
+      17,
+      29,
+      41
+    ],
+    "scope": "dataset-specific retraining of one architecture, not zero-shot transfer. Previous holdouts have already been inspected; this is exploratory re-evaluation, not a new blind benchmark.",
+    "baseline": "Use original frozen nominal Q/R/transition selected from train/validation. Reuse original baseline rows and verify identical input observations/initialization. No random-weakening of baseline.",
+    "architecture": "GRUCell(3*m+2+n,32), zero initialized head(1+m). Input normalized fused innovations, observation increments, 2 estimated dynamic components, predicted observation log variances, previous model weights. Predict bounded log Q scale and per-observation log R scales. Analytic interaction/P/S/Joseph/likelihood.",
+    "state_dynamic_components": {
+      "cvct": [
+        1,
+        3
+      ],
+      "mujoco": [
+        1,
+        3
+      ],
+      "rml": [
+        2,
+        3
+      ]
+    },
+    "dynamic_feature_scale": "Training-only component standard deviation, floor1e-3; no true dynamic variables at inference",
+    "initialization": "First two noisy observations through pseudoinverse H; zero unobserved state; exclude first2 samples at evaluation",
+    "training": {
+      "updates": 1200,
+      "batch": 16,
+      "rollout_frames": 64,
+      "burn_in_frames": 8,
+      "optimizer": "Adam lr3e-4, grad norm1",
+      "noise_cov_multiplier": "log-uniform .16..4 of nominal R, constant or midpoint change",
+      "loss": "position MSE / sum(position nominal noise variances) + .01 log-R MSE + .0001 log-Q squared"
+    },
+    "validation": "Every100 updates, original observation generator seeds31000+i; each validation trajectory first600 samples; choose minimum mean trajectory planar RMSE. Include zero-head baseline as candidate. No test-based parameter or checkpoint selection.",
+    "evaluation": "Same130 original holdout trajectories: 50 CV/CT seeds70000..70049, 50 RML ids201..250, 30 MuJoCo seeds1000..1029 with3noise repeats; all original input noise seeds81000+100*i+trial. CPU scalar FP32 network and FP64 algebra; numerical failure counts retained.",
+    "bounds": "Q scale .01..100, R scales .05..20, smooth tanh in log space",
+    "paper": "Do not modify manuscript or original figures/results"
+  },
+  "source_sha256": {
+    "train.py": "591ecbe20dbf5f7b4b8d8ab5c2aa2511fabbb35dce646dfd2ebe489a9addc90e",
+    "model.py": "66f7297773866243ce30b68125b32b4bbc7d1f41827d2eb3cd81eb156afcc042"
+  }
+}

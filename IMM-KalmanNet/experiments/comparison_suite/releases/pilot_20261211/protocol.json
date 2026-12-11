@@ -1,0 +1,45 @@
+{
+  "phase": "GPU end-to-end integration pilot; not the final paper ranking",
+  "methods": [
+    "official KalmanNet TSP architecture2",
+    "official Split-KalmanNet equations with batch/device adapter",
+    "previous Joint-QR IMM reference",
+    "traditional IMM references"
+  ],
+  "datasets": "Previous corrected CV/CT, RML-7 physical-heading, MuJoCo planar formal splits",
+  "single_model": "Author methods are single-model. Choose one known A and train-residual Q using validation-only analytic KF grid(A candidates x Q multiplier [.1,1,10]). No test model selection. R nominal preserved. Report the structural difference to multi-model IMM.",
+  "pilot": {
+    "seed": 17,
+    "updates": 1000,
+    "batch": 16,
+    "sequence": 64,
+    "burn_in": 8,
+    "noise_factor": "log-uniform .16..4, constant/midpoint change, same artificial observation process as other pilot methods",
+    "checkpoint": "minimum validation mean planar trajectory RMSE, fixed seed31000+i, first600frames",
+    "KalmanNet": "MSE position loss, Adam lr1e-3 wd1e-4, in_mult5 out_mult40, original hidden-state initialization",
+    "Split_KalmanNet": "SmoothL1 position loss, two original optimizers alternating every1update, lr1e-3 wd0, original random hidden initial tensors saved explicitly; unchanged P H^T S gain-factor equation",
+    "grad_norm": 10
+  },
+  "adaptations": "Unified noisy-observation initialization (unobserved velocity0), first2samples excluded, output metric converted back to native units; author forward dynamics/architecture retained. Split's detached state history semantics retained. No SPD/inverse/gain clipping invented for author methods. Position translation centered at the first noisy observation and inverted after inference (valid for selected translation-invariant linear dynamics). Losses normalized by nominal position noise variance (KNet) / standard deviation (Split).",
+  "evaluation": "CPU scalar official FP32 forward, metricsFP64; same original seeds81000+100*i+trial. Neural single-model baselines do not have IMM model-probability/coverage metrics. All failures retained.",
+  "claims": "Pilot needs multiple training seeds and convergence checks before use as final paper comparison. No paper modification. No cloud logging or external messaging.",
+  "split_stability_followup": {
+    "reason": "nonfinite RML gradient at update826 and repeated nonfinite validation at lr1e-3",
+    "learning_rates": [
+      0.001,
+      0.0001
+    ],
+    "selected_by": "lowest validation RMSE only; first attempt including abort retained",
+    "architecture": "unchanged",
+    "scope": "exploratory pilot, asymmetric HPO budget disclosed"
+  },
+  "fixed_baselines": [
+    "Calibrated IMM",
+    "Adaptive IMM",
+    "Mismatched IMM",
+    "KalmanNet",
+    "Split-KalmanNet"
+  ],
+  "candidate_interface": "run_candidate.py --factory module:build; frozen Joint-QR supplied as an example, not silently renamed to the manuscript model",
+  "freeze_policy": "Do not change test trajectories/noise seeds/initialization/metric when optimizing IMM-KN; test sets previously inspected, exploratory not blind confirmation"
+}

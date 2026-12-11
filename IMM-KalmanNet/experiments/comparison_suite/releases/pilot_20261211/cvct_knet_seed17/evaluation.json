@@ -1,0 +1,810 @@
+{
+  "dataset": "cvct",
+  "method": "knet",
+  "seed": 17,
+  "selected_step": 600,
+  "phase": "single-seed integration pilot",
+  "rows": [
+    {
+      "trajectory_index": 0,
+      "trial": 0,
+      "trajectory_sha256": "eaba5c65d75d40e6c9f347f657ed2b3df1a0bcd4f5163b55c9cb11716b98b5fe",
+      "seconds": 0.5908583310083486,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.3646792737959474,
+        "rmse_y_m": 7.100919234392616,
+        "rmse_position_m": 10.230423000993,
+        "legacy_l2_x_m": 368.08664063381497,
+        "legacy_l2_y_m": 354.9039149198988,
+        "peak_position_error_m": 28.33398878122563
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 1,
+      "trial": 0,
+      "trajectory_sha256": "9844647f2e7f87d60632a2eb26ee04a439150392e20714e1e5fa8499fa856897",
+      "seconds": 0.6022000519442372,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.805832652216593,
+        "rmse_y_m": 7.896480680805219,
+        "rmse_position_m": 11.103397252045914,
+        "legacy_l2_x_m": 390.13548472195913,
+        "legacy_l2_y_m": 394.66607282808144,
+        "peak_position_error_m": 35.6762250420843
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 2,
+      "trial": 0,
+      "trajectory_sha256": "cff90ffab0037a1fb33716e8b0f7bafe1cac4e21b7b9e12b8125ecb8312f060d",
+      "seconds": 0.6064166810247116,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.149409053073166,
+        "rmse_y_m": 5.842868803770166,
+        "rmse_position_m": 8.48259085186176,
+        "legacy_l2_x_m": 307.3474398651166,
+        "legacy_l2_y_m": 292.0265594316044,
+        "peak_position_error_m": 25.848972547961903
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 3,
+      "trial": 0,
+      "trajectory_sha256": "3011f81bd30216a54a0a4bcd612a76b102f58ebf66910ab86817ecaa7e5385eb",
+      "seconds": 0.6157715320005082,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.104317389815485,
+        "rmse_y_m": 7.672855183434539,
+        "rmse_position_m": 10.45676968481151,
+        "legacy_l2_x_m": 355.0737547143358,
+        "legacy_l2_y_m": 383.4892713643548,
+        "peak_position_error_m": 29.164908012166592
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 4,
+      "trial": 0,
+      "trajectory_sha256": "03e462b7ddca6a589af9864e926efb2bbf5adf899b66638c6feaad3fba687030",
+      "seconds": 0.6632000630488619,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.544591788590563,
+        "rmse_y_m": 7.623115305912537,
+        "rmse_position_m": 10.725332266354556,
+        "legacy_l2_x_m": 377.0786674033118,
+        "legacy_l2_y_m": 381.0032724848443,
+        "peak_position_error_m": 32.226162278542446
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 5,
+      "trial": 0,
+      "trajectory_sha256": "8f673f0c63733f8357c8357ba02f0bcbb55a3bb0b2a560c64b16a2de40de37b3",
+      "seconds": 0.75916935299756,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.697362571953635,
+        "rmse_y_m": 7.394354461652176,
+        "rmse_position_m": 10.673606160462738,
+        "legacy_l2_x_m": 384.71415054447044,
+        "legacy_l2_y_m": 369.56980640412104,
+        "peak_position_error_m": 30.781053505970995
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 6,
+      "trial": 0,
+      "trajectory_sha256": "7cabd668786acfcb10038b2c5791c087063fd0ebbb2d8e9f1872587a992efc80",
+      "seconds": 0.7014607859891839,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.711629520454363,
+        "rmse_y_m": 7.1101259872168425,
+        "rmse_position_m": 9.777518211383232,
+        "legacy_l2_x_m": 335.447216575047,
+        "legacy_l2_y_m": 355.3640683892119,
+        "peak_position_error_m": 31.382292456974664
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 7,
+      "trial": 0,
+      "trajectory_sha256": "6a68bb8f5de4b365945c6a1fd66d920ac7d3d0576d977a643cb58c41cc58fea4",
+      "seconds": 0.7442182570230216,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.119586658574832,
+        "rmse_y_m": 7.014642838170498,
+        "rmse_position_m": 9.994685004343728,
+        "legacy_l2_x_m": 355.8369127058264,
+        "legacy_l2_y_m": 350.59182098196106,
+        "peak_position_error_m": 31.40646858704725
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 8,
+      "trial": 0,
+      "trajectory_sha256": "fcad9545c6a3de4fd0dc349ae20271c89399abd9b0c94d2fa052b4c2b1c59d36",
+      "seconds": 0.7857698500156403,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 8.083993343279468,
+        "rmse_y_m": 7.9791233905880175,
+        "rmse_position_m": 11.358580829329673,
+        "legacy_l2_x_m": 404.0379549481936,
+        "legacy_l2_y_m": 398.79655513232257,
+        "peak_position_error_m": 33.47137364804992
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 9,
+      "trial": 0,
+      "trajectory_sha256": "721e9773f275e1f8c9efe08a4d1e9767caeb2ee7d5cbbe2ab39c3161c6eabd6b",
+      "seconds": 0.8390810509445146,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.150035321456545,
+        "rmse_y_m": 5.911329259597787,
+        "rmse_position_m": 8.53034278739958,
+        "legacy_l2_x_m": 307.37874075641184,
+        "legacy_l2_y_m": 295.44821273991755,
+        "peak_position_error_m": 24.951837142710126
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 10,
+      "trial": 0,
+      "trajectory_sha256": "cf3b5dbc02bb235c68a5aaf9914deb692ae66a2846de8ff41915cbaeb5443212",
+      "seconds": 0.7676269870135002,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 8.425176545527773,
+        "rmse_y_m": 8.212073877203434,
+        "rmse_position_m": 11.765277607772727,
+        "legacy_l2_x_m": 421.09029003128495,
+        "legacy_l2_y_m": 410.4394195211862,
+        "peak_position_error_m": 37.59295441875513
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 11,
+      "trial": 0,
+      "trajectory_sha256": "1aea53fc587eb46a8ffd24efaa00c6b25e6b9f9ec4a3f0ad6241f3d327eff3ec",
+      "seconds": 0.7569247049978003,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.414038720500068,
+        "rmse_y_m": 6.351200195989221,
+        "rmse_position_m": 9.026496365567743,
+        "legacy_l2_x_m": 320.57362958417093,
+        "legacy_l2_y_m": 317.4329603805735,
+        "peak_position_error_m": 29.195572172015726
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 12,
+      "trial": 0,
+      "trajectory_sha256": "784fadfcbf53fbcdbf4620d857e354421fc7d901d60d4e6b5d277f57ccb279d9",
+      "seconds": 0.7260975280078128,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.881136634048434,
+        "rmse_y_m": 7.273160965089088,
+        "rmse_position_m": 10.724326788597777,
+        "legacy_l2_x_m": 393.899177432578,
+        "legacy_l2_y_m": 363.5125559308658,
+        "peak_position_error_m": 31.12578366051643
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 13,
+      "trial": 0,
+      "trajectory_sha256": "14c91ced1f27fe1863af4d31e8a8fe879c741bc63c3980fa90bbea7f46f53269",
+      "seconds": 0.7545568560017273,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.98641199156196,
+        "rmse_y_m": 7.7008288731295655,
+        "rmse_position_m": 10.397726571182123,
+        "legacy_l2_x_m": 349.18084338143495,
+        "legacy_l2_y_m": 384.88739626337275,
+        "peak_position_error_m": 27.023016203284556
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 14,
+      "trial": 0,
+      "trajectory_sha256": "175a55b552c42d800f69d7d16817d0cfdfc1608496daa5f3e73b788d295347ed",
+      "seconds": 0.7369286619941704,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 8.892584427226796,
+        "rmse_y_m": 8.628354160730641,
+        "rmse_position_m": 12.390583251742198,
+        "legacy_l2_x_m": 444.4513340882222,
+        "legacy_l2_y_m": 431.2451064260886,
+        "peak_position_error_m": 33.346378429559195
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 15,
+      "trial": 0,
+      "trajectory_sha256": "27ae8a4fac70a8733d7b3c15782a316dc87bd122bc2a39da1a68cdb7398b2f4c",
+      "seconds": 0.7561636720201932,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 8.509726296309806,
+        "rmse_y_m": 9.002503611013141,
+        "rmse_position_m": 12.387918021379189,
+        "legacy_l2_x_m": 425.31608623703653,
+        "legacy_l2_y_m": 449.94509445401115,
+        "peak_position_error_m": 36.20138671579782
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 16,
+      "trial": 0,
+      "trajectory_sha256": "9d57a675474080e46186a2e190614a8198abadb09c1dd7d268c895ab34d1df32",
+      "seconds": 0.7291657660389319,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.521129164492625,
+        "rmse_y_m": 7.731948489998199,
+        "rmse_position_m": 10.786584786713863,
+        "legacy_l2_x_m": 375.9060055447849,
+        "legacy_l2_y_m": 386.4427545899387,
+        "peak_position_error_m": 34.09192689017657
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 17,
+      "trial": 0,
+      "trajectory_sha256": "1704bf28e47988c1d8b9da0ded54838fb3c5e3162956316c73c218d089dcdc26",
+      "seconds": 0.6909042570041493,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.510472997273452,
+        "rmse_y_m": 8.017241530785236,
+        "rmse_position_m": 10.985598136001574,
+        "legacy_l2_x_m": 375.3734103498124,
+        "legacy_l2_y_m": 400.701699626846,
+        "peak_position_error_m": 33.22643183819689
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 18,
+      "trial": 0,
+      "trajectory_sha256": "ee4458516f4066c2d349096e6ef91629a96ee65567e01b64365e14f1a85b2ff1",
+      "seconds": 0.575148698000703,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.630476608056867,
+        "rmse_y_m": 6.534294606237324,
+        "rmse_position_m": 9.309147439539858,
+        "legacy_l2_x_m": 331.3911943381617,
+        "legacy_l2_y_m": 326.5840182721029,
+        "peak_position_error_m": 34.02851080174262
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 19,
+      "trial": 0,
+      "trajectory_sha256": "5dcfab99bc43642b557fdfd34135ca68e379c00d5ebbe56a23c470fd7942ec84",
+      "seconds": 0.5658122189925052,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.114428398734314,
+        "rmse_y_m": 6.1571483191842225,
+        "rmse_position_m": 8.67736769231786,
+        "legacy_l2_x_m": 305.59910690123945,
+        "legacy_l2_y_m": 307.7342483543778,
+        "peak_position_error_m": 27.088475934117923
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 20,
+      "trial": 0,
+      "trajectory_sha256": "463b88838580e94ed99abed82bc0fbe0a73e5bb63ee4c427d2ed9bdbe020edcb",
+      "seconds": 0.6053817880456336,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 8.12003069921341,
+        "rmse_y_m": 8.032198628986007,
+        "rmse_position_m": 11.421519748774807,
+        "legacy_l2_x_m": 405.8391018535649,
+        "legacy_l2_y_m": 401.44925533506813,
+        "peak_position_error_m": 38.95752689692022
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 21,
+      "trial": 0,
+      "trajectory_sha256": "a7a27461da046f9ae302e58092b716929988f065cf988369030c089342b3fff5",
+      "seconds": 0.9153070379979908,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.965482996464779,
+        "rmse_y_m": 7.974596786130222,
+        "rmse_position_m": 11.271340349236553,
+        "legacy_l2_x_m": 398.11480828862653,
+        "legacy_l2_y_m": 398.5703154596357,
+        "peak_position_error_m": 34.683549183271595
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 22,
+      "trial": 0,
+      "trajectory_sha256": "77f2ffb836fb4e9c1e7daf1f719233e480185052b227dc3e84c0fc7301447877",
+      "seconds": 0.6244967560051009,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.313598704072163,
+        "rmse_y_m": 7.0711897133291295,
+        "rmse_position_m": 10.173025605300406,
+        "legacy_l2_x_m": 365.5336339634243,
+        "legacy_l2_y_m": 353.41803357611144,
+        "peak_position_error_m": 34.81574143903682
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 23,
+      "trial": 0,
+      "trajectory_sha256": "92e71a3446bc58f3364873bf97f63b0b8c996db90f27bc54bec2366ff691c5f0",
+      "seconds": 0.7227426159661263,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 5.945947610235164,
+        "rmse_y_m": 6.106304777957145,
+        "rmse_position_m": 8.522983692637427,
+        "legacy_l2_x_m": 297.1784377662448,
+        "legacy_l2_y_m": 305.1930883673039,
+        "peak_position_error_m": 25.66791483200693
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 24,
+      "trial": 0,
+      "trajectory_sha256": "392851556316aa603bf20041fadca00fe55da9293e639d3a9d8ab90c4ac8fab5",
+      "seconds": 0.7207288749632426,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.156444011324383,
+        "rmse_y_m": 6.3045511528802765,
+        "rmse_position_m": 9.537403007449388,
+        "legacy_l2_x_m": 357.6790430487606,
+        "legacy_l2_y_m": 315.1014413926593,
+        "peak_position_error_m": 29.1213575551018
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 25,
+      "trial": 0,
+      "trajectory_sha256": "ca6fbd15449948abd89d746c587ea8b7cdea674bff3de4ccaa6a758f51cb5399",
+      "seconds": 0.7556707990006544,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.836479220801177,
+        "rmse_y_m": 7.9638538538405435,
+        "rmse_position_m": 11.172885696335548,
+        "legacy_l2_x_m": 391.6672000971813,
+        "legacy_l2_y_m": 398.0333837467864,
+        "peak_position_error_m": 39.77831072768104
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 26,
+      "trial": 0,
+      "trajectory_sha256": "79304aabef72cc79a4de7e46be69598e942164f918cbd5e77cd7f56649dbd41d",
+      "seconds": 0.7376783190411516,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.990034560379231,
+        "rmse_y_m": 6.607753372071947,
+        "rmse_position_m": 9.618887034445526,
+        "legacy_l2_x_m": 349.3618993564261,
+        "legacy_l2_y_m": 330.2554870945648,
+        "peak_position_error_m": 25.370234468238053
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 27,
+      "trial": 0,
+      "trajectory_sha256": "cad26004e13baa1995764da15713446b602973bcca7d286333c32a2d7adfd595",
+      "seconds": 0.7244502389803529,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.616061001669978,
+        "rmse_y_m": 7.391310243182536,
+        "rmse_position_m": 10.613003924060962,
+        "legacy_l2_x_m": 380.6506983870297,
+        "legacy_l2_y_m": 369.41765637719016,
+        "peak_position_error_m": 27.670635487017986
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 28,
+      "trial": 0,
+      "trajectory_sha256": "042a25e5d1c521362f0619028e2129e345af65746da4ce00f72a04c31679c039",
+      "seconds": 0.7276519060251303,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.905605207162869,
+        "rmse_y_m": 6.961093069918672,
+        "rmse_position_m": 9.805314885574287,
+        "legacy_l2_x_m": 345.1421206205248,
+        "legacy_l2_y_m": 347.91540377901964,
+        "peak_position_error_m": 31.12250106325438
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 29,
+      "trial": 0,
+      "trajectory_sha256": "23411703e7c1a651ac2d18c48f3fad941eaec28a85aa6678981843536a133ea0",
+      "seconds": 0.7126992749981582,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.371187859454906,
+        "rmse_y_m": 7.622769147145737,
+        "rmse_position_m": 10.603821006130401,
+        "legacy_l2_x_m": 368.411939719005,
+        "legacy_l2_y_m": 380.98597147106483,
+        "peak_position_error_m": 28.069728166149766
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 30,
+      "trial": 0,
+      "trajectory_sha256": "04212aeec7151ee41487b31d8762b56fe0c7586ddd2d8ca7a04534bfff52b711",
+      "seconds": 0.6319761019549333,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.411270917574421,
+        "rmse_y_m": 7.608646568992973,
+        "rmse_position_m": 10.621602479171067,
+        "legacy_l2_x_m": 370.41529080342195,
+        "legacy_l2_y_m": 380.28012507150254,
+        "peak_position_error_m": 29.852211829711024
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 31,
+      "trial": 0,
+      "trajectory_sha256": "6b863f15bffab38929c7c175f740b06f930fc07bddeb31d1ebe2d629139472b5",
+      "seconds": 0.5656233279732987,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 8.056038425202397,
+        "rmse_y_m": 7.913161242108969,
+        "rmse_position_m": 11.292381323350407,
+        "legacy_l2_x_m": 402.640768254566,
+        "legacy_l2_y_m": 395.49976721529384,
+        "peak_position_error_m": 30.2240293701331
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 32,
+      "trial": 0,
+      "trajectory_sha256": "1b9d2a3f024baa8efb8a16b0b18a1cfa4d96af96b7e8a876675c8b25492fc29c",
+      "seconds": 0.6034808229887858,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 8.117609006106804,
+        "rmse_y_m": 7.806672665495098,
+        "rmse_position_m": 11.26231388668486,
+        "legacy_l2_x_m": 405.71806564178735,
+        "legacy_l2_y_m": 390.17746858225735,
+        "peak_position_error_m": 35.1974579030708
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 33,
+      "trial": 0,
+      "trajectory_sha256": "81b426414594ce26a0d06345cebeb4bbbd78b109fa6a4f4bc48e9835915004dc",
+      "seconds": 0.6039244810235687,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.79676626937616,
+        "rmse_y_m": 6.899176496466823,
+        "rmse_position_m": 9.684764739007848,
+        "legacy_l2_x_m": 339.70235094547513,
+        "legacy_l2_y_m": 344.8208136856616,
+        "peak_position_error_m": 35.27744722725139
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 34,
+      "trial": 0,
+      "trajectory_sha256": "843dcbe8fe9ba57d457095c573b526cde7ec9bdadf5508966c5d52ad658cfce6",
+      "seconds": 0.7186729419627227,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.9921983330729685,
+        "rmse_y_m": 7.0644219610131636,
+        "rmse_position_m": 9.93966272930191,
+        "legacy_l2_x_m": 349.4700447070005,
+        "legacy_l2_y_m": 353.0797813424414,
+        "peak_position_error_m": 27.938849859487974
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 35,
+      "trial": 0,
+      "trajectory_sha256": "c2a91d2c1cc3e83d846123134741b22690927aa66823f9c502f2bd4eb035f0d6",
+      "seconds": 0.6807357270154171,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 8.082615255462766,
+        "rmse_y_m": 8.43666592756335,
+        "rmse_position_m": 11.68357827641634,
+        "legacy_l2_x_m": 403.96907812462933,
+        "legacy_l2_y_m": 421.66452929944705,
+        "peak_position_error_m": 35.317019550985975
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 36,
+      "trial": 0,
+      "trajectory_sha256": "d0e6b3864e8390d20a283d3f313183cbbafaa867ad411282d8ffd2b1799a5d3d",
+      "seconds": 0.7380175940343179,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.454554405265427,
+        "rmse_y_m": 6.530500818044246,
+        "rmse_position_m": 9.181977646727741,
+        "legacy_l2_x_m": 322.59860334661596,
+        "legacy_l2_y_m": 326.3944047533941,
+        "peak_position_error_m": 26.994115003563685
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 37,
+      "trial": 0,
+      "trajectory_sha256": "b06d325eac7b2d13f60ca7bbf2ddd72b728b070b1f984e726854ad4fb580ae22",
+      "seconds": 0.7056128370459192,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.4228940593505595,
+        "rmse_y_m": 7.533101998829116,
+        "rmse_position_m": 10.575773349552508,
+        "legacy_l2_x_m": 370.99621538288216,
+        "legacy_l2_y_m": 376.5044077570123,
+        "peak_position_error_m": 37.3972682404053
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 38,
+      "trial": 0,
+      "trajectory_sha256": "4d979c85b08d2bcf3a5ecf91790be38cc3dc639b8aa2ce716ba11c84fed45b43",
+      "seconds": 0.6772072170278989,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.583351563116947,
+        "rmse_y_m": 7.209980336273474,
+        "rmse_position_m": 9.763418164405564,
+        "legacy_l2_x_m": 329.0358847806401,
+        "legacy_l2_y_m": 360.35478835548514,
+        "peak_position_error_m": 28.684676510502012
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 39,
+      "trial": 0,
+      "trajectory_sha256": "446c9140bc0c23cd984299ee7d849b84c4086ee27ebf4c2fe87fb68b007836e1",
+      "seconds": 0.7023099370417185,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.706908880540409,
+        "rmse_y_m": 6.246068851922808,
+        "rmse_position_m": 9.164933324080001,
+        "legacy_l2_x_m": 335.21127901103773,
+        "legacy_l2_y_m": 312.1784962248278,
+        "peak_position_error_m": 25.093179076223034
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 40,
+      "trial": 0,
+      "trajectory_sha256": "c1357e089fd04b07369cc4e7d2b490bd3f5b64caea0da51724e111b537c42d46",
+      "seconds": 0.7482377290143631,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 8.125964635046463,
+        "rmse_y_m": 7.943315402317731,
+        "rmse_position_m": 11.363430856511773,
+        "legacy_l2_x_m": 406.1356799427556,
+        "legacy_l2_y_m": 397.0068720218629,
+        "peak_position_error_m": 30.629680122899817
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 41,
+      "trial": 0,
+      "trajectory_sha256": "d3f95f9ba3396996d43364302ec37ad0655a1ed1c0b8ba7b4afaa181c9dcfed6",
+      "seconds": 0.7590515969786793,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.850933581342108,
+        "rmse_y_m": 6.691216875978406,
+        "rmse_position_m": 9.576412387597937,
+        "legacy_l2_x_m": 342.4096329807773,
+        "legacy_l2_y_m": 334.426992685822,
+        "peak_position_error_m": 28.509410053262084
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 42,
+      "trial": 0,
+      "trajectory_sha256": "b5a2f493d9b895dfbdaad6e7aabe337f6bb8b70a96f7e2cf395655636bcc66ff",
+      "seconds": 0.6967514959978871,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 8.482992653320615,
+        "rmse_y_m": 8.229360034597207,
+        "rmse_position_m": 11.818778741279374,
+        "legacy_l2_x_m": 423.97993886741415,
+        "legacy_l2_y_m": 411.3033815985547,
+        "peak_position_error_m": 36.68374549272379
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 43,
+      "trial": 0,
+      "trajectory_sha256": "435a2e812e9751d9eace5ec6d2ee67d8d4a63fc923aaf17bd1d10861ac49a4ea",
+      "seconds": 0.8723542260122485,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.175353747868942,
+        "rmse_y_m": 5.994939861266289,
+        "rmse_position_m": 8.606642658523615,
+        "legacy_l2_x_m": 308.6441556071892,
+        "legacy_l2_y_m": 299.627070276733,
+        "peak_position_error_m": 23.72381888244026
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 44,
+      "trial": 0,
+      "trajectory_sha256": "6b823e680e84966a62df47d2db64eada0fe8140a03b94105f3e57ee9af488dc3",
+      "seconds": 0.8068665390019305,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.785657302713259,
+        "rmse_y_m": 7.514423014518457,
+        "rmse_position_m": 10.820490417555805,
+        "legacy_l2_x_m": 389.1271208345162,
+        "legacy_l2_y_m": 375.5708321959113,
+        "peak_position_error_m": 28.60980099391276
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 45,
+      "trial": 0,
+      "trajectory_sha256": "d690027394b4d04d41f900fe063e7b90fe7598fe3622377663fc9ef891a66613",
+      "seconds": 0.736889741034247,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.548446045110549,
+        "rmse_y_m": 7.566448733433607,
+        "rmse_position_m": 10.687852175793982,
+        "legacy_l2_x_m": 377.2713031287575,
+        "legacy_l2_y_m": 378.17107741910434,
+        "peak_position_error_m": 34.4431648347918
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 46,
+      "trial": 0,
+      "trajectory_sha256": "54cb3aa7aaf75dadd5193a71adb494c3ffebdfb4b91c412e835fb5a235466c1b",
+      "seconds": 0.7534671199973673,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 6.314889290132595,
+        "rmse_y_m": 6.5432790317704566,
+        "rmse_position_m": 9.093532164909204,
+        "legacy_l2_x_m": 315.6181414511611,
+        "legacy_l2_y_m": 327.0330598242968,
+        "peak_position_error_m": 25.438489078354813
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 47,
+      "trial": 0,
+      "trajectory_sha256": "00c082bd5ddfa1307fe88882e8f81f2c45cc55d70213721db27d46b6ceef2648",
+      "seconds": 0.7222085759858601,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.247286503645618,
+        "rmse_y_m": 7.145871787790256,
+        "rmse_position_m": 10.177752466702099,
+        "legacy_l2_x_m": 362.21935045146057,
+        "legacy_l2_y_m": 357.1506433588307,
+        "peak_position_error_m": 28.44550170274915
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 48,
+      "trial": 0,
+      "trajectory_sha256": "dfac92ff6a3108d7a7849c031919faf0474cac59c085fa7f663affc21424d024",
+      "seconds": 0.8830413819523528,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 5.617680116897797,
+        "rmse_y_m": 5.430337926070435,
+        "rmse_position_m": 7.813251556625309,
+        "legacy_l2_x_m": 280.7716297628387,
+        "legacy_l2_y_m": 271.4082678149557,
+        "peak_position_error_m": 22.338412524862182
+      },
+      "failure": null
+    },
+    {
+      "trajectory_index": 49,
+      "trial": 0,
+      "trajectory_sha256": "fbe1ec47c6af50d61926f1a94e81e91a5d78ca6e259c2d3483f4f1df7883949d",
+      "seconds": 0.7437823620275594,
+      "metrics": {
+        "samples": 2498,
+        "rmse_x_m": 7.305424985010313,
+        "rmse_y_m": 7.297067548346285,
+        "rmse_position_m": 10.325523183681367,
+        "legacy_l2_x_m": 365.125111517421,
+        "legacy_l2_y_m": 364.707406866396,
+        "peak_position_error_m": 28.24582093177548
+      },
+      "failure": null
+    }
+  ],
+  "seconds": 35.59658193588257
+}

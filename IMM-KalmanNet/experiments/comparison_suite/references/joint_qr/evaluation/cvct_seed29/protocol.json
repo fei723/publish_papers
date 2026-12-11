@@ -1,0 +1,15 @@
+{
+  "dataset": "cvct",
+  "seed": 29,
+  "checkpoint_selection": "validation trajectory RMSE only",
+  "selected_step": 1100,
+  "weight_sha256": "a61b37e48168bb16120a1b62f58d253c317f23f0b911569428cfae76cb63af43",
+  "original_holdout_protocol": "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_magni_dev_20261211/IMM-KalmanNet/experiments/artifacts/revision_20261210/runs/final_cvct_seed17/protocol.json",
+  "execution": "CPU scalar FP32 GRU and FP64 filtering",
+  "scope": "Exploratory re-evaluation of previously inspected formal holdout, not blind confirmation",
+  "source_sha256": {
+    "evaluate.py": "bc45578dec3f735e8001ed909e2d094061eb3d26f095c13f205365bb34c68711",
+    "model.py": "66f7297773866243ce30b68125b32b4bbc7d1f41827d2eb3cd81eb156afcc042",
+    "data.py": "2ee23a407023deb1f7580844f1d21fcb9dad96f1a88ef8ce65b583245eaca627"
+  }
+}

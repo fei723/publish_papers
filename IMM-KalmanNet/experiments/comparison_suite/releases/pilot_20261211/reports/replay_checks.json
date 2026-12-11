@@ -1,0 +1,21 @@
+{
+  "classical": [
+    {
+      "dataset": "cvct",
+      "trials": 150,
+      "max_replay_rmse_difference_m": 0.0
+    },
+    {
+      "dataset": "rml",
+      "trials": 150,
+      "max_replay_rmse_difference_m": 0.0
+    },
+    {
+      "dataset": "mujoco",
+      "trials": 270,
+      "max_replay_rmse_difference_m": 0.0
+    }
+  ],
+  "candidate_replay_max_abs_error": 0.0,
+  "cuda_import_side_effect_contained": true
+}

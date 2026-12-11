@@ -1,0 +1,236 @@
+[
+  {
+    "dataset": "cvct",
+    "method": "Calibrated IMM",
+    "training_seed": 17,
+    "independent_successful_trajectories": 50,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 10.159101174360236,
+    "trajectory_bootstrap_ci95_m": [
+      9.879121382892635,
+      10.42006361274752
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "cvct",
+    "method": "Adaptive IMM",
+    "training_seed": 17,
+    "independent_successful_trajectories": 50,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 10.211510613641687,
+    "trajectory_bootstrap_ci95_m": [
+      9.9358181243488,
+      10.47523130539885
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "cvct",
+    "method": "Mismatched IMM",
+    "training_seed": 17,
+    "independent_successful_trajectories": 50,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 12.364474494056116,
+    "trajectory_bootstrap_ci95_m": [
+      11.4306911425411,
+      13.407531072304458
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "cvct",
+    "method": "Joint-QR IMM",
+    "training_seed": 17,
+    "independent_successful_trajectories": 50,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 9.98580099430068,
+    "trajectory_bootstrap_ci95_m": [
+      9.69698930950496,
+      10.251813652276613
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "cvct",
+    "method": "KalmanNet",
+    "training_seed": 17,
+    "independent_successful_trajectories": 50,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 10.279570603752493,
+    "trajectory_bootstrap_ci95_m": [
+      9.97622462260059,
+      10.568977556261343
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "cvct",
+    "method": "Split-KalmanNet",
+    "training_seed": 17,
+    "independent_successful_trajectories": 50,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 17.361435360995994,
+    "trajectory_bootstrap_ci95_m": [
+      16.500230192870145,
+      18.273041198276402
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "rml",
+    "method": "Calibrated IMM",
+    "training_seed": 17,
+    "independent_successful_trajectories": 50,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 0.1616322315814794,
+    "trajectory_bootstrap_ci95_m": [
+      0.14900277623727126,
+      0.17358932413938036
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "rml",
+    "method": "Adaptive IMM",
+    "training_seed": 17,
+    "independent_successful_trajectories": 50,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 0.1608222188968287,
+    "trajectory_bootstrap_ci95_m": [
+      0.14634574981731888,
+      0.17431272249029167
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "rml",
+    "method": "Mismatched IMM",
+    "training_seed": 17,
+    "independent_successful_trajectories": 50,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 0.1867686093009748,
+    "trajectory_bootstrap_ci95_m": [
+      0.16864242940459193,
+      0.20558517098287507
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "rml",
+    "method": "Joint-QR IMM",
+    "training_seed": 17,
+    "independent_successful_trajectories": 50,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 0.1278505833116495,
+    "trajectory_bootstrap_ci95_m": [
+      0.1202614743987703,
+      0.13502186172604969
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "rml",
+    "method": "KalmanNet",
+    "training_seed": 17,
+    "independent_successful_trajectories": 50,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 0.12129458389891798,
+    "trajectory_bootstrap_ci95_m": [
+      0.11267506448208969,
+      0.1294988627098583
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "rml",
+    "method": "Split-KalmanNet",
+    "training_seed": 17,
+    "independent_successful_trajectories": 50,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 0.33052671785671384,
+    "trajectory_bootstrap_ci95_m": [
+      0.3169630442991894,
+      0.3432595843534035
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "mujoco",
+    "method": "Calibrated IMM",
+    "training_seed": 17,
+    "independent_successful_trajectories": 30,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 0.021067635377717484,
+    "trajectory_bootstrap_ci95_m": [
+      0.020650603471017378,
+      0.021408462172068914
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "mujoco",
+    "method": "Adaptive IMM",
+    "training_seed": 17,
+    "independent_successful_trajectories": 30,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 0.021216667063098476,
+    "trajectory_bootstrap_ci95_m": [
+      0.02086923954222267,
+      0.02154903920684793
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "mujoco",
+    "method": "Mismatched IMM",
+    "training_seed": 17,
+    "independent_successful_trajectories": 30,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 0.03006830214167825,
+    "trajectory_bootstrap_ci95_m": [
+      0.027772637488821344,
+      0.03276681436586687
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "mujoco",
+    "method": "Joint-QR IMM",
+    "training_seed": 17,
+    "independent_successful_trajectories": 30,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 0.020843090654302853,
+    "trajectory_bootstrap_ci95_m": [
+      0.02047326772730041,
+      0.021243594377480624
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "mujoco",
+    "method": "KalmanNet",
+    "training_seed": 17,
+    "independent_successful_trajectories": 30,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 0.022921065709818937,
+    "trajectory_bootstrap_ci95_m": [
+      0.022505759989883165,
+      0.02338657426807578
+    ],
+    "phase": "single-seed integration pilot"
+  },
+  {
+    "dataset": "mujoco",
+    "method": "Split-KalmanNet",
+    "training_seed": 17,
+    "independent_successful_trajectories": 30,
+    "failed_trials": 0,
+    "mean_position_rmse_m": 0.03796022301621261,
+    "trajectory_bootstrap_ci95_m": [
+      0.03446418226236665,
+      0.042808616600469404
+    ],
+    "phase": "single-seed integration pilot"
+  }
+]

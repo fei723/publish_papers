@@ -1,0 +1,128 @@
+[
+  {
+    "name": "cvct_knet_seed17",
+    "candidates": [
+      {
+        "folder": "cvct_knet_seed17",
+        "validation_rmse_m": 10.110225127795598,
+        "learning_rate": 0.001,
+        "training_aborted": false
+      }
+    ],
+    "selected": {
+      "folder": "cvct_knet_seed17",
+      "validation_rmse_m": 10.110225127795598,
+      "learning_rate": 0.001,
+      "training_aborted": false
+    },
+    "rule": "minimum validation only; no test score read"
+  },
+  {
+    "name": "cvct_split_seed17",
+    "candidates": [
+      {
+        "folder": "cvct_split_seed17",
+        "validation_rmse_m": 15.221110467170488,
+        "learning_rate": 0.001,
+        "training_aborted": false
+      },
+      {
+        "folder": "split_lr1e4/cvct_split_seed17",
+        "validation_rmse_m": 2.2984381447781294e+19,
+        "learning_rate": 0.0001,
+        "training_aborted": false
+      }
+    ],
+    "selected": {
+      "folder": "cvct_split_seed17",
+      "validation_rmse_m": 15.221110467170488,
+      "learning_rate": 0.001,
+      "training_aborted": false
+    },
+    "rule": "minimum validation only; no test score read"
+  },
+  {
+    "name": "rml_knet_seed17",
+    "candidates": [
+      {
+        "folder": "rml_knet_seed17",
+        "validation_rmse_m": 0.1279336566756569,
+        "learning_rate": 0.001,
+        "training_aborted": false
+      }
+    ],
+    "selected": {
+      "folder": "rml_knet_seed17",
+      "validation_rmse_m": 0.1279336566756569,
+      "learning_rate": 0.001,
+      "training_aborted": false
+    },
+    "rule": "minimum validation only; no test score read"
+  },
+  {
+    "name": "rml_split_seed17",
+    "candidates": [
+      {
+        "folder": "rml_split_seed17",
+        "validation_rmse_m": 0.22805833476570236,
+        "learning_rate": 0.001,
+        "training_aborted": true
+      },
+      {
+        "folder": "split_lr1e4/rml_split_seed17",
+        "validation_rmse_m": 2390125.376198567,
+        "learning_rate": 0.0001,
+        "training_aborted": false
+      }
+    ],
+    "selected": {
+      "folder": "rml_split_seed17",
+      "validation_rmse_m": 0.22805833476570236,
+      "learning_rate": 0.001,
+      "training_aborted": true
+    },
+    "rule": "minimum validation only; no test score read"
+  },
+  {
+    "name": "mujoco_knet_seed17",
+    "candidates": [
+      {
+        "folder": "mujoco_knet_seed17",
+        "validation_rmse_m": 0.022722532252287594,
+        "learning_rate": 0.001,
+        "training_aborted": false
+      }
+    ],
+    "selected": {
+      "folder": "mujoco_knet_seed17",
+      "validation_rmse_m": 0.022722532252287594,
+      "learning_rate": 0.001,
+      "training_aborted": false
+    },
+    "rule": "minimum validation only; no test score read"
+  },
+  {
+    "name": "mujoco_split_seed17",
+    "candidates": [
+      {
+        "folder": "mujoco_split_seed17",
+        "validation_rmse_m": 0.3106937370307618,
+        "learning_rate": 0.001,
+        "training_aborted": false
+      },
+      {
+        "folder": "split_lr1e4/mujoco_split_seed17",
+        "validation_rmse_m": 0.03342943118087205,
+        "learning_rate": 0.0001,
+        "training_aborted": false
+      }
+    ],
+    "selected": {
+      "folder": "split_lr1e4/mujoco_split_seed17",
+      "validation_rmse_m": 0.03342943118087205,
+      "learning_rate": 0.0001,
+      "training_aborted": false
+    },
+    "rule": "minimum validation only; no test score read"
+  }
+]

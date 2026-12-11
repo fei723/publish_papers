@@ -1,0 +1,176 @@
+{
+  "dataset": "cvct",
+  "source": {
+    "source": "generated CV/CT",
+    "train_seeds": [
+      40000,
+      40019
+    ],
+    "validation_seeds": [
+      50000,
+      50007
+    ],
+    "test_seed_start": 70000
+  },
+  "training_seed": 41,
+  "training": {
+    "dataset": "cvct",
+    "source": {
+      "source": "generated CV/CT",
+      "train_seeds": [
+        40000,
+        40019
+      ],
+      "validation_seeds": [
+        50000,
+        50007
+      ],
+      "test_seed_start": 60000
+    },
+    "family": "legacy",
+    "seed": 41,
+    "include_covariance_context": true,
+    "target_scaling": "training RMS",
+    "steps": 1200,
+    "window": 10,
+    "device": "cuda:0",
+    "teacher": "causal analytic IMM; trajectory-specific offline residual Q; injected R known only to teacher",
+    "runtime_input": "observations only; no true-state initialization; independent causal buffers",
+    "training_seconds": 13.530539839994162
+  },
+  "weight_sha256": "016c2a660a7441c2c8b7248362dedfefffcab328a0463b941a5a5c82c5cfb011",
+  "frame_weight_sha256": null,
+  "initialization": "two noisy observations; zero unobserved states; exclude two samples",
+  "execution": "CPU scalar learned recursion, analytical baselines batched and independently checked; not online latency measurement",
+  "device": "cpu",
+  "device_name": "x86_64",
+  "test_trajectories": 50,
+  "noise_trials": 1,
+  "noise_seed": 81000,
+  "q": [
+    [
+      0.6214012022402114,
+      1.5188754277346399e-05,
+      0.00017385325898078519,
+      -0.00042840609798670636
+    ],
+    [
+      1.5188754277347229e-05,
+      0.6117923471001727,
+      -0.0015455956637860128,
+      0.0005083973355399919
+    ],
+    [
+      0.00017385325898078196,
+      -0.001545595663785988,
+      0.6105989907181983,
+      0.0004268658444250382
+    ],
+    [
+      -0.0004284060979867095,
+      0.0005083973355399924,
+      0.0004268658444250426,
+      0.6260560146659158
+    ]
+  ],
+  "r": [
+    [
+      150.0,
+      0.0
+    ],
+    [
+      0.0,
+      150.0
+    ]
+  ],
+  "transition": [
+    [
+      0.95,
+      0.050000000000000044
+    ],
+    [
+      0.050000000000000044,
+      0.95
+    ]
+  ],
+  "a": [
+    [
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        1.0,
+        0.999733354665854,
+        0.0,
+        -0.019997333475552104
+      ],
+      [
+        0.0,
+        0.9992001066609779,
+        0.0,
+        -0.03998933418663416
+      ],
+      [
+        0.0,
+        0.019997333475552104,
+        1.0,
+        0.999733354665854
+      ],
+      [
+        0.0,
+        0.03998933418663416,
+        0.0,
+        0.9992001066609779
+      ]
+    ]
+  ],
+  "h": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "source_sha256": {
+    "train_causal.py": "b26db8eaa564a94afad5d9c5b9832c80c90ee1e3ac1d87381d9c421ac91d703d",
+    "summarize_final.py": "7e50cbdec1ce18a61f5f20a9583ceffbd60021832809a01e0261ddc6a50fea93",
+    "plot_rml.py": "0e8ba09e99414c8ed18f38746233b4cfcdd01730b1a7a234269fd3b2d190008a",
+    "verify_release.py": "abc6d302b13f629c4b9b9538c775c5820f147d4e6dd2e8f7e42a477538580489",
+    "consistent_imm.py": "82fe87dbda2d18044c3cd2f20a0838f6c11eb53abbe9eb84a2a7a38e2cd8a4ae",
+    "run_benchmark.py": "b558ce9861e6aa5185bfad51fb227aacd27bc3955ceda7e6c8e22947180039a1",
+    "batched.py": "4e01446b31db8182d6aee80e164feebd8590924d916e75cd5402849f789c9c67",
+    "run_final.py": "0ee90d2f2351dc2b1b58d63ed49188a9eb98b25b8f619335a1e5989d806ad513",
+    "aggregation.py": "bb32af199b585b9d795a2a506e2b5375da75d9222762c0715ae7087047f369e1",
+    "metrics.py": "a11d3dceff01cb0173d6c465bf0a3a66bf5b57f4c8c35b17cb4c33e1277f1664"
+  }
+}

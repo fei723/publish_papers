@@ -1,0 +1,19 @@
+dataset,method,training_seed,independent_successful_trajectories,failed_trials,mean_position_rmse_m,trajectory_bootstrap_ci95_m,phase
+cvct,Calibrated IMM,17,50,0,10.159101174360236,"[9.879121382892635, 10.42006361274752]",single-seed integration pilot
+cvct,Adaptive IMM,17,50,0,10.211510613641687,"[9.9358181243488, 10.47523130539885]",single-seed integration pilot
+cvct,Mismatched IMM,17,50,0,12.364474494056116,"[11.4306911425411, 13.407531072304458]",single-seed integration pilot
+cvct,Joint-QR IMM,17,50,0,9.98580099430068,"[9.69698930950496, 10.251813652276613]",single-seed integration pilot
+cvct,KalmanNet,17,50,0,10.279570603752493,"[9.97622462260059, 10.568977556261343]",single-seed integration pilot
+cvct,Split-KalmanNet,17,50,0,17.361435360995994,"[16.500230192870145, 18.273041198276402]",single-seed integration pilot
+rml,Calibrated IMM,17,50,0,0.1616322315814794,"[0.14900277623727126, 0.17358932413938036]",single-seed integration pilot
+rml,Adaptive IMM,17,50,0,0.1608222188968287,"[0.14634574981731888, 0.17431272249029167]",single-seed integration pilot
+rml,Mismatched IMM,17,50,0,0.1867686093009748,"[0.16864242940459193, 0.20558517098287507]",single-seed integration pilot
+rml,Joint-QR IMM,17,50,0,0.1278505833116495,"[0.1202614743987703, 0.13502186172604969]",single-seed integration pilot
+rml,KalmanNet,17,50,0,0.12129458389891798,"[0.11267506448208969, 0.1294988627098583]",single-seed integration pilot
+rml,Split-KalmanNet,17,50,0,0.33052671785671384,"[0.3169630442991894, 0.3432595843534035]",single-seed integration pilot
+mujoco,Calibrated IMM,17,30,0,0.021067635377717484,"[0.020650603471017378, 0.021408462172068914]",single-seed integration pilot
+mujoco,Adaptive IMM,17,30,0,0.021216667063098476,"[0.02086923954222267, 0.02154903920684793]",single-seed integration pilot
+mujoco,Mismatched IMM,17,30,0,0.03006830214167825,"[0.027772637488821344, 0.03276681436586687]",single-seed integration pilot
+mujoco,Joint-QR IMM,17,30,0,0.020843090654302853,"[0.02047326772730041, 0.021243594377480624]",single-seed integration pilot
+mujoco,KalmanNet,17,30,0,0.022921065709818937,"[0.022505759989883165, 0.02338657426807578]",single-seed integration pilot
+mujoco,Split-KalmanNet,17,30,0,0.03796022301621261,"[0.03446418226236665, 0.042808616600469404]",single-seed integration pilot

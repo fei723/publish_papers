@@ -1,0 +1,51 @@
+{
+  "KalmanNet_TSP": {
+    "repository": "https://github.com/KalmanNet/KalmanNet_TSP.git",
+    "commit": "828a2cf529bc84f43b37d543d916fe5858054457",
+    "note": "Source preserved unchanged; Git histories and large example datasets excluded; unified inputs supplied separately",
+    "sha256": {
+      "Plot.py": "4179e8e9c6d6a8490e5984b90ca03f93fab7907f10a1bbfae47d37a0a99d8790",
+      "main_lor_DT_NLobs.py": "a7486b39f430f8aa0f914676d840418a53d7782904148aeebbeb97dda4c88082",
+      "main_lor_decimation.py": "2e254a601ba76dba7c5e30a3bf9bf175d3963cf4089c796ee86017bae92ff95b",
+      "README.md": "08ccc82a6673df7d2979363f20abf6dc0e370fabcb586a39d20cd75ba003bc2b",
+      "main_linear_canonical.py": "4b6e5257f93c6ca01122e4d7a0499a7d96e64c9b228bd9fdacb19c4bdd69afa4",
+      "main_linear_CA.py": "da87424bc3b0f9ec1240381d3f1a730584da5f5e4606ae7d1a53d468661c5c39",
+      "main_lor_DT.py": "fb8c96383770f462781a62387f3d8e991beb9db7b359a1b91d59a1e8a214a07d",
+      "requirements.txt": "72db9b3bd3c49ea03be52704895dc248b37bc8cc5571ad184118edb343af222c",
+      "Simulations/Extended_sysmdl.py": "517189226ef21bc3cd6ffe52307ba9dfe929c571358ba28744c40db1364f4a1e",
+      "Simulations/config.py": "31c32c5992ef6c9b7a4dfcb36fab78c30d7a93add4cebf639b31977d9196b194",
+      "Simulations/utils.py": "5ce6cf65d97469d9d24631e2421f72c322e7bad6c5c779c3c1af12a284c1abb5",
+      "Simulations/Linear_sysmdl.py": "58685ee9e7b01a76b214da2a4326b37f2aa1766471b56d3ec386785ed49576e7",
+      "Pipelines/Pipeline_EKF.py": "c74c76d40d1dbd57a72f4737360e3e3d233cdc31b4e9b8fc86e8d519b80a2044",
+      "Filters/EKF_test.py": "3526aea03c2c8309bccb741a26fb8a510f270ca136b6f0dccfa425f4c31ea241",
+      "Filters/KalmanFilter_test.py": "add91d84eceb40cdc66344421ff489b635bef38ab08c8a9f5e97a337b6a653d9",
+      "Filters/Linear_KF.py": "e90cd5e6254fcbbf789d72dda31091c8aa2b0495216f0ec1438a89719fc5768a",
+      "Filters/EKF.py": "d03bde9aa0b286eb1a6736b495325bbf9b22997419a698b4a75846ddc79a7b1a",
+      "KNet/KalmanNet_nn.py": "0cad52635723eaf8c4bbfc331a2d0614520363c71953f650794b4794d7aab33d",
+      "Simulations/Lorenz_Atractor/parameters.py": "e08bbbee79ffbecdbd0f0b5a46ccf7e31be7db809dcf10c7dfa632d75798aaa6",
+      "Simulations/Linear_CA/parameters.py": "6e0f5ed9b0b3479aa52d24b46193f9916b4caaedb2f3a3d4146a671abb6749e6",
+      "Simulations/Linear_canonical/parameters.py": "289791f3fe0856b0cbae64664917d3c382030151c313be9afdf3786371fd5af4"
+    }
+  },
+  "Split-KalmanNet": {
+    "repository": "https://github.com/geonchoi/Split-KalmanNet.git",
+    "commit": "0d6265668e58e6f934a09212b465a82666e544a6",
+    "note": "Source preserved unchanged; Git histories and large example datasets excluded; unified inputs supplied separately",
+    "sha256": {
+      "(NCLT) load_data.py": "583ed43cb2923a715809733f613422949a5ba8aa07a643fd0754f73378790f84",
+      "(SyntheticNL) plot_loss.py": "0b6d08c6faa4cab135ca60483e2c53bbbe2bd59cf26653defa575d6685139d3f",
+      "config.ini": "e6c80b1f676af961baabe2d5d6fd739829f7632d72cb297b3f9521fa899e8fa9",
+      "README.md": "1796799dd3158e44d5fb1d6b06d262571b1b9f9926d91b749387a7e912881879",
+      ".gitignore": "1bd0bb1d0f2c386db5159febf6c171618fe4e9e3ec0d58acdfa4abf125e9cdc2",
+      "(NCLT) main.py": "05054ae782d894e1114821246b6a1ae7f110035a50cc933159ad530e213b55b6",
+      "(SyntheticNL) main.py": "75b2813b376f73dab31f87bba22c973c8bef50a9b91989579908745a625db21e",
+      "(NCLT) plot_trajectory.py": "28e2ea4def708e2c9dd76abe6bce9b337eb2d8029359ee58ecedab063352514a",
+      "GSSFiltering/dnn.py": "e0858bbe1ffe40797a9456658150a168c9a39b6aab2bb733c94838cfaa05945b",
+      "GSSFiltering/trainer.py": "08f7e125080dd7db274c3afb7f32abda09ce674d366a670ebccb106ce1467cdb",
+      "GSSFiltering/filtering.py": "9cd5572ffdf615ebf6683434f77312c83836eca959e8d7070328e190eadc49b7",
+      "GSSFiltering/tester.py": "85cd97e8ce31a0f2c6247d9529475c4a96e4092e31177629aa4eb5e274978835",
+      "GSSFiltering/model.py": "36730b4150eea382e34f93dcbc17cd6d084004e706dccee2d70568a3a3b85b63",
+      "(NCLT) data_preprocessing/NCLT_preprocess.m": "99567323c584ec5e5b0b7b78f0efa431df34f34bf731d4cb1e2fdee96567a484"
+    }
+  }
+}

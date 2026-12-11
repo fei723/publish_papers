@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_magni_dev_20261211/IMM-KalmanNet/experiments/comparison_suite/run.py", line 82, in <module>
+    elif a.action=='train':train(a)
+                           ~~~~~^^^
+  File "/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_magni_dev_20261211/IMM-KalmanNet/experiments/comparison_suite/run.py", line 35, in train
+    torch.set_num_threads(1);torch.manual_seed(a.seed);rng=np.random.default_rng(a.seed);spec,tr,val,_,_=load(a.dataset,BASE);sel=selected(a.dataset);A=np.array(sel['A']);H=spec.h;pos=list(spec.position);net=METHODS[a.method](A,H,'cuda');opts=[torch.optim.Adam(net.parameters(),lr=.001,weight_decay=.0001)] if a.method=='knet' else [torch.optim.Adam(g,lr=.001) for g in net.groups()];out=ROOT/'runs'/f'{a.dataset}_{a.method}_seed{a.seed}';out.mkdir(parents=True,exist_ok=False);history=[];started=time.time();best=float('inf');beststep=None;std=np.sqrt(np.diag(spec.r));denom=float(np.diag(spec.r)[np.argmax(abs(H[:,pos]),axis=0)].sum())
+                                                                                                                                                                                                                                                                                                                                                                                                                                                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robotx-2/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/lib/python3.13/pathlib/_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '/home/robotx-2/ws_tianji_sharpa/temp/publish_papers_magni_dev_20261211/IMM-KalmanNet/experiments/comparison_suite/runs/rml_knet_seed17'
