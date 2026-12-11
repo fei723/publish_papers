@@ -14,7 +14,7 @@ def main():
     def copy(relative):
         src=ROOT/relative;dst=a.output/relative;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
     suite='comparison_suite/'
-    files=['suite_paths.py','core_matrix.py','core_batch.py','core_check.py','core_summary.py','configs/core_matrix.json','adapters/official.py','baselines/ensknets.py','candidates/structured_imm/model.py','docs/CORE_EXPERIMENTS.md','SOURCES.json']
+    files=['converged_training.py','suite_paths.py','core_matrix.py','core_batch.py','core_check.py','core_summary.py','configs/core_matrix.json','adapters/official.py','baselines/ensknets.py','candidates/structured_imm/model.py','docs/CORE_EXPERIMENTS.md','SOURCES.json']
     files += [p.relative_to(ROOT/'comparison_suite').as_posix() for p in (ROOT/'comparison_suite/tasks/core_matrix').glob('*.py')]
     files += ['vendor/KalmanNet_TSP/KNet/KalmanNet_nn.py','vendor/KalmanNet_TSP/README.md','vendor/Split-KalmanNet/GSSFiltering/dnn.py','vendor/Split-KalmanNet/config.ini','vendor/Split-KalmanNet/README.md']
     for name in files:copy(suite+name)

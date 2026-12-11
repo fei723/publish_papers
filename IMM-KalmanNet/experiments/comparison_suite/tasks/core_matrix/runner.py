@@ -29,7 +29,7 @@ def protocol(task,method,seed):
 
 
 def source_hashes():
-    files=list(Path(__file__).resolve().parent.glob('*.py'))+[ROOT/'candidates/structured_imm/model.py',ROOT/'configs/core_matrix.json']
+    files=list(Path(__file__).resolve().parent.glob('*.py'))+[ROOT/'candidates/structured_imm/model.py',ROOT/'configs/core_matrix.json',ROOT/'converged_training.py']
     return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 
 
@@ -74,7 +74,7 @@ def metrics(task,record,b,est,aux):
     e=np.linalg.norm(raw[:,pos]-truth[:,pos],axis=-1)
     velocity=[2,3] if task.controlled else [1,3]
     ve=np.linalg.norm(raw[:,velocity]-truth[:,velocity],axis=-1)
-    result=dict(failure=None,rmse_position_m=float(np.sqrt(np.mean(e[2:]**2))),rmse_velocity_m_s=float(np.sqrt(np.mean(ve[2:]**2))),peak_position_m=float(e[2:].max()))
+    result=dict(rmse_x_m=float(np.sqrt(np.mean((raw[2:,pos[0]]-truth[2:,pos[0]])**2))),rmse_y_m=float(np.sqrt(np.mean((raw[2:,pos[1]]-truth[2:,pos[1]])**2))),failure=None,rmse_position_m=float(np.sqrt(np.mean(e[2:]**2))),rmse_velocity_m_s=float(np.sqrt(np.mean(ve[2:]**2))),peak_position_m=float(e[2:].max()))
     if task.name=='cvct' and 'probability' in aux:
         result['mode_accuracy']=float((aux['probability'][0,2:].argmax(-1).cpu().numpy()==record['mode'][2:len(raw)]).mean())
     o=b['observation']
@@ -91,14 +91,14 @@ def metrics(task,record,b,est,aux):
     return result
 
 
-def assess(task,net,split='validation',device='cpu',smoke=False,outage=0):
+def assess(task,net,split='validation',device='cpu',smoke=False,outage=0,validation_frames=600):
     dtype=next(net.parameters(),next(net.buffers())).dtype
     net.eval();rows=[];example=None
     records=task.splits[split][:2] if smoke else task.splits[split]
     with torch.inference_mode():
         repeats=CONFIG['evaluation_noise_repeats'][task.name] if split in ('test','external_test') and not smoke else 1
         for i,trial,r in [(i,trial,r) for i,r in enumerate(records) for trial in range(repeats)]:
-            frames=64 if smoke else CONFIG['training']['validation_frames'] if split=='validation' else None
+            frames=64 if smoke else (validation_frames or None) if split=='validation' else None
             b=tensors(task,r,split,i,device,dtype,frames=frames,outage=outage,trial=trial)
             start=time.perf_counter()
             try:
@@ -116,7 +116,7 @@ def assess(task,net,split='validation',device='cpu',smoke=False,outage=0):
     return dict(scope='smoke, not performance' if smoke else split,rows=rows,failed=sum(bool(r['failure']) for r in rows),group_balanced_position_rmse_m=balanced(rows),group_balanced_velocity_rmse_m_s=balanced(rows,'rmse_velocity_m_s')),example
 
 
-def choose_single(task,smoke=False):
+def choose_single(task,smoke=False,validation_frames=600):
     """Nominal model selected using validation only, shared by KNet and Split."""
     best=None;grid=[]
     # Local exact linear controlled Kalman filter, same data, no reference state init.
@@ -124,7 +124,7 @@ def choose_single(task,smoke=False):
         values=[]
         for i,r in enumerate(task.splits['validation'][:2] if smoke else task.splits['validation']):
             o=observation_for(task,r,'validation',i);H=task.spec.h;Q=task.spec.q;R=task.spec.r
-            count=min(64 if smoke else 600,len(r['x']))
+            count=min(64 if smoke else (validation_frames or len(r['x'])),len(r['x']))
             x=o['y'][0]@np.linalg.pinv(H).T;P=np.eye(len(x));est=[x.copy()]
             begin=1 if task.controlled else 2
             if not task.controlled:
@@ -177,12 +177,16 @@ def minibatch(data,rng,length,batch,task):
 
 
 def train(task,a,out):
-    out.mkdir(parents=True,exist_ok=False)
-    p=protocol(task,a.method,a.seed);p.update(smoke=a.smoke,updates_per_stage=a.steps,batch=a.batch,sequence=32 if a.smoke else CONFIG['training']['sequence'])
+    out.mkdir(parents=True,exist_ok=a.resume_training)
+    p=protocol(task,a.method,a.seed);p.update(smoke=a.smoke,updates_per_stage=a.steps,batch=a.batch,sequence=32 if a.smoke else CONFIG['training']['sequence'],convergence_profile=a.converge,validation_frames=a.validation_frames)
+    if a.resume_training and (out/'protocol.json').exists():
+        old=json.loads((out/'protocol.json').read_text())
+        for key in ('dataset','method','seed','task_signature','source_hashes','smoke','updates_per_stage','batch','convergence_profile','validation_frames'):
+            if old.get(key)!=p.get(key):raise ValueError('Resume mismatch: '+key)
     dump(out/'protocol.json',p)
     try:
         torch.manual_seed(a.seed);rng=np.random.default_rng(a.seed)
-        selection=choose_single(task,a.smoke) if a.method in ('knet','split') else dict(index=0)
+        selection=choose_single(task,a.smoke,a.validation_frames) if a.method in ('knet','split') else dict(index=0)
         dump(out/'single_model_selection.json',selection)
         net=build(task,a.method,index=selection['index'],seed=a.seed).float().to(a.device)
         data=training_records(task,a.device,a.smoke)
@@ -206,6 +210,29 @@ def train(task,a,out):
                 opts=[torch.optim.Adam(g,lr=1e-4) for g in model.net.groups()]
             else:
                 opts=[torch.optim.AdamW([v for v in model.parameters() if v.requires_grad],lr=3e-4 if a.method=='immkn' else 5e-4 if fusion else 1e-4,weight_decay=.01)]
+            if a.converge:
+                from converged_training import fit_stage
+                policy=dict(max_updates=a.steps,min_updates=a.min_updates,patience_checks=a.patience_checks,
+                    relative_tolerance=a.relative_tolerance,minimum_lr_reductions=a.min_lr_reductions,
+                    lr_patience_checks=a.lr_patience_checks,min_lr=a.min_lr,validation_every=a.validation_every)
+                def make_loss():
+                    b=minibatch(data,rng,CONFIG['training']['sequence'],a.batch,task)
+                    est,aux=prediction(model,b);loss=state_loss(est,b)
+                    if fusion and 'mode' in b:
+                        prob=aux['probability'][:,8:].clamp_min(1e-12)
+                        loss=loss+.1*torch.nn.functional.nll_loss(prob.log().flatten(0,1),b['mode'][:,8:].flatten())/np.log(len(task.spec.a))
+                    if a.method=='immkn' and aux.get('diagnostics'):
+                        nll=torch.stack([d['predictive_nll'] for d in aux['diagnostics']],1)
+                        mask=b['valid'][:,2:] if not task.controlled else b['valid'][:,1:]
+                        if mask.any():loss=loss+.01*nll[mask].mean()
+                        loss=loss+.001*torch.stack([d['modulation'].square().mean() for d in aux['diagnostics']]).mean()
+                    return loss
+                def validate():
+                    return assess(task,model,device=a.device,validation_frames=a.validation_frames)[0]
+                def checkpoint(model,step,value):
+                    return dict(architecture='core_matrix_v1',method=a.method,state={k:v.detach().cpu().clone() for k,v in model.state_dict().items()},index=selection['index'],seed=a.seed,selected_step=step,validation_rmse_m=value,task_signature=signature(task))
+                fit_stage(model,opts,make_loss,validate,checkpoint,folder,rng,a.device,policy,resume=a.resume_training)
+                return
             history=[];best=float('inf')
             for step in range(a.steps+1):
                 if step%CONFIG['training']['validation_every']==0 or step==a.steps:
@@ -249,10 +276,11 @@ def train(task,a,out):
             fit(net,out,fusion=True)
         else:
             fit(net,out)
-        report,example=assess(task,net,device=a.device,smoke=a.smoke)
+        report,example=assess(task,net,device=a.device,smoke=a.smoke,validation_frames=a.validation_frames)
         dump(out/'validation.json',report)
         if example is not None:
             np.savez_compressed(out/'validation_example.npz',**example)
+        if (out/'FAILURE.json').exists():(out/'FAILURE.json').unlink()
         (out/'COMPLETE').write_text('Smoke only\n' if a.smoke else 'Training complete, selected on validation; no test accessed.\n')
     except Exception as e:
         dump(out/'FAILURE.json',dict(error=repr(e)));raise
@@ -287,7 +315,7 @@ def evaluate(task,a,out):
             mask=torch.zeros_like(valid);mask[:,0]=True
             return original(y,mask,controls)
         net.forward=dead_reckoning
-    report,example=assess(task,net,split=split,device=a.device,smoke=a.smoke,outage=a.outage)
+    report,example=assess(task,net,split=split,device=a.device,smoke=a.smoke,outage=a.outage,validation_frames=a.validation_frames)
     dump(out/'evaluation.json',report)
     if example is not None:
         np.savez_compressed(out/'example.npz',**example)
@@ -309,8 +337,20 @@ def main():
     p.add_argument('--outage',type=int,choices=CONFIG['nclt']['outage_seconds'],default=0)
     p.add_argument('--smoke',action='store_true')
     p.add_argument('--checkpoint-dir',type=Path)
+    p.add_argument('--converge',action='store_true')
+    p.add_argument('--resume-training',action='store_true')
+    p.add_argument('--validation-frames',type=int,default=600,help='0 means full validation sequences')
+    p.add_argument('--validation-every',type=int,default=250)
+    p.add_argument('--min-updates',type=int,default=2000)
+    p.add_argument('--patience-checks',type=int,default=8)
+    p.add_argument('--relative-tolerance',type=float,default=.001)
+    p.add_argument('--min-lr-reductions',type=int,default=2)
+    p.add_argument('--lr-patience-checks',type=int,default=2)
+    p.add_argument('--min-lr',type=float,default=1e-6)
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args();torch.set_num_threads(1)
+    if a.converge and (a.smoke or a.steps<a.min_updates):p.error('Convergence mode needs formal data and max steps >= min updates')
+    if a.validation_frames<0 or a.validation_every<1 or a.patience_checks<1:p.error('Invalid validation/stopping configuration')
     if a.steps<1 or a.batch<1:
         p.error('steps/batch must be positive')
     if a.action=='plan':
