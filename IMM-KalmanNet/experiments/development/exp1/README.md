@@ -59,3 +59,7 @@ v3仅对Split恢复全状态监督[x,vx,y,vy]，不改网络、Pk Hᵀ Sk增益�
 默认读取v1原路线、v2 KalmanNet和v3修复后Split的JSON日志，输出到本目录的 `reports/training_review_20261211/`。包含两种官方网络的训练／验证曲线、原IMM-KN窗口10及单帧的六头损失、Split修复诊断、相同前600帧的下游误差图，以及原始CSV和输入校验和。PNG 300 DPI及PDF均保存。绘图不读取测试数据，也不自动重训。
 
 当前判断：KalmanNet暂无作废重训依据；修复后的Split可进一步延长预算检查平台期，旧RML／MuJoCo的Split必须用正确损失重训；原IMM-KN虽内部目标loss降低，完整方案下游误差仍高于标定IMM，应先排查协方差分支与学习目标的一致性。
+
+## 协方差分支诊断
+
+已完成冻结窗口10权重的Q/P/S八种开关组合、三种子验证，以及R下限干预，共216次轨迹运行。细节、原始JSON、校验、CSV与PNG/PDF见 [诊断报告](reports/covariance_diagnosis_20261211/DIAGNOSIS.md)。诊断未重训、未修改滤波器或论文；各开关恢复解析计算，不应当作重新训练后的正式消融。

@@ -1,0 +1,362 @@
+[
+  {
+    "trajectory": 0,
+    "rmse_m": 9.49086354534872,
+    "filter": {
+      "covariance_projections": {
+        "Q": 1,
+        "P": 0,
+        "S": 0,
+        "R": 0
+      },
+      "min_posterior_eigenvalue": 0.0942708889069836,
+      "max_joint_marginal_error": 1.1102230246251565e-16,
+      "steps": 598
+    },
+    "audit": {
+      "Q": {
+        "feature_abs_z": {
+          "mean": 0.6436879057040131,
+          "median": 0.49878912162986233,
+          "p95": 1.727761413884954,
+          "max": 3.772012305488296
+        },
+        "feature_fraction_gt5": 0.0,
+        "feature_fraction_gt10": 0.0,
+        "near_constant_training_features": 0,
+        "per_feature_abs_z_p95": [
+          1.7300880655139426,
+          1.6210307570170288,
+          1.8022540201252235,
+          1.610337891323749
+        ],
+        "non_spd_fraction": 0.0016722408026755853,
+        "relative_to_analytic": {
+          "mean": 0.24125470735465007,
+          "median": 0.15490806405547747,
+          "p95": 0.7853464045274747,
+          "max": 0.9971557135957313
+        },
+        "r_non_spd_fraction": null,
+        "r_trace_to_nominal": {},
+        "r_eigen_floor_fraction": {},
+        "measurement_gain": {}
+      }
+    }
+  },
+  {
+    "trajectory": 1,
+    "rmse_m": 10.421661585308312,
+    "filter": {
+      "covariance_projections": {
+        "Q": 3,
+        "P": 0,
+        "S": 0,
+        "R": 0
+      },
+      "min_posterior_eigenvalue": 0.2012362095841942,
+      "max_joint_marginal_error": 1.1102230246251565e-16,
+      "steps": 598
+    },
+    "audit": {
+      "Q": {
+        "feature_abs_z": {
+          "mean": 0.5525132215987001,
+          "median": 0.42786390100988747,
+          "p95": 1.4904426751633122,
+          "max": 2.5944384640445577
+        },
+        "feature_fraction_gt5": 0.0,
+        "feature_fraction_gt10": 0.0,
+        "near_constant_training_features": 0,
+        "per_feature_abs_z_p95": [
+          1.596308924690898,
+          1.36307065311416,
+          1.567655117480775,
+          1.3932142949432194
+        ],
+        "non_spd_fraction": 0.005016722408026756,
+        "relative_to_analytic": {
+          "mean": 0.3152623088523685,
+          "median": 0.20148334275112503,
+          "p95": 0.8447024284678707,
+          "max": 1.0447036492757678
+        },
+        "r_non_spd_fraction": null,
+        "r_trace_to_nominal": {},
+        "r_eigen_floor_fraction": {},
+        "measurement_gain": {}
+      }
+    }
+  },
+  {
+    "trajectory": 2,
+    "rmse_m": 10.962478452080283,
+    "filter": {
+      "covariance_projections": {
+        "Q": 1,
+        "P": 0,
+        "S": 0,
+        "R": 0
+      },
+      "min_posterior_eigenvalue": 0.2285772963826629,
+      "max_joint_marginal_error": 1.1102230246251565e-16,
+      "steps": 598
+    },
+    "audit": {
+      "Q": {
+        "feature_abs_z": {
+          "mean": 0.7153573156298969,
+          "median": 0.5781244944034947,
+          "p95": 1.818701640678172,
+          "max": 4.089558093916893
+        },
+        "feature_fraction_gt5": 0.0,
+        "feature_fraction_gt10": 0.0,
+        "near_constant_training_features": 0,
+        "per_feature_abs_z_p95": [
+          1.892227479378712,
+          1.6426406006517769,
+          1.8833477829730123,
+          1.7825703685426466
+        ],
+        "non_spd_fraction": 0.0016722408026755853,
+        "relative_to_analytic": {
+          "mean": 0.20669377877606354,
+          "median": 0.16340720452190421,
+          "p95": 0.687947031858208,
+          "max": 0.946190580044435
+        },
+        "r_non_spd_fraction": null,
+        "r_trace_to_nominal": {},
+        "r_eigen_floor_fraction": {},
+        "measurement_gain": {}
+      }
+    }
+  },
+  {
+    "trajectory": 3,
+    "rmse_m": 10.497105164850051,
+    "filter": {
+      "covariance_projections": {
+        "Q": 5,
+        "P": 0,
+        "S": 0,
+        "R": 0
+      },
+      "min_posterior_eigenvalue": 0.14976191856734206,
+      "max_joint_marginal_error": 1.1102230246251565e-16,
+      "steps": 598
+    },
+    "audit": {
+      "Q": {
+        "feature_abs_z": {
+          "mean": 0.6129589735396117,
+          "median": 0.4840007770003789,
+          "p95": 1.5807679707549611,
+          "max": 3.54099579584224
+        },
+        "feature_fraction_gt5": 0.0,
+        "feature_fraction_gt10": 0.0,
+        "near_constant_training_features": 0,
+        "per_feature_abs_z_p95": [
+          1.756810710659694,
+          1.3550221187690417,
+          1.6414494574680731,
+          1.3301102879252196
+        ],
+        "non_spd_fraction": 0.008361204013377926,
+        "relative_to_analytic": {
+          "mean": 0.4131959255616576,
+          "median": 0.2744392923997552,
+          "p95": 0.8750127282040556,
+          "max": 1.0019367967375283
+        },
+        "r_non_spd_fraction": null,
+        "r_trace_to_nominal": {},
+        "r_eigen_floor_fraction": {},
+        "measurement_gain": {}
+      }
+    }
+  },
+  {
+    "trajectory": 4,
+    "rmse_m": 12.31561043958833,
+    "filter": {
+      "covariance_projections": {
+        "Q": 0,
+        "P": 0,
+        "S": 0,
+        "R": 0
+      },
+      "min_posterior_eigenvalue": 0.5092686595087413,
+      "max_joint_marginal_error": 1.1102230246251565e-16,
+      "steps": 598
+    },
+    "audit": {
+      "Q": {
+        "feature_abs_z": {
+          "mean": 0.7528708307190042,
+          "median": 0.6274002551036738,
+          "p95": 1.868383919616118,
+          "max": 3.892563750689582
+        },
+        "feature_fraction_gt5": 0.0,
+        "feature_fraction_gt10": 0.0,
+        "near_constant_training_features": 0,
+        "per_feature_abs_z_p95": [
+          2.0984211669236865,
+          1.6642615522387165,
+          1.940859982495544,
+          1.6084390300125178
+        ],
+        "non_spd_fraction": 0.0,
+        "relative_to_analytic": {
+          "mean": 0.15154073126859754,
+          "median": 0.1299115765876788,
+          "p95": 0.36410170171150247,
+          "max": 0.5793934336120609
+        },
+        "r_non_spd_fraction": null,
+        "r_trace_to_nominal": {},
+        "r_eigen_floor_fraction": {},
+        "measurement_gain": {}
+      }
+    }
+  },
+  {
+    "trajectory": 5,
+    "rmse_m": 11.685945022086745,
+    "filter": {
+      "covariance_projections": {
+        "Q": 0,
+        "P": 0,
+        "S": 0,
+        "R": 0
+      },
+      "min_posterior_eigenvalue": 0.46660791444829824,
+      "max_joint_marginal_error": 1.1102230246251565e-16,
+      "steps": 598
+    },
+    "audit": {
+      "Q": {
+        "feature_abs_z": {
+          "mean": 0.8475186452699307,
+          "median": 0.7003357915082166,
+          "p95": 2.1848826223035713,
+          "max": 4.541617632016799
+        },
+        "feature_fraction_gt5": 0.0,
+        "feature_fraction_gt10": 0.0,
+        "near_constant_training_features": 0,
+        "per_feature_abs_z_p95": [
+          2.2771702933217406,
+          2.0280706226438494,
+          2.2431359495843988,
+          2.1561069104850246
+        ],
+        "non_spd_fraction": 0.0,
+        "relative_to_analytic": {
+          "mean": 0.17636576141415836,
+          "median": 0.17932021802688275,
+          "p95": 0.3238842627201529,
+          "max": 0.6673399263516728
+        },
+        "r_non_spd_fraction": null,
+        "r_trace_to_nominal": {},
+        "r_eigen_floor_fraction": {},
+        "measurement_gain": {}
+      }
+    }
+  },
+  {
+    "trajectory": 6,
+    "rmse_m": 9.586053391045096,
+    "filter": {
+      "covariance_projections": {
+        "Q": 8,
+        "P": 0,
+        "S": 0,
+        "R": 0
+      },
+      "min_posterior_eigenvalue": 0.13230947612562607,
+      "max_joint_marginal_error": 1.1102230246251565e-16,
+      "steps": 598
+    },
+    "audit": {
+      "Q": {
+        "feature_abs_z": {
+          "mean": 0.3606668480748628,
+          "median": 0.28451711568187366,
+          "p95": 0.9762014552610012,
+          "max": 2.1726270131974483
+        },
+        "feature_fraction_gt5": 0.0,
+        "feature_fraction_gt10": 0.0,
+        "near_constant_training_features": 0,
+        "per_feature_abs_z_p95": [
+          1.120947612774791,
+          0.7215851140774818,
+          1.0469258076063732,
+          0.6482260541047994
+        ],
+        "non_spd_fraction": 0.013377926421404682,
+        "relative_to_analytic": {
+          "mean": 0.8297963384461564,
+          "median": 0.8484878307041919,
+          "p95": 0.9451385064902381,
+          "max": 1.035385129697517
+        },
+        "r_non_spd_fraction": null,
+        "r_trace_to_nominal": {},
+        "r_eigen_floor_fraction": {},
+        "measurement_gain": {}
+      }
+    }
+  },
+  {
+    "trajectory": 7,
+    "rmse_m": 10.823605149594329,
+    "filter": {
+      "covariance_projections": {
+        "Q": 0,
+        "P": 0,
+        "S": 0,
+        "R": 0
+      },
+      "min_posterior_eigenvalue": 0.5146898846127457,
+      "max_joint_marginal_error": 1.1102230246251565e-16,
+      "steps": 598
+    },
+    "audit": {
+      "Q": {
+        "feature_abs_z": {
+          "mean": 0.7795953406797049,
+          "median": 0.6181230789282863,
+          "p95": 1.9762475633855854,
+          "max": 8.341629044690473
+        },
+        "feature_fraction_gt5": 0.0008361204013377926,
+        "feature_fraction_gt10": 0.0,
+        "near_constant_training_features": 0,
+        "per_feature_abs_z_p95": [
+          1.9568873035278989,
+          1.8491671951596964,
+          2.066757558741247,
+          2.0509257505021043
+        ],
+        "non_spd_fraction": 0.0,
+        "relative_to_analytic": {
+          "mean": 0.24359492642454966,
+          "median": 0.19875586550380653,
+          "p95": 0.7098942426643927,
+          "max": 0.9002270623775214
+        },
+        "r_non_spd_fraction": null,
+        "r_trace_to_nominal": {},
+        "r_eigen_floor_fraction": {},
+        "measurement_gain": {}
+      }
+    }
+  }
+]

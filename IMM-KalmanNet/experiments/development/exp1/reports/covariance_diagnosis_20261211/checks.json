@@ -1,0 +1,62 @@
+{
+  "script_sha256": {
+    "diagnose_covariance.py": "7a14d91310af90fcb56fdfa7f56a0e9fbf4c4d55394999fe894e748da2450bfe",
+    "audit_gain_teacher.py": "3104597c124499f1af2ed871eced1aa6e1df41ab63afa576f85efd58d7ee6d90",
+    "report_covariance_diagnosis.py": "d9534dbdfb44a8765cb35c50464d2bf426242a67fba0f0b89d49f0cae7f297ef"
+  },
+  "analytic_and_QPS_reproduction": [
+    {
+      "seed": 17,
+      "heads": "analytic",
+      "absolute_difference": 7.105427357601002e-15
+    },
+    {
+      "seed": 17,
+      "heads": "QPS",
+      "absolute_difference": 0.0
+    },
+    {
+      "seed": 29,
+      "heads": "analytic",
+      "absolute_difference": 7.105427357601002e-15
+    },
+    {
+      "seed": 29,
+      "heads": "QPS",
+      "absolute_difference": 0.0
+    },
+    {
+      "seed": 41,
+      "heads": "analytic",
+      "absolute_difference": 7.105427357601002e-15
+    },
+    {
+      "seed": 41,
+      "heads": "QPS",
+      "absolute_difference": 0.0
+    }
+  ],
+  "r_floor_intervention": [
+    {
+      "seed": 17,
+      "plain_rmse": 11.296666606310337,
+      "r_floor_rmse": 11.296666606310342,
+      "absolute_difference": 5.329070518200751e-15
+    },
+    {
+      "seed": 29,
+      "plain_rmse": 11.477071242580045,
+      "r_floor_rmse": 11.477071242580022,
+      "absolute_difference": 2.3092638912203256e-14
+    },
+    {
+      "seed": 41,
+      "plain_rmse": 10.956589890522181,
+      "r_floor_rmse": 10.956589896256805,
+      "absolute_difference": 5.734623442776865e-09
+    }
+  ],
+  "source_commit": "aba57408bfe5df42f90dc175b7558dafce86699c",
+  "torch_inference": "CPU FP32 scalar rollout, numpy double covariance",
+  "test_evaluated": false
+}
