@@ -29,7 +29,7 @@ def describe(folder,job):
 
 
 if __name__=='__main__':
-    for folder in sorted(ROOT.glob('exp1_cvct_development*')):
+    for folder in sorted(ROOT.glob('exp1_cvct_*')):
         path=folder/'status.json'
         if not path.exists():continue
         data=json.loads(path.read_text());label='current' if folder.name==CURRENT else 'historical attempt'
