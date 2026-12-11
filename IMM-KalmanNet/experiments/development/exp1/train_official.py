@@ -15,6 +15,12 @@ def prepare(y,x,H,position,scale,obs):
     return (y-offset@H.T)/obs,None if x is None else (x-offset)/scale,offset
 
 
+def training_loss(method,estimate,target,position):
+    if method=='knet':return (estimate[:,8:][:,:,position]-target[:,8:][:,:,position]).square().mean()
+    # Split detaches the posterior between timesteps, as the official code does.
+    # Position-only loss would leave velocity-gain output rows unsupervised.
+    return torch.nn.functional.smooth_l1_loss(estimate[:,8:],target[:,8:])
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--method',required=True,choices=['knet','split']);p.add_argument('--seed',required=True,type=int);a=p.parse_args();torch.set_num_threads(1);torch.manual_seed(a.seed);rng=np.random.default_rng(a.seed)
     cache=torch.load(RUN/'training_cache.pt',map_location='cpu',weights_only=False);spec=cache['spec'];selection=json.loads((SUITE/'releases/pilot_20261211/cvct_selection.json').read_text());A=np.asarray(selection['A']);H=spec.h
@@ -33,14 +39,14 @@ def main():
         v=validate();entry=dict(step=step,loss=loss,validation_position_rmse_m=v if np.isfinite(v) else None,seconds=time.time()-started);history.append(entry);print(a.method,a.seed,entry,flush=True)
         if np.isfinite(v) and v<best:
             best=v;beststep=step;torch.save(dict(state={k:v.detach().cpu().clone() for k,v in net.state_dict().items()},dataset='cvct',method=a.method,seed=a.seed,A=An,H=Hn,state_scale=scale,observation_scale=obs,selected_step=step,validation_rmse_m=v,coordinate_transform='reversible; training statistics only'),out/'weights.pt')
-        dump(out/'training.json',dict(method=a.method,seed=a.seed,stage='development only, no test evaluation',history=history,best_step=beststep,learning_rate=lr,sequence=CONFIG['official_sequence'],coordinate_transform=dict(state_scale=scale.tolist(),observation_scale=obs.tolist()),equations='official unchanged',validation_execution='GPU FP32 single trajectory; first600 samples'))
+        dump(out/'training.json',dict(method=a.method,seed=a.seed,stage='development only, no test evaluation',history=history,best_step=beststep,learning_rate=lr,sequence=CONFIG['official_sequence'],coordinate_transform=dict(state_scale=scale.tolist(),observation_scale=obs.tolist()),equations='official unchanged',loss_coordinates='all state coordinates for Split; position for KNet',validation_execution='GPU FP32 single trajectory; first600 samples'))
     checkpoint(0)
     for step in range(CONFIG['official_updates']):
         xx=[];yy=[];T=next(c['length'] for c in CONFIG['official_curriculum'] if step<c['until'])
         for i in rng.integers(0,len(cache['train']),CONFIG['official_batch']):
             r=cache['train'][i];begin=int(rng.integers(0,len(r['x'])-T+1));xx.append(r['x'][begin:begin+T]);yy.append(r['y'][begin:begin+T])
-        yn,xn,_=prepare(np.stack(yy),np.stack(xx),H,pos,scale,obs);net.train();est=net.rollout(torch.tensor(yn,dtype=torch.float32,device='cuda'));target=torch.tensor(xn[:,:,pos],dtype=torch.float32,device='cuda')
-        loss=(est[:,8:][:,:,pos]-target[:,8:]).square().mean() if a.method=='knet' else torch.nn.functional.smooth_l1_loss(est[:,8:][:,:,pos],target[:,8:])
+        yn,xn,_=prepare(np.stack(yy),np.stack(xx),H,pos,scale,obs);net.train();est=net.rollout(torch.tensor(yn,dtype=torch.float32,device='cuda'));target=torch.tensor(xn,dtype=torch.float32,device='cuda')
+        loss=training_loss(a.method,est,target,pos)
         if not torch.isfinite(loss):dump(out/'FAILURE.json',dict(step=step+1,reason='nonfinite loss'));return
         opt=opts[step%len(opts)];opt.zero_grad();loss.backward();norm=torch.nn.utils.clip_grad_norm_(net.parameters(),10)
         if not torch.isfinite(norm):dump(out/'FAILURE.json',dict(step=step+1,reason='nonfinite gradient'));return

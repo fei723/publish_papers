@@ -1,5 +1,5 @@
 {
-  "experiment": "exp1_cvct_development_v2_20261211",
+  "experiment": "exp1_cvct_split_fullstate_v3_20261211",
   "stage": "training/validation convergence and original-method reproduction; not a final paper ranking",
   "base_commit": "89fa9d9",
   "dataset": "fixed CV/CT train20/validation8; test50 not evaluated in this development stage",
@@ -24,7 +24,7 @@
   "official_sequence": 128,
   "official_batch": 16,
   "official_coordinate_transform": "uniform numerical state/measurement scale from nominal observation std; reversible; no test statistics",
-  "official_loss": "author-style MSE (KNet) / SmoothL1 (Split), normalized position coordinates",
+  "official_loss": "Split: original-author SmoothL1 over all state coordinates [x,vx,y,vy]; validation remains position RMSE",
   "selection": "development only: original-head validation loss; official validation trajectory position RMSE; selection rules differ and must be aligned before a formal paper comparison",
   "validation": {
     "original": "Per-head MSE on 2048 fixed-seed sampled windows from full validation trajectories",
@@ -55,5 +55,10 @@
       "length": 128
     }
   ],
-  "reason_for_v2": "v1 original-route jobs complete; v1 official jobs had long-rollout nonfinite gradients/loss; retain all v1 logs and retry with author-length warm-up curriculum"
+  "reason_for_v2": "v1 original-route jobs complete; v1 official jobs had long-rollout nonfinite gradients/loss; retain all v1 logs and retry with author-length warm-up curriculum",
+  "queue_official_methods": [
+    "split"
+  ],
+  "reason_for_v3": "Confirmed adapter loss bug: position-only supervision plus official detached state history gives exactly zero gradient to velocity rows of P factor. Restore full-state supervision; keep architecture, gain, detach semantics, lr and curriculum unchanged.",
+  "controlled_change_from_v2": "loss mask only; coordinate transform/cache/seed/optimizer/curriculum held fixed"
 }

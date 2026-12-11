@@ -20,7 +20,7 @@ def main():
     for seed in CONFIG['training_seeds']:
         for w in ([10,1] if CONFIG.get('queue_original',True) else []):jobs.append(dict(name=f'original_window{w}_seed{seed}',args=['train_original.py','--seed',str(seed),'--window',str(w)]))
     for seed in CONFIG['training_seeds']:
-        for method in ['knet','split']:jobs.append(dict(name=f'{method}_seed{seed}',args=['train_official.py','--seed',str(seed),'--method',method]))
+        for method in CONFIG.get('queue_official_methods',['knet','split']):jobs.append(dict(name=f'{method}_seed{seed}',args=['train_official.py','--seed',str(seed),'--method',method]))
     state['phase']='GPU training and validation';state['jobs']=[dict(name=j['name'],status='queued') for j in jobs];dump(RUN/'status.json',state)
     import threading
     lock=threading.Lock()

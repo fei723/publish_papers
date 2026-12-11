@@ -41,3 +41,11 @@ python3 IMM-KalmanNet/experiments/development/exp1/status.py
 - `training_finished` 只表示训练循环结束；`training_finished/validation_nonfinite` 表示结束时的验证仍非有限。
 - 同时展示best_val及其步数；即使best_val有限，也必须检查其量级、完整验证轨迹表现和收敛，不能仅凭保存过权重认定基线有效。
 - `convergence=not_reviewed` 提醒此批次尚未通过正式收敛验收；内部目标头训练完成也不代表下游状态估计性能达标。
+
+## v3：修复Split损失适配错误
+
+根因已用梯度和权重检查确认：官方Split滤波器每步detach后验，原作者以全状态SmoothL1监督。本工程改成仅位置损失后，速度只影响未来状态且计算图已截断，导致Pk速度输出行的梯度严格为0。v2 seed17的最佳检查点中，速度输出行的权重和偏置与随机初始化完全相同。短窗口位置拟合无法弥补未学习的速度校正。
+
+v3仅对Split恢复全状态监督[x,vx,y,vy]，不改网络、Pk Hᵀ Sk增益、状态detach、初始化、数据、学习率或课程长度；验证仍用位置RMSE。原失败批次与梯度审计保留在v2目录。新增test_split_loss.py防止再次遗漏潜在速度监督。正式与KalmanNet等比较时还需重新对齐作者训练目标和完整预算，本轮不直接制作论文排名。
+
+当前v3只跑Split的17/29/41三个种子，复用v1同一观测缓存；v2已在运行的KalmanNet任务保持其原配置完成。
