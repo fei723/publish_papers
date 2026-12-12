@@ -1,0 +1,1096 @@
+[
+  {
+    "dataset": "magni",
+    "method": "IMM_adaptive",
+    "condition": "magni_external",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.030315096710548273,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.07016633007699465,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.23166609771026792
+  },
+  {
+    "dataset": "magni",
+    "method": "IMM_calibrated",
+    "condition": "magni_external",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.029921698329564803,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.06976005362645547,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.22556088733577476
+  },
+  {
+    "dataset": "magni",
+    "method": "IMM_mismatch",
+    "condition": "magni_external",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.03762996808828853,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.11495269857546686,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.20890872908251618
+  },
+  {
+    "dataset": "magni",
+    "method": "ensknets",
+    "condition": "magni_external",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.03333019219703922,
+    "position_seed_sd_m": 0.001270728881274987,
+    "velocity_mean_m_s": 0.06904124743086688,
+    "velocity_seed_sd_m_s": 0.0015792881379236964,
+    "milliseconds_per_step": 0.48057841123484707
+  },
+  {
+    "dataset": "magni",
+    "method": "immkn",
+    "condition": "magni_external",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.02824044463320474,
+    "position_seed_sd_m": 9.232385312770984e-05,
+    "velocity_mean_m_s": 0.06535061513295527,
+    "velocity_seed_sd_m_s": 0.0002421008937360182,
+    "milliseconds_per_step": 0.2136850735545325
+  },
+  {
+    "dataset": "magni",
+    "method": "knet",
+    "condition": "magni_external",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.035258840374867026,
+    "position_seed_sd_m": 0.00017079000192852218,
+    "velocity_mean_m_s": 0.0689117474525238,
+    "velocity_seed_sd_m_s": 0.0003794882382203569,
+    "milliseconds_per_step": 0.1723875657877494
+  },
+  {
+    "dataset": "magni",
+    "method": "split",
+    "condition": "magni_external",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.03491079581534267,
+    "position_seed_sd_m": 0.0005062932579629997,
+    "velocity_mean_m_s": 0.06917024988957682,
+    "velocity_seed_sd_m_s": 0.0006011771339068491,
+    "milliseconds_per_step": 0.126344569492359
+  },
+  {
+    "dataset": "nclt",
+    "method": "DR",
+    "condition": "nclt_outage10",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 132.44696282331506,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.33464277022029165,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.2508981175619291
+  },
+  {
+    "dataset": "nclt",
+    "method": "EKF",
+    "condition": "nclt_outage10",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 14.909021071681442,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.33261420064138547,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.06878702009669184
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_adaptive",
+    "condition": "nclt_outage10",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 14.617935911400082,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.3224925617233307,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.28060520276227274
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_calibrated",
+    "condition": "nclt_outage10",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 15.507946425184372,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.32364735730074656,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.2505155851530616
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_mismatch",
+    "condition": "nclt_outage10",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 16.137825640523932,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.33393708456964327,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.23250286636402437
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "condition": "nclt_outage10",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 17.073260318744897,
+    "position_seed_sd_m": 0.025001059832735095,
+    "velocity_mean_m_s": 0.3765229314945187,
+    "velocity_seed_sd_m_s": 0.011303463322834858,
+    "milliseconds_per_step": 0.47169016562806204
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "condition": "nclt_outage10",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 17.472575053827395,
+    "position_seed_sd_m": 0.22054459916928668,
+    "velocity_mean_m_s": 0.33736644738137556,
+    "velocity_seed_sd_m_s": 0.0015002661875216465,
+    "milliseconds_per_step": 0.24363368762274126
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "condition": "nclt_outage10",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 15.042797627483758,
+    "position_seed_sd_m": 1.2042042499907837,
+    "velocity_mean_m_s": 0.5652739229093684,
+    "velocity_seed_sd_m_s": 0.07645378914271685,
+    "milliseconds_per_step": 0.20608364032639068
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "condition": "nclt_outage10",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 694375.8882482367,
+    "position_seed_sd_m": 1202663.3954762537,
+    "velocity_mean_m_s": 1194.948279370072,
+    "velocity_seed_sd_m_s": 2068.966136675179,
+    "milliseconds_per_step": 0.17590274568808684
+  },
+  {
+    "dataset": "nclt",
+    "method": "DR",
+    "condition": "nclt_outage20",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 132.44696282331506,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.33464277022029165,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.2531059074867577
+  },
+  {
+    "dataset": "nclt",
+    "method": "EKF",
+    "condition": "nclt_outage20",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 14.93076719850231,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.33261497835861,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.0660807486539103
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_adaptive",
+    "condition": "nclt_outage20",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 14.616959035834839,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.3225321312336706,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.2665948835870325
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_calibrated",
+    "condition": "nclt_outage20",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 15.528563678935962,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.32368585574876585,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.24471684281777026
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_mismatch",
+    "condition": "nclt_outage20",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 16.162381633737514,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.33393882910598366,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.25966399827817516
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "condition": "nclt_outage20",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 17.105281053794382,
+    "position_seed_sd_m": 0.02317710112394957,
+    "velocity_mean_m_s": 0.37660244747881316,
+    "velocity_seed_sd_m_s": 0.011332352793386099,
+    "milliseconds_per_step": 0.5266207476537462
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "condition": "nclt_outage20",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 17.491258318145437,
+    "position_seed_sd_m": 0.2024987790365292,
+    "velocity_mean_m_s": 0.33739241986111573,
+    "velocity_seed_sd_m_s": 0.0015065105695221438,
+    "milliseconds_per_step": 0.254606009163167
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "condition": "nclt_outage20",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 15.034508580228305,
+    "position_seed_sd_m": 1.2229051665005988,
+    "velocity_mean_m_s": 0.5653026684141768,
+    "velocity_seed_sd_m_s": 0.07661436073680827,
+    "milliseconds_per_step": 0.2143104578826663
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "condition": "nclt_outage20",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 694375.8824644311,
+    "position_seed_sd_m": 1202663.3889815968,
+    "velocity_mean_m_s": 1194.9482902414413,
+    "velocity_seed_sd_m_s": 2068.9661487198173,
+    "milliseconds_per_step": 0.18703932452822083
+  },
+  {
+    "dataset": "nclt",
+    "method": "DR",
+    "condition": "nclt_outage30",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 132.44696282331506,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.33464277022029165,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.22899793540558377
+  },
+  {
+    "dataset": "nclt",
+    "method": "EKF",
+    "condition": "nclt_outage30",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 14.93076719850231,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.33261497835861,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.06822717705939914
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_adaptive",
+    "condition": "nclt_outage30",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 14.616959035834839,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.3225321312336706,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.263534645952314
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_calibrated",
+    "condition": "nclt_outage30",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 15.528563678935962,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.32368585574876585,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.26058656692692445
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_mismatch",
+    "condition": "nclt_outage30",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 16.162381633737514,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.33393882910598366,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.2670411205020553
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "condition": "nclt_outage30",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 17.105281053794382,
+    "position_seed_sd_m": 0.02317710112394957,
+    "velocity_mean_m_s": 0.37660244747881316,
+    "velocity_seed_sd_m_s": 0.011332352793386099,
+    "milliseconds_per_step": 0.5178480499540948
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "condition": "nclt_outage30",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 17.491258318145437,
+    "position_seed_sd_m": 0.2024987790365292,
+    "velocity_mean_m_s": 0.33739241986111573,
+    "velocity_seed_sd_m_s": 0.0015065105695221438,
+    "milliseconds_per_step": 0.2600186997521144
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "condition": "nclt_outage30",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 15.034508580228305,
+    "position_seed_sd_m": 1.2229051665005988,
+    "velocity_mean_m_s": 0.5653026684141768,
+    "velocity_seed_sd_m_s": 0.07661436073680827,
+    "milliseconds_per_step": 0.21024384913617497
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "condition": "nclt_outage30",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 694375.8824644311,
+    "position_seed_sd_m": 1202663.3889815968,
+    "velocity_mean_m_s": 1194.9482902414413,
+    "velocity_seed_sd_m_s": 2068.9661487198173,
+    "milliseconds_per_step": 0.18050584430598035
+  },
+  {
+    "dataset": "nclt",
+    "method": "DR",
+    "condition": "nclt_rtk",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 133.29552396629813,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.33464277022029165,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.23722886880148525
+  },
+  {
+    "dataset": "nclt",
+    "method": "EKF",
+    "condition": "nclt_rtk",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 11.29100570833829,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.3327683128773529,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.06497890978009108
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_adaptive",
+    "condition": "nclt_rtk",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 9.946548795776096,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.3174425215786478,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.257156220202101
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_calibrated",
+    "condition": "nclt_rtk",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 10.661652376841024,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.3230411550798153,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.2494752742458387
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_mismatch",
+    "condition": "nclt_rtk",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 10.463382201633715,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.33420885650407905,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.23338862455569045
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "condition": "nclt_rtk",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 12.041392772647995,
+    "position_seed_sd_m": 0.2951450303420442,
+    "velocity_mean_m_s": 0.3406964048580366,
+    "velocity_seed_sd_m_s": 0.0007525634529070964,
+    "milliseconds_per_step": 0.49513546496581323
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "condition": "nclt_rtk",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 10.591172389372348,
+    "position_seed_sd_m": 0.1269615699481229,
+    "velocity_mean_m_s": 0.3374996185417767,
+    "velocity_seed_sd_m_s": 0.0019495218017929249,
+    "milliseconds_per_step": 0.261862685018639
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "condition": "nclt_rtk",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 11.27252285131105,
+    "position_seed_sd_m": 0.4749164790867072,
+    "velocity_mean_m_s": 0.3884536471907385,
+    "velocity_seed_sd_m_s": 0.021893584978711272,
+    "milliseconds_per_step": 0.20660770800978986
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "condition": "nclt_rtk",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 11.047699432722595,
+    "position_seed_sd_m": 0.3526209861480463,
+    "velocity_mean_m_s": 0.34700208349045614,
+    "velocity_seed_sd_m_s": 0.04098043711770635,
+    "milliseconds_per_step": 0.18741551441456394
+  },
+  {
+    "dataset": "cvct",
+    "method": "IMM_adaptive",
+    "condition": "nominal",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 10.211510611035147,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 3.206432681890756,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.23021830128738657
+  },
+  {
+    "dataset": "cvct",
+    "method": "IMM_calibrated",
+    "condition": "nominal",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 10.159101172575632,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 3.205494172095466,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.21647882075235247
+  },
+  {
+    "dataset": "cvct",
+    "method": "IMM_mismatch",
+    "condition": "nominal",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 10.44273134080076,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 3.491626786644787,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.20035231767268852
+  },
+  {
+    "dataset": "cvct",
+    "method": "ensknets",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 10.36976274565919,
+    "position_seed_sd_m": 0.025588611337998345,
+    "velocity_mean_m_s": 3.387142432086273,
+    "velocity_seed_sd_m_s": 0.02282193370576238,
+    "milliseconds_per_step": 0.35756862007811047
+  },
+  {
+    "dataset": "cvct",
+    "method": "immkn",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 9.988516467450959,
+    "position_seed_sd_m": 0.008549964209022062,
+    "velocity_mean_m_s": 3.1498264174178043,
+    "velocity_seed_sd_m_s": 0.0014005191850099143,
+    "milliseconds_per_step": 0.21073511318381255
+  },
+  {
+    "dataset": "cvct",
+    "method": "knet",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 10.221229442858464,
+    "position_seed_sd_m": 0.041196878251927777,
+    "velocity_mean_m_s": 3.4262693441553314,
+    "velocity_seed_sd_m_s": 0.030996190986681892,
+    "milliseconds_per_step": 0.1702050274986153
+  },
+  {
+    "dataset": "cvct",
+    "method": "split",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 10.198088875510033,
+    "position_seed_sd_m": 0.003215462042442993,
+    "velocity_mean_m_s": 3.760183327423494,
+    "velocity_seed_sd_m_s": 0.029279956182686025,
+    "milliseconds_per_step": 0.1338500103483287
+  },
+  {
+    "dataset": "magni",
+    "method": "IMM_adaptive",
+    "condition": "nominal",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.0369193550707691,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.08799463354111955,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.236657340303258
+  },
+  {
+    "dataset": "magni",
+    "method": "IMM_calibrated",
+    "condition": "nominal",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.036382262858052225,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.08717575014378395,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.1944801618524682
+  },
+  {
+    "dataset": "magni",
+    "method": "IMM_mismatch",
+    "condition": "nominal",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.04275296923030293,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.15325045136250412,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.20607297607116293
+  },
+  {
+    "dataset": "magni",
+    "method": "ensknets",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.03736793948503895,
+    "position_seed_sd_m": 0.0003813483681136366,
+    "velocity_mean_m_s": 0.08483613010293228,
+    "velocity_seed_sd_m_s": 0.002495584304408553,
+    "milliseconds_per_step": 0.49421145897364815
+  },
+  {
+    "dataset": "magni",
+    "method": "immkn",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.034862579232975636,
+    "position_seed_sd_m": 3.6737325310411724e-05,
+    "velocity_mean_m_s": 0.08175155742525687,
+    "velocity_seed_sd_m_s": 0.0002570213623059494,
+    "milliseconds_per_step": 0.20890439741867406
+  },
+  {
+    "dataset": "magni",
+    "method": "knet",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.036502975615236376,
+    "position_seed_sd_m": 0.00021856793806705158,
+    "velocity_mean_m_s": 0.07813583273061246,
+    "velocity_seed_sd_m_s": 0.0004933132174595863,
+    "milliseconds_per_step": 0.17697009248917037
+  },
+  {
+    "dataset": "magni",
+    "method": "split",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.03648435376183202,
+    "position_seed_sd_m": 0.0005910972713209192,
+    "velocity_mean_m_s": 0.0796898093582218,
+    "velocity_seed_sd_m_s": 0.0011486174479832798,
+    "milliseconds_per_step": 0.127902703084434
+  },
+  {
+    "dataset": "mujoco",
+    "method": "IMM_adaptive",
+    "condition": "nominal",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.021216667063098472,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.133260571034542,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.233425921458143
+  },
+  {
+    "dataset": "mujoco",
+    "method": "IMM_calibrated",
+    "condition": "nominal",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.021067635377717473,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.13298735702280343,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.20241651739181382
+  },
+  {
+    "dataset": "mujoco",
+    "method": "IMM_mismatch",
+    "condition": "nominal",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.024401158440037,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.2116480057902851,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.20782903799651345
+  },
+  {
+    "dataset": "mujoco",
+    "method": "ensknets",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.022358878898908113,
+    "position_seed_sd_m": 0.00010271192314806124,
+    "velocity_mean_m_s": 0.14633039345451565,
+    "velocity_seed_sd_m_s": 0.002127675510768571,
+    "milliseconds_per_step": 0.47809443577447114
+  },
+  {
+    "dataset": "mujoco",
+    "method": "immkn",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.019601488247170177,
+    "position_seed_sd_m": 4.906045557887249e-05,
+    "velocity_mean_m_s": 0.12101310123726512,
+    "velocity_seed_sd_m_s": 0.001461678728019342,
+    "milliseconds_per_step": 0.20938383719314715
+  },
+  {
+    "dataset": "mujoco",
+    "method": "knet",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.022934843984573742,
+    "position_seed_sd_m": 8.687501720361811e-05,
+    "velocity_mean_m_s": 0.14966881930706646,
+    "velocity_seed_sd_m_s": 0.002209590928416835,
+    "milliseconds_per_step": 0.17357507407400083
+  },
+  {
+    "dataset": "mujoco",
+    "method": "split",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 0.02268454678367171,
+    "position_seed_sd_m": 0.00011118857891779148,
+    "velocity_mean_m_s": 0.15641194646621484,
+    "velocity_seed_sd_m_s": 0.0030582068140746336,
+    "milliseconds_per_step": 0.12696847063381467
+  },
+  {
+    "dataset": "nclt",
+    "method": "DR",
+    "condition": "nominal",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 132.44696282331506,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.33464277022029165,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.24538919536471993
+  },
+  {
+    "dataset": "nclt",
+    "method": "EKF",
+    "condition": "nominal",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 14.862276709762135,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.33260874397892626,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.06912826053484171
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_adaptive",
+    "condition": "nominal",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 14.588678088039964,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.3224748022942315,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.2659314119758756
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_calibrated",
+    "condition": "nominal",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 15.472850754765892,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.3236206550855658,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.2343142374905894
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_mismatch",
+    "condition": "nominal",
+    "seeds": [
+      17
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 16.08825746531672,
+    "position_seed_sd_m": null,
+    "velocity_mean_m_s": 0.3339269649101167,
+    "velocity_seed_sd_m_s": null,
+    "milliseconds_per_step": 0.25160446565133426
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 17.01444306479993,
+    "position_seed_sd_m": 0.03179242423406331,
+    "velocity_mean_m_s": 0.3763674671543669,
+    "velocity_seed_sd_m_s": 0.011295492029478877,
+    "milliseconds_per_step": 0.5178441773962836
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 17.42438859736831,
+    "position_seed_sd_m": 0.22443780017191473,
+    "velocity_mean_m_s": 0.3373531323929914,
+    "velocity_seed_sd_m_s": 0.0015058348535091411,
+    "milliseconds_per_step": 0.2600975651571726
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 14.933927437322117,
+    "position_seed_sd_m": 1.2471687707733057,
+    "velocity_mean_m_s": 0.5653163235186826,
+    "velocity_seed_sd_m_s": 0.076318919872721,
+    "milliseconds_per_step": 0.21479132721263997
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "condition": "nominal",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "failed_trials": 0,
+    "position_mean_m": 694375.8914702657,
+    "position_seed_sd_m": 1202663.4094887716,
+    "velocity_mean_m_s": 1194.948270969214,
+    "velocity_seed_sd_m_s": 2068.9661134395146,
+    "milliseconds_per_step": 0.1786245833110023
+  }
+]

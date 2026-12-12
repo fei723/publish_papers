@@ -1,0 +1,1452 @@
+[
+  {
+    "dataset": "magni",
+    "method": "IMM_adaptive",
+    "seed": 17,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.030315096710548273,
+    "velocity_rmse_m_s": 0.07016633007699465,
+    "milliseconds_per_step": 0.23166609771026792
+  },
+  {
+    "dataset": "magni",
+    "method": "IMM_calibrated",
+    "seed": 17,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.029921698329564803,
+    "velocity_rmse_m_s": 0.06976005362645547,
+    "milliseconds_per_step": 0.22556088733577476
+  },
+  {
+    "dataset": "magni",
+    "method": "IMM_mismatch",
+    "seed": 17,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.03762996808828853,
+    "velocity_rmse_m_s": 0.11495269857546686,
+    "milliseconds_per_step": 0.20890872908251618
+  },
+  {
+    "dataset": "magni",
+    "method": "ensknets",
+    "seed": 17,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.034791528989940236,
+    "velocity_rmse_m_s": 0.06941256977685574,
+    "milliseconds_per_step": 0.4791572366007052
+  },
+  {
+    "dataset": "magni",
+    "method": "ensknets",
+    "seed": 29,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.032714079346031565,
+    "velocity_rmse_m_s": 0.07040178831747318,
+    "milliseconds_per_step": 0.48484806441540124
+  },
+  {
+    "dataset": "magni",
+    "method": "ensknets",
+    "seed": 41,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.03248496825514586,
+    "velocity_rmse_m_s": 0.06730938419827175,
+    "milliseconds_per_step": 0.4777299326884348
+  },
+  {
+    "dataset": "magni",
+    "method": "immkn",
+    "seed": 17,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.028337736173194336,
+    "velocity_rmse_m_s": 0.06550857268447165,
+    "milliseconds_per_step": 0.20815669575351295
+  },
+  {
+    "dataset": "magni",
+    "method": "immkn",
+    "seed": 29,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.02822954089602729,
+    "velocity_rmse_m_s": 0.06547138595466098,
+    "milliseconds_per_step": 0.20548166488954067
+  },
+  {
+    "dataset": "magni",
+    "method": "immkn",
+    "seed": 41,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.028154056830392585,
+    "velocity_rmse_m_s": 0.06507188675973317,
+    "milliseconds_per_step": 0.22741686002054398
+  },
+  {
+    "dataset": "magni",
+    "method": "knet",
+    "seed": 17,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.03516793924346993,
+    "velocity_rmse_m_s": 0.06890025465971898,
+    "milliseconds_per_step": 0.16941558265290285
+  },
+  {
+    "dataset": "magni",
+    "method": "knet",
+    "seed": 29,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.035455855985981034,
+    "velocity_rmse_m_s": 0.06929685154257793,
+    "milliseconds_per_step": 0.17503459379226194
+  },
+  {
+    "dataset": "magni",
+    "method": "knet",
+    "seed": 41,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.035152725895150116,
+    "velocity_rmse_m_s": 0.0685381361552745,
+    "milliseconds_per_step": 0.17271252091808345
+  },
+  {
+    "dataset": "magni",
+    "method": "split",
+    "seed": 17,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.03443831262994796,
+    "velocity_rmse_m_s": 0.06908693850726094,
+    "milliseconds_per_step": 0.12700069444476977
+  },
+  {
+    "dataset": "magni",
+    "method": "split",
+    "seed": 29,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.0348488720299388,
+    "velocity_rmse_m_s": 0.06980873751395794,
+    "milliseconds_per_step": 0.12791842590719038
+  },
+  {
+    "dataset": "magni",
+    "method": "split",
+    "seed": 41,
+    "condition": "magni_external",
+    "failed": 0,
+    "position_rmse_m": 0.03544520278614124,
+    "velocity_rmse_m_s": 0.06861507364751158,
+    "milliseconds_per_step": 0.12411458812511685
+  },
+  {
+    "dataset": "nclt",
+    "method": "DR",
+    "seed": 17,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 132.44696282331506,
+    "velocity_rmse_m_s": 0.33464277022029165,
+    "milliseconds_per_step": 0.2508981175619291
+  },
+  {
+    "dataset": "nclt",
+    "method": "EKF",
+    "seed": 17,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 14.909021071681442,
+    "velocity_rmse_m_s": 0.33261420064138547,
+    "milliseconds_per_step": 0.06878702009669184
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_adaptive",
+    "seed": 17,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 14.617935911400082,
+    "velocity_rmse_m_s": 0.3224925617233307,
+    "milliseconds_per_step": 0.28060520276227274
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_calibrated",
+    "seed": 17,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 15.507946425184372,
+    "velocity_rmse_m_s": 0.32364735730074656,
+    "milliseconds_per_step": 0.2505155851530616
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_mismatch",
+    "seed": 17,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 16.137825640523932,
+    "velocity_rmse_m_s": 0.33393708456964327,
+    "milliseconds_per_step": 0.23250286636402437
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 17,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 17.098891593028203,
+    "velocity_rmse_m_s": 0.38720970590548115,
+    "milliseconds_per_step": 0.46263104378031406
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 29,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 17.071948217004174,
+    "velocity_rmse_m_s": 0.36469009727041013,
+    "milliseconds_per_step": 0.4781528475571969
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 41,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 17.048941146202313,
+    "velocity_rmse_m_s": 0.37766899130766496,
+    "milliseconds_per_step": 0.4742866055466751
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 17,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 17.31131268181219,
+    "velocity_rmse_m_s": 0.3379326453814082,
+    "milliseconds_per_step": 0.2403966018778745
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 29,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 17.723898230718472,
+    "velocity_rmse_m_s": 0.3356654755020115,
+    "milliseconds_per_step": 0.24695362003658095
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 41,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 17.38251424895153,
+    "velocity_rmse_m_s": 0.3385012212607071,
+    "milliseconds_per_step": 0.2435508409537683
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 17,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 16.43278899890035,
+    "velocity_rmse_m_s": 0.5585165142179688,
+    "milliseconds_per_step": 0.20897430668310346
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 29,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 14.315384874720687,
+    "velocity_rmse_m_s": 0.6448821159396452,
+    "milliseconds_per_step": 0.20620029928652786
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 41,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 14.380219008830238,
+    "velocity_rmse_m_s": 0.49242313857049114,
+    "milliseconds_per_step": 0.2030763150095407
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 17,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 2083091.9584936851,
+    "velocity_rmse_m_s": 3583.9845896923816,
+    "milliseconds_per_step": 0.19000346981774918
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 29,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 17.828468436340142,
+    "velocity_rmse_m_s": 0.5054885830001817,
+    "milliseconds_per_step": 0.16991943630717332
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 41,
+    "condition": "nclt_outage10",
+    "failed": 0,
+    "position_rmse_m": 17.877782588757896,
+    "velocity_rmse_m_s": 0.3547598348343259,
+    "milliseconds_per_step": 0.16778533093933798
+  },
+  {
+    "dataset": "nclt",
+    "method": "DR",
+    "seed": 17,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 132.44696282331506,
+    "velocity_rmse_m_s": 0.33464277022029165,
+    "milliseconds_per_step": 0.2531059074867577
+  },
+  {
+    "dataset": "nclt",
+    "method": "EKF",
+    "seed": 17,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 14.93076719850231,
+    "velocity_rmse_m_s": 0.33261497835861,
+    "milliseconds_per_step": 0.0660807486539103
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_adaptive",
+    "seed": 17,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 14.616959035834839,
+    "velocity_rmse_m_s": 0.3225321312336706,
+    "milliseconds_per_step": 0.2665948835870325
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_calibrated",
+    "seed": 17,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 15.528563678935962,
+    "velocity_rmse_m_s": 0.32368585574876585,
+    "milliseconds_per_step": 0.24471684281777026
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_mismatch",
+    "seed": 17,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 16.162381633737514,
+    "velocity_rmse_m_s": 0.33393882910598366,
+    "milliseconds_per_step": 0.25966399827817516
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 17,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 17.125730091336454,
+    "velocity_rmse_m_s": 0.3873321444119499,
+    "milliseconds_per_step": 0.5588594119743366
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 29,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 17.11000831298491,
+    "velocity_rmse_m_s": 0.3647508877788043,
+    "milliseconds_per_step": 0.5053878709573484
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 41,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 17.08010475706178,
+    "velocity_rmse_m_s": 0.37772431024568515,
+    "milliseconds_per_step": 0.5156149600295533
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 17,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 17.341868301379154,
+    "velocity_rmse_m_s": 0.33795533462420435,
+    "milliseconds_per_step": 0.2535994557540072
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 29,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 17.721734335253046,
+    "velocity_rmse_m_s": 0.3356855084034242,
+    "milliseconds_per_step": 0.252848817700643
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 41,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 17.410172317804115,
+    "velocity_rmse_m_s": 0.33853641655571853,
+    "milliseconds_per_step": 0.2573697540348507
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 17,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 16.4464744934936,
+    "velocity_rmse_m_s": 0.5584192600359428,
+    "milliseconds_per_step": 0.21048013392873555
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 29,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 14.3123626694556,
+    "velocity_rmse_m_s": 0.6451264666301901,
+    "milliseconds_per_step": 0.21884403079244158
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 41,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 14.344688577735715,
+    "velocity_rmse_m_s": 0.49236227857639747,
+    "milliseconds_per_step": 0.21360720892682183
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 17,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 2083091.9452104957,
+    "velocity_rmse_m_s": 3583.984614471698,
+    "milliseconds_per_step": 0.19502304500146153
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 29,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 17.825875126267178,
+    "velocity_rmse_m_s": 0.5054925914909633,
+    "milliseconds_per_step": 0.1790419392109127
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 41,
+    "condition": "nclt_outage20",
+    "failed": 0,
+    "position_rmse_m": 17.87630767121441,
+    "velocity_rmse_m_s": 0.3547636611353484,
+    "milliseconds_per_step": 0.1870529893722883
+  },
+  {
+    "dataset": "nclt",
+    "method": "DR",
+    "seed": 17,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 132.44696282331506,
+    "velocity_rmse_m_s": 0.33464277022029165,
+    "milliseconds_per_step": 0.22899793540558377
+  },
+  {
+    "dataset": "nclt",
+    "method": "EKF",
+    "seed": 17,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 14.93076719850231,
+    "velocity_rmse_m_s": 0.33261497835861,
+    "milliseconds_per_step": 0.06822717705939914
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_adaptive",
+    "seed": 17,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 14.616959035834839,
+    "velocity_rmse_m_s": 0.3225321312336706,
+    "milliseconds_per_step": 0.263534645952314
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_calibrated",
+    "seed": 17,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 15.528563678935962,
+    "velocity_rmse_m_s": 0.32368585574876585,
+    "milliseconds_per_step": 0.26058656692692445
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_mismatch",
+    "seed": 17,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 16.162381633737514,
+    "velocity_rmse_m_s": 0.33393882910598366,
+    "milliseconds_per_step": 0.2670411205020553
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 17,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 17.125730091336454,
+    "velocity_rmse_m_s": 0.3873321444119499,
+    "milliseconds_per_step": 0.5395764810175718
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 29,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 17.11000831298491,
+    "velocity_rmse_m_s": 0.3647508877788043,
+    "milliseconds_per_step": 0.5112189054056328
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 41,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 17.08010475706178,
+    "velocity_rmse_m_s": 0.37772431024568515,
+    "milliseconds_per_step": 0.5027487634390799
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 17,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 17.341868301379154,
+    "velocity_rmse_m_s": 0.33795533462420435,
+    "milliseconds_per_step": 0.2561536115661853
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 29,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 17.721734335253046,
+    "velocity_rmse_m_s": 0.3356855084034242,
+    "milliseconds_per_step": 0.25831115366610957
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 41,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 17.410172317804115,
+    "velocity_rmse_m_s": 0.33853641655571853,
+    "milliseconds_per_step": 0.2655913340240484
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 17,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 16.4464744934936,
+    "velocity_rmse_m_s": 0.5584192600359428,
+    "milliseconds_per_step": 0.21073812962039987
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 29,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 14.3123626694556,
+    "velocity_rmse_m_s": 0.6451264666301901,
+    "milliseconds_per_step": 0.20819605225087554
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 41,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 14.344688577735715,
+    "velocity_rmse_m_s": 0.49236227857639747,
+    "milliseconds_per_step": 0.21179736553724948
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 17,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 2083091.9452104957,
+    "velocity_rmse_m_s": 3583.984614471698,
+    "milliseconds_per_step": 0.18034442475054627
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 29,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 17.825875126267178,
+    "velocity_rmse_m_s": 0.5054925914909633,
+    "milliseconds_per_step": 0.1793243207541712
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 41,
+    "condition": "nclt_outage30",
+    "failed": 0,
+    "position_rmse_m": 17.87630767121441,
+    "velocity_rmse_m_s": 0.3547636611353484,
+    "milliseconds_per_step": 0.18184878741322355
+  },
+  {
+    "dataset": "nclt",
+    "method": "DR",
+    "seed": 17,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 133.29552396629813,
+    "velocity_rmse_m_s": 0.33464277022029165,
+    "milliseconds_per_step": 0.23722886880148525
+  },
+  {
+    "dataset": "nclt",
+    "method": "EKF",
+    "seed": 17,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 11.29100570833829,
+    "velocity_rmse_m_s": 0.3327683128773529,
+    "milliseconds_per_step": 0.06497890978009108
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_adaptive",
+    "seed": 17,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 9.946548795776096,
+    "velocity_rmse_m_s": 0.3174425215786478,
+    "milliseconds_per_step": 0.257156220202101
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_calibrated",
+    "seed": 17,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 10.661652376841024,
+    "velocity_rmse_m_s": 0.3230411550798153,
+    "milliseconds_per_step": 0.2494752742458387
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_mismatch",
+    "seed": 17,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 10.463382201633715,
+    "velocity_rmse_m_s": 0.33420885650407905,
+    "milliseconds_per_step": 0.23338862455569045
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 17,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 11.745421787691592,
+    "velocity_rmse_m_s": 0.33985238920354655,
+    "milliseconds_per_step": 0.4967506898776366
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 29,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 12.335704855271524,
+    "velocity_rmse_m_s": 0.34129752140054476,
+    "milliseconds_per_step": 0.487189889115087
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 41,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 12.043051674980866,
+    "velocity_rmse_m_s": 0.34093930397001865,
+    "milliseconds_per_step": 0.5014658159047161
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 17,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 10.641857199494368,
+    "velocity_rmse_m_s": 0.33854327985277055,
+    "milliseconds_per_step": 0.25802230274218924
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 29,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 10.44669758837781,
+    "velocity_rmse_m_s": 0.3352504449682068,
+    "milliseconds_per_step": 0.26756986477740147
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 41,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 10.68496238024487,
+    "velocity_rmse_m_s": 0.3387051308043527,
+    "milliseconds_per_step": 0.2599958875363264
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 17,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 10.934823463467822,
+    "velocity_rmse_m_s": 0.390263964717348,
+    "milliseconds_per_step": 0.20820418452911668
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 29,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 11.815558334241073,
+    "velocity_rmse_m_s": 0.4093858675297823,
+    "milliseconds_per_step": 0.20981253865175953
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 41,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 11.06718675622425,
+    "velocity_rmse_m_s": 0.36571110932508516,
+    "milliseconds_per_step": 0.20180640084849336
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 17,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 11.162048816304292,
+    "velocity_rmse_m_s": 0.32275336174552266,
+    "milliseconds_per_step": 0.1919569567176833
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 29,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 10.65209494950096,
+    "velocity_rmse_m_s": 0.39431729326801296,
+    "milliseconds_per_step": 0.17883262635475838
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 41,
+    "condition": "nclt_rtk",
+    "failed": 0,
+    "position_rmse_m": 11.32895453236253,
+    "velocity_rmse_m_s": 0.3239355954578329,
+    "milliseconds_per_step": 0.19145696017125016
+  },
+  {
+    "dataset": "cvct",
+    "method": "IMM_adaptive",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 10.211510611035147,
+    "velocity_rmse_m_s": 3.206432681890756,
+    "milliseconds_per_step": 0.23021830128738657
+  },
+  {
+    "dataset": "cvct",
+    "method": "IMM_calibrated",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 10.159101172575632,
+    "velocity_rmse_m_s": 3.205494172095466,
+    "milliseconds_per_step": 0.21647882075235247
+  },
+  {
+    "dataset": "cvct",
+    "method": "IMM_mismatch",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 10.44273134080076,
+    "velocity_rmse_m_s": 3.491626786644787,
+    "milliseconds_per_step": 0.20035231767268852
+  },
+  {
+    "dataset": "cvct",
+    "method": "ensknets",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 10.350253428948243,
+    "velocity_rmse_m_s": 3.383262423436491,
+    "milliseconds_per_step": 0.35077959595387803
+  },
+  {
+    "dataset": "cvct",
+    "method": "ensknets",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 10.360299783160066,
+    "velocity_rmse_m_s": 3.366509226454925,
+    "milliseconds_per_step": 0.37120684995222836
+  },
+  {
+    "dataset": "cvct",
+    "method": "ensknets",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 10.398735024869262,
+    "velocity_rmse_m_s": 3.411655646367402,
+    "milliseconds_per_step": 0.35071941432822495
+  },
+  {
+    "dataset": "cvct",
+    "method": "immkn",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 9.982184747418597,
+    "velocity_rmse_m_s": 3.149583630774219,
+    "milliseconds_per_step": 0.2127617039619945
+  },
+  {
+    "dataset": "cvct",
+    "method": "immkn",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 9.985122306198168,
+    "velocity_rmse_m_s": 3.1485631645855734,
+    "milliseconds_per_step": 0.2068864454603754
+  },
+  {
+    "dataset": "cvct",
+    "method": "immkn",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 9.998242348736115,
+    "velocity_rmse_m_s": 3.151332456893621,
+    "milliseconds_per_step": 0.21255719012906774
+  },
+  {
+    "dataset": "cvct",
+    "method": "knet",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 10.231266179996533,
+    "velocity_rmse_m_s": 3.419200675169692,
+    "milliseconds_per_step": 0.1693946045283228
+  },
+  {
+    "dataset": "cvct",
+    "method": "knet",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 10.256480550427318,
+    "velocity_rmse_m_s": 3.460189354463598,
+    "milliseconds_per_step": 0.17022428512014448
+  },
+  {
+    "dataset": "cvct",
+    "method": "knet",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 10.175941598151537,
+    "velocity_rmse_m_s": 3.3994180028327037,
+    "milliseconds_per_step": 0.17099619284737855
+  },
+  {
+    "dataset": "cvct",
+    "method": "split",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 10.20172796652839,
+    "velocity_rmse_m_s": 3.7296556841904795,
+    "milliseconds_per_step": 0.13589981716684998
+  },
+  {
+    "dataset": "cvct",
+    "method": "split",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 10.195631396958543,
+    "velocity_rmse_m_s": 3.762862909570001,
+    "milliseconds_per_step": 0.1385907392152585
+  },
+  {
+    "dataset": "cvct",
+    "method": "split",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 10.196907263043162,
+    "velocity_rmse_m_s": 3.788031388510003,
+    "milliseconds_per_step": 0.12705947466287762
+  },
+  {
+    "dataset": "magni",
+    "method": "IMM_adaptive",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.0369193550707691,
+    "velocity_rmse_m_s": 0.08799463354111955,
+    "milliseconds_per_step": 0.236657340303258
+  },
+  {
+    "dataset": "magni",
+    "method": "IMM_calibrated",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.036382262858052225,
+    "velocity_rmse_m_s": 0.08717575014378395,
+    "milliseconds_per_step": 0.1944801618524682
+  },
+  {
+    "dataset": "magni",
+    "method": "IMM_mismatch",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.04275296923030293,
+    "velocity_rmse_m_s": 0.15325045136250412,
+    "milliseconds_per_step": 0.20607297607116293
+  },
+  {
+    "dataset": "magni",
+    "method": "ensknets",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.037608157802928734,
+    "velocity_rmse_m_s": 0.0841128063891805,
+    "milliseconds_per_step": 0.49690684072794755
+  },
+  {
+    "dataset": "magni",
+    "method": "ensknets",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.03756743625168929,
+    "velocity_rmse_m_s": 0.08761347884437197,
+    "milliseconds_per_step": 0.486526235473634
+  },
+  {
+    "dataset": "magni",
+    "method": "ensknets",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.036928224400498824,
+    "velocity_rmse_m_s": 0.08278210507524436,
+    "milliseconds_per_step": 0.4992013007193629
+  },
+  {
+    "dataset": "magni",
+    "method": "immkn",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.03485506576848037,
+    "velocity_rmse_m_s": 0.08174316955009037,
+    "milliseconds_per_step": 0.21182997192094763
+  },
+  {
+    "dataset": "magni",
+    "method": "immkn",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.03483017947259163,
+    "velocity_rmse_m_s": 0.08201267005298207,
+    "milliseconds_per_step": 0.2054169095275267
+  },
+  {
+    "dataset": "magni",
+    "method": "immkn",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.03490249245785491,
+    "velocity_rmse_m_s": 0.0814988326726982,
+    "milliseconds_per_step": 0.20946631080754785
+  },
+  {
+    "dataset": "magni",
+    "method": "knet",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.03638190488951482,
+    "velocity_rmse_m_s": 0.07808152771919682,
+    "milliseconds_per_step": 0.17265688360324685
+  },
+  {
+    "dataset": "magni",
+    "method": "knet",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.03675528780954669,
+    "velocity_rmse_m_s": 0.07865405158094357,
+    "milliseconds_per_step": 0.17590123007123137
+  },
+  {
+    "dataset": "magni",
+    "method": "knet",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.036371734146647614,
+    "velocity_rmse_m_s": 0.07767191889169697,
+    "milliseconds_per_step": 0.18235216379303285
+  },
+  {
+    "dataset": "magni",
+    "method": "split",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.035973900921752726,
+    "velocity_rmse_m_s": 0.07876997635542701,
+    "milliseconds_per_step": 0.12257778865159052
+  },
+  {
+    "dataset": "magni",
+    "method": "split",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.036347184453423616,
+    "velocity_rmse_m_s": 0.07932222813935723,
+    "milliseconds_per_step": 0.12774069286344839
+  },
+  {
+    "dataset": "magni",
+    "method": "split",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.03713197591031971,
+    "velocity_rmse_m_s": 0.08097722357988117,
+    "milliseconds_per_step": 0.1333896277382631
+  },
+  {
+    "dataset": "mujoco",
+    "method": "IMM_adaptive",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.021216667063098472,
+    "velocity_rmse_m_s": 0.133260571034542,
+    "milliseconds_per_step": 0.233425921458143
+  },
+  {
+    "dataset": "mujoco",
+    "method": "IMM_calibrated",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.021067635377717473,
+    "velocity_rmse_m_s": 0.13298735702280343,
+    "milliseconds_per_step": 0.20241651739181382
+  },
+  {
+    "dataset": "mujoco",
+    "method": "IMM_mismatch",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.024401158440037,
+    "velocity_rmse_m_s": 0.2116480057902851,
+    "milliseconds_per_step": 0.20782903799651345
+  },
+  {
+    "dataset": "mujoco",
+    "method": "ensknets",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.022258445344675273,
+    "velocity_rmse_m_s": 0.14765634309886141,
+    "milliseconds_per_step": 0.4786252816071889
+  },
+  {
+    "dataset": "mujoco",
+    "method": "ensknets",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.022354464503193523,
+    "velocity_rmse_m_s": 0.1438762189688159,
+    "milliseconds_per_step": 0.48067706336021526
+  },
+  {
+    "dataset": "mujoco",
+    "method": "ensknets",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.02246372684885555,
+    "velocity_rmse_m_s": 0.14745861829586965,
+    "milliseconds_per_step": 0.47498096235600923
+  },
+  {
+    "dataset": "mujoco",
+    "method": "immkn",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.01957762401062386,
+    "velocity_rmse_m_s": 0.12023580319514417,
+    "milliseconds_per_step": 0.20481257122527394
+  },
+  {
+    "dataset": "mujoco",
+    "method": "immkn",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.01956892539986123,
+    "velocity_rmse_m_s": 0.12010430641783366,
+    "milliseconds_per_step": 0.2094805988534871
+  },
+  {
+    "dataset": "mujoco",
+    "method": "immkn",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.019657915331025438,
+    "velocity_rmse_m_s": 0.12269919409881752,
+    "milliseconds_per_step": 0.21385834150068048
+  },
+  {
+    "dataset": "mujoco",
+    "method": "knet",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.02286599964001532,
+    "velocity_rmse_m_s": 0.1489654355482174,
+    "milliseconds_per_step": 0.16983831311032796
+  },
+  {
+    "dataset": "mujoco",
+    "method": "knet",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.02290607904755945,
+    "velocity_rmse_m_s": 0.14789654542952071,
+    "milliseconds_per_step": 0.16507205597331953
+  },
+  {
+    "dataset": "mujoco",
+    "method": "knet",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.023032453266146464,
+    "velocity_rmse_m_s": 0.15214447694346134,
+    "milliseconds_per_step": 0.18581485313835502
+  },
+  {
+    "dataset": "mujoco",
+    "method": "split",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.02278303605042838,
+    "velocity_rmse_m_s": 0.15865046105434227,
+    "milliseconds_per_step": 0.12943047105768024
+  },
+  {
+    "dataset": "mujoco",
+    "method": "split",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.022563973345928953,
+    "velocity_rmse_m_s": 0.1529274369135732,
+    "milliseconds_per_step": 0.12486744323299111
+  },
+  {
+    "dataset": "mujoco",
+    "method": "split",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 0.022706630954657803,
+    "velocity_rmse_m_s": 0.15765794143072906,
+    "milliseconds_per_step": 0.12660749761077264
+  },
+  {
+    "dataset": "nclt",
+    "method": "DR",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 132.44696282331506,
+    "velocity_rmse_m_s": 0.33464277022029165,
+    "milliseconds_per_step": 0.24538919536471993
+  },
+  {
+    "dataset": "nclt",
+    "method": "EKF",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 14.862276709762135,
+    "velocity_rmse_m_s": 0.33260874397892626,
+    "milliseconds_per_step": 0.06912826053484171
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_adaptive",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 14.588678088039964,
+    "velocity_rmse_m_s": 0.3224748022942315,
+    "milliseconds_per_step": 0.2659314119758756
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_calibrated",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 15.472850754765892,
+    "velocity_rmse_m_s": 0.3236206550855658,
+    "milliseconds_per_step": 0.2343142374905894
+  },
+  {
+    "dataset": "nclt",
+    "method": "IMM_mismatch",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 16.08825746531672,
+    "velocity_rmse_m_s": 0.3339269649101167,
+    "milliseconds_per_step": 0.25160446565133426
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 17.05077360563466,
+    "velocity_rmse_m_s": 0.387045367073783,
+    "milliseconds_per_step": 0.5060559002371279
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 17.000841465127795,
+    "velocity_rmse_m_s": 0.36454199422998657,
+    "milliseconds_per_step": 0.5137256590093285
+  },
+  {
+    "dataset": "nclt",
+    "method": "ensknets",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 16.991714123637344,
+    "velocity_rmse_m_s": 0.3775150401593312,
+    "milliseconds_per_step": 0.5337509729423946
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 17.260570953873906,
+    "velocity_rmse_m_s": 0.3379338007819175,
+    "milliseconds_per_step": 0.2516491401752154
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 17.680208778451135,
+    "velocity_rmse_m_s": 0.3356434121437077,
+    "milliseconds_per_step": 0.27062422815914977
+  },
+  {
+    "dataset": "nclt",
+    "method": "immkn",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 17.332386059779896,
+    "velocity_rmse_m_s": 0.338482184253349,
+    "milliseconds_per_step": 0.2580193271371524
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 16.372580571749115,
+    "velocity_rmse_m_s": 0.5584337871055572,
+    "milliseconds_per_step": 0.21360303495751853
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 14.158584694813172,
+    "velocity_rmse_m_s": 0.6448434021627395,
+    "milliseconds_per_step": 0.21017138032539573
+  },
+  {
+    "dataset": "nclt",
+    "method": "knet",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 14.270617045404066,
+    "velocity_rmse_m_s": 0.49267178128775097,
+    "milliseconds_per_step": 0.22059956635500566
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 17,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 2083091.9778959758,
+    "velocity_rmse_m_s": 3583.98455445913,
+    "milliseconds_per_step": 0.17663094702697524
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 29,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 17.812620539852443,
+    "velocity_rmse_m_s": 0.5055449268167598,
+    "milliseconds_per_step": 0.17962328973869612
+  },
+  {
+    "dataset": "nclt",
+    "method": "split",
+    "seed": 41,
+    "condition": "nominal",
+    "failed": 0,
+    "position_rmse_m": 17.88389428122475,
+    "velocity_rmse_m_s": 0.3547135216955573,
+    "milliseconds_per_step": 0.1796195131673356
+  }
+]

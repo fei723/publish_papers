@@ -1,0 +1,54 @@
+{
+  "run_id": "core_full_convergence_20261211",
+  "datasets": [
+    "cvct",
+    "magni",
+    "mujoco",
+    "nclt"
+  ],
+  "neural_methods": [
+    "knet",
+    "split",
+    "ensknets",
+    "immkn"
+  ],
+  "classical_methods": [
+    "IMM_calibrated",
+    "IMM_adaptive",
+    "IMM_mismatch"
+  ],
+  "seeds": [
+    17,
+    29,
+    41
+  ],
+  "convergence": {
+    "max_updates": 30000,
+    "min_updates": 2000,
+    "validation_every": 250,
+    "patience_checks": 8,
+    "relative_tolerance": 0.001,
+    "minimum_lr_reductions": 2,
+    "lr_patience_checks": 2,
+    "min_lr": 1e-06
+  },
+  "batch": 16,
+  "validation_frames": 0,
+  "validation_scope": "complete validation sequences; no test checkpoint selection",
+  "test_conditions": [
+    "nominal",
+    "magni_external",
+    "nclt_outage10",
+    "nclt_outage20",
+    "nclt_outage30",
+    "nclt_rtk"
+  ],
+  "evaluation_device": "cpu",
+  "execution": "serial GPU training, 1 CPU thread; leave unrelated services intact",
+  "max_resume_retries": 1,
+  "github_remote": "cloud",
+  "github_branch": "experiment/core-comparison-20261211",
+  "shutdown_policy": "all 48 training jobs converged, all 145 evaluations attempted with no numerical failures, archive validated, GitHub push verified; otherwise hold poweroff",
+  "training_budget_note": "same stage stopping policy, not equal total compute: EnsKNets pretrains multiple experts",
+  "claims": "validation plateau is an operational stopping criterion, not a global optimum or predeclared superiority"
+}

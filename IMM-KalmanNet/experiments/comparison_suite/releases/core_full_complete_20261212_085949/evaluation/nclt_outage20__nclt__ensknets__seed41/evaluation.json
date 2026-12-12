@@ -1,0 +1,86 @@
+{
+  "scope": "test",
+  "rows": [
+    {
+      "rmse_x_m": 19.142652148126693,
+      "rmse_y_m": 14.675065148693507,
+      "failure": null,
+      "rmse_position_m": 24.120503070677824,
+      "rmse_velocity_m_s": 0.43395582785995335,
+      "peak_position_m": 96.78879853751548,
+      "outage": {
+        "start": 2417,
+        "end": 2437,
+        "removed_measurements": 0,
+        "error_before_outage_m": 9.445226625834293,
+        "error_at_end_m": 7.814738425355665,
+        "peak_error_m": 9.584364700836602,
+        "first_valid_after_end": 2545,
+        "recovery_s": 24,
+        "recovery_threshold_m": 10.389749288417724,
+        "recovery_horizon_s": 60,
+        "recovery_required_consecutive_samples": 3
+      },
+      "trajectory": "2012-11-04",
+      "trial": 0,
+      "group": "2012-11-04",
+      "seconds": 2.4563492870074697,
+      "samples": 4834
+    },
+    {
+      "rmse_x_m": 14.132976203699297,
+      "rmse_y_m": 7.6582075836555275,
+      "failure": null,
+      "rmse_position_m": 16.07448785400921,
+      "rmse_velocity_m_s": 0.36252198040583916,
+      "peak_position_m": 78.71560903875806,
+      "outage": {
+        "start": 2458,
+        "end": 2478,
+        "removed_measurements": 0,
+        "error_before_outage_m": 40.56779306829305,
+        "error_at_end_m": 42.974090131288435,
+        "peak_error_m": 42.974090131288435,
+        "first_valid_after_end": 2554,
+        "recovery_s": 3,
+        "recovery_threshold_m": 44.624572375122355,
+        "recovery_horizon_s": 60,
+        "recovery_required_consecutive_samples": 3
+      },
+      "trajectory": "2012-11-16",
+      "trial": 0,
+      "group": "2012-11-16",
+      "seconds": 2.533672085031867,
+      "samples": 4917
+    },
+    {
+      "rmse_x_m": 8.933660202496227,
+      "rmse_y_m": 6.49529700745358,
+      "failure": null,
+      "rmse_position_m": 11.0453233464983,
+      "rmse_velocity_m_s": 0.33669512247126293,
+      "peak_position_m": 36.64571137623954,
+      "outage": {
+        "start": 2091,
+        "end": 2111,
+        "removed_measurements": 15,
+        "error_before_outage_m": 10.519590761322537,
+        "error_at_end_m": 11.004888171504813,
+        "peak_error_m": 11.362977975415992,
+        "first_valid_after_end": 2417,
+        "recovery_s": 0,
+        "recovery_threshold_m": 11.571549837454791,
+        "recovery_horizon_s": 60,
+        "recovery_required_consecutive_samples": 3
+      },
+      "trajectory": "2013-04-05",
+      "trial": 0,
+      "group": "2013-04-05",
+      "seconds": 2.19404186605243,
+      "samples": 4182
+    }
+  ],
+  "failed": 0,
+  "group_balanced_position_rmse_m": 17.08010475706178,
+  "group_balanced_velocity_rmse_m_s": 0.37772431024568515
+}

@@ -1,0 +1,1 @@
+Full-sequence held-out comparison. Neural values are means over seeds17/29/41; error bars are sample SD, not confidence intervals. Distribution units are trajectories (CVCT/MuJoCo), original recordings (MAGNI), dates (NCLT). Failed trials are retained. No paper figures were overwritten.

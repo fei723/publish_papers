@@ -1,0 +1,24 @@
+{
+  "policy": {
+    "max_updates": 30000,
+    "min_updates": 2000,
+    "patience_checks": 8,
+    "relative_tolerance": 0.001,
+    "minimum_lr_reductions": 2,
+    "lr_patience_checks": 2,
+    "min_lr": 1e-06,
+    "validation_every": 250
+  },
+  "converged": true,
+  "step": 2250,
+  "best_validation_rmse_m": 0.022717253587031916,
+  "plateau": {
+    "tolerance": 0.001,
+    "patience": 8,
+    "min_updates": 2000,
+    "min_reductions": 2,
+    "anchor": 0.022719510844533414,
+    "stale": 8
+  },
+  "lr_reductions": 2
+}

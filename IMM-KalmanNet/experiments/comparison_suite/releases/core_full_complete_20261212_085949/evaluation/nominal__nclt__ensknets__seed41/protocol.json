@@ -1,0 +1,435 @@
+{
+  "config": {
+    "version": "core_matrix_v1",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "methods": [
+      "IMM_calibrated",
+      "IMM_adaptive",
+      "IMM_mismatch",
+      "knet",
+      "split",
+      "ensknets",
+      "immkn"
+    ],
+    "datasets": [
+      "cvct",
+      "magni",
+      "mujoco",
+      "nclt"
+    ],
+    "training": {
+      "updates": 1500,
+      "batch": 16,
+      "sequence": 64,
+      "burn": 8,
+      "validation_frames": 600,
+      "validation_every": 100
+    },
+    "selection": "validation mean per trajectory position RMSE; Magni equal recording mean; NCLT equal date mean",
+    "observation_seeds": {
+      "train": 21000,
+      "validation": 31000,
+      "test": 81000,
+      "external_test": 181000
+    },
+    "magni": {
+      "source": "../datasets/thor_magni_robot_v1/benchmark",
+      "calibration": "../datasets/thor_magni_robot_v1/benchmark/calibration.json",
+      "dt": 0.1,
+      "sigma_m": 0.05,
+      "motion_diagnostics": {
+        "stop_speed_m_s": 0.08,
+        "turn_rate_rad_s": 0.2,
+        "minimum_run_s": 0.5,
+        "heading_window_s": 0.5
+      },
+      "mode_supervision": false
+    },
+    "nclt": {
+      "source": "../datasets/core_v1/nclt",
+      "paired_rtk_source": "../datasets/core_v1/nclt",
+      "dt": 1.0,
+      "state": [
+        "north",
+        "east",
+        "v_north",
+        "v_east",
+        "heading",
+        "omega"
+      ],
+      "hypotheses": [
+        0.9,
+        1.0,
+        1.1
+      ],
+      "outage_seconds": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "outage_start_fraction": 0.5,
+      "mode_supervision": false,
+      "input": "incoming interval wheel speeds and measured IMU heading/angular rate",
+      "reference": "provided SLAM-based reference, not RTK ground truth"
+    },
+    "candidate": "new structured IMM-KN, learns bounded Q/R and transition corrections; original six-head remains archived",
+    "limitations": [
+      "configuration is not a completed performance comparison",
+      "neural total training costs differ; experts and fusion are recorded separately",
+      "NCLT current control map is affine in state with nonlinear measured-heading inputs; not raw IMU mechanization",
+      "Magni motion strata are offline diagnostics, not true model labels"
+    ],
+    "evaluation_noise_repeats": {
+      "cvct": 1,
+      "magni": 3,
+      "mujoco": 3,
+      "nclt": 1
+    },
+    "data_bundle": "../datasets/core_v1"
+  },
+  "dataset": "nclt",
+  "method": "ensknets",
+  "seed": 41,
+  "source": {
+    "source": {
+      "id": "nclt_gps",
+      "family": "nclt",
+      "version": "gps",
+      "dt": 1.0,
+      "counts": {
+        "train": 22,
+        "validation": 2,
+        "test": 3
+      },
+      "dates": {
+        "train": [
+          "2012-01-08",
+          "2012-01-15",
+          "2012-01-22",
+          "2012-02-02",
+          "2012-02-04",
+          "2012-02-05",
+          "2012-02-12",
+          "2012-02-18",
+          "2012-02-19",
+          "2012-03-17",
+          "2012-03-25",
+          "2012-03-31",
+          "2012-04-29",
+          "2012-05-11",
+          "2012-05-26",
+          "2012-06-15",
+          "2012-08-04",
+          "2012-08-20",
+          "2012-09-28",
+          "2012-10-28",
+          "2012-11-17",
+          "2012-12-01"
+        ],
+        "validation": [
+          "2013-01-10",
+          "2013-02-23"
+        ],
+        "test": [
+          "2012-11-04",
+          "2012-11-16",
+          "2013-04-05"
+        ]
+      },
+      "units": "m",
+      "alignment": "Source rowk controls cover the incoming interval; use controls[k] for prediction from rowk-1. No interpolated/future controls.",
+      "initialization": "First valid GPS position plus measured wheel/IMU motion; source initial_state (truth-based) is excluded",
+      "inputs": "wheel left/right speed and IMU-provided heading/angular rate; raw accelerometer mechanization is not implemented",
+      "imu_field_alias": "source imu_sensor or imu accepted",
+      "missing": "filtered_gps NaN denotes no new correction; preserve missing, do not fill zero",
+      "reference": "provided SLAM-based ground_truth; RTK input is not substituted for independent ground truth"
+    },
+    "sensor": "gps",
+    "calibration_sensor": "gps",
+    "paired_initialization": "first jointly valid GPS and RTK; same timestamp for paired comparison",
+    "q_r_calibrated_on": "GPS training dates only, kept fixed for RTK sensitivity",
+    "mode_labels": "none",
+    "hypotheses": [
+      0.9,
+      1.0,
+      1.1
+    ]
+  },
+  "spec": {
+    "a": [
+      [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    ],
+    "h": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "q": [
+      [
+        0.03973480765466846,
+        -0.004865063726430862,
+        0.03973480755466845,
+        -0.004865063726430876,
+        -0.007830480435960959,
+        0.00024400843979739353
+      ],
+      [
+        -0.004865063726430862,
+        0.05692336449180605,
+        -0.00486506372643081,
+        0.05692336439180613,
+        -0.00036334621577489064,
+        -0.0002893158374288621
+      ],
+      [
+        0.03973480755466845,
+        -0.004865063726430808,
+        0.03973480765466843,
+        -0.004865063726430823,
+        -0.007830480435960947,
+        0.00024400843979739765
+      ],
+      [
+        -0.004865063726430875,
+        0.05692336439180613,
+        -0.004865063726430823,
+        0.05692336449180622,
+        -0.0003633462157749435,
+        -0.00028931583742887094
+      ],
+      [
+        -0.007830480435960956,
+        -0.00036334621577489254,
+        -0.007830480435960945,
+        -0.0003633462157749403,
+        0.10473604824614272,
+        0.002198250500398541
+      ],
+      [
+        0.00024400843979739364,
+        -0.0002893158374288621,
+        0.0002440084397973976,
+        -0.00028931583742887094,
+        0.002198250500398541,
+        0.01649207055164646
+      ]
+    ],
+    "r": [
+      [
+        67.30682342773468,
+        7.475927449984866
+      ],
+      [
+        7.475927449984866,
+        54.85881685767141
+      ]
+    ],
+    "transition": [
+      [
+        0.98,
+        0.01,
+        0.01
+      ],
+      [
+        0.01,
+        0.98,
+        0.01
+      ],
+      [
+        0.01,
+        0.01,
+        0.98
+      ]
+    ],
+    "position": [
+      0,
+      1
+    ]
+  },
+  "initialized_from": "first valid GPS plus measured wheel/IMU motion",
+  "gaps": "observations masked; no measurement update; hold neural measurement memory",
+  "test_evaluated": true,
+  "architecture_version": "task_adaptation_v1",
+  "task_signature": "8463dbc2cc83ad62c5753448ddbb160c4dafc7cf14780d8b17fd22e3d04003a8",
+  "source_hashes": {
+    "tasks/core_matrix/compact.py": "04d8f81f0f804f379025726d900264dee4ab93e832676294c9cf6c7577ca41de",
+    "tasks/core_matrix/runner.py": "00521aa7b3f6e1b5fe4442e43a9ba2f551295db37f0a50adf260a4614c0b10e5",
+    "tasks/core_matrix/synthetic.py": "8c43a2e815ac84bc806286d1810f513f1da7e3fb1898702da286a1e6b0a9f960",
+    "tasks/core_matrix/data.py": "c46aa6da054bb51f0649d4776ed8b3e9656aa4e04a9bd854f984221b89173abe",
+    "tasks/core_matrix/__init__.py": "d3e0116ef233eed3969abf3b8247a7e5c1c4da1063821a994a3ac0127e62957c",
+    "tasks/core_matrix/models.py": "ec70b1c102ccdc0380d48704457052811ef1674db747b21b5c9a960a96f0f9e2",
+    "candidates/structured_imm/model.py": "7fe1ff9eb64544af94d74297820219de910fa9fdc2471431fe118d042e8e2195",
+    "configs/core_matrix.json": "24f3252359f99d8647a57fb40b92c46e85e160659168a108e8f9ebcda555e9d5",
+    "converged_training.py": "9254fbde47cd1ff0a68d2912ec42d5000cbe6e3969de9f0348c746ceb8475550"
+  },
+  "smoke": false,
+  "outage_seconds": 0,
+  "checkpoint_dir": "/home/robotx-2/ws_tianji_sharpa/output/immkn_full_20261211/training/nclt/ensknets/seed41"
+}

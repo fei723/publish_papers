@@ -1,0 +1,453 @@
+{
+  "config": {
+    "version": "core_matrix_v1",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "methods": [
+      "IMM_calibrated",
+      "IMM_adaptive",
+      "IMM_mismatch",
+      "knet",
+      "split",
+      "ensknets",
+      "immkn"
+    ],
+    "datasets": [
+      "cvct",
+      "magni",
+      "mujoco",
+      "nclt"
+    ],
+    "training": {
+      "updates": 1500,
+      "batch": 16,
+      "sequence": 64,
+      "burn": 8,
+      "validation_frames": 600,
+      "validation_every": 100
+    },
+    "selection": "validation mean per trajectory position RMSE; Magni equal recording mean; NCLT equal date mean",
+    "observation_seeds": {
+      "train": 21000,
+      "validation": 31000,
+      "test": 81000,
+      "external_test": 181000
+    },
+    "magni": {
+      "source": "../datasets/thor_magni_robot_v1/benchmark",
+      "calibration": "../datasets/thor_magni_robot_v1/benchmark/calibration.json",
+      "dt": 0.1,
+      "sigma_m": 0.05,
+      "motion_diagnostics": {
+        "stop_speed_m_s": 0.08,
+        "turn_rate_rad_s": 0.2,
+        "minimum_run_s": 0.5,
+        "heading_window_s": 0.5
+      },
+      "mode_supervision": false
+    },
+    "nclt": {
+      "source": "../datasets/core_v1/nclt",
+      "paired_rtk_source": "../datasets/core_v1/nclt",
+      "dt": 1.0,
+      "state": [
+        "north",
+        "east",
+        "v_north",
+        "v_east",
+        "heading",
+        "omega"
+      ],
+      "hypotheses": [
+        0.9,
+        1.0,
+        1.1
+      ],
+      "outage_seconds": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "outage_start_fraction": 0.5,
+      "mode_supervision": false,
+      "input": "incoming interval wheel speeds and measured IMU heading/angular rate",
+      "reference": "provided SLAM-based reference, not RTK ground truth"
+    },
+    "candidate": "new structured IMM-KN, learns bounded Q/R and transition corrections; original six-head remains archived",
+    "limitations": [
+      "configuration is not a completed performance comparison",
+      "neural total training costs differ; experts and fusion are recorded separately",
+      "NCLT current control map is affine in state with nonlinear measured-heading inputs; not raw IMU mechanization",
+      "Magni motion strata are offline diagnostics, not true model labels"
+    ],
+    "evaluation_noise_repeats": {
+      "cvct": 1,
+      "magni": 3,
+      "mujoco": 3,
+      "nclt": 1
+    },
+    "data_bundle": "../datasets/core_v1"
+  },
+  "dataset": "cvct",
+  "method": "knet",
+  "seed": 41,
+  "source": {
+    "source": {
+      "source": {
+        "source": "generated CV/CT",
+        "train_seeds": [
+          40000,
+          40019
+        ],
+        "validation_seeds": [
+          50000,
+          50007
+        ],
+        "test_seed_start": 70000
+      },
+      "frozen_baseline": {
+        "dataset": "cvct",
+        "source": {
+          "source": "generated CV/CT",
+          "train_seeds": [
+            40000,
+            40019
+          ],
+          "validation_seeds": [
+            50000,
+            50007
+          ],
+          "test_seed_start": 70000
+        },
+        "training_seed": 17,
+        "training": {
+          "dataset": "cvct",
+          "source": {
+            "source": "generated CV/CT",
+            "train_seeds": [
+              40000,
+              40019
+            ],
+            "validation_seeds": [
+              50000,
+              50007
+            ],
+            "test_seed_start": 60000
+          },
+          "family": "legacy",
+          "seed": 17,
+          "include_covariance_context": true,
+          "target_scaling": "training RMS",
+          "steps": 1200,
+          "window": 10,
+          "device": "cuda:0",
+          "teacher": "causal analytic IMM; trajectory-specific offline residual Q; injected R known only to teacher",
+          "runtime_input": "observations only; no true-state initialization; independent causal buffers",
+          "training_seconds": 13.141916594002396
+        },
+        "weight_sha256": "dc004e5c07f3449ff88dde7f2265b6cbd0572ca130af6ce1d15a33540e364c0c",
+        "frame_weight_sha256": "af157bce49067c07fb3272ff576adff46e97e97a3aee36ce6b57945d6b64cc56",
+        "initialization": "two noisy observations; zero unobserved states; exclude two samples",
+        "execution": "CPU scalar learned recursion, analytical baselines batched and independently checked; not online latency measurement",
+        "device": "cpu",
+        "device_name": "x86_64",
+        "test_trajectories": 50,
+        "noise_trials": 1,
+        "noise_seed": 81000,
+        "q": [
+          [
+            0.6214012022402114,
+            1.5188754277346399e-05,
+            0.00017385325898078519,
+            -0.00042840609798670636
+          ],
+          [
+            1.5188754277347229e-05,
+            0.6117923471001727,
+            -0.0015455956637860128,
+            0.0005083973355399919
+          ],
+          [
+            0.00017385325898078196,
+            -0.001545595663785988,
+            0.6105989907181983,
+            0.0004268658444250382
+          ],
+          [
+            -0.0004284060979867095,
+            0.0005083973355399924,
+            0.0004268658444250426,
+            0.6260560146659158
+          ]
+        ],
+        "r": [
+          [
+            150.0,
+            0.0
+          ],
+          [
+            0.0,
+            150.0
+          ]
+        ],
+        "transition": [
+          [
+            0.95,
+            0.050000000000000044
+          ],
+          [
+            0.050000000000000044,
+            0.95
+          ]
+        ],
+        "a": [
+          [
+            [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            [
+              1.0,
+              0.999733354665854,
+              0.0,
+              -0.019997333475552104
+            ],
+            [
+              0.0,
+              0.9992001066609779,
+              0.0,
+              -0.03998933418663416
+            ],
+            [
+              0.0,
+              0.019997333475552104,
+              1.0,
+              0.999733354665854
+            ],
+            [
+              0.0,
+              0.03998933418663416,
+              0.0,
+              0.9992001066609779
+            ]
+          ]
+        ],
+        "h": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "source_sha256": {
+          "train_causal.py": "b26db8eaa564a94afad5d9c5b9832c80c90ee1e3ac1d87381d9c421ac91d703d",
+          "summarize_final.py": "7e50cbdec1ce18a61f5f20a9583ceffbd60021832809a01e0261ddc6a50fea93",
+          "plot_rml.py": "0e8ba09e99414c8ed18f38746233b4cfcdd01730b1a7a234269fd3b2d190008a",
+          "verify_release.py": "abc6d302b13f629c4b9b9538c775c5820f147d4e6dd2e8f7e42a477538580489",
+          "consistent_imm.py": "82fe87dbda2d18044c3cd2f20a0838f6c11eb53abbe9eb84a2a7a38e2cd8a4ae",
+          "run_benchmark.py": "b558ce9861e6aa5185bfad51fb227aacd27bc3955ceda7e6c8e22947180039a1",
+          "batched.py": "4e01446b31db8182d6aee80e164feebd8590924d916e75cd5402849f789c9c67",
+          "run_final.py": "0ee90d2f2351dc2b1b58d63ed49188a9eb98b25b8f619335a1e5989d806ad513",
+          "aggregation.py": "bb32af199b585b9d795a2a506e2b5375da75d9222762c0715ae7087047f369e1",
+          "metrics.py": "a11d3dceff01cb0173d6c465bf0a3a66bf5b57f4c8c35b17cb4c33e1277f1664"
+        }
+      },
+      "dynamic_indices": [
+        1,
+        3
+      ],
+      "dynamic_scale": [
+        26.562391739297563,
+        26.432643866616893
+      ]
+    },
+    "state_order": [
+      "x",
+      "vx",
+      "y",
+      "vy"
+    ],
+    "reference_velocity": "generator state"
+  },
+  "spec": {
+    "a": [
+      [
+        [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          1.0,
+          0.999733354665854,
+          0.0,
+          -0.019997333475552104
+        ],
+        [
+          0.0,
+          0.9992001066609779,
+          0.0,
+          -0.03998933418663416
+        ],
+        [
+          0.0,
+          0.019997333475552104,
+          1.0,
+          0.999733354665854
+        ],
+        [
+          0.0,
+          0.03998933418663416,
+          0.0,
+          0.9992001066609779
+        ]
+      ]
+    ],
+    "h": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "q": [
+      [
+        0.6214012022402114,
+        1.5188754277346399e-05,
+        0.00017385325898078519,
+        -0.00042840609798670636
+      ],
+      [
+        1.5188754277347229e-05,
+        0.6117923471001727,
+        -0.0015455956637860128,
+        0.0005083973355399919
+      ],
+      [
+        0.00017385325898078196,
+        -0.001545595663785988,
+        0.6105989907181983,
+        0.0004268658444250382
+      ],
+      [
+        -0.0004284060979867095,
+        0.0005083973355399924,
+        0.0004268658444250426,
+        0.6260560146659158
+      ]
+    ],
+    "r": [
+      [
+        150.0,
+        0.0
+      ],
+      [
+        0.0,
+        150.0
+      ]
+    ],
+    "transition": [
+      [
+        0.95,
+        0.050000000000000044
+      ],
+      [
+        0.050000000000000044,
+        0.95
+      ]
+    ],
+    "position": [
+      0,
+      2
+    ]
+  },
+  "initialized_from": "noisy first2 positions; unobserved velocity zero",
+  "gaps": "observations masked; no measurement update; hold neural measurement memory",
+  "test_evaluated": false,
+  "architecture_version": "task_adaptation_v1",
+  "task_signature": "4c24c276947e1d96919a0ca948be9416b26a1d741dbaf826fe79d127aa79dc5d",
+  "source_hashes": {
+    "tasks/core_matrix/compact.py": "04d8f81f0f804f379025726d900264dee4ab93e832676294c9cf6c7577ca41de",
+    "tasks/core_matrix/runner.py": "00521aa7b3f6e1b5fe4442e43a9ba2f551295db37f0a50adf260a4614c0b10e5",
+    "tasks/core_matrix/synthetic.py": "8c43a2e815ac84bc806286d1810f513f1da7e3fb1898702da286a1e6b0a9f960",
+    "tasks/core_matrix/data.py": "c46aa6da054bb51f0649d4776ed8b3e9656aa4e04a9bd854f984221b89173abe",
+    "tasks/core_matrix/__init__.py": "d3e0116ef233eed3969abf3b8247a7e5c1c4da1063821a994a3ac0127e62957c",
+    "tasks/core_matrix/models.py": "ec70b1c102ccdc0380d48704457052811ef1674db747b21b5c9a960a96f0f9e2",
+    "candidates/structured_imm/model.py": "7fe1ff9eb64544af94d74297820219de910fa9fdc2471431fe118d042e8e2195",
+    "configs/core_matrix.json": "24f3252359f99d8647a57fb40b92c46e85e160659168a108e8f9ebcda555e9d5",
+    "converged_training.py": "9254fbde47cd1ff0a68d2912ec42d5000cbe6e3969de9f0348c746ceb8475550"
+  },
+  "smoke": false,
+  "updates_per_stage": 30000,
+  "batch": 16,
+  "sequence": 64,
+  "convergence_profile": true,
+  "validation_frames": 0,
+  "loss_state_scales_normalized": [
+    1.0,
+    2.1688320636749268,
+    1.0,
+    2.158237934112549
+  ]
+}

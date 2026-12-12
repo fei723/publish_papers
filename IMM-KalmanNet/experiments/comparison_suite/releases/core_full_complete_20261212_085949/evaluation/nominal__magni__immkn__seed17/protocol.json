@@ -1,0 +1,312 @@
+{
+  "config": {
+    "version": "core_matrix_v1",
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "methods": [
+      "IMM_calibrated",
+      "IMM_adaptive",
+      "IMM_mismatch",
+      "knet",
+      "split",
+      "ensknets",
+      "immkn"
+    ],
+    "datasets": [
+      "cvct",
+      "magni",
+      "mujoco",
+      "nclt"
+    ],
+    "training": {
+      "updates": 1500,
+      "batch": 16,
+      "sequence": 64,
+      "burn": 8,
+      "validation_frames": 600,
+      "validation_every": 100
+    },
+    "selection": "validation mean per trajectory position RMSE; Magni equal recording mean; NCLT equal date mean",
+    "observation_seeds": {
+      "train": 21000,
+      "validation": 31000,
+      "test": 81000,
+      "external_test": 181000
+    },
+    "magni": {
+      "source": "../datasets/thor_magni_robot_v1/benchmark",
+      "calibration": "../datasets/thor_magni_robot_v1/benchmark/calibration.json",
+      "dt": 0.1,
+      "sigma_m": 0.05,
+      "motion_diagnostics": {
+        "stop_speed_m_s": 0.08,
+        "turn_rate_rad_s": 0.2,
+        "minimum_run_s": 0.5,
+        "heading_window_s": 0.5
+      },
+      "mode_supervision": false
+    },
+    "nclt": {
+      "source": "../datasets/core_v1/nclt",
+      "paired_rtk_source": "../datasets/core_v1/nclt",
+      "dt": 1.0,
+      "state": [
+        "north",
+        "east",
+        "v_north",
+        "v_east",
+        "heading",
+        "omega"
+      ],
+      "hypotheses": [
+        0.9,
+        1.0,
+        1.1
+      ],
+      "outage_seconds": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "outage_start_fraction": 0.5,
+      "mode_supervision": false,
+      "input": "incoming interval wheel speeds and measured IMU heading/angular rate",
+      "reference": "provided SLAM-based reference, not RTK ground truth"
+    },
+    "candidate": "new structured IMM-KN, learns bounded Q/R and transition corrections; original six-head remains archived",
+    "limitations": [
+      "configuration is not a completed performance comparison",
+      "neural total training costs differ; experts and fusion are recorded separately",
+      "NCLT current control map is affine in state with nonlinear measured-heading inputs; not raw IMU mechanization",
+      "Magni motion strata are offline diagnostics, not true model labels"
+    ],
+    "evaluation_noise_repeats": {
+      "cvct": 1,
+      "magni": 3,
+      "mujoco": 3,
+      "nclt": 1
+    },
+    "data_bundle": "../datasets/core_v1"
+  },
+  "dataset": "magni",
+  "method": "immkn",
+  "seed": 17,
+  "source": {
+    "source": "THOR-MAGNI official robot rigid-body centroid, artificial position noise",
+    "npz_sha256": "992db1157b5fbed1f363c9d29340ee54fed361c3cfaf8aeda096fcb804da3e71",
+    "calibration_sha256": "a48cad164660ece2329fcc758bdd7d95f8d1dd42b81828ade68a8a83a83d674b",
+    "reference_velocity": "backward differences offline reference only",
+    "mode_labels": "none; motion strata are diagnostic only"
+  },
+  "spec": {
+    "a": [
+      [
+        [
+          1.0,
+          0.1,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.1
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          1.0,
+          0.09983341664682815,
+          0.0,
+          -0.0049958347219741794
+        ],
+        [
+          0.0,
+          0.9950041652780258,
+          0.0,
+          -0.09983341664682815
+        ],
+        [
+          0.0,
+          0.0049958347219741794,
+          1.0,
+          0.09983341664682815
+        ],
+        [
+          0.0,
+          0.09983341664682815,
+          0.0,
+          0.9950041652780258
+        ]
+      ],
+      [
+        [
+          1.0,
+          0.09983341664682815,
+          0.0,
+          0.0049958347219741794
+        ],
+        [
+          0.0,
+          0.9950041652780258,
+          0.0,
+          0.09983341664682815
+        ],
+        [
+          0.0,
+          -0.0049958347219741794,
+          1.0,
+          0.09983341664682815
+        ],
+        [
+          0.0,
+          -0.09983341664682815,
+          0.0,
+          0.9950041652780258
+        ]
+      ],
+      [
+        [
+          1.0,
+          0.1,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.2,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.1
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.2
+        ]
+      ]
+    ],
+    "h": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "q": [
+      [
+        5.806908936870458e-06,
+        3.731819381742377e-05,
+        1.783786400747658e-07,
+        2.7166112723072703e-06
+      ],
+      [
+        3.731819381742377e-05,
+        0.0004486033421083302,
+        2.7949523653200305e-06,
+        1.407938072538387e-05
+      ],
+      [
+        1.7837864007476577e-07,
+        2.7949523653200305e-06,
+        2.5259101647310795e-06,
+        1.2124800392833655e-05
+      ],
+      [
+        2.7166112723072703e-06,
+        1.4079380725383869e-05,
+        1.2124800392833657e-05,
+        0.00015483643821144214
+      ]
+    ],
+    "r": [
+      [
+        0.0025000000000000005,
+        0.0
+      ],
+      [
+        0.0,
+        0.0025000000000000005
+      ]
+    ],
+    "transition": [
+      [
+        0.995,
+        0.001666666666666668,
+        0.001666666666666668,
+        0.001666666666666668
+      ],
+      [
+        0.001666666666666668,
+        0.995,
+        0.001666666666666668,
+        0.001666666666666668
+      ],
+      [
+        0.001666666666666668,
+        0.001666666666666668,
+        0.995,
+        0.001666666666666668
+      ],
+      [
+        0.001666666666666668,
+        0.001666666666666668,
+        0.001666666666666668,
+        0.995
+      ]
+    ],
+    "position": [
+      0,
+      2
+    ]
+  },
+  "initialized_from": "noisy first2 positions; unobserved velocity zero",
+  "gaps": "observations masked; no measurement update; hold neural measurement memory",
+  "test_evaluated": true,
+  "architecture_version": "task_adaptation_v1",
+  "task_signature": "3c23b86d79a18f3d22c76ced3d49f1415200ab01eef80030eb7344ba3cb75a87",
+  "source_hashes": {
+    "tasks/core_matrix/compact.py": "04d8f81f0f804f379025726d900264dee4ab93e832676294c9cf6c7577ca41de",
+    "tasks/core_matrix/runner.py": "00521aa7b3f6e1b5fe4442e43a9ba2f551295db37f0a50adf260a4614c0b10e5",
+    "tasks/core_matrix/synthetic.py": "8c43a2e815ac84bc806286d1810f513f1da7e3fb1898702da286a1e6b0a9f960",
+    "tasks/core_matrix/data.py": "c46aa6da054bb51f0649d4776ed8b3e9656aa4e04a9bd854f984221b89173abe",
+    "tasks/core_matrix/__init__.py": "d3e0116ef233eed3969abf3b8247a7e5c1c4da1063821a994a3ac0127e62957c",
+    "tasks/core_matrix/models.py": "ec70b1c102ccdc0380d48704457052811ef1674db747b21b5c9a960a96f0f9e2",
+    "candidates/structured_imm/model.py": "7fe1ff9eb64544af94d74297820219de910fa9fdc2471431fe118d042e8e2195",
+    "configs/core_matrix.json": "24f3252359f99d8647a57fb40b92c46e85e160659168a108e8f9ebcda555e9d5",
+    "converged_training.py": "9254fbde47cd1ff0a68d2912ec42d5000cbe6e3969de9f0348c746ceb8475550"
+  },
+  "smoke": false,
+  "outage_seconds": 0,
+  "checkpoint_dir": "/home/robotx-2/ws_tianji_sharpa/output/immkn_full_20261211/training/magni/immkn/seed17"
+}
