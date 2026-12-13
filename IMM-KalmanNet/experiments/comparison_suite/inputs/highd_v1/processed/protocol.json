@@ -1,0 +1,625 @@
+{
+  "source": "highD v1.0 (https://www.highd-dataset.com), drone highway trajectories, 25 Hz native",
+  "zip_sha256": "6cf2e47eb188d08687825233a4a601f5d04e96ec2d68c84e9c16365f1f9f792d",
+  "state": [
+    "x",
+    "xVelocity",
+    "y",
+    "yVelocity"
+  ],
+  "position": [
+    0,
+    2
+  ],
+  "dt": 0.04,
+  "models": [
+    "CV",
+    "CT(omega=+0.02)",
+    "CT(omega=-0.02)"
+  ],
+  "omega_rationale": "lane-change lateral accel ~0.6 m/s^2 / speed ~30 m/s",
+  "observation": "position only, artificial noise R=0.5^2*I, per-trajectory factor uniform(0.5,1.5)",
+  "selection": {
+    "vehicle_class": "Car",
+    "min_frames": 200,
+    "recording_pools": {
+      "train": [
+        1,
+        40
+      ],
+      "validation": [
+        41,
+        50
+      ],
+      "test": [
+        51,
+        60
+      ]
+    },
+    "counts": {
+      "train": 30,
+      "validation": 12,
+      "test": 50
+    },
+    "sampling_seed": 17,
+    "lane_change_share": "natural (not stratified)"
+  },
+  "data_integrity": {
+    "corrupt_zip_entries": [
+      "11_tracks.csv"
+    ],
+    "excluded_recordings": [
+      11
+    ],
+    "note": "CRC-32 failure in source zip; excluded before sampling/evaluation"
+  },
+  "noise_seeds": {
+    "train": 21000,
+    "validation": 31000,
+    "test": 81000,
+    "test_stride": 100
+  },
+  "calibration": "nominal Q/transition from training residuals (frozen calibration logic); teacher per-trajectory Q from truth residuals",
+  "skip_first_frames": 2,
+  "status": "exploratory single-seed development; viewed holdout, not blind",
+  "selected": {
+    "train": [
+      {
+        "recording": 1,
+        "track_id": 998,
+        "numFrames": 280,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 3,
+        "track_id": 308,
+        "numFrames": 260,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 4,
+        "track_id": 431,
+        "numFrames": 274,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 6,
+        "track_id": 558,
+        "numFrames": 302,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 6,
+        "track_id": 1106,
+        "numFrames": 253,
+        "numLaneChanges": 2
+      },
+      {
+        "recording": 7,
+        "track_id": 830,
+        "numFrames": 260,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 10,
+        "track_id": 342,
+        "numFrames": 272,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 10,
+        "track_id": 649,
+        "numFrames": 379,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 13,
+        "track_id": 308,
+        "numFrames": 326,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 13,
+        "track_id": 2588,
+        "numFrames": 295,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 19,
+        "track_id": 449,
+        "numFrames": 241,
+        "numLaneChanges": 2
+      },
+      {
+        "recording": 19,
+        "track_id": 573,
+        "numFrames": 263,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 20,
+        "track_id": 764,
+        "numFrames": 307,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 23,
+        "track_id": 586,
+        "numFrames": 319,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 24,
+        "track_id": 1114,
+        "numFrames": 330,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 24,
+        "track_id": 1221,
+        "numFrames": 302,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 27,
+        "track_id": 669,
+        "numFrames": 504,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 27,
+        "track_id": 2464,
+        "numFrames": 382,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 28,
+        "track_id": 1103,
+        "numFrames": 300,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 28,
+        "track_id": 1570,
+        "numFrames": 330,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 29,
+        "track_id": 956,
+        "numFrames": 299,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 30,
+        "track_id": 1865,
+        "numFrames": 441,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 31,
+        "track_id": 610,
+        "numFrames": 337,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 32,
+        "track_id": 754,
+        "numFrames": 298,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 32,
+        "track_id": 1054,
+        "numFrames": 313,
+        "numLaneChanges": 1
+      },
+      {
+        "recording": 33,
+        "track_id": 1096,
+        "numFrames": 323,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 35,
+        "track_id": 1938,
+        "numFrames": 316,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 36,
+        "track_id": 820,
+        "numFrames": 306,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 38,
+        "track_id": 1272,
+        "numFrames": 310,
+        "numLaneChanges": 1
+      },
+      {
+        "recording": 40,
+        "track_id": 2235,
+        "numFrames": 340,
+        "numLaneChanges": 0
+      }
+    ],
+    "validation": [
+      {
+        "recording": 42,
+        "track_id": 1403,
+        "numFrames": 302,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 43,
+        "track_id": 824,
+        "numFrames": 281,
+        "numLaneChanges": 1
+      },
+      {
+        "recording": 43,
+        "track_id": 1111,
+        "numFrames": 298,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 43,
+        "track_id": 1579,
+        "numFrames": 322,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 44,
+        "track_id": 1175,
+        "numFrames": 328,
+        "numLaneChanges": 1
+      },
+      {
+        "recording": 46,
+        "track_id": 1336,
+        "numFrames": 405,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 47,
+        "track_id": 777,
+        "numFrames": 316,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 48,
+        "track_id": 1285,
+        "numFrames": 323,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 48,
+        "track_id": 1957,
+        "numFrames": 304,
+        "numLaneChanges": 1
+      },
+      {
+        "recording": 49,
+        "track_id": 646,
+        "numFrames": 396,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 49,
+        "track_id": 757,
+        "numFrames": 317,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 50,
+        "track_id": 1989,
+        "numFrames": 354,
+        "numLaneChanges": 0
+      }
+    ],
+    "test": [
+      {
+        "recording": 51,
+        "track_id": 29,
+        "numFrames": 273,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 51,
+        "track_id": 82,
+        "numFrames": 313,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 51,
+        "track_id": 140,
+        "numFrames": 372,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 51,
+        "track_id": 251,
+        "numFrames": 302,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 51,
+        "track_id": 341,
+        "numFrames": 331,
+        "numLaneChanges": 1
+      },
+      {
+        "recording": 51,
+        "track_id": 428,
+        "numFrames": 406,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 51,
+        "track_id": 845,
+        "numFrames": 320,
+        "numLaneChanges": 2
+      },
+      {
+        "recording": 51,
+        "track_id": 1038,
+        "numFrames": 303,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 51,
+        "track_id": 1542,
+        "numFrames": 311,
+        "numLaneChanges": 1
+      },
+      {
+        "recording": 51,
+        "track_id": 1915,
+        "numFrames": 301,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 51,
+        "track_id": 2231,
+        "numFrames": 310,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 52,
+        "track_id": 857,
+        "numFrames": 285,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 52,
+        "track_id": 895,
+        "numFrames": 296,
+        "numLaneChanges": 1
+      },
+      {
+        "recording": 52,
+        "track_id": 1922,
+        "numFrames": 300,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 53,
+        "track_id": 207,
+        "numFrames": 284,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 53,
+        "track_id": 995,
+        "numFrames": 315,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 53,
+        "track_id": 1013,
+        "numFrames": 313,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 53,
+        "track_id": 1296,
+        "numFrames": 307,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 53,
+        "track_id": 1881,
+        "numFrames": 273,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 53,
+        "track_id": 1962,
+        "numFrames": 319,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 53,
+        "track_id": 2018,
+        "numFrames": 338,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 53,
+        "track_id": 2421,
+        "numFrames": 322,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 54,
+        "track_id": 613,
+        "numFrames": 279,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 54,
+        "track_id": 706,
+        "numFrames": 368,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 54,
+        "track_id": 798,
+        "numFrames": 307,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 54,
+        "track_id": 1929,
+        "numFrames": 275,
+        "numLaneChanges": 1
+      },
+      {
+        "recording": 54,
+        "track_id": 2110,
+        "numFrames": 291,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 54,
+        "track_id": 2195,
+        "numFrames": 290,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 55,
+        "track_id": 243,
+        "numFrames": 386,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 55,
+        "track_id": 504,
+        "numFrames": 347,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 55,
+        "track_id": 624,
+        "numFrames": 314,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 55,
+        "track_id": 668,
+        "numFrames": 343,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 55,
+        "track_id": 1468,
+        "numFrames": 350,
+        "numLaneChanges": 1
+      },
+      {
+        "recording": 55,
+        "track_id": 1811,
+        "numFrames": 355,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 55,
+        "track_id": 1913,
+        "numFrames": 314,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 56,
+        "track_id": 195,
+        "numFrames": 330,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 56,
+        "track_id": 457,
+        "numFrames": 370,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 56,
+        "track_id": 589,
+        "numFrames": 292,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 56,
+        "track_id": 1420,
+        "numFrames": 452,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 57,
+        "track_id": 403,
+        "numFrames": 304,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 57,
+        "track_id": 944,
+        "numFrames": 314,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 58,
+        "track_id": 56,
+        "numFrames": 400,
+        "numLaneChanges": 1
+      },
+      {
+        "recording": 58,
+        "track_id": 115,
+        "numFrames": 367,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 58,
+        "track_id": 274,
+        "numFrames": 269,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 58,
+        "track_id": 456,
+        "numFrames": 342,
+        "numLaneChanges": 1
+      },
+      {
+        "recording": 59,
+        "track_id": 491,
+        "numFrames": 284,
+        "numLaneChanges": 1
+      },
+      {
+        "recording": 60,
+        "track_id": 65,
+        "numFrames": 287,
+        "numLaneChanges": 1
+      },
+      {
+        "recording": 60,
+        "track_id": 332,
+        "numFrames": 321,
+        "numLaneChanges": 2
+      },
+      {
+        "recording": 60,
+        "track_id": 610,
+        "numFrames": 300,
+        "numLaneChanges": 0
+      },
+      {
+        "recording": 60,
+        "track_id": 1094,
+        "numFrames": 294,
+        "numLaneChanges": 0
+      }
+    ]
+  }
+}
