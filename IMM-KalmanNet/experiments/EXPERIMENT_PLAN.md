@@ -382,3 +382,29 @@ python3 benchmark.py datasets plot --output runs/nclt_protocol_recheck
 - 本节不启动任何训练，不产出性能数字，不修改论文正文与图表。
 - 不覆盖legacy冻结权重、教师协议与历史结果；新输出全部写入`runs/`或新候选目录。
 - 不在P0决策前把"蒸馏＋微调"默认为论文最终方法名称。
+
+### 12.9 highD 实证协议与结果定位（2026-12-13 增补，探索性、非盲测）
+
+数据：highD v1.0 真实高速轨迹＋人工观测噪声（R=0.5²I，逐轨迹因子U(0.5,1.5)）；
+录像互斥划分；冻结产物 inputs/highd_v1/processed/（protocol.json/protocol_ext.json/protocol_neural.json 先于评测落盘）。
+
+- **本方法赢的配方（对解析IMM）**：train_ext 100条＋蒸馏1200步＋全放开微调3000步＋val选模（含step 0）。
+  三种子 test 0.705/0.475/0.896（均值0.692）vs Calibrated IMM 1.049；覆盖率0.77–0.90 vs 0.21。
+  突破步数种子依赖（1000–2700），预算须覆盖最晚突破；30条训练或≤1000步均不稳健（已如实记录）。
+- **神经基线公平预算（protocol_neural.json）**：KalmanNet/Joint-QR 各4200步端到端（＝1200+3000总预算对齐，§12.4），
+  同100条训练、同val/test协议、噪声增广因子U(0.5,1.5)、种子17/29/41、选模含step 0。
+  KalmanNet 单模型A/Q网格（3模型×Q{.1,1,10}）仅val解析选；translation centering 镜像pilot。
+- **结果（负面，如实入档）**：KalmanNet 0.221 / Joint-QR 0.317（三种子均值）均2–3倍优于本方法0.692，
+  对经典50/50全胜。highD 近CV平滑任务上单模型＋学习增益接近最优形态；IMM混合＋蒸馏教师失配是结构负债。
+- **定位约束**：highD 的RMSE优越主张仅对解析IMM成立；对神经基线不成立。
+  存活主张＝校准轴（覆盖率0.77–0.90 vs Joint-QR 0.48 vs 经典0.21）＋机制佐证（KalmanNet大胜独立支持
+  "持久记忆辨识相关噪声＞常数Q解析"）。正文不得把 highD 写成对神经基线的优越性证据。
+- 复现与全表：comparison_suite/reports/immkn_v2_20261213/HIGHD_SUMMARY.md。
+
+**CV/CT 公平对照（2026-12-13 增补，protocol_cvct_neural.json 先于训练落盘）**：
+同预算规则（基线各4200步端到端；我们蒸馏1200＋全放开3000）、冻结cvct数据与原生增广、三种子17/29/41。
+结果：**v2 均值9.956最优**（三种子9.952–9.959，极差0.007）＞Joint-QR 10.017＞KalmanNet 10.150≈经典10.159。
+配对：vs KalmanNet 46–48/50胜（稳健）；vs Joint-QR 33–41/50胜（方向一致、幅度小，CI重叠，不得夸大）。
+门槛全过（parity~1e-12、0中止、0失败）。定位：**真实切换场景是IMM路线的优越性证据主场**；
+与highD合并叙事＝切换→IMM有收益、近CV→单模型最优、校准轴全面领先。
+全表：comparison_suite/reports/immkn_v2_20261213/CVCT_NEURAL_SUMMARY.md。

@@ -1,0 +1,58 @@
+{
+  "purpose": "highD neural baselines (KalmanNet, Joint-QR): fair-budget protocol declared BEFORE any training/evaluation",
+  "declared_date": "2026-12-13",
+  "budget_alignment": {
+    "rule": "EXPERIMENT_PLAN.md section 12.4: total budget = distill + finetune, aligned across methods",
+    "our_method_total_steps": 4200,
+    "our_breakdown": "1200 distill + 3000 finetune (winning recipe: 100 tracks, all-free, val selection)",
+    "baseline_steps_each": 4200,
+    "note": "end-to-end baselines get the full matched cap (more than pilot 1000/1200); no undertraining excuse"
+  },
+  "data": {
+    "train": "train_ext.npz (100 tracks, protocol_ext.json; same data as our winning arm)",
+    "validation": "validation.npz (12 tracks, frozen)",
+    "test": "test.npz (50 tracks, frozen)",
+    "nominal_spec_training": "load_highd(BASE, extended=True): Q/transition recalibrated on 100 tracks",
+    "nominal_spec_evaluation": "run_candidate uses load_highd(BASE) (30-track calibration), identical to v2 evaluation"
+  },
+  "selection": {
+    "validation_noise_seeds": "31000+i, first 600 frames, observation_highd (factor U(0.5,1.5))",
+    "eval_every_steps": 100,
+    "include_step_0": true,
+    "test_noise_seeds": "81000+100i, skip first 2 frames (frozen run_candidate/trajectory_metrics semantics)"
+  },
+  "training_noise_augmentation": {
+    "structure": "mirrors frozen joint_qr_bench/train.py and run.py: per-window factor, 50% probability midpoint change at frame 32",
+    "factor_range": "uniform(0.5, 1.5) per window (highD protocol task distribution, NOT synthetic log-uniform .16-4)",
+    "observation": "y = x @ H.T + normal * std0 * sqrt(factor)"
+  },
+  "joint_qr": {
+    "model": "frozen reference_code/joint_qr_bench/model.py QRNet (import only, unmodified)",
+    "config": "m=2, n=3, dynamic_indices=[1,3], dynamic_scale=std of training velocities (floor 1e-3, mirrors joint_qr_bench/data.py)",
+    "optimizer": "Adam lr 3e-4",
+    "batch": "16 windows x 64 frames, burn-in 8",
+    "grad_clip": 1.0,
+    "loss": "position MSE / denom + 0.01 * logR MSE (target = known log factor) + 0.0001 * logQ^2 (term-for-term frozen train.py)",
+    "checkpoint_format": "weights.pt {state, config, dataset, seed, best_step, validation_rmse_m, protocol}; loads via existing candidates/joint_qr/adapter.py"
+  },
+  "kalmannet": {
+    "model": "frozen adapters/official.py KalmanNet wrapper over vendor/KalmanNet_TSP (import only, unmodified); in_mult 5, out_mult 40",
+    "single_model_grid": {
+      "models": "all 3 highD models (CV, CT+0.02, CT-0.02)",
+      "q_scales": [0.1, 1.0, 10.0],
+      "q_source": "median training-residual covariance per model, spd-projected (mirrors run.py selected())",
+      "selection": "analytical filter_imm on validation, observation_highd seeds 71000+j, first 600 frames; validation only"
+    },
+    "optimizer": "Adam lr 1e-3, weight_decay 1e-4",
+    "batch": "16 windows x 64 frames, burn-in 8",
+    "grad_clip": 10.0,
+    "loss": "position MSE / denom (mirrors run.py knet)",
+    "normalization": "translation centering: subtract first observed position (noisy), add back after inference; never true initial state",
+    "checkpoint_format": "weights.pt {state, method, dataset, seed, A, H, Q, selected_step, validation_rmse_m, translation_centering, grid}",
+    "coverage_note": "KalmanNet outputs states only (no covariance); NEES/coverage not applicable, reported honestly"
+  },
+  "seeds": [17, 29, 41],
+  "device": "CPU, FP32 networks (Joint-QR rollout algebra FP64 as frozen; KalmanNet FP32 as pilot)",
+  "failure_policy": "nonfinite loss/gradient: preserve last best checkpoint, write FAILURE.json, count honestly",
+  "status": "exploratory; viewed holdout, not blind; artificial observation noise on real trajectories"
+}

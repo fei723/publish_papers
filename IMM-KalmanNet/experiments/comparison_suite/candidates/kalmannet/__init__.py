@@ -1,0 +1,1 @@
+"""highD KalmanNet baseline candidate (non-frozen mirror of the pilot protocol)."""

@@ -148,6 +148,40 @@ seed 29 parity诊断：分歧自第278帧~1.9e-9起步、22步放大至6.4e-8（
 - 三种子0中止、测试0失败；选模均只用val（17停在@1000、29@2700、41@2350，之后均过拟合回升）
 - 配方升级：**100条训练＋全放开＋3000步＋val选模**；突破步数种子依赖（1000–2700），预算须覆盖最晚突破
 
+## 神经基线对照（2026-12-13；公平预算预声明 protocol_neural.json，三种子）
+
+协议（先于训练落盘 inputs/highd_v1/processed/protocol_neural.json）：
+两基线各 **4200步端到端**（＝我们1200蒸馏＋3000微调总预算，§12.4对齐）；同 train_ext 100条；
+同 val 12条选模（31000+i、前600帧、每100步、含step 0）；同 test 50条（81000+100i、skip 2）；
+训练噪声增广镜像冻结结构但因子范围用 highD 协议 U(0.5,1.5)；CPU；种子17/29/41。
+冻结模型只import（QRNet/rollout、adapters.official.KalmanNet＋vendor）；训练入口为非冻结镜像
+（candidates/joint_qr/train_highd.py、candidates/kalmannet/train_highd.py＋adapter.py）。
+KalmanNet 单模型网格（3模型×Q{.1,1,10}，val解析选）三种子均选 **CV＋Q×10**（解析val 0.863）；
+translation centering 镜像 pilot。全部 0 中止、测试 0 失败；verify.py 35项通过。
+
+| 方法 | seed17 | seed29 | seed41 | 均值 | 覆盖率95 | 选模步 |
+|---|---:|---:|---:|---:|---:|---|
+| **KalmanNet（4200步）** | **0.22189** | **0.22172** | **0.22022** | **0.221** | 无协方差输出 | 4100/3600/2900 |
+| **Joint-QR（4200步）** | 0.31713 | 0.31537 | 0.31951 | 0.317 | 0.476–0.491 | 700/700/700 |
+| v2 IMM-KN（1200+3000） | 0.70545 | 0.47519 | 0.89571 | 0.692 | **0.772–0.899** | 1000/2700/2350 |
+| Calibrated IMM | — | — | — | 1.04874 | 0.214 | — |
+
+CI95（rng17×10000）：KalmanNet [0.210,0.233] 量级、Joint-QR [0.301,0.334] 量级，三种子互叠；
+两基线对经典 **50/50 逐轨迹全胜（每种子）**；换道分层无劣势（KalmanNet 零换道0.214/换道0.245）。
+Joint-QR 700步后 val 过拟合回升（0.317→0.36），选模正确早停；KalmanNet 4200步仍在改善。
+Joint-QR NEES均值≈16（覆盖率0.48）：RMSE强但协方差过自信，与经典同病。
+
+**判读（重要负面结果，如实记录）**：
+1. **highD 上 RMSE 主张对神经基线不成立**：KalmanNet 0.221 / Joint-QR 0.317 均显著优于 v2 0.692（2–3倍），
+   跨种子稳健。此前"反超经典IMM"仍真，但"正面结果场景"的优越性主张必须收窄到** vs 解析IMM**。
+2. **机制解释**：highD 近CV平滑驾驶（78%零换道）——单模型＋学习增益的 KalmanNet 接近该任务最优形态；
+   IMM 3模型混合＋8网络大学习面在此是结构开销。蒸馏1200步模仿结构性失配教师（~1m）是预算负债：
+   基线把全部4200步直接花在任务上。
+3. **存活的主张＝校准轴**：v2 覆盖率0.77–0.90 高于 Joint-QR 0.48 与经典 0.21（KalmanNet无协方差不可比）；
+   "学习版协方差校准优于解析与QR学习版"在 highD 成立。RMSE与校准不可兼得时需如实呈现权衡。
+4. KalmanNet 在 highD 的大胜**佐证机制叙事本身**（持久记忆辨识相关噪声＞常数Q解析），
+   但说明我们的蒸馏＋IMM载体不是该机制在此任务的最优实现。论文定位需相应修订（见结论5）。
+
 ## 结论（三种子17/29/41；探索性、非盲测）
 
 1. **教师天花板不是瓶颈**：oracle教师1.016≈Calibrated IMM 1.049，教师本身够好；
@@ -159,17 +193,20 @@ seed 29 parity诊断：分歧自第278帧~1.9e-9起步、22步放大至6.4e-8（
    与合成CV/CT排序不同；覆盖率~0.2说明"校准协方差"动机在真实数据上成立且紧迫。
 4. **任务结构**：highd切换稀疏温和（78%测试轨迹零换道）；30条训练时IMM＋大学习面是负资产，
    但100条＋充足预算后学习版全面反超——结构不是问题，监督信号才是。
-5. 论文定位（3000步臂后确立）：highD是**正面结果场景且跨种子稳健**——三种子0.475/0.705/0.896
-   全部显著优于经典IMM 1.049（均值好34%），覆盖率0.77–0.90 vs 0.21双轴胜出。
-   机制叙事＝持久记忆在线辨识相关机动噪声，突破常数Q解析滤波的结构性失配。
-   完整归因链：蒸馏近似误差→冻结锁误差（部分）→预算不足（部分）→数据量（主导）→3000步全修复。
-   限定：highD上无神经基线对照（KalmanNet/Joint-QR待补）；测试holdout已查看、非盲测；
-   人工观测噪声（真实轨迹＋人工噪声，非真实传感器融合）。
+5. 论文定位（神经基线后修订）：highD 上 v2 **仅对解析IMM成立RMSE优越**（0.692 vs 1.049，跨种子稳健）；
+   **对神经基线不成立**（KalmanNet 0.221 / Joint-QR 0.317 均2–3倍优于v2）。
+   存活主张：①校准轴全面领先（覆盖率0.77–0.90 vs Joint-QR 0.48 vs 经典0.21）；
+   ②机制叙事（持久记忆辨识相关机动噪声＞常数Q解析）被 KalmanNet 的大胜独立佐证；
+   ③蒸馏＋IMM 在近CV任务上是结构开销＋教师失配负债——方法学教训而非优越性证据。
+   完整归因链：蒸馏近似误差→冻结锁误差（部分）→预算不足（部分）→数据量（主导）→3000步修复至反超解析，
+   但终值仍逊于端到端单模型基线。
+   限定：测试holdout已查看、非盲测；人工观测噪声（真实轨迹＋人工噪声，非真实传感器融合）。
 
 ## 未完成
 
-- highD神经基线对照（KalmanNet/Joint-QR训练）——审稿必问的最大论证缺口
-- 赢的配方（100条＋全放开＋3000步）升格进 EXPERIMENT_PLAN 正式协议
+- ~~highD神经基线对照~~ 已完成（见神经基线节；负面结果如实记录）
+- 论文定位修订：highD 主张收窄为 vs 解析IMM＋校准轴；需与 cvct/rml/mujoco 的基线对照合并叙事
+- 赢的配方（100条＋全放开＋3000步）与基线公平预算协议升格进 EXPERIMENT_PLAN 正式协议
 - 覆盖率收尾（0.77–0.90→0.95，val上温度缩放/协方差校准）；cvct/rml/mujoco跨种子正式协议
 - Arm B（lr余弦衰减＋教师锚定λ0.1）已实现未跑——3000步已解决漂移，留作消融
 
@@ -187,4 +224,18 @@ python -m candidates.immkn_persist_v1.train finetune --dataset highd \
 python run_candidate.py --dataset highd --factory candidates.immkn_persist_v1.adapter:build \
   --checkpoint runs/immkn_persist_v1/highd/seed_17/ft/finetuned.pt \
   --output runs/immkn_persist_v1/highd/seed_17/eval_ft --name IMMKN-persist-ft
+
+# 神经基线（协议 inputs/highd_v1/processed/protocol_neural.json 先于训练落盘）
+python -m candidates.joint_qr.train_highd --seed 17 --steps 4200 --output runs/neural_baselines/joint_qr/highd_seed17
+python run_candidate.py --dataset highd --factory candidates.joint_qr.adapter:build \
+  --checkpoint runs/neural_baselines/joint_qr/highd_seed17/weights.pt \
+  --output runs/neural_baselines/joint_qr/highd_seed17/eval --name JointQR-highd-seed17
+python eval_candidate_cov.py --checkpoint runs/neural_baselines/joint_qr/highd_seed17/weights.pt \
+  --output runs/neural_baselines/joint_qr/highd_seed17/eval_cov --name JointQR-highd-seed17 \
+  --factory candidates.joint_qr.adapter:build_cov
+python -m candidates.kalmannet.train_highd --seed 17 --steps 4200 --output runs/neural_baselines/kalmannet/highd_seed17
+python run_candidate.py --dataset highd --factory candidates.kalmannet.adapter:build \
+  --checkpoint runs/neural_baselines/kalmannet/highd_seed17/weights.pt \
+  --output runs/neural_baselines/kalmannet/highd_seed17/eval --name KalmanNet-highd-seed17
+python summarize_neural_baselines.py                   # 三种子汇总（CI口径 rng17×10000）
 ```

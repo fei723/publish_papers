@@ -5,6 +5,7 @@ fused covariance, skip first 2 frames, coverage95 = mean(NEES <= 5.991464547).
 Same test observations/seeds as run_candidate.py. Non-frozen entry.
 """
 import argparse
+import importlib
 import json
 import time
 from pathlib import Path
@@ -24,11 +25,19 @@ def main():
     p.add_argument('--checkpoint', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--name', required=True)
+    p.add_argument('--factory', help='module:entry returning predict_cov(y)->(est,cov); default v2 bundle path')
     a = p.parse_args()
     torch.set_num_threads(1)
     spec, _, _, test, _ = load_highd(BASE)
-    bundle = load_bundle(a.checkpoint)
-    ctx = bundle.protocol.get('include_covariance_context', False)
+    predict_cov = None
+    bundle = None
+    ctx = False
+    if a.factory:
+        module, entry = a.factory.split(':')
+        predict_cov = getattr(importlib.import_module(module), entry)(a.checkpoint, spec, 'cpu')
+    else:
+        bundle = load_bundle(a.checkpoint)
+        ctx = bundle.protocol.get('include_covariance_context', False)
     pos = list(spec.position)
     a.output.mkdir(parents=True, exist_ok=False)
     rows = []
@@ -37,12 +46,15 @@ def main():
         y = observation_highd(r, spec, 81000 + 100 * i)
         row = dict(trajectory=r['id'], trajectory_index=i, failed=False)
         try:
-            with torch.inference_mode():
-                out = rollout(y, spec, bundle, learn_mix=True, learn_cov=True,
-                              dtype=torch.float64, net_dtype=torch.float32,
-                              include_covariance_context=ctx)
-            est = out['x'][0].numpy()
-            cov = out['fused_cov'][0].numpy()
+            if predict_cov is not None:
+                est, cov = predict_cov(y.copy())
+            else:
+                with torch.inference_mode():
+                    out = rollout(y, spec, bundle, learn_mix=True, learn_cov=True,
+                                  dtype=torch.float64, net_dtype=torch.float32,
+                                  include_covariance_context=ctx)
+                est = out['x'][0].numpy()
+                cov = out['fused_cov'][0].numpy()
             row.update(trajectory_metrics(r['x'][:, pos], est[:, pos], 2))
             if row['peak_position_error_m'] > 1000:
                 raise FloatingPointError('Diverged beyond 1000 m')
