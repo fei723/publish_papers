@@ -25,7 +25,7 @@ from highd_data import load_highd, observation_highd, PROCESSED
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--dataset', default='highd', choices=['highd', 'cvct'])
+    p.add_argument('--dataset', default='highd', choices=['highd', 'cvct', 'rml', 'mujoco'])
     p.add_argument('--seed', type=int, default=17)
     p.add_argument('--steps', type=int, default=4200)
     p.add_argument('--output', type=Path, required=True)
@@ -41,7 +41,8 @@ def main():
         dyn = [1, 3]
         scale = np.maximum(np.std(np.concatenate([r['x'][:, dyn] for r in tr]), axis=0), 1e-3)
     else:
-        protocol = json.loads((ROOT / 'reports/immkn_v2_20261213/protocol_cvct_neural.json').read_text())
+        proto_name = 'protocol_cvct_neural.json' if a.dataset == 'cvct' else 'protocol_rml_mujoco_neural.json'
+        protocol = json.loads((ROOT / 'reports/immkn_v2_20261213' / proto_name).read_text())
         spec, tr, val, _, meta = load(a.dataset, BASE)
         obs_fn = observation
         dyn = meta['dynamic_indices']

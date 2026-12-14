@@ -1,0 +1,608 @@
+{
+  "dataset": "cvct",
+  "method": "knet",
+  "seed": 41,
+  "updates": 4200,
+  "learning_rate": 0.001,
+  "best_step": 2500,
+  "history": [
+    {
+      "step": 0,
+      "loss": null,
+      "validation_rmse_m": null,
+      "seconds": 0.9930481910705566
+    },
+    {
+      "step": 100,
+      "loss": 0.4005216658115387,
+      "validation_rmse_m": 10.288079396225676,
+      "seconds": 7.189332962036133
+    },
+    {
+      "step": 200,
+      "loss": 0.32234033942222595,
+      "validation_rmse_m": 10.202085136898864,
+      "seconds": 13.30820918083191
+    },
+    {
+      "step": 300,
+      "loss": 0.44130057096481323,
+      "validation_rmse_m": 10.322326238890112,
+      "seconds": 19.44360613822937
+    },
+    {
+      "step": 400,
+      "loss": 0.37419572472572327,
+      "validation_rmse_m": 10.247174212128627,
+      "seconds": 25.653584241867065
+    },
+    {
+      "step": 500,
+      "loss": 0.404112309217453,
+      "validation_rmse_m": 10.19237793692134,
+      "seconds": 31.76002311706543
+    },
+    {
+      "step": 600,
+      "loss": 0.4843907058238983,
+      "validation_rmse_m": 10.124152521753235,
+      "seconds": 37.91335415840149
+    },
+    {
+      "step": 700,
+      "loss": 0.3939230144023895,
+      "validation_rmse_m": 10.525080003260289,
+      "seconds": 44.3220431804657
+    },
+    {
+      "step": 800,
+      "loss": 0.3635103106498718,
+      "validation_rmse_m": 10.225498155813442,
+      "seconds": 50.35747814178467
+    },
+    {
+      "step": 900,
+      "loss": 0.4348631799221039,
+      "validation_rmse_m": 10.080694225763303,
+      "seconds": 56.34721612930298
+    },
+    {
+      "step": 1000,
+      "loss": 0.32038414478302,
+      "validation_rmse_m": 10.154007225469572,
+      "seconds": 62.2912712097168
+    },
+    {
+      "step": 1100,
+      "loss": 0.28166085481643677,
+      "validation_rmse_m": 10.106659907121493,
+      "seconds": 68.68358111381531
+    },
+    {
+      "step": 1200,
+      "loss": 0.29154109954833984,
+      "validation_rmse_m": 10.045652896035122,
+      "seconds": 74.93819808959961
+    },
+    {
+      "step": 1300,
+      "loss": 0.3302062153816223,
+      "validation_rmse_m": 10.02732452957521,
+      "seconds": 81.56843209266663
+    },
+    {
+      "step": 1400,
+      "loss": 0.4484003782272339,
+      "validation_rmse_m": 10.063232843616674,
+      "seconds": 88.65544700622559
+    },
+    {
+      "step": 1500,
+      "loss": 0.4573807418346405,
+      "validation_rmse_m": 10.133287227919087,
+      "seconds": 96.53686904907227
+    },
+    {
+      "step": 1600,
+      "loss": 0.4439356029033661,
+      "validation_rmse_m": 10.295620492523451,
+      "seconds": 155.04981017112732
+    },
+    {
+      "step": 1700,
+      "loss": 0.4739171862602234,
+      "validation_rmse_m": 10.015939090611912,
+      "seconds": 161.6594753265381
+    },
+    {
+      "step": 1800,
+      "loss": 0.34414127469062805,
+      "validation_rmse_m": 10.199715725643781,
+      "seconds": 169.38475728034973
+    },
+    {
+      "step": 1900,
+      "loss": 0.4357873499393463,
+      "validation_rmse_m": 10.230423215264295,
+      "seconds": 175.86736011505127
+    },
+    {
+      "step": 2000,
+      "loss": 0.4269070327281952,
+      "validation_rmse_m": 10.04454094835748,
+      "seconds": 182.3722701072693
+    },
+    {
+      "step": 2100,
+      "loss": 0.38561856746673584,
+      "validation_rmse_m": 10.148463483284115,
+      "seconds": 188.8513720035553
+    },
+    {
+      "step": 2200,
+      "loss": 0.32064083218574524,
+      "validation_rmse_m": 10.153848480003596,
+      "seconds": 195.37757325172424
+    },
+    {
+      "step": 2300,
+      "loss": 0.3635384738445282,
+      "validation_rmse_m": 10.178839853464945,
+      "seconds": 201.68323922157288
+    },
+    {
+      "step": 2400,
+      "loss": 0.37638577818870544,
+      "validation_rmse_m": 10.28932103030054,
+      "seconds": 207.92028307914734
+    },
+    {
+      "step": 2500,
+      "loss": 0.5129698514938354,
+      "validation_rmse_m": 9.990381459593756,
+      "seconds": 214.14613223075867
+    },
+    {
+      "step": 2600,
+      "loss": 0.38218584656715393,
+      "validation_rmse_m": 10.098604314721449,
+      "seconds": 220.350604057312
+    },
+    {
+      "step": 2700,
+      "loss": 0.44667288661003113,
+      "validation_rmse_m": 10.218700861717132,
+      "seconds": 226.8891682624817
+    },
+    {
+      "step": 2800,
+      "loss": 0.3253690302371979,
+      "validation_rmse_m": 10.23169533712455,
+      "seconds": 233.00948905944824
+    },
+    {
+      "step": 2900,
+      "loss": 0.45509088039398193,
+      "validation_rmse_m": 10.10983700129426,
+      "seconds": 239.0855610370636
+    },
+    {
+      "step": 3000,
+      "loss": 0.38879477977752686,
+      "validation_rmse_m": 10.374711183393805,
+      "seconds": 245.15289902687073
+    },
+    {
+      "step": 3100,
+      "loss": 0.4325806796550751,
+      "validation_rmse_m": 10.194607820186786,
+      "seconds": 251.44467210769653
+    },
+    {
+      "step": 3200,
+      "loss": 0.41666510701179504,
+      "validation_rmse_m": 10.081718574685526,
+      "seconds": 257.4981451034546
+    },
+    {
+      "step": 3300,
+      "loss": 0.452229768037796,
+      "validation_rmse_m": 10.226225586364592,
+      "seconds": 263.62054324150085
+    },
+    {
+      "step": 3400,
+      "loss": 0.35251644253730774,
+      "validation_rmse_m": 10.12930225631678,
+      "seconds": 269.5923171043396
+    },
+    {
+      "step": 3500,
+      "loss": 0.3247095048427582,
+      "validation_rmse_m": 10.088376142354699,
+      "seconds": 275.58190727233887
+    },
+    {
+      "step": 3600,
+      "loss": 0.33329877257347107,
+      "validation_rmse_m": 10.088945633371726,
+      "seconds": 281.78176522254944
+    },
+    {
+      "step": 3700,
+      "loss": 0.46747690439224243,
+      "validation_rmse_m": 10.197250574566077,
+      "seconds": 288.2324652671814
+    },
+    {
+      "step": 3800,
+      "loss": 0.4560070335865021,
+      "validation_rmse_m": 10.10255313689562,
+      "seconds": 294.24666023254395
+    },
+    {
+      "step": 3900,
+      "loss": 0.4198061227798462,
+      "validation_rmse_m": 10.087212824533534,
+      "seconds": 300.1227602958679
+    },
+    {
+      "step": 4000,
+      "loss": 0.33433130383491516,
+      "validation_rmse_m": 10.093032691083643,
+      "seconds": 306.01759004592896
+    },
+    {
+      "step": 4100,
+      "loss": 0.3918476998806,
+      "validation_rmse_m": 10.183397148456793,
+      "seconds": 312.0018091201782
+    },
+    {
+      "step": 4200,
+      "loss": 0.2883349657058716,
+      "validation_rmse_m": 10.246076205263247,
+      "seconds": 318.111878156662
+    }
+  ],
+  "model_selection": {
+    "dataset": "cvct",
+    "A": [
+      [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "H": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "Q": [
+      [
+        7.64359167398214,
+        1.4792158534418753,
+        0.0020908827736838553,
+        0.0031051792951340973
+      ],
+      [
+        1.4792158534418751,
+        9.66425805758253,
+        -0.07641127582672258,
+        0.013375188373026425
+      ],
+      [
+        0.0020908827736836333,
+        -0.07641127582672258,
+        7.80270224075495,
+        1.4629066561378108
+      ],
+      [
+        0.0031051792951339863,
+        0.013375188373026314,
+        1.462906656137811,
+        9.904479373865549
+      ]
+    ],
+    "selected": {
+      "index": 0,
+      "q_scale": 10.0,
+      "q": [
+        [
+          7.64359167398214,
+          1.4792158534418753,
+          0.0020908827736838553,
+          0.0031051792951340973
+        ],
+        [
+          1.4792158534418751,
+          9.66425805758253,
+          -0.07641127582672258,
+          0.013375188373026425
+        ],
+        [
+          0.0020908827736836333,
+          -0.07641127582672258,
+          7.80270224075495,
+          1.4629066561378108
+        ],
+        [
+          0.0031051792951339863,
+          0.013375188373026314,
+          1.462906656137811,
+          9.904479373865549
+        ]
+      ],
+      "validation_rmse_m": 11.773525473705282
+    },
+    "grid": [
+      {
+        "index": 0,
+        "q_scale": 0.1,
+        "q": [
+          [
+            0.07643591673982139,
+            0.014792158534418755,
+            2.090882773683571e-05,
+            3.1051792951340695e-05
+          ],
+          [
+            0.014792158534418762,
+            0.09664258057582521,
+            -0.0007641127582672345,
+            0.00013375188373026398
+          ],
+          [
+            2.0908827736833974e-05,
+            -0.0007641127582672345,
+            0.07802702240754955,
+            0.014629066561378154
+          ],
+          [
+            3.105179295134243e-05,
+            0.00013375188373026484,
+            0.01462906656137815,
+            0.09904479373865557
+          ]
+        ],
+        "validation_rmse_m": 23.25013499749345
+      },
+      {
+        "index": 0,
+        "q_scale": 1.0,
+        "q": [
+          [
+            0.764359167398214,
+            0.14792158534418745,
+            0.0002090882773683883,
+            0.0003105179295133792
+          ],
+          [
+            0.14792158534418742,
+            0.9664258057582522,
+            -0.007641127582672186,
+            0.0013375188373025565
+          ],
+          [
+            0.0002090882773683883,
+            -0.007641127582672214,
+            0.7802702240754948,
+            0.14629066561378146
+          ],
+          [
+            0.0003105179295133931,
+            0.0013375188373025565,
+            0.1462906656137814,
+            0.9904479373865558
+          ]
+        ],
+        "validation_rmse_m": 12.07583001443942
+      },
+      {
+        "index": 0,
+        "q_scale": 10.0,
+        "q": [
+          [
+            7.64359167398214,
+            1.4792158534418753,
+            0.0020908827736838553,
+            0.0031051792951340973
+          ],
+          [
+            1.4792158534418751,
+            9.66425805758253,
+            -0.07641127582672258,
+            0.013375188373026425
+          ],
+          [
+            0.0020908827736836333,
+            -0.07641127582672258,
+            7.80270224075495,
+            1.4629066561378108
+          ],
+          [
+            0.0031051792951339863,
+            0.013375188373026314,
+            1.462906656137811,
+            9.904479373865549
+          ]
+        ],
+        "validation_rmse_m": 11.773525473705282
+      },
+      {
+        "index": 1,
+        "q_scale": 0.1,
+        "q": [
+          [
+            0.07689622912930881,
+            0.013761932546196363,
+            -0.0003224019544607947,
+            -0.0005530379217071942
+          ],
+          [
+            0.01376193254619636,
+            0.0936629944034774,
+            -0.0006111146590303419,
+            -0.00078820442808703
+          ],
+          [
+            -0.00032240195446079517,
+            -0.0006111146590303384,
+            0.07768265955245916,
+            0.015173959602831605
+          ],
+          [
+            -0.0005530379217071942,
+            -0.0007882044280870283,
+            0.015173959602831605,
+            0.0994738953555036
+          ]
+        ],
+        "validation_rmse_m": 23.404697959249127
+      },
+      {
+        "index": 1,
+        "q_scale": 1.0,
+        "q": [
+          [
+            0.7689622912930881,
+            0.13761932546196337,
+            -0.003224019544608103,
+            -0.00553037921707214
+          ],
+          [
+            0.13761932546196337,
+            0.9366299440347725,
+            -0.006111146590303387,
+            -0.007882044280870304
+          ],
+          [
+            -0.003224019544608103,
+            -0.006111146590303387,
+            0.7768265955245905,
+            0.15173959602831494
+          ],
+          [
+            -0.00553037921707214,
+            -0.007882044280870248,
+            0.15173959602831494,
+            0.9947389535550344
+          ]
+        ],
+        "validation_rmse_m": 12.277885092593362
+      },
+      {
+        "index": 1,
+        "q_scale": 10.0,
+        "q": [
+          [
+            7.68962291293088,
+            1.3761932546196307,
+            -0.03224019544607838,
+            -0.055303792170717125
+          ],
+          [
+            1.3761932546196303,
+            9.366299440347731,
+            -0.06111146590303418,
+            -0.07882044280870315
+          ],
+          [
+            -0.03224019544607845,
+            -0.06111146590303407,
+            7.7682659552459015,
+            1.5173959602831475
+          ],
+          [
+            -0.0553037921707169,
+            -0.07882044280870293,
+            1.517395960283147,
+            9.947389535550341
+          ]
+        ],
+        "validation_rmse_m": 11.822952221494852
+      }
+    ],
+    "selection": "validation only, seed 71000+j, first 600 frames"
+  },
+  "protocol": {
+    "purpose": "CV/CT neural head-to-head: fair-budget protocol declared BEFORE any training/evaluation",
+    "declared_date": "2026-12-13",
+    "question": "Does the IMM distill+finetune route beat neural baselines where motion-mode switching is real (cvct)?",
+    "budget_alignment": {
+      "rule": "EXPERIMENT_PLAN.md section 12.4 / 12.9: total budget = distill + finetune, aligned across methods",
+      "our_method": "distill 1200 + finetune all-free 3000 = 4200 (highD winning recipe transferred to cvct; all-free 3000 not previously run on cvct)",
+      "baseline_steps_each": 4200,
+      "note": "end-to-end baselines get the full matched cap"
+    },
+    "data": {
+      "dataset": "cvct (frozen inputs/previous artifacts; load('cvct', BASE) with frozen calibrated Q/R/transition)",
+      "splits": "frozen train/validation/test; no extension",
+      "observation_noise": "frozen observation(): cvct per-trajectory factor U(100/150, 200/150)",
+      "training_augmentation": "frozen native protocol: log-uniform(.16, 4) per-window factor, 50% midpoint change at frame 32 (identical for baselines and our finetune)"
+    },
+    "selection": {
+      "validation_noise_seeds": "31000+i, first 600 frames, frozen observation()",
+      "eval_every_steps": 100,
+      "include_step_0": true,
+      "test_noise_seeds": "81000+100i, skip first 2 frames (frozen run_candidate/trajectory_metrics semantics)",
+      "our_finetune_eval_every": 50,
+      "our_finetune_selection": "validation only, includes step 0 (no-finetune candidate)"
+    },
+    "joint_qr": {
+      "model": "frozen QRNet/rollout imported unmodified; config from frozen data.load meta (dynamic_indices/scale)",
+      "optimizer": "Adam lr 3e-4, batch 16x64, burn-in 8, clip 1",
+      "loss": "position MSE/denom + 0.01*logR MSE + 0.0001*logQ^2 (frozen train.py semantics)"
+    },
+    "kalmannet": {
+      "model": "frozen adapters/official.py KalmanNet over vendor (import only)",
+      "single_model_grid": "all cvct models x Q scales {.1,1,10}; Q=median training-residual covariance spd; analytical filter_imm on validation, observation seeds 71000+j first 600 frames (mirrors run.py selected())",
+      "optimizer": "Adam lr 1e-3 wd 1e-4, batch 16x64, burn-in 8, clip 10",
+      "loss": "position MSE/denom; translation centering (first noisy observation position)"
+    },
+    "our_method": {
+      "candidate": "candidates/immkn_persist_v1 (v2)",
+      "distill": "1200 steps, 128 frames, burn-in 16, batch 8 (existing protocol; seed 17 bundle reused, seeds 29/41 trained fresh)",
+      "finetune": "--tiers all --updates 3000 --lr 3e-5 --frames 64 --batch 16 --eval-every 50",
+      "gates": "learned parity dx<1e-6/du<1e-8 + causality/reset/no-leakage per bundle; failures counted honestly"
+    },
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "device": "CPU, FP32 networks + FP64 filter algebra (our method); baselines as frozen semantics",
+    "status": "exploratory; viewed holdout, not blind"
+  },
+  "normalization": "subtract first observed position; losses divided by nominal position variance sum",
+  "seconds": 318.1119921207428
+}

@@ -1,0 +1,44 @@
+{
+  "purpose": "RML-7 / MuJoCo neural head-to-head: fair-budget protocol declared BEFORE any training/evaluation",
+  "declared_date": "2026-12-13",
+  "question": "Complete the four-dataset fair table; does the winning recipe (all-free 3000) narrow the boundary-dataset gaps?",
+  "budget_alignment": {
+    "rule": "EXPERIMENT_PLAN.md section 12.4 / 12.9: total budget = distill + finetune, aligned across methods",
+    "our_method": "distill 1200 + finetune all-free 3000 = 4200 (winning recipe; seed 17 distill bundles reused, seeds 29/41 fresh)",
+    "baseline_steps_each": 4200
+  },
+  "data": {
+    "datasets": ["rml", "mujoco"],
+    "splits": "frozen inputs/previous artifacts; load(kind, BASE) with frozen calibrated Q/R/transition",
+    "observation_noise": "frozen observation(): rml factor U(0,2); mujoco factor 1",
+    "training_augmentation": "frozen native protocol: log-uniform(.16,4) per-window factor, 50% midpoint change at frame 32 (identical for baselines and our finetune)",
+    "mujoco_test_trials": "30 tracks x 3 noise trials (81000+100i+trial); replicates averaged within trajectory before statistics (frozen aggregation convention)"
+  },
+  "selection": {
+    "validation_noise_seeds": "31000+i, first 600 frames, frozen observation()",
+    "eval_every_steps": 100,
+    "include_step_0": true,
+    "our_finetune_eval_every": 50,
+    "test_noise_seeds": "81000+100i(+trial), skip first 2 frames"
+  },
+  "joint_qr": {
+    "model": "frozen QRNet/rollout imported unmodified; config from frozen data.load meta (rml dynamic_indices [2,3])",
+    "optimizer": "Adam lr 3e-4, batch 16x64, burn-in 8, clip 1",
+    "loss": "position MSE/denom + 0.01*logR MSE + 0.0001*logQ^2"
+  },
+  "kalmannet": {
+    "model": "frozen adapters/official.py KalmanNet over vendor (import only)",
+    "single_model_grid": "all dataset models x Q scales {.1,1,10}; Q=median training-residual covariance spd; analytical filter_imm on validation, seeds 71000+j first 600 frames",
+    "optimizer": "Adam lr 1e-3 wd 1e-4, batch 16x64, burn-in 8, clip 10",
+    "loss": "position MSE/denom; translation centering (first noisy observation position)"
+  },
+  "our_method": {
+    "candidate": "candidates/immkn_persist_v1 (v2)",
+    "distill": "1200 steps, 128 frames, burn-in 16, batch 8",
+    "finetune": "--tiers all --updates 3000 --lr 3e-5 --frames 64 --batch 16 --eval-every 50",
+    "gates": "learned parity dx<1e-6/du<1e-8 + causality/reset/no-leakage per bundle; nonfinite aborts counted honestly (v1 rml precedent)"
+  },
+  "seeds": [17, 29, 41],
+  "device": "CPU, FP32 networks + FP64 filter algebra (our method); baselines as frozen semantics",
+  "status": "exploratory; viewed holdout, not blind; boundary datasets expected to remain negative vs neural baselines — honest complete table is the goal"
+}

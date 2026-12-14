@@ -1,0 +1,390 @@
+{
+  "dataset": "highd",
+  "seed": 29,
+  "config": {
+    "m": 2,
+    "n": 3,
+    "dynamic_indices": [
+      1,
+      3
+    ],
+    "dynamic_scale": [
+      32.16788468800973,
+      0.23302081215418102
+    ]
+  },
+  "selected_step": 700,
+  "baseline_validation_rmse_m": 1.1295545105334974,
+  "best_validation_rmse_m": 0.316578705621039,
+  "history": [
+    {
+      "step": 0,
+      "validation_rmse_m": 1.1295545105334974
+    },
+    {
+      "step": 100,
+      "loss": 3.7252471446990967,
+      "validation_rmse_m": 0.7216245814626309,
+      "relative_validation": 0.638857686577518,
+      "seconds": 5.6370692499913275
+    },
+    {
+      "step": 200,
+      "loss": 1.0604456663131714,
+      "validation_rmse_m": 0.400013527518043,
+      "relative_validation": 0.35413388533955165,
+      "seconds": 11.140976666007191
+    },
+    {
+      "step": 300,
+      "loss": 0.5792370438575745,
+      "validation_rmse_m": 0.34915343580583685,
+      "relative_validation": 0.3091072033707598,
+      "seconds": 16.741599249653518
+    },
+    {
+      "step": 400,
+      "loss": 0.46986645460128784,
+      "validation_rmse_m": 0.34668087266203523,
+      "relative_validation": 0.3069182314169992,
+      "seconds": 22.298837082926184
+    },
+    {
+      "step": 500,
+      "loss": 0.49679166078567505,
+      "validation_rmse_m": 0.34238966414603045,
+      "relative_validation": 0.30311920403409054,
+      "seconds": 27.81868787482381
+    },
+    {
+      "step": 600,
+      "loss": 0.4204961359500885,
+      "validation_rmse_m": 0.3296575563777883,
+      "relative_validation": 0.2918474082513189,
+      "seconds": 33.38052587490529
+    },
+    {
+      "step": 700,
+      "loss": 0.3825092911720276,
+      "validation_rmse_m": 0.316578705621039,
+      "relative_validation": 0.2802686392456761,
+      "seconds": 38.9090581247583
+    },
+    {
+      "step": 800,
+      "loss": 0.3018621802330017,
+      "validation_rmse_m": 0.32644006507937084,
+      "relative_validation": 0.28899894784643076,
+      "seconds": 44.76562679093331
+    },
+    {
+      "step": 900,
+      "loss": 0.3909035623073578,
+      "validation_rmse_m": 0.34256096222330673,
+      "relative_validation": 0.30327085503957885,
+      "seconds": 50.23735808301717
+    },
+    {
+      "step": 1000,
+      "loss": 0.28043290972709656,
+      "validation_rmse_m": 0.3543596996167868,
+      "relative_validation": 0.31371633357421586,
+      "seconds": 55.84020054107532
+    },
+    {
+      "step": 1100,
+      "loss": 0.3295845687389374,
+      "validation_rmse_m": 0.3650427617908809,
+      "relative_validation": 0.3231740995115573,
+      "seconds": 61.44663224974647
+    },
+    {
+      "step": 1200,
+      "loss": 0.3148934543132782,
+      "validation_rmse_m": 0.36577999226291746,
+      "relative_validation": 0.3238267731675532,
+      "seconds": 67.00122758280486
+    },
+    {
+      "step": 1300,
+      "loss": 0.2948521375656128,
+      "validation_rmse_m": 0.36377766466329353,
+      "relative_validation": 0.32205410298567927,
+      "seconds": 72.63426799979061
+    },
+    {
+      "step": 1400,
+      "loss": 0.2894962430000305,
+      "validation_rmse_m": 0.3660256742629861,
+      "relative_validation": 0.32404427661495444,
+      "seconds": 78.30815799999982
+    },
+    {
+      "step": 1500,
+      "loss": 0.2598794102668762,
+      "validation_rmse_m": 0.36627084067804067,
+      "relative_validation": 0.3242613236124816,
+      "seconds": 83.96936462493613
+    },
+    {
+      "step": 1600,
+      "loss": 0.2985673248767853,
+      "validation_rmse_m": 0.3697624750500874,
+      "relative_validation": 0.3273524841890505,
+      "seconds": 89.54356104088947
+    },
+    {
+      "step": 1700,
+      "loss": 0.28064611554145813,
+      "validation_rmse_m": 0.3744722380553846,
+      "relative_validation": 0.3315220598592612,
+      "seconds": 95.33398345764726
+    },
+    {
+      "step": 1800,
+      "loss": 0.26188042759895325,
+      "validation_rmse_m": 0.375023105158784,
+      "relative_validation": 0.3320097451354142,
+      "seconds": 101.0207013329491
+    },
+    {
+      "step": 1900,
+      "loss": 0.29147982597351074,
+      "validation_rmse_m": 0.3729155416580366,
+      "relative_validation": 0.3301439091079417,
+      "seconds": 107.05422049993649
+    },
+    {
+      "step": 2000,
+      "loss": 0.31900593638420105,
+      "validation_rmse_m": 0.37567965169168693,
+      "relative_validation": 0.3325909889149577,
+      "seconds": 112.66561587480828
+    },
+    {
+      "step": 2100,
+      "loss": 0.2558404803276062,
+      "validation_rmse_m": 0.37230170994687567,
+      "relative_validation": 0.3296004809639817,
+      "seconds": 118.36463141581044
+    },
+    {
+      "step": 2200,
+      "loss": 0.2827532887458801,
+      "validation_rmse_m": 0.3717798222352388,
+      "relative_validation": 0.3291384512816865,
+      "seconds": 124.03976108273491
+    },
+    {
+      "step": 2300,
+      "loss": 0.26069408655166626,
+      "validation_rmse_m": 0.3776221481058712,
+      "relative_validation": 0.3343106902627632,
+      "seconds": 129.67256804089993
+    },
+    {
+      "step": 2400,
+      "loss": 0.28948959708213806,
+      "validation_rmse_m": 0.37293277368235206,
+      "relative_validation": 0.3301591647013237,
+      "seconds": 135.4107229160145
+    },
+    {
+      "step": 2500,
+      "loss": 0.25906720757484436,
+      "validation_rmse_m": 0.3708476857566057,
+      "relative_validation": 0.3283132264076848,
+      "seconds": 141.1703656250611
+    },
+    {
+      "step": 2600,
+      "loss": 0.2733708918094635,
+      "validation_rmse_m": 0.37278607520538437,
+      "relative_validation": 0.3300292918394125,
+      "seconds": 146.81375191593543
+    },
+    {
+      "step": 2700,
+      "loss": 0.35133427381515503,
+      "validation_rmse_m": 0.37405497585296127,
+      "relative_validation": 0.33115265563969304,
+      "seconds": 152.6790162078105
+    },
+    {
+      "step": 2800,
+      "loss": 0.2768796682357788,
+      "validation_rmse_m": 0.3701752444283118,
+      "relative_validation": 0.32771791088990926,
+      "seconds": 158.5505291656591
+    },
+    {
+      "step": 2900,
+      "loss": 0.2864212393760681,
+      "validation_rmse_m": 0.3755407146042961,
+      "relative_validation": 0.3324679872482872,
+      "seconds": 166.43503699963912
+    },
+    {
+      "step": 3000,
+      "loss": 0.29583939909935,
+      "validation_rmse_m": 0.3796992055386001,
+      "relative_validation": 0.336149519122601,
+      "seconds": 171.90037099970505
+    },
+    {
+      "step": 3100,
+      "loss": 0.25001999735832214,
+      "validation_rmse_m": 0.37864894146306055,
+      "relative_validation": 0.33521971532318673,
+      "seconds": 177.16584529075772
+    },
+    {
+      "step": 3200,
+      "loss": 0.270783007144928,
+      "validation_rmse_m": 0.37734825740299555,
+      "relative_validation": 0.3340682135161153,
+      "seconds": 182.60911191580817
+    },
+    {
+      "step": 3300,
+      "loss": 0.28270816802978516,
+      "validation_rmse_m": 0.37309151866244766,
+      "relative_validation": 0.33029970238995693,
+      "seconds": 187.95294999983162
+    },
+    {
+      "step": 3400,
+      "loss": 0.2761461138725281,
+      "validation_rmse_m": 0.36594135377938986,
+      "relative_validation": 0.3239696272883306,
+      "seconds": 193.2928979997523
+    },
+    {
+      "step": 3500,
+      "loss": 0.23154185712337494,
+      "validation_rmse_m": 0.3610847324086463,
+      "relative_validation": 0.3196700372061754,
+      "seconds": 198.66381858289242
+    },
+    {
+      "step": 3600,
+      "loss": 0.2712147831916809,
+      "validation_rmse_m": 0.3617917946821138,
+      "relative_validation": 0.32029600281197296,
+      "seconds": 203.96620237501338
+    },
+    {
+      "step": 3700,
+      "loss": 0.28304049372673035,
+      "validation_rmse_m": 0.3632435886532614,
+      "relative_validation": 0.32158128294463506,
+      "seconds": 209.22537091607228
+    },
+    {
+      "step": 3800,
+      "loss": 0.23655496537685394,
+      "validation_rmse_m": 0.36027675864678593,
+      "relative_validation": 0.31895473417801185,
+      "seconds": 214.49687470775098
+    },
+    {
+      "step": 3900,
+      "loss": 0.2935490608215332,
+      "validation_rmse_m": 0.36175629888308963,
+      "relative_validation": 0.3202645782116609,
+      "seconds": 219.82516120793298
+    },
+    {
+      "step": 4000,
+      "loss": 0.24588219821453094,
+      "validation_rmse_m": 0.3655783836889776,
+      "relative_validation": 0.32364828813468427,
+      "seconds": 225.40103354072198
+    },
+    {
+      "step": 4100,
+      "loss": 0.27505970001220703,
+      "validation_rmse_m": 0.36408858295087443,
+      "relative_validation": 0.3223293604298145,
+      "seconds": 231.2406353750266
+    },
+    {
+      "step": 4200,
+      "loss": 0.2609884440898895,
+      "validation_rmse_m": 0.3634321576480007,
+      "relative_validation": 0.3217482239757945,
+      "seconds": 236.61369166569784
+    }
+  ],
+  "seconds": 236.61421508295462,
+  "protocol": {
+    "purpose": "highD neural baselines (KalmanNet, Joint-QR): fair-budget protocol declared BEFORE any training/evaluation",
+    "declared_date": "2026-12-13",
+    "budget_alignment": {
+      "rule": "EXPERIMENT_PLAN.md section 12.4: total budget = distill + finetune, aligned across methods",
+      "our_method_total_steps": 4200,
+      "our_breakdown": "1200 distill + 3000 finetune (winning recipe: 100 tracks, all-free, val selection)",
+      "baseline_steps_each": 4200,
+      "note": "end-to-end baselines get the full matched cap (more than pilot 1000/1200); no undertraining excuse"
+    },
+    "data": {
+      "train": "train_ext.npz (100 tracks, protocol_ext.json; same data as our winning arm)",
+      "validation": "validation.npz (12 tracks, frozen)",
+      "test": "test.npz (50 tracks, frozen)",
+      "nominal_spec_training": "load_highd(BASE, extended=True): Q/transition recalibrated on 100 tracks",
+      "nominal_spec_evaluation": "run_candidate uses load_highd(BASE) (30-track calibration), identical to v2 evaluation"
+    },
+    "selection": {
+      "validation_noise_seeds": "31000+i, first 600 frames, observation_highd (factor U(0.5,1.5))",
+      "eval_every_steps": 100,
+      "include_step_0": true,
+      "test_noise_seeds": "81000+100i, skip first 2 frames (frozen run_candidate/trajectory_metrics semantics)"
+    },
+    "training_noise_augmentation": {
+      "structure": "mirrors frozen joint_qr_bench/train.py and run.py: per-window factor, 50% probability midpoint change at frame 32",
+      "factor_range": "uniform(0.5, 1.5) per window (highD protocol task distribution, NOT synthetic log-uniform .16-4)",
+      "observation": "y = x @ H.T + normal * std0 * sqrt(factor)"
+    },
+    "joint_qr": {
+      "model": "frozen reference_code/joint_qr_bench/model.py QRNet (import only, unmodified)",
+      "config": "m=2, n=3, dynamic_indices=[1,3], dynamic_scale=std of training velocities (floor 1e-3, mirrors joint_qr_bench/data.py)",
+      "optimizer": "Adam lr 3e-4",
+      "batch": "16 windows x 64 frames, burn-in 8",
+      "grad_clip": 1.0,
+      "loss": "position MSE / denom + 0.01 * logR MSE (target = known log factor) + 0.0001 * logQ^2 (term-for-term frozen train.py)",
+      "checkpoint_format": "weights.pt {state, config, dataset, seed, best_step, validation_rmse_m, protocol}; loads via existing candidates/joint_qr/adapter.py"
+    },
+    "kalmannet": {
+      "model": "frozen adapters/official.py KalmanNet wrapper over vendor/KalmanNet_TSP (import only, unmodified); in_mult 5, out_mult 40",
+      "single_model_grid": {
+        "models": "all 3 highD models (CV, CT+0.02, CT-0.02)",
+        "q_scales": [
+          0.1,
+          1.0,
+          10.0
+        ],
+        "q_source": "median training-residual covariance per model, spd-projected (mirrors run.py selected())",
+        "selection": "analytical filter_imm on validation, observation_highd seeds 71000+j, first 600 frames; validation only"
+      },
+      "optimizer": "Adam lr 1e-3, weight_decay 1e-4",
+      "batch": "16 windows x 64 frames, burn-in 8",
+      "grad_clip": 10.0,
+      "loss": "position MSE / denom (mirrors run.py knet)",
+      "normalization": "translation centering: subtract first observed position (noisy), add back after inference; never true initial state",
+      "checkpoint_format": "weights.pt {state, method, dataset, seed, A, H, Q, selected_step, validation_rmse_m, translation_centering, grid}",
+      "coverage_note": "KalmanNet outputs states only (no covariance); NEES/coverage not applicable, reported honestly"
+    },
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "device": "CPU, FP32 networks (Joint-QR rollout algebra FP64 as frozen; KalmanNet FP32 as pilot)",
+    "failure_policy": "nonfinite loss/gradient: preserve last best checkpoint, write FAILURE.json, count honestly",
+    "status": "exploratory; viewed holdout, not blind; artificial observation noise on real trajectories"
+  },
+  "source_sha256": {
+    "train_highd.py": "7a1e820744326f0c2578669e9cb581151682ed1b138b336fdd958deed5299528",
+    "model.py": "66f7297773866243ce30b68125b32b4bbc7d1f41827d2eb3cd81eb156afcc042"
+  }
+}

@@ -1,0 +1,509 @@
+[
+  {
+    "dataset": "cvct",
+    "seed": 17,
+    "heads": 6,
+    "parameters": 318012,
+    "selected_step": 400,
+    "updates": 3000,
+    "metadata": {
+      "stage": "finetune",
+      "dataset": "cvct",
+      "seed": 17,
+      "base_bundle": "runs/immkn_persist_v1/cvct/seed_17/distill.pt",
+      "updates": 3000,
+      "frames": 64,
+      "burn_in": 8,
+      "batch": 16,
+      "lr": 3e-05,
+      "tiers": {
+        "free": [
+          "Q",
+          "mu",
+          "P0",
+          "P1",
+          "S0",
+          "S1"
+        ],
+        "frozen": []
+      },
+      "selected_step": 400,
+      "lr_decay": "none",
+      "anchor_lambda": 0.0,
+      "validation_rmse_m": 9.942406024819835,
+      "no_finetune_validation_rmse_m": 12.766470177408712,
+      "failures": [],
+      "seconds": 1106.2227189540863,
+      "protocol": "plan 12.3 finetune on v2 persistent-hidden bundle; tiers=all (tiered: Q/mu free, P/S frozen; all: every net free); validation selection includes no-finetune"
+    }
+  },
+  {
+    "dataset": "cvct",
+    "seed": 29,
+    "heads": 6,
+    "parameters": 318012,
+    "selected_step": 1200,
+    "updates": 3000,
+    "metadata": {
+      "stage": "finetune",
+      "dataset": "cvct",
+      "seed": 29,
+      "base_bundle": "runs/immkn_persist_v1/cvct/seed_29/distill.pt",
+      "updates": 3000,
+      "frames": 64,
+      "burn_in": 8,
+      "batch": 16,
+      "lr": 3e-05,
+      "tiers": {
+        "free": [
+          "Q",
+          "mu",
+          "P0",
+          "P1",
+          "S0",
+          "S1"
+        ],
+        "frozen": []
+      },
+      "selected_step": 1200,
+      "lr_decay": "none",
+      "anchor_lambda": 0.0,
+      "validation_rmse_m": 9.92830603861034,
+      "no_finetune_validation_rmse_m": 11.395433533781212,
+      "failures": [],
+      "seconds": 652.8387529850006,
+      "protocol": "plan 12.3 finetune on v2 persistent-hidden bundle; tiers=all (tiered: Q/mu free, P/S frozen; all: every net free); validation selection includes no-finetune"
+    }
+  },
+  {
+    "dataset": "cvct",
+    "seed": 41,
+    "heads": 6,
+    "parameters": 318012,
+    "selected_step": 1450,
+    "updates": 3000,
+    "metadata": {
+      "stage": "finetune",
+      "dataset": "cvct",
+      "seed": 41,
+      "base_bundle": "runs/immkn_persist_v1/cvct/seed_41/distill.pt",
+      "updates": 3000,
+      "frames": 64,
+      "burn_in": 8,
+      "batch": 16,
+      "lr": 3e-05,
+      "tiers": {
+        "free": [
+          "Q",
+          "mu",
+          "P0",
+          "P1",
+          "S0",
+          "S1"
+        ],
+        "frozen": []
+      },
+      "selected_step": 1450,
+      "lr_decay": "none",
+      "anchor_lambda": 0.0,
+      "validation_rmse_m": 9.912825256930876,
+      "no_finetune_validation_rmse_m": 14.686120677485398,
+      "failures": [],
+      "seconds": 556.6491460800171,
+      "protocol": "plan 12.3 finetune on v2 persistent-hidden bundle; tiers=all (tiered: Q/mu free, P/S frozen; all: every net free); validation selection includes no-finetune"
+    }
+  },
+  {
+    "dataset": "highd",
+    "seed": 17,
+    "heads": 8,
+    "parameters": 438741,
+    "selected_step": 1000,
+    "updates": 3000,
+    "metadata": {
+      "stage": "finetune",
+      "dataset": "highd",
+      "seed": 17,
+      "base_bundle": "runs/immkn_persist_v1/highd/seed_17/ext100/distill.pt",
+      "updates": 3000,
+      "frames": 64,
+      "burn_in": 8,
+      "batch": 16,
+      "lr": 3e-05,
+      "tiers": {
+        "free": [
+          "Q",
+          "mu",
+          "P0",
+          "P1",
+          "P2",
+          "S0",
+          "S1",
+          "S2"
+        ],
+        "frozen": []
+      },
+      "selected_step": 1000,
+      "lr_decay": "none",
+      "anchor_lambda": 0.0,
+      "validation_rmse_m": 0.5199983608213722,
+      "no_finetune_validation_rmse_m": 2.5372509339870275,
+      "failures": [],
+      "seconds": 1409.1173422336578,
+      "protocol": "plan 12.3 finetune on v2 persistent-hidden bundle; tiers=all (tiered: Q/mu free, P/S frozen; all: every net free); validation selection includes no-finetune"
+    }
+  },
+  {
+    "dataset": "highd",
+    "seed": 29,
+    "heads": 8,
+    "parameters": 438741,
+    "selected_step": 2700,
+    "updates": 3000,
+    "metadata": {
+      "stage": "finetune",
+      "dataset": "highd",
+      "seed": 29,
+      "base_bundle": "runs/immkn_persist_v1/highd/seed_29/ext100/distill.pt",
+      "updates": 3000,
+      "frames": 64,
+      "burn_in": 8,
+      "batch": 16,
+      "lr": 3e-05,
+      "tiers": {
+        "free": [
+          "Q",
+          "mu",
+          "P0",
+          "P1",
+          "P2",
+          "S0",
+          "S1",
+          "S2"
+        ],
+        "frozen": []
+      },
+      "selected_step": 2700,
+      "lr_decay": "none",
+      "anchor_lambda": 0.0,
+      "validation_rmse_m": 0.4537754864017212,
+      "no_finetune_validation_rmse_m": 2.3535788729572578,
+      "failures": [],
+      "seconds": 1424.320797920227,
+      "protocol": "plan 12.3 finetune on v2 persistent-hidden bundle; tiers=all (tiered: Q/mu free, P/S frozen; all: every net free); validation selection includes no-finetune"
+    }
+  },
+  {
+    "dataset": "highd",
+    "seed": 41,
+    "heads": 8,
+    "parameters": 438741,
+    "selected_step": 2350,
+    "updates": 3000,
+    "metadata": {
+      "stage": "finetune",
+      "dataset": "highd",
+      "seed": 41,
+      "base_bundle": "runs/immkn_persist_v1/highd/seed_41/ext100/distill.pt",
+      "updates": 3000,
+      "frames": 64,
+      "burn_in": 8,
+      "batch": 16,
+      "lr": 3e-05,
+      "tiers": {
+        "free": [
+          "Q",
+          "mu",
+          "P0",
+          "P1",
+          "P2",
+          "S0",
+          "S1",
+          "S2"
+        ],
+        "frozen": []
+      },
+      "selected_step": 2350,
+      "lr_decay": "none",
+      "anchor_lambda": 0.0,
+      "validation_rmse_m": 0.8613158665280278,
+      "no_finetune_validation_rmse_m": 5.1665446651028475,
+      "failures": [],
+      "seconds": 1416.1033260822296,
+      "protocol": "plan 12.3 finetune on v2 persistent-hidden bundle; tiers=all (tiered: Q/mu free, P/S frozen; all: every net free); validation selection includes no-finetune"
+    }
+  },
+  {
+    "dataset": "rml",
+    "seed": 17,
+    "heads": 12,
+    "parameters": 709119,
+    "selected_step": 900,
+    "updates": 3000,
+    "metadata": {
+      "stage": "finetune",
+      "dataset": "rml",
+      "seed": 17,
+      "base_bundle": "runs/immkn_persist_v1/rml/seed_17/distill.pt",
+      "updates": 3000,
+      "frames": 64,
+      "burn_in": 8,
+      "batch": 16,
+      "lr": 3e-05,
+      "tiers": {
+        "free": [
+          "Q",
+          "mu",
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "frozen": []
+      },
+      "selected_step": 900,
+      "lr_decay": "none",
+      "anchor_lambda": 0.0,
+      "validation_rmse_m": 0.1319716805160649,
+      "no_finetune_validation_rmse_m": 0.1799121371402648,
+      "failures": [
+        {
+          "step": 1085,
+          "reason": "Nonfinite covariance"
+        }
+      ],
+      "seconds": 1241.8878049850464,
+      "protocol": "plan 12.3 finetune on v2 persistent-hidden bundle; tiers=all (tiered: Q/mu free, P/S frozen; all: every net free); validation selection includes no-finetune"
+    }
+  },
+  {
+    "dataset": "rml",
+    "seed": 29,
+    "heads": 12,
+    "parameters": 709119,
+    "selected_step": 2350,
+    "updates": 3000,
+    "metadata": {
+      "stage": "finetune",
+      "dataset": "rml",
+      "seed": 29,
+      "base_bundle": "runs/immkn_persist_v1/rml/seed_29/distill.pt",
+      "updates": 3000,
+      "frames": 64,
+      "burn_in": 8,
+      "batch": 16,
+      "lr": 3e-05,
+      "tiers": {
+        "free": [
+          "Q",
+          "mu",
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "frozen": []
+      },
+      "selected_step": 2350,
+      "lr_decay": "none",
+      "anchor_lambda": 0.0,
+      "validation_rmse_m": 0.12999274580017925,
+      "no_finetune_validation_rmse_m": 0.17813009692580958,
+      "failures": [
+        {
+          "step": 2379,
+          "reason": "Nonfinite covariance"
+        }
+      ],
+      "seconds": 1325.4124782085419,
+      "protocol": "plan 12.3 finetune on v2 persistent-hidden bundle; tiers=all (tiered: Q/mu free, P/S frozen; all: every net free); validation selection includes no-finetune"
+    }
+  },
+  {
+    "dataset": "rml",
+    "seed": 41,
+    "heads": 12,
+    "parameters": 709119,
+    "selected_step": 1250,
+    "updates": 3000,
+    "metadata": {
+      "stage": "finetune",
+      "dataset": "rml",
+      "seed": 41,
+      "base_bundle": "runs/immkn_persist_v1/rml/seed_41/distill.pt",
+      "updates": 3000,
+      "frames": 64,
+      "burn_in": 8,
+      "batch": 16,
+      "lr": 3e-05,
+      "tiers": {
+        "free": [
+          "Q",
+          "mu",
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "frozen": []
+      },
+      "selected_step": 1250,
+      "lr_decay": "none",
+      "anchor_lambda": 0.0,
+      "validation_rmse_m": 0.1315445274650348,
+      "no_finetune_validation_rmse_m": 0.17445274370412767,
+      "failures": [
+        {
+          "step": 2016,
+          "reason": "Nonfinite covariance"
+        }
+      ],
+      "seconds": 1017.7851169109344,
+      "protocol": "plan 12.3 finetune on v2 persistent-hidden bundle; tiers=all (tiered: Q/mu free, P/S frozen; all: every net free); validation selection includes no-finetune"
+    }
+  },
+  {
+    "dataset": "mujoco",
+    "seed": 17,
+    "heads": 10,
+    "parameters": 559728,
+    "selected_step": 3000,
+    "updates": 3000,
+    "metadata": {
+      "stage": "finetune",
+      "dataset": "mujoco",
+      "seed": 17,
+      "base_bundle": "runs/immkn_persist_v1/mujoco/seed_17/distill.pt",
+      "updates": 3000,
+      "frames": 64,
+      "burn_in": 8,
+      "batch": 16,
+      "lr": 3e-05,
+      "tiers": {
+        "free": [
+          "Q",
+          "mu",
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "S0",
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "frozen": []
+      },
+      "selected_step": 3000,
+      "lr_decay": "none",
+      "anchor_lambda": 0.0,
+      "validation_rmse_m": 0.021621424815979604,
+      "no_finetune_validation_rmse_m": 0.027200420248730896,
+      "failures": [],
+      "seconds": 2208.548376083374,
+      "protocol": "plan 12.3 finetune on v2 persistent-hidden bundle; tiers=all (tiered: Q/mu free, P/S frozen; all: every net free); validation selection includes no-finetune"
+    }
+  },
+  {
+    "dataset": "mujoco",
+    "seed": 29,
+    "heads": 10,
+    "parameters": 559728,
+    "selected_step": 2850,
+    "updates": 3000,
+    "metadata": {
+      "stage": "finetune",
+      "dataset": "mujoco",
+      "seed": 29,
+      "base_bundle": "runs/immkn_persist_v1/mujoco/seed_29/distill.pt",
+      "updates": 3000,
+      "frames": 64,
+      "burn_in": 8,
+      "batch": 16,
+      "lr": 3e-05,
+      "tiers": {
+        "free": [
+          "Q",
+          "mu",
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "S0",
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "frozen": []
+      },
+      "selected_step": 2850,
+      "lr_decay": "none",
+      "anchor_lambda": 0.0,
+      "validation_rmse_m": 0.02202280784904676,
+      "no_finetune_validation_rmse_m": 0.026027135279371894,
+      "failures": [],
+      "seconds": 1177.8326470851898,
+      "protocol": "plan 12.3 finetune on v2 persistent-hidden bundle; tiers=all (tiered: Q/mu free, P/S frozen; all: every net free); validation selection includes no-finetune"
+    }
+  },
+  {
+    "dataset": "mujoco",
+    "seed": 41,
+    "heads": 10,
+    "parameters": 559728,
+    "selected_step": 1850,
+    "updates": 3000,
+    "metadata": {
+      "stage": "finetune",
+      "dataset": "mujoco",
+      "seed": 41,
+      "base_bundle": "runs/immkn_persist_v1/mujoco/seed_41/distill.pt",
+      "updates": 3000,
+      "frames": 64,
+      "burn_in": 8,
+      "batch": 16,
+      "lr": 3e-05,
+      "tiers": {
+        "free": [
+          "Q",
+          "mu",
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "S0",
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "frozen": []
+      },
+      "selected_step": 1850,
+      "lr_decay": "none",
+      "anchor_lambda": 0.0,
+      "validation_rmse_m": 0.02265733211885212,
+      "no_finetune_validation_rmse_m": 0.02624846346827139,
+      "failures": [],
+      "seconds": 1089.7579650878906,
+      "protocol": "plan 12.3 finetune on v2 persistent-hidden bundle; tiers=all (tiered: Q/mu free, P/S frozen; all: every net free); validation selection includes no-finetune"
+    }
+  }
+]

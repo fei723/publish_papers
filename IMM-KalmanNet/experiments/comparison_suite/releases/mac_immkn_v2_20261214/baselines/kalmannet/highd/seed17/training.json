@@ -1,0 +1,718 @@
+{
+  "dataset": "highd",
+  "method": "knet",
+  "seed": 17,
+  "updates": 4200,
+  "learning_rate": 0.001,
+  "best_step": 4100,
+  "history": [
+    {
+      "step": 0,
+      "loss": null,
+      "validation_rmse_m": 1140520.5381866724,
+      "seconds": 0.5297231674194336
+    },
+    {
+      "step": 100,
+      "loss": 0.22169964015483856,
+      "validation_rmse_m": 0.3534428098264042,
+      "seconds": 4.770594120025635
+    },
+    {
+      "step": 200,
+      "loss": 0.19469420611858368,
+      "validation_rmse_m": 0.3019522573244687,
+      "seconds": 8.914984941482544
+    },
+    {
+      "step": 300,
+      "loss": 0.11268433183431625,
+      "validation_rmse_m": 0.2557695395442192,
+      "seconds": 13.037382125854492
+    },
+    {
+      "step": 400,
+      "loss": 0.12593898177146912,
+      "validation_rmse_m": 0.24479710703215055,
+      "seconds": 17.36199402809143
+    },
+    {
+      "step": 500,
+      "loss": 0.11498558521270752,
+      "validation_rmse_m": 0.2393842741228738,
+      "seconds": 21.563343048095703
+    },
+    {
+      "step": 600,
+      "loss": 0.09359879791736603,
+      "validation_rmse_m": 0.24087302613988112,
+      "seconds": 25.710498094558716
+    },
+    {
+      "step": 700,
+      "loss": 0.12044490873813629,
+      "validation_rmse_m": 0.24197347841792236,
+      "seconds": 29.886366844177246
+    },
+    {
+      "step": 800,
+      "loss": 0.10791703313589096,
+      "validation_rmse_m": 0.23775756610784649,
+      "seconds": 34.81097602844238
+    },
+    {
+      "step": 900,
+      "loss": 0.11562880128622055,
+      "validation_rmse_m": 0.2603633567434628,
+      "seconds": 39.08204698562622
+    },
+    {
+      "step": 1000,
+      "loss": 0.12152303755283356,
+      "validation_rmse_m": 0.23053871535635848,
+      "seconds": 43.32107424736023
+    },
+    {
+      "step": 1100,
+      "loss": 0.1224711537361145,
+      "validation_rmse_m": 0.25047857008650304,
+      "seconds": 47.52588605880737
+    },
+    {
+      "step": 1200,
+      "loss": 0.10455477237701416,
+      "validation_rmse_m": 0.2428857938864922,
+      "seconds": 51.67303800582886
+    },
+    {
+      "step": 1300,
+      "loss": 0.13564680516719818,
+      "validation_rmse_m": 0.23390309968999723,
+      "seconds": 56.060620069503784
+    },
+    {
+      "step": 1400,
+      "loss": 0.1698569357395172,
+      "validation_rmse_m": 0.230918853340354,
+      "seconds": 60.32680916786194
+    },
+    {
+      "step": 1500,
+      "loss": 0.12799707055091858,
+      "validation_rmse_m": 0.23393389211533513,
+      "seconds": 64.80223608016968
+    },
+    {
+      "step": 1600,
+      "loss": 0.10340796411037445,
+      "validation_rmse_m": 0.23841485420799124,
+      "seconds": 69.20910310745239
+    },
+    {
+      "step": 1700,
+      "loss": 0.14115512371063232,
+      "validation_rmse_m": 0.23080437581688373,
+      "seconds": 73.71651005744934
+    },
+    {
+      "step": 1800,
+      "loss": 0.11431767791509628,
+      "validation_rmse_m": 0.230026978789199,
+      "seconds": 78.26107788085938
+    },
+    {
+      "step": 1900,
+      "loss": 0.11799900978803635,
+      "validation_rmse_m": 0.2436943322589403,
+      "seconds": 82.99369812011719
+    },
+    {
+      "step": 2000,
+      "loss": 0.13587181270122528,
+      "validation_rmse_m": 0.2416794013837469,
+      "seconds": 87.63252305984497
+    },
+    {
+      "step": 2100,
+      "loss": 0.10505621135234833,
+      "validation_rmse_m": 0.2302167020182672,
+      "seconds": 92.38245391845703
+    },
+    {
+      "step": 2200,
+      "loss": 0.12385988235473633,
+      "validation_rmse_m": 0.24311525597877479,
+      "seconds": 97.48914003372192
+    },
+    {
+      "step": 2300,
+      "loss": 0.12721064686775208,
+      "validation_rmse_m": 0.24386679056969288,
+      "seconds": 102.26729607582092
+    },
+    {
+      "step": 2400,
+      "loss": 0.10758214443922043,
+      "validation_rmse_m": 0.23202384960812047,
+      "seconds": 107.01217198371887
+    },
+    {
+      "step": 2500,
+      "loss": 0.13133235275745392,
+      "validation_rmse_m": 0.24877314906695935,
+      "seconds": 111.82625102996826
+    },
+    {
+      "step": 2600,
+      "loss": 0.11651084572076797,
+      "validation_rmse_m": 0.22884161114255944,
+      "seconds": 116.70833826065063
+    },
+    {
+      "step": 2700,
+      "loss": 0.11469628661870956,
+      "validation_rmse_m": 0.23640326271559606,
+      "seconds": 121.25067806243896
+    },
+    {
+      "step": 2800,
+      "loss": 0.10342524945735931,
+      "validation_rmse_m": 0.23266628522248597,
+      "seconds": 125.93777298927307
+    },
+    {
+      "step": 2900,
+      "loss": 0.12095563113689423,
+      "validation_rmse_m": 0.23426080214905606,
+      "seconds": 130.5188431739807
+    },
+    {
+      "step": 3000,
+      "loss": 0.1376935988664627,
+      "validation_rmse_m": 0.22766066917049174,
+      "seconds": 135.11705994606018
+    },
+    {
+      "step": 3100,
+      "loss": 0.09785497188568115,
+      "validation_rmse_m": 0.2348122072235658,
+      "seconds": 139.66657495498657
+    },
+    {
+      "step": 3200,
+      "loss": 0.11888089030981064,
+      "validation_rmse_m": 0.2294836217573457,
+      "seconds": 144.3860170841217
+    },
+    {
+      "step": 3300,
+      "loss": 0.12455185502767563,
+      "validation_rmse_m": 0.22814684365097923,
+      "seconds": 148.8849470615387
+    },
+    {
+      "step": 3400,
+      "loss": 0.10993589460849762,
+      "validation_rmse_m": 0.2341408626191301,
+      "seconds": 153.676105260849
+    },
+    {
+      "step": 3500,
+      "loss": 0.1309095323085785,
+      "validation_rmse_m": 0.22642959615416272,
+      "seconds": 158.27252912521362
+    },
+    {
+      "step": 3600,
+      "loss": 0.13283687829971313,
+      "validation_rmse_m": 0.227098082869739,
+      "seconds": 162.7438461780548
+    },
+    {
+      "step": 3700,
+      "loss": 0.12166477739810944,
+      "validation_rmse_m": 0.22824554458104004,
+      "seconds": 167.39295721054077
+    },
+    {
+      "step": 3800,
+      "loss": 0.1324976086616516,
+      "validation_rmse_m": 0.2301880199966491,
+      "seconds": 172.0129771232605
+    },
+    {
+      "step": 3900,
+      "loss": 0.13397632539272308,
+      "validation_rmse_m": 0.22766708686513756,
+      "seconds": 176.59514212608337
+    },
+    {
+      "step": 4000,
+      "loss": 0.16032017767429352,
+      "validation_rmse_m": 0.22680632670612397,
+      "seconds": 181.10891199111938
+    },
+    {
+      "step": 4100,
+      "loss": 0.11504234373569489,
+      "validation_rmse_m": 0.2255762963111074,
+      "seconds": 185.60711812973022
+    },
+    {
+      "step": 4200,
+      "loss": 0.15839417278766632,
+      "validation_rmse_m": 0.22724664424158358,
+      "seconds": 190.19993019104004
+    }
+  ],
+  "model_selection": {
+    "dataset": "highd",
+    "A": [
+      [
+        1.0,
+        0.04,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.04
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "H": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "Q": [
+      [
+        0.001334100986289924,
+        7.420155038730759e-06,
+        2.5443551791779895e-06,
+        7.430803454161403e-07
+      ],
+      [
+        7.4201550387307585e-06,
+        0.00046101906745751756,
+        7.775032045784296e-07,
+        -4.907642376137643e-06
+      ],
+      [
+        2.5443551791779895e-06,
+        7.775032045784297e-07,
+        0.00016240438942189737,
+        6.406253457511485e-06
+      ],
+      [
+        7.430803454161403e-07,
+        -4.907642376137641e-06,
+        6.4062534575114885e-06,
+        0.00021583800167847113
+      ]
+    ],
+    "selected": {
+      "index": 0,
+      "q_scale": 10.0,
+      "q": [
+        [
+          0.001334100986289924,
+          7.420155038730759e-06,
+          2.5443551791779895e-06,
+          7.430803454161403e-07
+        ],
+        [
+          7.4201550387307585e-06,
+          0.00046101906745751756,
+          7.775032045784296e-07,
+          -4.907642376137643e-06
+        ],
+        [
+          2.5443551791779895e-06,
+          7.775032045784297e-07,
+          0.00016240438942189737,
+          6.406253457511485e-06
+        ],
+        [
+          7.430803454161403e-07,
+          -4.907642376137641e-06,
+          6.4062534575114885e-06,
+          0.00021583800167847113
+        ]
+      ],
+      "validation_rmse_m": 0.863056596447171
+    },
+    "grid": [
+      {
+        "index": 0,
+        "q_scale": 0.1,
+        "q": [
+          [
+            1.3341009862899251e-05,
+            7.420155038730771e-08,
+            2.544355179177993e-08,
+            7.430803454161413e-09
+          ],
+          [
+            7.42015503873077e-08,
+            4.610190674575178e-06,
+            7.77503204578315e-09,
+            -4.907642376137637e-08
+          ],
+          [
+            2.544355179177993e-08,
+            7.77503204578315e-09,
+            1.624043894218977e-06,
+            6.406253457511511e-08
+          ],
+          [
+            7.430803454161414e-09,
+            -4.907642376137638e-08,
+            6.406253457511511e-08,
+            2.1583800167847107e-06
+          ]
+        ],
+        "validation_rmse_m": 1.7480848454959164
+      },
+      {
+        "index": 0,
+        "q_scale": 1.0,
+        "q": [
+          [
+            0.00013341009862899252,
+            7.420155038730774e-07,
+            2.544355179177994e-07,
+            7.430803454161416e-08
+          ],
+          [
+            7.420155038730777e-07,
+            4.6101906745751825e-05,
+            7.775032045784153e-08,
+            -4.907642376137614e-07
+          ],
+          [
+            2.5443551791779946e-07,
+            7.775032045784156e-08,
+            1.6240438942189752e-05,
+            6.406253457511501e-07
+          ],
+          [
+            7.430803454161417e-08,
+            -4.907642376137614e-07,
+            6.406253457511501e-07,
+            2.1583800167847095e-05
+          ]
+        ],
+        "validation_rmse_m": 1.135241177574834
+      },
+      {
+        "index": 0,
+        "q_scale": 10.0,
+        "q": [
+          [
+            0.001334100986289924,
+            7.420155038730759e-06,
+            2.5443551791779895e-06,
+            7.430803454161403e-07
+          ],
+          [
+            7.4201550387307585e-06,
+            0.00046101906745751756,
+            7.775032045784296e-07,
+            -4.907642376137643e-06
+          ],
+          [
+            2.5443551791779895e-06,
+            7.775032045784297e-07,
+            0.00016240438942189737,
+            6.406253457511485e-06
+          ],
+          [
+            7.430803454161403e-07,
+            -4.907642376137641e-06,
+            6.4062534575114885e-06,
+            0.00021583800167847113
+          ]
+        ],
+        "validation_rmse_m": 0.863056596447171
+      },
+      {
+        "index": 1,
+        "q_scale": 0.1,
+        "q": [
+          [
+            1.3340743021679424e-05,
+            7.917299825659e-08,
+            2.488690318835773e-08,
+            -3.1433182764943854e-08
+          ],
+          [
+            7.917299825659e-08,
+            4.628524416712798e-06,
+            6.698033610420783e-09,
+            -1.1468104623050274e-08
+          ],
+          [
+            2.488690318835773e-08,
+            6.698033610420782e-09,
+            1.624185103168529e-06,
+            6.347677081156018e-08
+          ],
+          [
+            -3.143318276494386e-08,
+            -1.1468104623050275e-08,
+            6.347677081156018e-08,
+            2.253394927576036e-06
+          ]
+        ],
+        "validation_rmse_m": 3.9441980299375508
+      },
+      {
+        "index": 1,
+        "q_scale": 1.0,
+        "q": [
+          [
+            0.00013340743021679423,
+            7.917299825659003e-07,
+            2.488690318835772e-07,
+            -3.143318276494386e-07
+          ],
+          [
+            7.917299825659005e-07,
+            4.6285244167127856e-05,
+            6.698033610420542e-08,
+            -1.1468104623049833e-07
+          ],
+          [
+            2.488690318835772e-07,
+            6.698033610420542e-08,
+            1.6241851031685277e-05,
+            6.347677081155925e-07
+          ],
+          [
+            -3.1433182764943863e-07,
+            -1.1468104623049835e-07,
+            6.347677081155927e-07,
+            2.2533949275760346e-05
+          ]
+        ],
+        "validation_rmse_m": 2.2500440029480906
+      },
+      {
+        "index": 1,
+        "q_scale": 10.0,
+        "q": [
+          [
+            0.001334074302167943,
+            7.917299825659006e-06,
+            2.4886903188357736e-06,
+            -3.1433182764943876e-06
+          ],
+          [
+            7.91729982565901e-06,
+            0.00046285244167127874,
+            6.698033610419617e-07,
+            -1.1468104623048739e-06
+          ],
+          [
+            2.488690318835773e-06,
+            6.698033610419617e-07,
+            0.00016241851031685307,
+            6.347677081155898e-06
+          ],
+          [
+            -3.1433182764943876e-06,
+            -1.1468104623048743e-06,
+            6.347677081155898e-06,
+            0.00022533949275760348
+          ]
+        ],
+        "validation_rmse_m": 1.1165342269967637
+      },
+      {
+        "index": 2,
+        "q_scale": 0.1,
+        "q": [
+          [
+            1.3341277857765565e-05,
+            7.624765067633017e-08,
+            2.6000611398735983e-08,
+            1.5741994593526486e-08
+          ],
+          [
+            7.624765067633017e-08,
+            4.639146903945372e-06,
+            8.481168037427156e-09,
+            2.0576401385443676e-10
+          ],
+          [
+            2.6000611398735983e-08,
+            8.481168037427156e-09,
+            1.6239211125196782e-06,
+            6.577750981780609e-08
+          ],
+          [
+            1.5741994593526486e-08,
+            2.0576401385443676e-10,
+            6.577750981780614e-08,
+            2.2100974068942867e-06
+          ]
+        ],
+        "validation_rmse_m": 3.768256372759265
+      },
+      {
+        "index": 2,
+        "q_scale": 1.0,
+        "q": [
+          [
+            0.00013341277857765573,
+            7.624765067633023e-07,
+            2.6000611398736004e-07,
+            1.5741994593526506e-07
+          ],
+          [
+            7.624765067633025e-07,
+            4.6391469039453744e-05,
+            8.481168037425453e-08,
+            2.0576401385388547e-09
+          ],
+          [
+            2.600061139873601e-07,
+            8.481168037425453e-08,
+            1.62392111251968e-05,
+            6.577750981780613e-07
+          ],
+          [
+            1.5741994593526506e-07,
+            2.057640138538853e-09,
+            6.577750981780611e-07,
+            2.2100974068942877e-05
+          ]
+        ],
+        "validation_rmse_m": 2.1606650217138674
+      },
+      {
+        "index": 2,
+        "q_scale": 10.0,
+        "q": [
+          [
+            0.0013341277857765578,
+            7.624765067633029e-06,
+            2.6000611398736027e-06,
+            1.574199459352651e-06
+          ],
+          [
+            7.624765067633027e-06,
+            0.0004639146903945377,
+            8.481168037426092e-07,
+            2.0576401385391227e-08
+          ],
+          [
+            2.6000611398736027e-06,
+            8.481168037426093e-07,
+            0.000162392111251968,
+            6.577750981780605e-06
+          ],
+          [
+            1.574199459352651e-06,
+            2.0576401385391213e-08,
+            6.577750981780612e-06,
+            0.0002210097406894289
+          ]
+        ],
+        "validation_rmse_m": 1.096368801345666
+      }
+    ],
+    "selection": "validation only, observation_highd seed 71000+j, first 600 frames"
+  },
+  "protocol": {
+    "purpose": "highD neural baselines (KalmanNet, Joint-QR): fair-budget protocol declared BEFORE any training/evaluation",
+    "declared_date": "2026-12-13",
+    "budget_alignment": {
+      "rule": "EXPERIMENT_PLAN.md section 12.4: total budget = distill + finetune, aligned across methods",
+      "our_method_total_steps": 4200,
+      "our_breakdown": "1200 distill + 3000 finetune (winning recipe: 100 tracks, all-free, val selection)",
+      "baseline_steps_each": 4200,
+      "note": "end-to-end baselines get the full matched cap (more than pilot 1000/1200); no undertraining excuse"
+    },
+    "data": {
+      "train": "train_ext.npz (100 tracks, protocol_ext.json; same data as our winning arm)",
+      "validation": "validation.npz (12 tracks, frozen)",
+      "test": "test.npz (50 tracks, frozen)",
+      "nominal_spec_training": "load_highd(BASE, extended=True): Q/transition recalibrated on 100 tracks",
+      "nominal_spec_evaluation": "run_candidate uses load_highd(BASE) (30-track calibration), identical to v2 evaluation"
+    },
+    "selection": {
+      "validation_noise_seeds": "31000+i, first 600 frames, observation_highd (factor U(0.5,1.5))",
+      "eval_every_steps": 100,
+      "include_step_0": true,
+      "test_noise_seeds": "81000+100i, skip first 2 frames (frozen run_candidate/trajectory_metrics semantics)"
+    },
+    "training_noise_augmentation": {
+      "structure": "mirrors frozen joint_qr_bench/train.py and run.py: per-window factor, 50% probability midpoint change at frame 32",
+      "factor_range": "uniform(0.5, 1.5) per window (highD protocol task distribution, NOT synthetic log-uniform .16-4)",
+      "observation": "y = x @ H.T + normal * std0 * sqrt(factor)"
+    },
+    "joint_qr": {
+      "model": "frozen reference_code/joint_qr_bench/model.py QRNet (import only, unmodified)",
+      "config": "m=2, n=3, dynamic_indices=[1,3], dynamic_scale=std of training velocities (floor 1e-3, mirrors joint_qr_bench/data.py)",
+      "optimizer": "Adam lr 3e-4",
+      "batch": "16 windows x 64 frames, burn-in 8",
+      "grad_clip": 1.0,
+      "loss": "position MSE / denom + 0.01 * logR MSE (target = known log factor) + 0.0001 * logQ^2 (term-for-term frozen train.py)",
+      "checkpoint_format": "weights.pt {state, config, dataset, seed, best_step, validation_rmse_m, protocol}; loads via existing candidates/joint_qr/adapter.py"
+    },
+    "kalmannet": {
+      "model": "frozen adapters/official.py KalmanNet wrapper over vendor/KalmanNet_TSP (import only, unmodified); in_mult 5, out_mult 40",
+      "single_model_grid": {
+        "models": "all 3 highD models (CV, CT+0.02, CT-0.02)",
+        "q_scales": [
+          0.1,
+          1.0,
+          10.0
+        ],
+        "q_source": "median training-residual covariance per model, spd-projected (mirrors run.py selected())",
+        "selection": "analytical filter_imm on validation, observation_highd seeds 71000+j, first 600 frames; validation only"
+      },
+      "optimizer": "Adam lr 1e-3, weight_decay 1e-4",
+      "batch": "16 windows x 64 frames, burn-in 8",
+      "grad_clip": 10.0,
+      "loss": "position MSE / denom (mirrors run.py knet)",
+      "normalization": "translation centering: subtract first observed position (noisy), add back after inference; never true initial state",
+      "checkpoint_format": "weights.pt {state, method, dataset, seed, A, H, Q, selected_step, validation_rmse_m, translation_centering, grid}",
+      "coverage_note": "KalmanNet outputs states only (no covariance); NEES/coverage not applicable, reported honestly"
+    },
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "device": "CPU, FP32 networks (Joint-QR rollout algebra FP64 as frozen; KalmanNet FP32 as pilot)",
+    "failure_policy": "nonfinite loss/gradient: preserve last best checkpoint, write FAILURE.json, count honestly",
+    "status": "exploratory; viewed holdout, not blind; artificial observation noise on real trajectories"
+  },
+  "normalization": "subtract first observed position; losses divided by nominal position variance sum",
+  "seconds": 190.20001602172852
+}

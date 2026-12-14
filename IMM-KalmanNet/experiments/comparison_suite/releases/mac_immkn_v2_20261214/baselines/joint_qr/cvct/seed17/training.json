@@ -1,0 +1,373 @@
+{
+  "dataset": "cvct",
+  "seed": 17,
+  "config": {
+    "m": 2,
+    "n": 2,
+    "dynamic_indices": [
+      1,
+      3
+    ],
+    "dynamic_scale": [
+      26.562391739297563,
+      26.432643866616893
+    ]
+  },
+  "selected_step": 3100,
+  "baseline_validation_rmse_m": 10.263357989039683,
+  "best_validation_rmse_m": 9.925105335367185,
+  "history": [
+    {
+      "step": 0,
+      "validation_rmse_m": 10.263357989039683
+    },
+    {
+      "step": 100,
+      "loss": 0.7748994827270508,
+      "validation_rmse_m": 10.211618192958836,
+      "relative_validation": 0.9949587848210985,
+      "seconds": 7.423498291987926
+    },
+    {
+      "step": 200,
+      "loss": 0.5840656757354736,
+      "validation_rmse_m": 10.546181773753156,
+      "relative_validation": 1.0275566520251465,
+      "seconds": 15.308244042098522
+    },
+    {
+      "step": 300,
+      "loss": 0.5096253752708435,
+      "validation_rmse_m": 10.260895072448891,
+      "relative_validation": 0.9997600281902451,
+      "seconds": 24.032146292272955
+    },
+    {
+      "step": 400,
+      "loss": 0.46010124683380127,
+      "validation_rmse_m": 10.017292954233273,
+      "relative_validation": 0.9760248999334151,
+      "seconds": 32.17061791708693
+    },
+    {
+      "step": 500,
+      "loss": 0.4937525987625122,
+      "validation_rmse_m": 9.974152603489223,
+      "relative_validation": 0.9718215630927709,
+      "seconds": 39.35765700042248
+    },
+    {
+      "step": 600,
+      "loss": 0.34341180324554443,
+      "validation_rmse_m": 9.969990157023616,
+      "relative_validation": 0.9714159992928868,
+      "seconds": 46.48042304208502
+    },
+    {
+      "step": 700,
+      "loss": 0.5559250712394714,
+      "validation_rmse_m": 9.961126999341305,
+      "relative_validation": 0.9705524264065296,
+      "seconds": 53.778721125330776
+    },
+    {
+      "step": 800,
+      "loss": 0.43400296568870544,
+      "validation_rmse_m": 9.96583692637283,
+      "relative_validation": 0.9710113334266838,
+      "seconds": 64.53293545823544
+    },
+    {
+      "step": 900,
+      "loss": 0.41012418270111084,
+      "validation_rmse_m": 9.968468946624906,
+      "relative_validation": 0.9712677816822046,
+      "seconds": 77.82326541701332
+    },
+    {
+      "step": 1000,
+      "loss": 0.35956019163131714,
+      "validation_rmse_m": 9.95096154548638,
+      "relative_validation": 0.9695619655977201,
+      "seconds": 85.0443602502346
+    },
+    {
+      "step": 1100,
+      "loss": 0.5732128024101257,
+      "validation_rmse_m": 9.955163861021086,
+      "relative_validation": 0.9699714140003964,
+      "seconds": 92.26711545838043
+    },
+    {
+      "step": 1200,
+      "loss": 0.43877270817756653,
+      "validation_rmse_m": 9.990423721302019,
+      "relative_validation": 0.9734069231503829,
+      "seconds": 99.37492550024763
+    },
+    {
+      "step": 1300,
+      "loss": 0.46974942088127136,
+      "validation_rmse_m": 9.96313068608035,
+      "relative_validation": 0.9707476536159073,
+      "seconds": 106.42788183316588
+    },
+    {
+      "step": 1400,
+      "loss": 0.5581305623054504,
+      "validation_rmse_m": 9.968594617462083,
+      "relative_validation": 0.971280026294281,
+      "seconds": 113.4702183753252
+    },
+    {
+      "step": 1500,
+      "loss": 0.35790419578552246,
+      "validation_rmse_m": 9.958257837121813,
+      "relative_validation": 0.9702728724610709,
+      "seconds": 120.57624641712755
+    },
+    {
+      "step": 1600,
+      "loss": 0.48730793595314026,
+      "validation_rmse_m": 9.969679018484333,
+      "relative_validation": 0.9713856838211264,
+      "seconds": 127.90320887509733
+    },
+    {
+      "step": 1700,
+      "loss": 0.48184114694595337,
+      "validation_rmse_m": 10.024652207509444,
+      "relative_validation": 0.9767419414011326,
+      "seconds": 135.3346173753962
+    },
+    {
+      "step": 1800,
+      "loss": 0.36466115713119507,
+      "validation_rmse_m": 9.97064500291411,
+      "relative_validation": 0.971479803545958,
+      "seconds": 142.92475541727617
+    },
+    {
+      "step": 1900,
+      "loss": 0.30783531069755554,
+      "validation_rmse_m": 10.05321320610212,
+      "relative_validation": 0.9795247536759433,
+      "seconds": 150.0628332500346
+    },
+    {
+      "step": 2000,
+      "loss": 0.4503878951072693,
+      "validation_rmse_m": 9.964245071217096,
+      "relative_validation": 0.9708562326148994,
+      "seconds": 157.14037133334205
+    },
+    {
+      "step": 2100,
+      "loss": 0.3357299268245697,
+      "validation_rmse_m": 9.975615851778318,
+      "relative_validation": 0.9719641332233908,
+      "seconds": 164.49925891729072
+    },
+    {
+      "step": 2200,
+      "loss": 0.4778176248073578,
+      "validation_rmse_m": 9.97218195661614,
+      "relative_validation": 0.9716295550896216,
+      "seconds": 171.7033402081579
+    },
+    {
+      "step": 2300,
+      "loss": 0.4389585256576538,
+      "validation_rmse_m": 9.990182179316335,
+      "relative_validation": 0.9733833887490747,
+      "seconds": 178.95132404239848
+    },
+    {
+      "step": 2400,
+      "loss": 0.5796538591384888,
+      "validation_rmse_m": 10.021816065946407,
+      "relative_validation": 0.976465604790243,
+      "seconds": 186.11917912540957
+    },
+    {
+      "step": 2500,
+      "loss": 0.4510776102542877,
+      "validation_rmse_m": 9.96071307606884,
+      "relative_validation": 0.9705120962072998,
+      "seconds": 193.36340316710994
+    },
+    {
+      "step": 2600,
+      "loss": 0.4272533655166626,
+      "validation_rmse_m": 9.976540656165621,
+      "relative_validation": 0.9720542406120535,
+      "seconds": 200.8805187921971
+    },
+    {
+      "step": 2700,
+      "loss": 0.3492898643016815,
+      "validation_rmse_m": 10.007261965224739,
+      "relative_validation": 0.9750475405721567,
+      "seconds": 208.0610661250539
+    },
+    {
+      "step": 2800,
+      "loss": 0.29352909326553345,
+      "validation_rmse_m": 9.94393133447624,
+      "relative_validation": 0.968876984033436,
+      "seconds": 215.11495058331639
+    },
+    {
+      "step": 2900,
+      "loss": 0.4707421064376831,
+      "validation_rmse_m": 9.981846996263757,
+      "relative_validation": 0.9725712585416436,
+      "seconds": 222.05994325038046
+    },
+    {
+      "step": 3000,
+      "loss": 0.3970535397529602,
+      "validation_rmse_m": 9.932691596851743,
+      "relative_validation": 0.9677818514621568,
+      "seconds": 229.10539500042796
+    },
+    {
+      "step": 3100,
+      "loss": 0.3795715868473053,
+      "validation_rmse_m": 9.925105335367185,
+      "relative_validation": 0.9670426916771566,
+      "seconds": 236.2262697503902
+    },
+    {
+      "step": 3200,
+      "loss": 0.48208364844322205,
+      "validation_rmse_m": 9.943052716229893,
+      "relative_validation": 0.9687913767451309,
+      "seconds": 243.19351075030863
+    },
+    {
+      "step": 3300,
+      "loss": 0.41694799065589905,
+      "validation_rmse_m": 9.944583276028585,
+      "relative_validation": 0.9689405053052305,
+      "seconds": 256.4876932920888
+    },
+    {
+      "step": 3400,
+      "loss": 0.37587887048721313,
+      "validation_rmse_m": 9.96109699749413,
+      "relative_validation": 0.9705495032066171,
+      "seconds": 266.89375725016
+    },
+    {
+      "step": 3500,
+      "loss": 0.37818869948387146,
+      "validation_rmse_m": 9.968233049959299,
+      "relative_validation": 0.9712447973270005,
+      "seconds": 274.9423764171079
+    },
+    {
+      "step": 3600,
+      "loss": 0.4293862283229828,
+      "validation_rmse_m": 9.940590446233795,
+      "relative_validation": 0.968551467935682,
+      "seconds": 282.85959895839915
+    },
+    {
+      "step": 3700,
+      "loss": 0.4134456515312195,
+      "validation_rmse_m": 9.960673810047705,
+      "relative_validation": 0.9705082703618819,
+      "seconds": 291.1144424173981
+    },
+    {
+      "step": 3800,
+      "loss": 0.5131465196609497,
+      "validation_rmse_m": 9.934898814219475,
+      "relative_validation": 0.9679969094743677,
+      "seconds": 299.3585583330132
+    },
+    {
+      "step": 3900,
+      "loss": 0.32561925053596497,
+      "validation_rmse_m": 9.990514521048633,
+      "relative_validation": 0.9734157701326971,
+      "seconds": 307.40849125012755
+    },
+    {
+      "step": 4000,
+      "loss": 0.4757468104362488,
+      "validation_rmse_m": 9.947151044941924,
+      "relative_validation": 0.9691906932959525,
+      "seconds": 315.8093838333152
+    },
+    {
+      "step": 4100,
+      "loss": 0.34429216384887695,
+      "validation_rmse_m": 9.983153609681162,
+      "relative_validation": 0.9726985671105155,
+      "seconds": 324.0837223753333
+    },
+    {
+      "step": 4200,
+      "loss": 0.40268245339393616,
+      "validation_rmse_m": 9.965041747245998,
+      "relative_validation": 0.9709338559453681,
+      "seconds": 332.06762804230675
+    }
+  ],
+  "seconds": 332.06949337525293,
+  "protocol": {
+    "purpose": "CV/CT neural head-to-head: fair-budget protocol declared BEFORE any training/evaluation",
+    "declared_date": "2026-12-13",
+    "question": "Does the IMM distill+finetune route beat neural baselines where motion-mode switching is real (cvct)?",
+    "budget_alignment": {
+      "rule": "EXPERIMENT_PLAN.md section 12.4 / 12.9: total budget = distill + finetune, aligned across methods",
+      "our_method": "distill 1200 + finetune all-free 3000 = 4200 (highD winning recipe transferred to cvct; all-free 3000 not previously run on cvct)",
+      "baseline_steps_each": 4200,
+      "note": "end-to-end baselines get the full matched cap"
+    },
+    "data": {
+      "dataset": "cvct (frozen inputs/previous artifacts; load('cvct', BASE) with frozen calibrated Q/R/transition)",
+      "splits": "frozen train/validation/test; no extension",
+      "observation_noise": "frozen observation(): cvct per-trajectory factor U(100/150, 200/150)",
+      "training_augmentation": "frozen native protocol: log-uniform(.16, 4) per-window factor, 50% midpoint change at frame 32 (identical for baselines and our finetune)"
+    },
+    "selection": {
+      "validation_noise_seeds": "31000+i, first 600 frames, frozen observation()",
+      "eval_every_steps": 100,
+      "include_step_0": true,
+      "test_noise_seeds": "81000+100i, skip first 2 frames (frozen run_candidate/trajectory_metrics semantics)",
+      "our_finetune_eval_every": 50,
+      "our_finetune_selection": "validation only, includes step 0 (no-finetune candidate)"
+    },
+    "joint_qr": {
+      "model": "frozen QRNet/rollout imported unmodified; config from frozen data.load meta (dynamic_indices/scale)",
+      "optimizer": "Adam lr 3e-4, batch 16x64, burn-in 8, clip 1",
+      "loss": "position MSE/denom + 0.01*logR MSE + 0.0001*logQ^2 (frozen train.py semantics)"
+    },
+    "kalmannet": {
+      "model": "frozen adapters/official.py KalmanNet over vendor (import only)",
+      "single_model_grid": "all cvct models x Q scales {.1,1,10}; Q=median training-residual covariance spd; analytical filter_imm on validation, observation seeds 71000+j first 600 frames (mirrors run.py selected())",
+      "optimizer": "Adam lr 1e-3 wd 1e-4, batch 16x64, burn-in 8, clip 10",
+      "loss": "position MSE/denom; translation centering (first noisy observation position)"
+    },
+    "our_method": {
+      "candidate": "candidates/immkn_persist_v1 (v2)",
+      "distill": "1200 steps, 128 frames, burn-in 16, batch 8 (existing protocol; seed 17 bundle reused, seeds 29/41 trained fresh)",
+      "finetune": "--tiers all --updates 3000 --lr 3e-5 --frames 64 --batch 16 --eval-every 50",
+      "gates": "learned parity dx<1e-6/du<1e-8 + causality/reset/no-leakage per bundle; failures counted honestly"
+    },
+    "seeds": [
+      17,
+      29,
+      41
+    ],
+    "device": "CPU, FP32 networks + FP64 filter algebra (our method); baselines as frozen semantics",
+    "status": "exploratory; viewed holdout, not blind"
+  },
+  "source_sha256": {
+    "train_highd.py": "d77fec33c01b7f8933b9d0e1dd4dd090e546ab73e2d13e7d966f87ea474ac9a4",
+    "model.py": "66f7297773866243ce30b68125b32b4bbc7d1f41827d2eb3cd81eb156afcc042"
+  }
+}

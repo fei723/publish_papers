@@ -407,4 +407,22 @@ python3 benchmark.py datasets plot --output runs/nclt_protocol_recheck
 配对：vs KalmanNet 46–48/50胜（稳健）；vs Joint-QR 33–41/50胜（方向一致、幅度小，CI重叠，不得夸大）。
 门槛全过（parity~1e-12、0中止、0失败）。定位：**真实切换场景是IMM路线的优越性证据主场**；
 与highD合并叙事＝切换→IMM有收益、近CV→单模型最优、校准轴全面领先。
+覆盖率（冻结score()口径）：v2 0.945–0.957、NEES 1.86–2.03（贴理想2、跨种子最稳）；
+合成匹配噪声下所有校准良好方法均≈0.95——cvct主张是"全放开微调不破坏校准"，差异化证据在highD。
 全表：comparison_suite/reports/immkn_v2_20261213/CVCT_NEURAL_SUMMARY.md。
+
+**RML/MuJoCo 公平对照（2026-12-13 增补，protocol_rml_mujoco_neural.json 先于训练落盘）**：
+同预算规则、冻结数据与原生增广、三种子；mujoco 30条×3重复先逐轨迹平均（冻结聚合口径）。
+预声明预期＝边界数据集大概率仍负面，目标是诚实完整总表。结果（如实入档）：
+- rml：KalmanNet 0.11296＜Joint-QR 0.11621＜v2 0.12816＜经典0.16163。配方移植改善26%
+  （旧0.172→0.128）、对KalmanNet缺口42%→13.5%，但配对仅3–10/50胜，稳健负面；胜经典21%（50/50）。
+- mujoco：Joint-QR 0.02035＜经典0.02107＜KalmanNet 0.02189＜v2 0.02216。配方改善24%仍垫底、
+  逊经典5%；vs Joint-QR配对0/0/2胜（稳健负面），vs KalmanNet方向跨种子不一致（表述为相当至小幅落后）。
+- 四数据集总表与结构解释自洽：**真实切换→IMM路线赢（cvct）；平滑/单regime→单模型或最小学习面赢
+  （highD/rml/mujoco）**。稳定性主张跨四数据集成立（全部0中止0失败、parity/因果全过）。
+- 定位约束：RMSE优越性主张只在cvct成立；highD/rml＝胜经典逊神经基线；mujoco＝边界失败案例如实报告。
+全表：comparison_suite/reports/immkn_v2_20261213/RML_MUJOCO_NEURAL_SUMMARY.md。
+
+## Mac最新训练流程快照（2026-12-14）
+
+当前v2的实际蒸馏、持久隐藏状态、全放开3000步微调和复现归档已整理至`comparison_suite/docs/IMMKN_V2_WORKFLOW.md`。预算按头累计、训练噪声差异及highD训练/推理先验切换为已知待修问题，本次仅保存版本，未改变算法与原结果。选中权重及逐轨迹记录归档至`comparison_suite/releases/mac_immkn_v2_20261214`，后续修改使用独立输出版本。

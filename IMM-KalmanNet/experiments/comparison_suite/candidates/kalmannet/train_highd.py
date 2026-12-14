@@ -60,7 +60,7 @@ def select_model(spec, tr, val, output, obs_fn, dataset):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--dataset', default='highd', choices=['highd', 'cvct'])
+    p.add_argument('--dataset', default='highd', choices=['highd', 'cvct', 'rml', 'mujoco'])
     p.add_argument('--seed', type=int, default=17)
     p.add_argument('--steps', type=int, default=4200)
     p.add_argument('--learning-rate', type=float, default=.001)
@@ -75,7 +75,8 @@ def main():
         spec, tr, val, _, _ = load_highd(extended=True)
         obs_fn = observation_highd
     else:
-        protocol = json.loads((ROOT / 'reports/immkn_v2_20261213/protocol_cvct_neural.json').read_text())
+        proto_name = 'protocol_cvct_neural.json' if a.dataset == 'cvct' else 'protocol_rml_mujoco_neural.json'
+        protocol = json.loads((ROOT / 'reports/immkn_v2_20261213' / proto_name).read_text())
         spec, tr, val, _, _ = load(a.dataset, BASE)
         obs_fn = observation
     sel = select_model(spec, tr, val, a.output, obs_fn, a.dataset)

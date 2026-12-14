@@ -1,0 +1,988 @@
+{
+  "parent_git_commit": "bac4c088a2cde4c759e126a10633cc1c1f7d197f",
+  "git_status": " M ../EXPERIMENT_PLAN.md\n M candidates/immkn_persist_v1/README.md\n M candidates/joint_qr/train_highd.py\n M candidates/kalmannet/train_highd.py\n M eval_candidate_cov.py\n M reports/data_and_source_audit.json\n M reports/immkn_v2_20261213/CVCT_NEURAL_SUMMARY.md\n M summarize_cvct_neural.py\n?? docs/IMMKN_V2_WORKFLOW.md\n?? make_paper_figures.py\n?? releases/mac_immkn_v2_20261214/\n?? reports/immkn_v2_20261213/RML_MUJOCO_NEURAL_SUMMARY.md\n?? reports/immkn_v2_20261213/protocol_rml_mujoco_neural.json\n?? scripts/\n?? ../../manuscript_zh_v2/\n",
+  "environment": {
+    "python": "3.12.14 (main, Sep  1 2026, 14:09:38) [Clang 22.1.3 ]",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "torch": "2.15.0",
+    "numpy": "2.5.5"
+  },
+  "source_sha256": {
+    "candidates/immkn_persist_v1/adapter.py": "d9298f2287db6833e4f621682e227beaedfa9a11742adeeb07b72626b16d4930",
+    "candidates/immkn_persist_v1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidates/immkn_persist_v1/model.py": "bf883102e9561a628b8bcb10b352ef2e2a6271bb75b13f292d10813a19e4970f",
+    "candidates/immkn_persist_v1/numpy_reference.py": "0bd287d09667b9f054ff5cf902f1cce16b9d2b39689c2cf305276fb3731cc384",
+    "candidates/immkn_persist_v1/train.py": "a58a17f778aa9ffcfb7664af6f1d0142282b939eb4879b2a8dd8d44ce797e049",
+    "candidates/immkn_persist_v1/parity_check.py": "2a7192fbd587e3709628d1289b5dc304ccfcfe66ec78027471e0bdd2bb98b4d3",
+    "candidates/immkn_distill_ft_v1/adapter.py": "28b7d3f7056d73d21b873c8315dbdad3b15b55eea08cdc4bbb191e69ff98c418",
+    "candidates/immkn_distill_ft_v1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidates/immkn_distill_ft_v1/model.py": "bc6c8671103788c78e1a0789bbd99ceb248ea9feacdaa54eccae56b4d0fe5bbf",
+    "candidates/immkn_distill_ft_v1/train.py": "5e1bae8f8fffb48c2d06fe61ac3f458a5b6c30068f914156e71f72e7aa25e26d",
+    "candidates/immkn_distill_ft_v1/parity_check.py": "eba2464fb31247b81d26d492bb09b72b37a52874102e1c189cb7735e85055a5a",
+    "candidates/kalmannet/adapter.py": "6b818250b936c3dd6c0eeec9e3643f33fa76d4c72592bad2778982531f1ffbbb",
+    "candidates/kalmannet/__init__.py": "c869abe0e0b1b4fda08794d2d8760d23c06568bbfad6e3fb874a4a90ad54538d",
+    "candidates/kalmannet/train_highd.py": "dd3ebd9878441ed04e0d998f9788ed6f00ad3b849d641d9830ead84d49f8fbf8",
+    "candidates/joint_qr/adapter.py": "72c059385ae1884a1791ea6e2b5f76c6e621c1df14bb3d8f840b372e413b1737",
+    "candidates/joint_qr/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidates/joint_qr/train_highd.py": "d37b04882ee5bb27eafb57ed2f387a9b196b224c10c09794f4eb0b3030571498",
+    "run_candidate.py": "16c5aa5c6c2368e903a34a486ef1aaaf5d80c52eb914e5968e76f6049e9bd44b",
+    "run_classical.py": "a286d84a94824f21cf7daaaee8d6dff3053a57322246d93430f886e31a1de42e",
+    "eval_candidate_cov.py": "156a304e4e1b36a5e5f1db1ea3bf859a7e11b7c14e0dc65b52500c9fa3d08c4f",
+    "highd_data.py": "12909edd19aeed065508048f5f314542df20be7c285f832194d52b60736efcea",
+    "summarize_cvct_neural.py": "bde8e9345c9348986b1bca71920b28648960ca58f4cd7af00f45d9246037d4f9",
+    "make_paper_figures.py": "a0a26165b1ee28feed1fa703ffece064a031866536a384e9ba975db193dba578",
+    "docs/IMMKN_V2_WORKFLOW.md": "088c0dd9a87cf8fe5a20b7acb8297d389539475c065962f5ab4c78de0bca2607",
+    "scripts/run_immkn_v2.sh": "1e6a59b1cd472daf30154c4ba64781428c752bc9cde0c7f374017bf74d347bd3",
+    "scripts/restore_immkn_v2_release.py": "1917ad85f80854a7b5b2195830a54d7f7e0dd61f52319b8fd1caf8d8c14e2b56",
+    "scripts/archive_immkn_v2.py": "2ee050197733e488859469dc005ff906ad6fc148812e6c273dcaddc2ef4cb8df"
+  },
+  "artifacts": [
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed17/eval_cov/evaluation.json",
+      "archived": "baselines/joint_qr/cvct/seed17/covariance_evaluation.json",
+      "sha256": "cb012cd45315e89b5a8a7e4aae19d28ab717538e0decb6770418cb6813e7051d"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed17/eval/evaluation.json",
+      "archived": "baselines/joint_qr/cvct/seed17/evaluation.json",
+      "sha256": "7ed0d294cee3bb77e969d7ec3df8ae83adcb254bafdf67e6d47803d283e91034"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed17/eval/example.npz",
+      "archived": "baselines/joint_qr/cvct/seed17/example.npz",
+      "sha256": "22cb65acef150737f962624c03320b30375cdbc9d46f070a254ccefca4005564"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed17/training.json",
+      "archived": "baselines/joint_qr/cvct/seed17/training.json",
+      "sha256": "a6b6b0e6db5eb9598662dd306b22e648fb25c7a6ebb5aa06709a8a7302eed109"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed17/weights.pt",
+      "archived": "baselines/joint_qr/cvct/seed17/weights.pt",
+      "sha256": "52eda0246c1e9bed3866ef9c7ab8c6697507ebee5fdee68402d2f208fbfd4916"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed29/eval_cov/evaluation.json",
+      "archived": "baselines/joint_qr/cvct/seed29/covariance_evaluation.json",
+      "sha256": "9a2eec43306c825fbe9eb93c801e776da51f321b2b5d119d59fa5c3e833782f4"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed29/eval/evaluation.json",
+      "archived": "baselines/joint_qr/cvct/seed29/evaluation.json",
+      "sha256": "5f7abcdb3a799d4180af6a7ea8ac612c25ec7ef3318fe6197b6b6d4fa35648e1"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed29/eval/example.npz",
+      "archived": "baselines/joint_qr/cvct/seed29/example.npz",
+      "sha256": "5c25c8c85a89a79175166759741e6b5f74240f726cf6fb4c3678779f7103c108"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed29/training.json",
+      "archived": "baselines/joint_qr/cvct/seed29/training.json",
+      "sha256": "a227519acae2367f5b5ac76f122d2134019117834d564f6b718b1a40cfd3f3e3"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed29/weights.pt",
+      "archived": "baselines/joint_qr/cvct/seed29/weights.pt",
+      "sha256": "0bab5bdc42c67b4ddb4a47f70778fda075796fd3294b87242e3b8e550970212c"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed41/eval_cov/evaluation.json",
+      "archived": "baselines/joint_qr/cvct/seed41/covariance_evaluation.json",
+      "sha256": "86c39e50e40d29da3fd92083127beaae1026566282b76009cc861f7a270d5041"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed41/eval/evaluation.json",
+      "archived": "baselines/joint_qr/cvct/seed41/evaluation.json",
+      "sha256": "90813852ebabab90752988e02dc21c65c036a8fa93e35f94eba52faa545cb77f"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed41/eval/example.npz",
+      "archived": "baselines/joint_qr/cvct/seed41/example.npz",
+      "sha256": "a6dad4793983f82327ca3c7ce98be91368150f91c706a7b2767347e9fa2fee37"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed41/training.json",
+      "archived": "baselines/joint_qr/cvct/seed41/training.json",
+      "sha256": "dbbabfd0795212412973d5fd3eedfd233d6f122858b8e2674495eded8a200212"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/cvct_seed41/weights.pt",
+      "archived": "baselines/joint_qr/cvct/seed41/weights.pt",
+      "sha256": "92d625d7e182157a17d023b3b379527938fb860875fccb518ff708dcd8ada08e"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed17/eval_cov/evaluation.json",
+      "archived": "baselines/joint_qr/highd/seed17/covariance_evaluation.json",
+      "sha256": "586eea0ac31dea4d6510d0f7f79a4f49516d53453b6ccd0727fe19a665dcf02a"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed17/eval/evaluation.json",
+      "archived": "baselines/joint_qr/highd/seed17/evaluation.json",
+      "sha256": "5b35e08c4137d4b3a17fd67da3df06b31ce70ee518ba100ee9915599da995e81"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed17/eval/example.npz",
+      "archived": "baselines/joint_qr/highd/seed17/example.npz",
+      "sha256": "91c4654586d7e9f04dd1bb96bd74eb69a1edb4e3e5282d9bcf176e98cf848ade"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed17/training.json",
+      "archived": "baselines/joint_qr/highd/seed17/training.json",
+      "sha256": "18c1a418fd4a5a12d012489064a68b65252fe750b9f09d68b6bafda3c7974f2b"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed17/weights.pt",
+      "archived": "baselines/joint_qr/highd/seed17/weights.pt",
+      "sha256": "e8d3a04777fc89ab0f4e22f6f2f5652104d1cd534d0fb9fb4cef1a9186381c34"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed29/eval_cov/evaluation.json",
+      "archived": "baselines/joint_qr/highd/seed29/covariance_evaluation.json",
+      "sha256": "784352792fe17881fefd2040760434834b75fa3315a9a03b46a96da755e48bc3"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed29/eval/evaluation.json",
+      "archived": "baselines/joint_qr/highd/seed29/evaluation.json",
+      "sha256": "f81dd0805bce4c6302fa4cef27fef97a547179cc5d781df96fcfd37fa5472e73"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed29/eval/example.npz",
+      "archived": "baselines/joint_qr/highd/seed29/example.npz",
+      "sha256": "57b7d841d3195c034b466c6b6403b97d5d106af6fe2a7ec595b66fa909d42b37"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed29/training.json",
+      "archived": "baselines/joint_qr/highd/seed29/training.json",
+      "sha256": "fe8d80366c07264a56a50aa8cb2249372f16fa37b2751c31e4b9929b72ca4242"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed29/weights.pt",
+      "archived": "baselines/joint_qr/highd/seed29/weights.pt",
+      "sha256": "0ca2d79381f92c2384efb57daca8f9e55cb78e8171dd08ac38e11d916e23d87b"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed41/eval_cov/evaluation.json",
+      "archived": "baselines/joint_qr/highd/seed41/covariance_evaluation.json",
+      "sha256": "86ded70ae4a3f9484a023b334c66d7c4ab6592e7c3f446b25941e6f1b099991b"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed41/eval/evaluation.json",
+      "archived": "baselines/joint_qr/highd/seed41/evaluation.json",
+      "sha256": "1092cd6ca1b6423ab2469c3964a5878a9b6c66e4f5d23a9d1fc9b74681a368f2"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed41/eval/example.npz",
+      "archived": "baselines/joint_qr/highd/seed41/example.npz",
+      "sha256": "0d6eb6532cf5c1b86c18c03c609e2ea39a5791e4ee3d257505ec9429ee0b669a"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed41/training.json",
+      "archived": "baselines/joint_qr/highd/seed41/training.json",
+      "sha256": "cee701ac65a6e3b957daa1c6b7a402ee0a0e09e4b25c3508238bc41b6b53e985"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/highd_seed41/weights.pt",
+      "archived": "baselines/joint_qr/highd/seed41/weights.pt",
+      "sha256": "4def1ef861454d04a3fb15fd7b17f400ad87184cbc7705b6e36dc026227297f6"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/mujoco_seed17/eval/evaluation.json",
+      "archived": "baselines/joint_qr/mujoco/seed17/evaluation.json",
+      "sha256": "aa4e8514a4d9f77aae21aed11cd2033ba99b43588f8ff6cf5dc77a7b1e21ee71"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/mujoco_seed17/eval/example.npz",
+      "archived": "baselines/joint_qr/mujoco/seed17/example.npz",
+      "sha256": "a8c672b9c915e7d744e339ef18513ac1c3ece5b5c4008ce284e7fc0b8e7e836a"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/mujoco_seed17/training.json",
+      "archived": "baselines/joint_qr/mujoco/seed17/training.json",
+      "sha256": "e577c03f3a41d0709115088dc2a3836a7b7c2045d32358fa9b5dff9e50170409"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/mujoco_seed17/weights.pt",
+      "archived": "baselines/joint_qr/mujoco/seed17/weights.pt",
+      "sha256": "f52e8dacaeb067854275969298f76813c15efc4c8a878664ab20fd7207506d18"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/mujoco_seed29/eval/evaluation.json",
+      "archived": "baselines/joint_qr/mujoco/seed29/evaluation.json",
+      "sha256": "7cf6b4f9bcf2f339690a21bf5918809d29c19d6ceae8f98016cedbb765d1daf4"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/mujoco_seed29/eval/example.npz",
+      "archived": "baselines/joint_qr/mujoco/seed29/example.npz",
+      "sha256": "3e6ce4b246ee4efd892ea3d17f6c5c65e3e094b7488d5dad2f88927153e63e98"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/mujoco_seed29/training.json",
+      "archived": "baselines/joint_qr/mujoco/seed29/training.json",
+      "sha256": "b37ccce5804c1ad0b3d4b9660ade48fbc03617453f0e0e904bb2adafc4983520"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/mujoco_seed29/weights.pt",
+      "archived": "baselines/joint_qr/mujoco/seed29/weights.pt",
+      "sha256": "800d0efa59f3d61f9231a472ca859f0fa1519a105632cc4acf0d829f885aa076"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/mujoco_seed41/eval/evaluation.json",
+      "archived": "baselines/joint_qr/mujoco/seed41/evaluation.json",
+      "sha256": "03e6abf144552a028a59f2af736700fc8e7e66e6336e7770c50c15aaae5f9629"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/mujoco_seed41/eval/example.npz",
+      "archived": "baselines/joint_qr/mujoco/seed41/example.npz",
+      "sha256": "a7581b0e0da89db54b1e85ba80946862d75da0997e14fb7c25851274245fb0e8"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/mujoco_seed41/training.json",
+      "archived": "baselines/joint_qr/mujoco/seed41/training.json",
+      "sha256": "bf60d15a1eaae694c4d91e7507a0bb99f0809c250630ec037f69bee7c1486835"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/mujoco_seed41/weights.pt",
+      "archived": "baselines/joint_qr/mujoco/seed41/weights.pt",
+      "sha256": "69f8a52008fd25689063a90fe3dc0c6becb7d7a4cf0d62193debc47d1f5fa835"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/rml_seed17/eval/evaluation.json",
+      "archived": "baselines/joint_qr/rml/seed17/evaluation.json",
+      "sha256": "a090f2ad65d21a4ec85431b1b7e1d54b396a71356b428ee964e239ef4c57e1a4"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/rml_seed17/eval/example.npz",
+      "archived": "baselines/joint_qr/rml/seed17/example.npz",
+      "sha256": "586879c01f8b1fde837644e5a64e8952ced762d109157d2b30fb6779333829a0"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/rml_seed17/training.json",
+      "archived": "baselines/joint_qr/rml/seed17/training.json",
+      "sha256": "93fd0c9390ea145b9c534ff0ba2000f79c10c5151ecceacc5e6b2df00e895661"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/rml_seed17/weights.pt",
+      "archived": "baselines/joint_qr/rml/seed17/weights.pt",
+      "sha256": "5c9f1886c459ce5c0f9ca7de7080439851a268f7af04e946b48d48404cd62e8b"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/rml_seed29/eval/evaluation.json",
+      "archived": "baselines/joint_qr/rml/seed29/evaluation.json",
+      "sha256": "f5986e1215613aa0e00dc1dafc9c523eac0a9059f0c672bb5f8ab7b52872081c"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/rml_seed29/eval/example.npz",
+      "archived": "baselines/joint_qr/rml/seed29/example.npz",
+      "sha256": "810fae0e15888417d412a9cfed04cbf6e5b4f9c88fa8235b3ab26bcb8431cec5"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/rml_seed29/training.json",
+      "archived": "baselines/joint_qr/rml/seed29/training.json",
+      "sha256": "1fcbbe3e6d52006878bb2e2c667e33efa4845aba916fcf331920157c4ca49881"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/rml_seed29/weights.pt",
+      "archived": "baselines/joint_qr/rml/seed29/weights.pt",
+      "sha256": "3a61a2fef084e83287ed1849369dad27d00efce5d7700a4c5cf2574aba261c53"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/rml_seed41/eval/evaluation.json",
+      "archived": "baselines/joint_qr/rml/seed41/evaluation.json",
+      "sha256": "bff16632f45da9cd7ebae304e56d0ea26c5926a479279a2828497f135b11c99e"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/rml_seed41/eval/example.npz",
+      "archived": "baselines/joint_qr/rml/seed41/example.npz",
+      "sha256": "6e0e4b840ab8b01d919f2924df8fd230d108161393de1cbe6310158b8c8e272d"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/rml_seed41/training.json",
+      "archived": "baselines/joint_qr/rml/seed41/training.json",
+      "sha256": "e2d86bbd7146a4b37450a922d6a2c339973037480c037b91ccf7efeb1ef0509b"
+    },
+    {
+      "original": "runs/neural_baselines/joint_qr/rml_seed41/weights.pt",
+      "archived": "baselines/joint_qr/rml/seed41/weights.pt",
+      "sha256": "3fde6e28e18f7f5160e1068ac5dda9568662684d27c67b3a53bcf4a13353694a"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/cvct_seed17/eval/evaluation.json",
+      "archived": "baselines/kalmannet/cvct/seed17/evaluation.json",
+      "sha256": "f77e5a1c52f38e10e056fe7a0579b67e7fc18c9605541127449c0378ea6b3bc9"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/cvct_seed17/eval/example.npz",
+      "archived": "baselines/kalmannet/cvct/seed17/example.npz",
+      "sha256": "5804415e28c76a3b765337333f987482803aee40b0116bd0c44f3ced7a9db905"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/cvct_seed17/training.json",
+      "archived": "baselines/kalmannet/cvct/seed17/training.json",
+      "sha256": "7cca6ddcdc3755ef685ce08b01e7c894275a24c727d0177a1c7a2069e70273ea"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/cvct_seed17/weights.pt",
+      "archived": "baselines/kalmannet/cvct/seed17/weights.pt",
+      "sha256": "e2614b9654bb7583b9520a1be89ec8e27e274669eb2e8786fb671a3e978250ba"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/cvct_seed29/eval/evaluation.json",
+      "archived": "baselines/kalmannet/cvct/seed29/evaluation.json",
+      "sha256": "8201c3dbe309ccbc264c977ace5555b99bcdcb2e7ff80cc3df0581cfabf5d797"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/cvct_seed29/eval/example.npz",
+      "archived": "baselines/kalmannet/cvct/seed29/example.npz",
+      "sha256": "549a58f5ab6456e89d9c78661ff9f33114d35281fe2d46e8e0816d94c0c50a80"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/cvct_seed29/training.json",
+      "archived": "baselines/kalmannet/cvct/seed29/training.json",
+      "sha256": "b427d2a8f86ad703ece2e3c85491a2aef0bde0e39fb8a0898f597b62583ab8c1"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/cvct_seed29/weights.pt",
+      "archived": "baselines/kalmannet/cvct/seed29/weights.pt",
+      "sha256": "a8ebab59221bde8da59b40570e5b7bfe8041bf9e706ffd0a2ac2f5dd05c7998e"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/cvct_seed41/eval/evaluation.json",
+      "archived": "baselines/kalmannet/cvct/seed41/evaluation.json",
+      "sha256": "84e2cc06a5ed2deb84a8db23d02580f139771aafad98183b878f06e4bd5eaba8"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/cvct_seed41/eval/example.npz",
+      "archived": "baselines/kalmannet/cvct/seed41/example.npz",
+      "sha256": "68835c0f8bf5b713b3d0a232aab86c52edc7ec355a4d0244d5d7871785008928"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/cvct_seed41/training.json",
+      "archived": "baselines/kalmannet/cvct/seed41/training.json",
+      "sha256": "5adb667aee955769e58fbc118761a4e2e2227fffa50dbbe89331534ac377f2f2"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/cvct_seed41/weights.pt",
+      "archived": "baselines/kalmannet/cvct/seed41/weights.pt",
+      "sha256": "64806755662325f51688a18807df18c203fc0f598c97cc390fd306cc9d142698"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/highd_seed17/eval/evaluation.json",
+      "archived": "baselines/kalmannet/highd/seed17/evaluation.json",
+      "sha256": "0459fb13c7ba7eb22e09d54462ac380dc6624fbf47b03f65b82a56d1088a32c5"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/highd_seed17/eval/example.npz",
+      "archived": "baselines/kalmannet/highd/seed17/example.npz",
+      "sha256": "774e5f2b8586bcd13a52533dc7515b636ccdfcaadebb66136fc21debe277839b"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/highd_seed17/training.json",
+      "archived": "baselines/kalmannet/highd/seed17/training.json",
+      "sha256": "e046994214c95ba31aa03b6e73d24f7f762e39dbbead5ca172c75189ce116e47"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/highd_seed17/weights.pt",
+      "archived": "baselines/kalmannet/highd/seed17/weights.pt",
+      "sha256": "7bd5c64768c0d871b90ba1cac46a0b4244e896036cc6a5fbd58664129d007fda"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/highd_seed29/eval/evaluation.json",
+      "archived": "baselines/kalmannet/highd/seed29/evaluation.json",
+      "sha256": "be6238e9c7e2480ed437c3f6a75cf641df2fd50646f51b0e1ad9256da913cc13"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/highd_seed29/eval/example.npz",
+      "archived": "baselines/kalmannet/highd/seed29/example.npz",
+      "sha256": "b03abd19252bd72503fe978c32c5328741982065ab01bb213da9d845b35b3be5"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/highd_seed29/training.json",
+      "archived": "baselines/kalmannet/highd/seed29/training.json",
+      "sha256": "b888da0bc7fe498c6274c930e28369b4aac4426b299fa0caec7ccb706cbb67d5"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/highd_seed29/weights.pt",
+      "archived": "baselines/kalmannet/highd/seed29/weights.pt",
+      "sha256": "e67593a26c89fc2b5f9c638d13a13576a499403eaaf745c1eb9d186d4e1e2ee4"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/highd_seed41/eval/evaluation.json",
+      "archived": "baselines/kalmannet/highd/seed41/evaluation.json",
+      "sha256": "cf993c8b6baf5fa88827641ae751b335e062df1a5761c29c548f73388db2166a"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/highd_seed41/eval/example.npz",
+      "archived": "baselines/kalmannet/highd/seed41/example.npz",
+      "sha256": "11f354fde58d41d99d3f4ac206abbff38e1dfb790b0ee45da62588cdf5685b0c"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/highd_seed41/training.json",
+      "archived": "baselines/kalmannet/highd/seed41/training.json",
+      "sha256": "909646f9a396c9ca4433bd47e7c086224d29bc140dd7e7ce1745e0f4197a9408"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/highd_seed41/weights.pt",
+      "archived": "baselines/kalmannet/highd/seed41/weights.pt",
+      "sha256": "1e6ed63f03b52a6e8d301ce273c9d7cbb5f271bc6b8481693af24cad968bcf31"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/mujoco_seed17/eval/evaluation.json",
+      "archived": "baselines/kalmannet/mujoco/seed17/evaluation.json",
+      "sha256": "58cb2c14f39abc7afbd2baff2816685915eca2acca800b119de353fa15ed65c4"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/mujoco_seed17/eval/example.npz",
+      "archived": "baselines/kalmannet/mujoco/seed17/example.npz",
+      "sha256": "fb9ec4c066ef7bc03245a5fbd2e60bc657113b0f8e948a45fd8aadfc5144d278"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/mujoco_seed17/training.json",
+      "archived": "baselines/kalmannet/mujoco/seed17/training.json",
+      "sha256": "d7f7413357b9d925b90aff2bc5286dd1d196052ed3a1df7274790b2164be0419"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/mujoco_seed17/weights.pt",
+      "archived": "baselines/kalmannet/mujoco/seed17/weights.pt",
+      "sha256": "904e53400d5ca31c3db8fe440eda3cbfd60f4593f827abbc157e586e9dd94682"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/mujoco_seed29/eval/evaluation.json",
+      "archived": "baselines/kalmannet/mujoco/seed29/evaluation.json",
+      "sha256": "ab0c1289634efd3e150c54504b3fdbafff123666733fb0bbe67f71eee6e658b6"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/mujoco_seed29/eval/example.npz",
+      "archived": "baselines/kalmannet/mujoco/seed29/example.npz",
+      "sha256": "4abf2af2f5a44bf1dedac5deaf44358211fd8d52be8f5e33af41ceeee7e1662c"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/mujoco_seed29/training.json",
+      "archived": "baselines/kalmannet/mujoco/seed29/training.json",
+      "sha256": "e007e07d83f13b2bb560e1def94081e5a23728e79d45ca08c64dc777755783a7"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/mujoco_seed29/weights.pt",
+      "archived": "baselines/kalmannet/mujoco/seed29/weights.pt",
+      "sha256": "8f32dad891347507460839af23cf1f76e2711457f402ef6211d75ed1731dd272"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/mujoco_seed41/eval/evaluation.json",
+      "archived": "baselines/kalmannet/mujoco/seed41/evaluation.json",
+      "sha256": "727a6f449b9cb5113680f2b98f55c9d295cebc4b2bbcf88c095a7a71a2e534bf"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/mujoco_seed41/eval/example.npz",
+      "archived": "baselines/kalmannet/mujoco/seed41/example.npz",
+      "sha256": "8351a4a8a55d358a4c5269f50a047a4f4b3fd0cbb37942a3916b3523ad04ae99"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/mujoco_seed41/training.json",
+      "archived": "baselines/kalmannet/mujoco/seed41/training.json",
+      "sha256": "7c9640ff897eded00ee598fe057a1bb154eb62febd60f4aec8142743e6ba73e9"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/mujoco_seed41/weights.pt",
+      "archived": "baselines/kalmannet/mujoco/seed41/weights.pt",
+      "sha256": "dfbcbb3a13ea19a562cef2d23c23c88f832f73fa3a376ca8659cde185edd4533"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/rml_seed17/eval/evaluation.json",
+      "archived": "baselines/kalmannet/rml/seed17/evaluation.json",
+      "sha256": "18186f427e2e26d431ac29bfd8d8f03632caf636c4bc8111362b58a590896fe4"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/rml_seed17/eval/example.npz",
+      "archived": "baselines/kalmannet/rml/seed17/example.npz",
+      "sha256": "6cb336aaee3f74519419476cdcfb6f58da212c6ccfe5449502893256949a3487"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/rml_seed17/training.json",
+      "archived": "baselines/kalmannet/rml/seed17/training.json",
+      "sha256": "edcc262a81d9d65dc97ffbe43520c1942c7141628118f848dbf3fb85f5e42b0b"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/rml_seed17/weights.pt",
+      "archived": "baselines/kalmannet/rml/seed17/weights.pt",
+      "sha256": "3af70f405cdc5d1f28694b325def858ac56268a7f34f61e06848286e9d841052"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/rml_seed29/eval/evaluation.json",
+      "archived": "baselines/kalmannet/rml/seed29/evaluation.json",
+      "sha256": "d532bd8c5df13ab135f55640c5275509445fb648b8374e4554e5758515f5eccc"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/rml_seed29/eval/example.npz",
+      "archived": "baselines/kalmannet/rml/seed29/example.npz",
+      "sha256": "bbcecf9244be43a53f42cc6db1744a85d2c9f78790f012d36b5d4bcd1f4e3c0c"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/rml_seed29/training.json",
+      "archived": "baselines/kalmannet/rml/seed29/training.json",
+      "sha256": "f66a1e5b452473e5a66a1c274b72f209c5eb6a575320f77cd7a35f666777fc73"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/rml_seed29/weights.pt",
+      "archived": "baselines/kalmannet/rml/seed29/weights.pt",
+      "sha256": "c5d667c994a36d826067aa0e90525a2f811e8807878d964e07424afd45a57727"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/rml_seed41/eval/evaluation.json",
+      "archived": "baselines/kalmannet/rml/seed41/evaluation.json",
+      "sha256": "1c0a287849045d662fd51e031464c0a366bfd673ad35046588b06c942ba2f8dd"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/rml_seed41/eval/example.npz",
+      "archived": "baselines/kalmannet/rml/seed41/example.npz",
+      "sha256": "c099dd51192988d27c8ad9bb77b1aa4b370066d8918c45e5fa310d77fdd96174"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/rml_seed41/training.json",
+      "archived": "baselines/kalmannet/rml/seed41/training.json",
+      "sha256": "c62fa468d5977f877a4996208a92745e78893832b0d8b82583bd712c72ae1704"
+    },
+    {
+      "original": "runs/neural_baselines/kalmannet/rml_seed41/weights.pt",
+      "archived": "baselines/kalmannet/rml/seed41/weights.pt",
+      "sha256": "5272900646c047d032e5a484a95f80e76fdac255245c4d252be0351470faea86"
+    },
+    {
+      "original": "runs/selected/classical/cvct/evaluation.json",
+      "archived": "classical/cvct/evaluation.json",
+      "sha256": "b59f15b14dee046432ccb5fcb0bc8ebe449eb5d2e81800cf5d20d53aaa180f76"
+    },
+    {
+      "original": "runs/selected/classical/highd/evaluation.json",
+      "archived": "classical/highd/evaluation.json",
+      "sha256": "16ecb5c782b081a9d1ac36905e6693b3cb5bac1d6e629a305e75d6699ac30089"
+    },
+    {
+      "original": "runs/selected/classical/mujoco/evaluation.json",
+      "archived": "classical/mujoco/evaluation.json",
+      "sha256": "06abf5d880570ffac27631f49bdc20c160ab3bae06e21e6e3c0af00ebfb6341e"
+    },
+    {
+      "original": "runs/selected/classical/rml/evaluation.json",
+      "archived": "classical/rml/evaluation.json",
+      "sha256": "86b2fd9d510a404d8452da4adb02aaee953bf7c95ec80c546e7acfb39d980155"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_17/eval_cov_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/cvct/seed17/covariance_evaluation.json",
+      "sha256": "1347bcf2c5d6432c42369340d5cdf82e0d32ae78f457db54e18b389d4b994d7f"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_17/distill.pt",
+      "archived": "immkn_v2/cvct/seed17/distill.pt",
+      "sha256": "368c5a7e0306edb0c1a23d0ad423311fe28281294c2bc39747aab45d53c7e342"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_17/distill_log.json",
+      "archived": "immkn_v2/cvct/seed17/distill_log.json",
+      "sha256": "01647afa171b6a26bbf83a951409e7ba339634ead9830bc351ab5fc92887d93a"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_17/eval_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/cvct/seed17/evaluation.json",
+      "sha256": "9e8d08d1d1ae1b7bb4b5e43f86143f80fa14ed74c3ddb68981b8a99c07c262dd"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_17/eval_ft_all_3000/example.npz",
+      "archived": "immkn_v2/cvct/seed17/example.npz",
+      "sha256": "6c3de19d2d7e0b33c2f9f5da61a4942f88345a95894424dd72d19994e75bd8ee"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_17/ft_all_3000/finetune_log.json",
+      "archived": "immkn_v2/cvct/seed17/finetune_log.json",
+      "sha256": "6bd45244ee25a293eea9db73bef71c3e10c0c678db9ad15b758fad0f2fde98fc"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_17/ft_all_3000/finetuned.pt",
+      "archived": "immkn_v2/cvct/seed17/finetuned.pt",
+      "sha256": "931bd237e84abfd6acbd9f855be7a2950f8675c88025cf014f8c415b769739aa"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_29/eval_cov_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/cvct/seed29/covariance_evaluation.json",
+      "sha256": "f8647bdc0b8526737547503bf2aaf76b7376fe04187aa1d9c86461b2c287682f"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_29/distill.pt",
+      "archived": "immkn_v2/cvct/seed29/distill.pt",
+      "sha256": "98eca554b4e58892766b2da52492b8963f7950459b8cc09df9766c8f467d264d"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_29/distill_log.json",
+      "archived": "immkn_v2/cvct/seed29/distill_log.json",
+      "sha256": "5f168ce23a17622976f76970e65b380f9e8c6a3cb6cd279ca48db979b901cf84"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_29/eval_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/cvct/seed29/evaluation.json",
+      "sha256": "edf557a1dbaf1f2e5e6bb4c53ea120b2ad41873373bd8ac4364d5db1569abb31"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_29/eval_ft_all_3000/example.npz",
+      "archived": "immkn_v2/cvct/seed29/example.npz",
+      "sha256": "fcb98ba33031c602e3bfb3ae3f42b9f1822f85e4a52e16c8c62d11c11f6c825d"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_29/ft_all_3000/finetune_log.json",
+      "archived": "immkn_v2/cvct/seed29/finetune_log.json",
+      "sha256": "940766911b102172fa6021fecfeaa0e294d7079408bd61b7d45a290511803527"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_29/ft_all_3000/finetuned.pt",
+      "archived": "immkn_v2/cvct/seed29/finetuned.pt",
+      "sha256": "e826b38f7e476ae55c16ab53a37e46206219fa14ccefac623bdcff9c04b12c5c"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_41/eval_cov_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/cvct/seed41/covariance_evaluation.json",
+      "sha256": "8c8e63dad691fbf34fe9daf444120ad7b5d87bf3c0098839f57c344f9a631ca7"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_41/distill.pt",
+      "archived": "immkn_v2/cvct/seed41/distill.pt",
+      "sha256": "7b8df5dfc22ad7119105b44b9704af5d026ca55c5330054c5d0ae69e44013efb"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_41/distill_log.json",
+      "archived": "immkn_v2/cvct/seed41/distill_log.json",
+      "sha256": "dab826380a6a248fe607b395157fcdf390e87091c921c95621b17f23033f50fe"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_41/eval_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/cvct/seed41/evaluation.json",
+      "sha256": "de5186523c83a89115ff80f8e0fbdac788425ad24bbf76cc1a8a64d8dd8d8878"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_41/eval_ft_all_3000/example.npz",
+      "archived": "immkn_v2/cvct/seed41/example.npz",
+      "sha256": "16cbdb91091efb399544ec623942d470aab08debb8402148d69b2c26163dcccc"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_41/ft_all_3000/finetune_log.json",
+      "archived": "immkn_v2/cvct/seed41/finetune_log.json",
+      "sha256": "1a44fcd60b536636c83a364aae2206de2bf9661db043b8a101b35a7cc0deb4aa"
+    },
+    {
+      "original": "runs/immkn_persist_v1/cvct/seed_41/ft_all_3000/finetuned.pt",
+      "archived": "immkn_v2/cvct/seed41/finetuned.pt",
+      "sha256": "0b93acea0f001610eb1af5988b01259b60eb763aa4f9732674c07145adb182c9"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_17/ext100/eval_cov_3000/evaluation.json",
+      "archived": "immkn_v2/highd/seed17/covariance_evaluation.json",
+      "sha256": "648406b470c2594a666fe60f40152612ae254fd052121a91e80050c4c70c10bd"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_17/ext100/distill.pt",
+      "archived": "immkn_v2/highd/seed17/distill.pt",
+      "sha256": "8994a655c44eb9b774bbe7bd860cca8abfee5a7ec5cc751e3bfd89450d6fbedd"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_17/ext100/distill_log.json",
+      "archived": "immkn_v2/highd/seed17/distill_log.json",
+      "sha256": "b381f9c5e40541f2c8ffa0074d29536c13fc7b4eebecbfcc56413f920e651640"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_17/ext100/eval_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/highd/seed17/evaluation.json",
+      "sha256": "49d0913f72c501f9ebe74b3ad1e400d6980f52425834e9103ae25b77742af5f0"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_17/ext100/eval_ft_all_3000/example.npz",
+      "archived": "immkn_v2/highd/seed17/example.npz",
+      "sha256": "c7b4ffc63c1f821eba83446f13323388ba364d3e6433490fbec1274372488f38"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_17/ext100/ft_all_3000/finetune_log.json",
+      "archived": "immkn_v2/highd/seed17/finetune_log.json",
+      "sha256": "b23354a9085e35a7dd8688269029f6e0374d822aae268e637adb9db00b04c71e"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_17/ext100/ft_all_3000/finetuned.pt",
+      "archived": "immkn_v2/highd/seed17/finetuned.pt",
+      "sha256": "f69c3338149c6d954bbe9440427952cebecd6d05c0d6c15954725c731802eabb"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_29/ext100/eval_cov_3000/evaluation.json",
+      "archived": "immkn_v2/highd/seed29/covariance_evaluation.json",
+      "sha256": "c348f769c2cf71b74023d2adc5d9f1d9727e7de3df1c51cd8164ffe8cc0361e0"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_29/ext100/distill.pt",
+      "archived": "immkn_v2/highd/seed29/distill.pt",
+      "sha256": "0cb5c23ca3a3e77f30fa61b57ea614b9b603f3a707d60455ea12469628065c7e"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_29/ext100/distill_log.json",
+      "archived": "immkn_v2/highd/seed29/distill_log.json",
+      "sha256": "9d1bb8f9b7c944a5ca237e5e5711b4cc6cf84d376d56f1740ad75fb7bb659c48"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_29/ext100/eval_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/highd/seed29/evaluation.json",
+      "sha256": "a924616edc5755c74208e882e65c73ea3e7be368efd8a5c36e777bae3d0479ea"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_29/ext100/eval_ft_all_3000/example.npz",
+      "archived": "immkn_v2/highd/seed29/example.npz",
+      "sha256": "51e513b57a9c04679baf4dbf223e8cabc12130aff7291d7d45c807e78d07e23d"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_29/ext100/ft_all_3000/finetune_log.json",
+      "archived": "immkn_v2/highd/seed29/finetune_log.json",
+      "sha256": "28937d9dd6eb89d90e36506befb759f6a80e8fc406d35ee4fbf8e14f8cac948b"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_29/ext100/ft_all_3000/finetuned.pt",
+      "archived": "immkn_v2/highd/seed29/finetuned.pt",
+      "sha256": "d00cf133b01e5d8b39cf69fb23e65f54a3fd1ae0f331bf93793946256ab6ea73"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_41/ext100/eval_cov_3000/evaluation.json",
+      "archived": "immkn_v2/highd/seed41/covariance_evaluation.json",
+      "sha256": "960afb2cbd5a3b73f98dff6b1130ab257d42b3f00e5ef0d2b9eccea4b1012ccb"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_41/ext100/distill.pt",
+      "archived": "immkn_v2/highd/seed41/distill.pt",
+      "sha256": "c2ea48543edcb4f30ee49d03fe77aed2267eee27ef88dac17d88383e37558ef3"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_41/ext100/distill_log.json",
+      "archived": "immkn_v2/highd/seed41/distill_log.json",
+      "sha256": "abf72a7b90d3db3eace5c731c93c5914c03a712e2af34194ba3c73dc1c9696ca"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_41/ext100/eval_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/highd/seed41/evaluation.json",
+      "sha256": "53ef663a87b728594d824efc422bc60692565bab83da3ba08414fb92e4819cd1"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_41/ext100/eval_ft_all_3000/example.npz",
+      "archived": "immkn_v2/highd/seed41/example.npz",
+      "sha256": "1e4c16cdfd310f449b00620f9c30c8aed42dbdc26af905531213090931d939db"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_41/ext100/ft_all_3000/finetune_log.json",
+      "archived": "immkn_v2/highd/seed41/finetune_log.json",
+      "sha256": "8e37f0a384b0db9f32a6e9126edb0238a2285ae6c41560865d8c32e2081d47fa"
+    },
+    {
+      "original": "runs/immkn_persist_v1/highd/seed_41/ext100/ft_all_3000/finetuned.pt",
+      "archived": "immkn_v2/highd/seed41/finetuned.pt",
+      "sha256": "d120d2f1f7d026f1c2dc8f20a77c051792a911485540e4e276fa1ed6749501fd"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_17/distill.pt",
+      "archived": "immkn_v2/mujoco/seed17/distill.pt",
+      "sha256": "26d86781ff439187534fabe64d473e1e0b0bc3adab494f6960b55d7312fdfee8"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_17/distill_log.json",
+      "archived": "immkn_v2/mujoco/seed17/distill_log.json",
+      "sha256": "d6f67c3c42913159f2bc42697a4a5a515bf2c73ffd7ffb8026b6ff7a3848e9c7"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_17/eval_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/mujoco/seed17/evaluation.json",
+      "sha256": "8a7e2784284f78f1650906ff51ac9e633939d83d55c6448db6079c8ec8ccc2ef"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_17/eval_ft_all_3000/example.npz",
+      "archived": "immkn_v2/mujoco/seed17/example.npz",
+      "sha256": "c2366a7c9835befd9c7481003743443880591f9e9d0bb3facebc90f7c0ee9e2a"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_17/ft_all_3000/finetune_log.json",
+      "archived": "immkn_v2/mujoco/seed17/finetune_log.json",
+      "sha256": "54d94a5fba0a45e8444d283f723e8573382483244010d692b9adf0201ab86abd"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_17/ft_all_3000/finetuned.pt",
+      "archived": "immkn_v2/mujoco/seed17/finetuned.pt",
+      "sha256": "d11ffb60f9f325cbb92ec5a08692a26f7908f30dd4f174d285b0ec6a82b70e2c"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_29/distill.pt",
+      "archived": "immkn_v2/mujoco/seed29/distill.pt",
+      "sha256": "549f090448cba6cfd5591aacdd9f3cf9dd152f1e11e1da97a9a835ec5ad5815b"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_29/distill_log.json",
+      "archived": "immkn_v2/mujoco/seed29/distill_log.json",
+      "sha256": "e8165aa1f218c5d85361708cff38d0494f5c25312ae80c56be8894d7e29c279a"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_29/eval_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/mujoco/seed29/evaluation.json",
+      "sha256": "d33f2782f23eb17669f19ff8ff6d14393cf9da8c76cfc0408cd9236974bf5b9c"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_29/eval_ft_all_3000/example.npz",
+      "archived": "immkn_v2/mujoco/seed29/example.npz",
+      "sha256": "7a01690c5e796c928d9603896a576309520d6dd406e6873e1089b873e07b3f8f"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_29/ft_all_3000/finetune_log.json",
+      "archived": "immkn_v2/mujoco/seed29/finetune_log.json",
+      "sha256": "fb1c844ead86b68cbc17a46ce3487aebf5b844b743941a23ab6fd8f9adb720bf"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_29/ft_all_3000/finetuned.pt",
+      "archived": "immkn_v2/mujoco/seed29/finetuned.pt",
+      "sha256": "7be653234a6cacd38486039bdd218763980521d3f6f43e1f750b5b55506a4ebd"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_41/distill.pt",
+      "archived": "immkn_v2/mujoco/seed41/distill.pt",
+      "sha256": "4a914a7c0c2f33714cad1b8008bf1508423f510a4d3c98c4052e133e68e46d60"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_41/distill_log.json",
+      "archived": "immkn_v2/mujoco/seed41/distill_log.json",
+      "sha256": "55e1a22463d1533cf9152bfadc1ea3af6534a22b61c7d8dff727cc810c31a405"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_41/eval_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/mujoco/seed41/evaluation.json",
+      "sha256": "89007ba04c611b21730d82da80a9f7ed30d1b5dbed73f051a28cc1fb8da291f5"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_41/eval_ft_all_3000/example.npz",
+      "archived": "immkn_v2/mujoco/seed41/example.npz",
+      "sha256": "ec03cba123e906751aba76d597d497590cdd049d737a626d599347e2de04445a"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_41/ft_all_3000/finetune_log.json",
+      "archived": "immkn_v2/mujoco/seed41/finetune_log.json",
+      "sha256": "b6e84657c1670ad12cdebe87f2835bc36be573beeeec72bb7dd43056b0960e9d"
+    },
+    {
+      "original": "runs/immkn_persist_v1/mujoco/seed_41/ft_all_3000/finetuned.pt",
+      "archived": "immkn_v2/mujoco/seed41/finetuned.pt",
+      "sha256": "c3dc81cc4c4a323d0f9b8e0f9c152a669d69c42ff5a32d4bc94045f411f1b25d"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_17/distill.pt",
+      "archived": "immkn_v2/rml/seed17/distill.pt",
+      "sha256": "5a0a594bcb91e9f74a64972b5e37de01225f51a0ec185be8195fe7ce167f160c"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_17/distill_log.json",
+      "archived": "immkn_v2/rml/seed17/distill_log.json",
+      "sha256": "074d4239697f1d06a8738d39954d664a2cc576675f854df54b8a4254acf178f8"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_17/eval_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/rml/seed17/evaluation.json",
+      "sha256": "1ef216ade054501f6fdc9f4316f722d7a95c93f1bf57fe3e6423d04bcda9e639"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_17/eval_ft_all_3000/example.npz",
+      "archived": "immkn_v2/rml/seed17/example.npz",
+      "sha256": "20ffc2874ff5017b3284c2bd6b168dc124a2525cdb29d27b68e0c9b50c298a67"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_17/ft_all_3000/finetune_log.json",
+      "archived": "immkn_v2/rml/seed17/finetune_log.json",
+      "sha256": "dbbb3a3dfbdf607b6bcc1f0a56f68ab298fae349a40c6f3a789de993840f7b59"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_17/ft_all_3000/finetuned.pt",
+      "archived": "immkn_v2/rml/seed17/finetuned.pt",
+      "sha256": "9b138b25f32e39904ab70de350633936fedd147283a7740d34b63dfbb46a5e4a"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_29/distill.pt",
+      "archived": "immkn_v2/rml/seed29/distill.pt",
+      "sha256": "37c450e4090c58864ed2e47147a8bc3c0ac358123eedecc2b11027ba48899f4e"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_29/distill_log.json",
+      "archived": "immkn_v2/rml/seed29/distill_log.json",
+      "sha256": "11541983e68be5f766854094339c78283af176b5fa502329894eb137a61f851f"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_29/eval_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/rml/seed29/evaluation.json",
+      "sha256": "78e8dcba0e61552bf8d6416109afd28db2991f37b92462721cc4d2a9b83d7167"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_29/eval_ft_all_3000/example.npz",
+      "archived": "immkn_v2/rml/seed29/example.npz",
+      "sha256": "fc3534fd8bf637b20a410155ae8738adb7d483b7ba0e7082bcacc8ecd078c841"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_29/ft_all_3000/finetune_log.json",
+      "archived": "immkn_v2/rml/seed29/finetune_log.json",
+      "sha256": "39b0a1ade449c50af959bb60a73db499fae1dfc8001f025fa3bfeb00d4b02b92"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_29/ft_all_3000/finetuned.pt",
+      "archived": "immkn_v2/rml/seed29/finetuned.pt",
+      "sha256": "beed9b8105db0ef8888611ca1c34c2cad833b87744a47c979438af3840e150b4"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_41/distill.pt",
+      "archived": "immkn_v2/rml/seed41/distill.pt",
+      "sha256": "f9de3260e55daecc380a4505c2ffc481fc55ff6bc2b855f5ddfea86d74077f6a"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_41/distill_log.json",
+      "archived": "immkn_v2/rml/seed41/distill_log.json",
+      "sha256": "2fef79c8a73a39cf92e185b1e554e83fd4de62fd3b1647bc97c62bd71c6cf98d"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_41/eval_ft_all_3000/evaluation.json",
+      "archived": "immkn_v2/rml/seed41/evaluation.json",
+      "sha256": "04cfd57cc9ad6916f908ff414148c4702be34dd617c4e54ec3563281b26e1178"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_41/eval_ft_all_3000/example.npz",
+      "archived": "immkn_v2/rml/seed41/example.npz",
+      "sha256": "b77e82391e1a14e76f74c8e338e96e1616c1e5d231e8e280c22299ec1142cbcc"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_41/ft_all_3000/finetune_log.json",
+      "archived": "immkn_v2/rml/seed41/finetune_log.json",
+      "sha256": "1e18fe072384c121ca5169a39b9ef88be0557c4afbdaf3f02e6137ef3c3a2c15"
+    },
+    {
+      "original": "runs/immkn_persist_v1/rml/seed_41/ft_all_3000/finetuned.pt",
+      "archived": "immkn_v2/rml/seed41/finetuned.pt",
+      "sha256": "f15230a9780e3c5b9a78734a284f5d2d3c5bceb4ebb28792ab4cfb80c04f7fcb"
+    }
+  ],
+  "optional_missing": [
+    "runs/neural_baselines/kalmannet/cvct_seed17/eval_cov/evaluation.json",
+    "runs/neural_baselines/kalmannet/cvct_seed29/eval_cov/evaluation.json",
+    "runs/neural_baselines/kalmannet/cvct_seed41/eval_cov/evaluation.json",
+    "runs/neural_baselines/kalmannet/highd_seed17/eval_cov/evaluation.json",
+    "runs/neural_baselines/kalmannet/highd_seed29/eval_cov/evaluation.json",
+    "runs/neural_baselines/kalmannet/highd_seed41/eval_cov/evaluation.json",
+    "runs/immkn_persist_v1/rml/seed_17/eval_cov_ft_all_3000/evaluation.json",
+    "runs/neural_baselines/kalmannet/rml_seed17/eval_cov/evaluation.json",
+    "runs/neural_baselines/joint_qr/rml_seed17/eval_cov/evaluation.json",
+    "runs/immkn_persist_v1/rml/seed_29/eval_cov_ft_all_3000/evaluation.json",
+    "runs/neural_baselines/kalmannet/rml_seed29/eval_cov/evaluation.json",
+    "runs/neural_baselines/joint_qr/rml_seed29/eval_cov/evaluation.json",
+    "runs/immkn_persist_v1/rml/seed_41/eval_cov_ft_all_3000/evaluation.json",
+    "runs/neural_baselines/kalmannet/rml_seed41/eval_cov/evaluation.json",
+    "runs/neural_baselines/joint_qr/rml_seed41/eval_cov/evaluation.json",
+    "runs/immkn_persist_v1/mujoco/seed_17/eval_cov_ft_all_3000/evaluation.json",
+    "runs/neural_baselines/kalmannet/mujoco_seed17/eval_cov/evaluation.json",
+    "runs/neural_baselines/joint_qr/mujoco_seed17/eval_cov/evaluation.json",
+    "runs/immkn_persist_v1/mujoco/seed_29/eval_cov_ft_all_3000/evaluation.json",
+    "runs/neural_baselines/kalmannet/mujoco_seed29/eval_cov/evaluation.json",
+    "runs/neural_baselines/joint_qr/mujoco_seed29/eval_cov/evaluation.json",
+    "runs/immkn_persist_v1/mujoco/seed_41/eval_cov_ft_all_3000/evaluation.json",
+    "runs/neural_baselines/kalmannet/mujoco_seed41/eval_cov/evaluation.json",
+    "runs/neural_baselines/joint_qr/mujoco_seed41/eval_cov/evaluation.json"
+  ],
+  "limitations": "Snapshot of current implementation; budget/augmentation/highD prior issues documented, not silently repaired. runs paths retained for restoration."
+}

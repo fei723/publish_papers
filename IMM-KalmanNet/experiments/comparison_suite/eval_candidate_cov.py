@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from common import BASE, trajectory_metrics
+from common import BASE, load, observation, trajectory_metrics
 from highd_data import load_highd, observation_highd
 from candidates.immkn_persist_v1.model import load_bundle, rollout
 
@@ -25,10 +25,16 @@ def main():
     p.add_argument('--checkpoint', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--name', required=True)
+    p.add_argument('--dataset', default='highd', choices=['highd', 'cvct', 'rml', 'mujoco'])
     p.add_argument('--factory', help='module:entry returning predict_cov(y)->(est,cov); default v2 bundle path')
     a = p.parse_args()
     torch.set_num_threads(1)
-    spec, _, _, test, _ = load_highd(BASE)
+    if a.dataset == 'highd':
+        spec, _, _, test, _ = load_highd(BASE)
+        obs_fn = observation_highd
+    else:
+        spec, _, _, test, _ = load(a.dataset, BASE)
+        obs_fn = observation
     predict_cov = None
     bundle = None
     ctx = False
@@ -43,7 +49,7 @@ def main():
     rows = []
     started = time.time()
     for i, r in enumerate(test):
-        y = observation_highd(r, spec, 81000 + 100 * i)
+        y = obs_fn(r, spec, 81000 + 100 * i)
         row = dict(trajectory=r['id'], trajectory_index=i, failed=False)
         try:
             if predict_cov is not None:
@@ -68,7 +74,7 @@ def main():
             row.update(failed=True, error=str(e))
         rows.append(row)
     (a.output / 'evaluation.json').write_text(json.dumps(dict(
-        method=a.name, dataset='highd', checkpoint=str(a.checkpoint),
+        method=a.name, dataset=a.dataset, checkpoint=str(a.checkpoint),
         nees_protocol='frozen run_final.score semantics: position-block fused cov, skip 2, chi2 df2 95%',
         rows=rows, seconds=time.time() - started), indent=2) + '\n')
     ok = [r for r in rows if not r['failed']]
