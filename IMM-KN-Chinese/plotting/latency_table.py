@@ -5,6 +5,8 @@ import numpy as np
 root=Path(__file__).resolve().parents[1]
 with (root/'results/repeated/timing/steps.csv').open() as f:
     rows=list(csv.DictReader(f))
+with (root/'results/repeated/timing/ens_steps.csv').open() as f:
+    rows.extend(csv.DictReader(f))
 def values(b,k):
     data=[r for r in rows if r['dataset']==b and r['method']==k]
     for seed in ['17','29','41']:
@@ -20,7 +22,7 @@ text=r'''\begin{table}[!htbp]\centering\small
 Method & Mean & P95 & Mean & P95\\
 \midrule
 '''
-for k,name in zip(['IMM_calibrated','IMM_adaptive','knet','split','ours'],['Calibrated IMM','Adaptive IMM','KalmanNet','Split-KalmanNet','IMM-KN']):
+for k,name in zip(['IMM_calibrated','IMM_adaptive','knet','split','ensknets','ours'],['Calibrated IMM','Adaptive IMM','KalmanNet','Split-KalmanNet','EnsKNets','IMM-KN']):
     text+=' & '.join([name]+values('cvct',k)+values('mujoco',k))+r'\\'+'\n'
 text+=r'''\bottomrule
 \end{tabular*}

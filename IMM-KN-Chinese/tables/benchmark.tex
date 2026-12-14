@@ -9,10 +9,11 @@ Adaptive IMM & 10.212 & 21.217 & 10.176\\
 Mismatched IMM & 10.443 & 24.401 & 10.421\\
 KalmanNet & 10.221 $\pm$ 0.041 & 22.935 $\pm$ 0.087 & 11.019 $\pm$ 1.263\\
 Split-KalmanNet & 10.198 $\pm$ 0.003 & 22.685 $\pm$ 0.111 & 10.822 $\pm$ 0.156\\
+EnsKNets & 10.394 $\pm$ 0.021 & 22.359 $\pm$ 0.103 & n/a\\
 Adaptive IMM-EKF ($10R_{\rm cal}$) & n/a & n/a & 9.135\\
 Adaptive IMM-EKF (scaled) & n/a & n/a & 9.364\\
 IMM-KN & 10.046 $\pm$ 0.018 & 20.423 $\pm$ 0.124 & 9.231 $\pm$ 0.141\\
 \bottomrule
 \end{tabular*}
-\par\smallskip\parbox{\linewidth}{\footnotesize Learned methods use the best trained weights on validation data (mean $\pm$ sample SD across three seeds). IMM denotes IMM-EKF on NCLT. The two NCLT-only controls use $0.1Q_{\rm nom}$. The scaled control and IMM-KN share $100R_{\rm cal}$. The scaled control uses the same covariance matching and GPS weighting as IMM-KN.}
+\par\smallskip\parbox{\linewidth}{\footnotesize Learned methods use the best trained weights on validation data (mean $\pm$ sample SD across three seeds). IMM denotes IMM-EKF on NCLT. The two NCLT-only controls use $0.1Q_{\rm nom}$. The scaled control and IMM-KN share $100R_{\rm cal}$. EnsKNets is a task-specific implementation without innovation attention. No matched seven-state NCLT result is available.}
 \end{table}

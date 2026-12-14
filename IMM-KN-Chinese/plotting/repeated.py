@@ -13,13 +13,19 @@ mpl.rcParams.update({'font.family':'DejaVu Serif','font.size':8.2,'axes.titlesiz
  'axes.labelsize':9,'legend.fontsize':7.8,'axes.edgecolor':'#485462','axes.linewidth':.65,
  'axes.grid':True,'grid.color':'#cbd2d8','grid.linestyle':':','grid.linewidth':.55,
  'axes.axisbelow':True,'xtick.labelsize':7.6,'ytick.labelsize':7.6,'pdf.fonttype':42,'mathtext.fontset':'dejavuserif'})
-ids=['IMM_calibrated','IMM_adaptive','IMM_mismatch','knet','split','ours']
-names=dict(zip(ids,['Calibrated IMM','Adaptive IMM','Mismatched IMM','KalmanNet','Split-KalmanNet','IMM-KN']))
+def scores(bank):
+    df=pd.read_csv(data/(bank+'.csv'))
+    if bank=='nclt':return df
+    ens=pd.read_csv(data/(bank+'_ens.csv'))
+    assert set(map(tuple,ens[['seed','record','trial']].values))==set(map(tuple,df.loc[df.method=='ours',['seed','record','trial']].values))
+    return pd.concat([df,ens],ignore_index=True)
+ids=['IMM_calibrated','IMM_adaptive','IMM_mismatch','knet','split','ensknets','ours']
+names=dict(zip(ids,['Calibrated IMM','Adaptive IMM','Mismatched IMM','KalmanNet','Split-KalmanNet','EnsKNets','IMM-KN']))
 names.update(y='Observation',truth='Reference',init='Adaptive IMM-EKF (scaled)')
-color=dict(zip(ids,['#B66B12','#87598D','#CF4938','#00866A','#548AAE','#183F9D']))
+color=dict(zip(ids,['#B66B12','#87598D','#CF4938','#00866A','#548AAE','#A43870','#183F9D']))
 color.update(y='#9299A2',truth='#161E27',init='#008674')
-ls=dict(zip(ids,['--','-.','--',':',(0,(4,2,1,2)),'-']),truth='-',init='-.')
-short=['Cal.','Adapt.','Mis.','KNet','Split','IMM-KN']
+ls=dict(zip(ids,['--','-.','--',':',(0,(4,2,1,2)),(0,(5,2)),'-']),truth='-',init='-.')
+short=['Cal.','Adapt.','Mis.','KNet','Split','Ens.','IMM-KN']
 def finish(f,name):
     for ext in ['png','pdf']:f.savefig(root/'figures'/(name+'.'+ext),dpi=300,bbox_inches='tight',pad_inches=.05)
     plt.close(f)
@@ -30,7 +36,7 @@ def legend(f,keys,n):
        ncol=n,loc='upper center',frameon=False,columnspacing=1.25,handlelength=2.6,handletextpad=.5,borderaxespad=0)
 def dist(bank):
     cv=bank=='cvct'
-    a=pd.read_csv(data/(bank+'.csv')).groupby(['method','record']).mean(numeric_only=True)
+    a=scores(bank).groupby(['method','record']).mean(numeric_only=True)
     f,axs=plt.subplots(1,2,figsize=(7.25,2.68));f.subplots_adjust(wspace=.24,bottom=.15,top=.88)
     for ax,dim in zip(axs,'xy'):
         for j,k in enumerate(ids):
@@ -40,13 +46,13 @@ def dist(bank):
             ax.boxplot(v,positions=[j],widths=.64,showfliers=False,patch_artist=True,
               boxprops=dict(facecolor=mpl.colors.to_rgba(color[k],.18),edgecolor=color[k],lw=.9),
               medianprops=dict(color='#1d2733',lw=1.1),whiskerprops=dict(color=color[k]),capprops=dict(color=color[k]))
-        ax.set_xticks(range(6),short,fontsize=7)
+        ax.set_xticks(range(len(ids)),short,fontsize=6.65)
         ax.set_title('('+('a' if dim=='x' else 'b')+') '+dim.upper()+'-axis RMSE')
         ax.grid(axis='x',visible=False)
     axs[0].set_ylabel('Trajectory RMSE ('+('m' if cv else 'mm')+')')
     finish(f,bank+'_distribution')
 def example(bank):
-    d=np.load(data/(bank+'.npz'));cv=bank=='cvct'
+    d=dict(np.load(data/(bank+'.npz')));d.update(np.load(data/(bank+'_ens.npz')));cv=bank=='cvct'
     f=plt.figure(figsize=(7.25,4.45))
     gs=f.add_gridspec(2,2,left=.096,right=.98,bottom=.1,top=.842,wspace=.31,hspace=.58,height_ratios=[1.18,1])
     a,z,l,r=[f.add_subplot(g) for g in gs]
@@ -55,10 +61,10 @@ def example(bank):
     sw=np.flatnonzero(np.diff(d['mode']))+1
     focus=sw[0]
     region=slice(max(0,focus-6),focus+7)
-    legend(f,['y','truth','IMM_mismatch','knet','split','ours'],3)
+    legend(f,['y','truth','IMM_mismatch','knet','ensknets','ours'],3)
     a.scatter(*(d['y']/scale).T,s=3,c=color['y'],lw=0)
     line(a,*(T/scale).T,'truth')
-    for key in ['y','truth','IMM_mismatch','knet','split','ours']:
+    for key in ['y','truth','IMM_mismatch','knet','ensknets','ours']:
         part=d[key][region]
         if key=='y':z.scatter(*part.T,s=14,fc='none',ec=color['y'],lw=.8)
         else:line(z,*part.T,key)
@@ -72,7 +78,7 @@ def example(bank):
     a.annotate('Detail', (x,y), xytext=(-40,17),textcoords='offset points',fontsize=7,color='#814417',arrowprops=dict(arrowstyle='-',lw=.65,color='#814417'),bbox=dict(fc='white',ec='none',pad=.6))
     w=100 if cv else 5
     for ax,j in zip([l,r],[0,1]):
-        for key in ['IMM_mismatch','knet','split','ours']:
+        for key in ['IMM_mismatch','knet','ensknets','ours']:
             e=(d[key]-T)[:,j]*(1 if cv else 1000)
             line(ax,t[w-1:],np.sqrt(np.convolve(e**2,np.ones(w)/w,'valid')),key)
         if not cv:
@@ -83,25 +89,25 @@ def example(bank):
 for bank in ['cvct','mujoco']:
     dist(bank);example(bank)
 def paired():
-    f,axes=plt.subplots(1,2,figsize=(7.25,2.22),sharey=True)
+    f,axes=plt.subplots(1,2,figsize=(7.25,2.50),sharey=True)
     f.subplots_adjust(left=.197,right=.98,bottom=.22,top=.85,wspace=.12)
     rows=[]
     for j,(ax,bank,mul) in enumerate(zip(axes,['cvct','mujoco'],[1,1000])):
-        a=pd.read_csv(data/(bank+'.csv')).groupby(['method','record']).rmse_position_m.mean()
+        a=scores(bank).groupby(['method','record']).rmse_position_m.mean()
         ax.axvline(0,color='#465667',lw=.85)
         for i,key in enumerate(ids[:-1]):
             v=(a.loc['ours']-a.loc[key]).values*mul
             lo,hi=np.percentile(np.random.default_rng(17).choice(v,(10000,len(v))).mean(1),[2.5,97.5])
             rows.append([bank,key,len(v),sum(v<0),v.mean()/mul,lo/mul,hi/mul])
-            ax.errorbar(v.mean(),4-i,xerr=[[v.mean()-lo],[hi-v.mean()]],color=color[key],fmt='o',ms=4,capsize=3,lw=1.4)
-        ax.set_yticks(range(5),[names[key] for key in ids[:-1]][::-1]);ax.set_ylim(-.6,4.6)
+            ax.errorbar(v.mean(),5-i,xerr=[[v.mean()-lo],[hi-v.mean()]],color=color[key],fmt='o',ms=4,capsize=3,lw=1.4)
+        ax.set_yticks(range(6),[names[key] for key in ids[:-1]][::-1]);ax.set_ylim(-.6,5.6)
         ax.set_title(['(a) CV/CT','(b) Slash MuJoCo'][j])
         ax.set_xlabel('Paired RMSE difference ('+['m','mm'][j]+')')
     pd.DataFrame(rows,columns='bank baseline n wins difference_m lower_m upper_m'.split()).to_csv(data/'paired.csv',index=False)
     finish(f,'paired')
 paired()
 def stats(bank):
-    a=pd.read_csv(data/(bank+'.csv')).fillna(0)
+    a=scores(bank).fillna(0)
     return a.groupby(['method','seed']).rmse_position_m.mean().groupby('method').agg(['mean','std'])*(1000 if bank=='mujoco' else 1)
 def num(v):
     return f"{v['mean']:.3f}"+(r' $\pm$ '+f"{v['std']:.3f}" if np.isfinite(v['std']) else '')
@@ -126,12 +132,12 @@ def nclt():
     np.testing.assert_allclose(mean('Adaptive'),stats('nclt').loc['init','mean'])
     scale_rows=[[r'Adaptive IMM-EKF ($10R_{\rm cal}$)','n/a','n/a',f"{mean('Adaptive_shared'):.3f}"],
                 [r'Adaptive IMM-EKF (scaled)','n/a','n/a',f"{mean('Adaptive'):.3f}"]]
-    rows=[[names[k]]+[num(stats(b).loc[k]) for b in banks] for k in ids]
+    rows=[[names[k]]+['n/a' if b=='nclt' and k=='ensknets' else num(stats(b).loc[k]) for b in banks] for k in ids]
     rows[-1:-1]=scale_rows
     tex('benchmark','Position RMSE on the three test sets.','bench',
         ['Method','CV/CT (m)','MuJoCo (mm)','NCLT (m)'],
         rows,
-        r'Learned methods use the best trained weights on validation data (mean $\pm$ sample SD across three seeds). IMM denotes IMM-EKF on NCLT. The two NCLT-only controls use $0.1Q_{\rm nom}$. The scaled control and IMM-KN share $100R_{\rm cal}$. The scaled control uses the same covariance matching and GPS weighting as IMM-KN.')
+        r'Learned methods use the best trained weights on validation data (mean $\pm$ sample SD across three seeds). IMM denotes IMM-EKF on NCLT. The two NCLT-only controls use $0.1Q_{\rm nom}$. The scaled control and IMM-KN share $100R_{\rm cal}$. EnsKNets is a task-specific implementation without innovation attention. No matched seven-state NCLT result is available.')
     names['IMM_calibrated']='Calibrated IMM-EKF'
     d=np.load(data/'nclt.npz')
     f,axs=plt.subplots(2,3,figsize=(7.25,3.8))
@@ -142,7 +148,7 @@ def nclt():
         a,b=d[f'gap{i}'];mask=d[f'mask{i}']
         t=np.arange(len(mask))+2
         ax=axs[0,i];ax.set_title(date)
-        for key in ids+['init','low','lowinit']:
+        for key in [k for k in ids if k!='ensknets']+['init','low','lowinit']:
             seed=[17,29,41] if key in ('knet','split','ours','low') else [0]
             err=np.array([d[f'{key}{i}_{s}'] for s in seed])
             for s,e in zip(seed,err):

@@ -17,3 +17,4 @@ bash build.sh
 CV/CT 和 MuJoCo 的五类对照来自固定基准的已完成测试，神经对照采用种子 17、29、41。NCLT 对照采用七维误差状态适配结果。IMM-KN 的三组训练与放宽下界对照为本轮复跑。表 4 不含零步权重。各网络训练预算不同。
 本版增加三种子 NCLT 分支干预。表 4 的补充尺度对照来自 scale_calibration.json，恢复窗统计见 outages.csv。
 单步计时数据位于 results/repeated/timing。运行 python3 plotting/latency_table.py 可从原始计时重建表格。计时脚本 plotting/experiment/latency.py 需在原基准工程中运行，使用已训练权重。各方法统一采用 FP64，单模型网络由原 FP32 权重转换。
+EnsKNets 的适配说明见 plotting/experiment/README.md。绘制配对图与分布图时按数据集载入 *_ens.csv，独立核验记录保存在 results/repeated/ens_audit.json。

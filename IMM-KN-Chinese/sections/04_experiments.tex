@@ -20,9 +20,11 @@
 航向增加 $\delta\psi$，零偏按随机游走传播。停止、CV、匀加速（constant acceleration，CA）与 CT 的保持因子依次为 $(0.12,0.15,0)$、$(1,0.18,0)$、$(1,0.24,0.90)$ 和 $(1,0.97,0)$。每个子步融合左右轮平均速度及前一子步内的平均角速度，观测模型分别为 $v$ 和 $\omega+b_\omega$。每秒末引入航向并检查普通 GPS。每个位置观测周期仅接收过去 1 s 内最近的有效定位，过期或失效时标记为缺测。轮速尺度、航向对齐量和位置平移量仅由训练日期估计。估计标定位置协方差时，将训练残差半径截断至其第 95 百分位，验证和测试观测均保留原始偏差。IMM-KN 的解析初始化取名义过程协方差的 0.1 倍和标定位置协方差的 100 倍，初始位置状态协方差仍取标定值。该尺度选择同时影响校正和式~\eqref{eq:match} 的限幅范围，附录~\ref{sec:appendix} 给出了其对有效观测方差下界的影响。
 
 \subsubsection{对照方法与信息边界}
-采用三种解析滤波器和两种单模型神经滤波器作为对照。标定交互多模型滤波器（Calibrated IMM）固定训练数据标定的参数，自适应交互多模型滤波器（Adaptive IMM）依据新息执行协方差匹配。参数失配交互多模型滤波器（Mismatched IMM）用于考察先验偏差的影响。前两组实验将其 $Q$、$R$ 分别缩放至名义值的 0.404 和 0.182 倍，并从均匀狄利克雷分布中逐行抽取转移概率后固定。NCLT 采用交互多模型扩展卡尔曼滤波器（interacting multiple model extended Kalman filter，IMM-EKF），失配组将 $Q$、$R$ 分别缩放至标定值的 0.1 和 10 倍，各模式等概率转移。
+对照方法包括三种解析滤波器、两种单模型神经滤波器和一种神经多模型集成方法。标定交互多模型滤波器（Calibrated IMM）固定训练数据标定的参数，自适应交互多模型滤波器（Adaptive IMM）依据新息执行协方差匹配。参数失配交互多模型滤波器（Mismatched IMM）用于考察先验偏差的影响。前两组实验将其 $Q$、$R$ 分别缩放至名义值的 0.404 和 0.182 倍，并从均匀狄利克雷分布中逐行抽取转移概率后固定。NCLT 采用交互多模型扩展卡尔曼滤波器（interacting multiple model extended Kalman filter，IMM-EKF），失配组将 $Q$、$R$ 分别缩放至标定值的 0.1 和 10 倍，各模式等概率转移。失配对照使用固定的先验扰动，比较各配置在相同观测下的误差。
 
 KalmanNet 和 Split-KalmanNet 采用单模型增益学习结构。在 NCLT 上，两者以七维名义运动轨迹为参考，在误差状态空间学习位置校正。各方法共享测试轨迹、传感器输入和评分区间。位置缺测时跳过位置更新，继续融合本体观测。实测数据另设与 IMM-KN 具有相同噪声尺度、协方差匹配和异常观测调权的解析对照，以区分先验标定与神经修正的作用。
+
+为比较多模型信息的融合方式，在 CV/CT 与 MuJoCo 上引入 Mari 和 Snidaro 提出的无注意力集成方法（Ensemble of KalmanNets，EnsKNets）\cite{ens}。本文按两项任务的运动模型库分别设置两个和四个 KalmanNet 专家。各专家独立训练并固定权重后，由两支长短期记忆网络（long short-term memory，LSTM）分别校正专家状态和估计融合权重。CV/CT 的融合损失包含模式分类辅助项，MuJoCo 仅使用状态监督。IMM-KN 在两项任务中均不使用模式标签。由于两种方法的监督信息与训练成本有所不同，对比反映各自完整配置的性能。实测实验采用七维状态与多速率观测，EnsKNets 的比较范围限于前两项平面跟踪任务。
 
 \subsubsection{评价指标与训练设置}
 设记录 $r$ 上的有效评分集合为 $\mathcal E_r$。以平面位置均方根误差（root mean square error，RMSE）评价，
@@ -62,6 +64,7 @@ NCLT 上，关闭观测方差修正使平均误差从 9.231 m 增至 9.377 m，�
 \paperfig{cvct_example}{fig:cvct}{First CV/CT test trajectory and detail at the first switch (diamond). The lower panels show 100-sample trailing RMSE. Learned estimates use seed 17.}
 
 图~\ref{fig:cvdist} 中的分轴误差分布高度重叠，主要差异在逐轨迹配对后才显现出来。以 Adaptive IMM 为参照，IMM-KN 在 47 条轨迹上降低了位置误差。按真实切换时刻划分，切换窗口内的平均 RMSE 由 10.014 m 降至 9.898 m，其余时刻由 10.279 m 降至 10.098 m。后一区间的绝对降幅更大，表明网络在相邻机动之间的连续跟踪阶段仍能发挥作用。
+相较于 EnsKNets，IMM-KN 在 50 条轨迹中有 49 条的平均位置误差更低，配对 RMSE 差值为 $-0.348$ m，95\% 置信区间为 $[-0.406,-0.294]$ m。表~\ref{tab:bench} 采用完成融合层训练后的验证最优权重。若允许保留等权融合初值，三个种子均选中等权方案，已训练专家的平均测试 RMSE 为 10.370 m，低于学习融合后的 10.394 m。
 \paperfig{cvct_distribution}{fig:cvdist}{Axis-wise RMSE on 50 CV/CT test trajectories. Each dot represents one trajectory. Boxes span the interquartile range, with whiskers extending to the most distant values within 1.5 interquartile ranges.}
 
 \FloatBarrier
@@ -70,6 +73,7 @@ NCLT 上，关闭观测方差修正使平均误差从 9.231 m 增至 9.377 m，�
 \paperfig{mujoco_example}{fig:mujoco}{First Slash MuJoCo test trajectory, first noise realization and training seed 17. The diamond marks the first command change. Dashed vertical lines mark command changes in the five-sample trailing RMSE plots.}
 
 在这一动力学条件下，IMM-KN 在两个方向上均降低了误差分布的中位数（图~\ref{fig:mjdist}）。相较 Calibrated IMM，30 条轨迹中有 27 条的平面位置误差下降，平均 RMSE 由 21.068 mm 降至 20.423 mm。与单模型 Split-KalmanNet 的差值为 2.262 mm，其中包含运动模型库与校正方式的共同影响。固定模型库后的分支干预进一步表明，在线调整过程噪声尺度对该任务的贡献最大。
+在四模型配置下，EnsKNets 的平均位置 RMSE 为 22.359 mm。IMM-KN 在 30 条轨迹上均取得较低误差，配对差值为 $-1.936$ mm，95\% 置信区间为 $[-2.073,-1.788]$ mm。
 \paperfig{mujoco_distribution}{fig:mjdist}{Axis-wise RMSE on 30 Slash MuJoCo test trajectories. Each dot averages the RMSE over three noise realizations and, for learned methods, three training seeds.}
 
 \FloatBarrier
@@ -83,6 +87,7 @@ NCLT 上，关闭观测方差修正使平均误差从 9.231 m 增至 9.377 m，�
 
 \subsubsection{单步推理耗时}
 IMM-KN 在双模型 CV/CT 和四模型 MuJoCo 上的单步平均耗时分别为 \mbox{0.278~ms} 和 \mbox{0.263~ms}。按表~\ref{tab:latency} 所列均值计算，相较于 Adaptive IMM，两者分别增加约 \mbox{0.111~ms} 和 \mbox{0.104~ms}。两组实验中，IMM-KN 的第 95 百分位耗时均低于 \mbox{0.45~ms}，占 \mbox{30~Hz} 更新周期的比例低于 1.4\%，为该平台上 \mbox{10~Hz} 和 \mbox{30~Hz} 的单目标滤波留出了计算余量。
+EnsKNets 为每个运动模型维护独立增益网络，双模型和四模型配置的总参数量分别为 973050 和 1812724，其单步平均耗时分别为 0.318 和 0.556 ms。IMM-KN 共享循环记忆，模型数量增加时主要扩展新息输入与转移修正输出。两项任务中，参数量的差异大于耗时的差异，解析递推和算子调用同样占用计算时间。
 \input{tables/latency}
 
 \subsection{观测方差下界与跨日期泛化}\label{sec:floor}
