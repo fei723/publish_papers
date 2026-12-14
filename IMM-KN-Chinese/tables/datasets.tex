@@ -1,0 +1,13 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Data sources and record-level partitions.}\label{tab:data}
+\begin{tabularx}{\linewidth}{@{}lXlrrr@{}}
+\toprule
+Dataset & Position observations & Split unit & Train & Validation & Test\\
+\midrule
+CV/CT & Synthetic trajectory and noise & Trajectory & 20 & 8 & 50\\
+Slash MuJoCo & Simulated motion with added noise & Trial & 30 & 6 & 30\\
+NCLT & Recorded GPS, wheels and IMU & Date & 22 & 2 & 3\\
+\bottomrule
+\end{tabularx}
+\end{table}

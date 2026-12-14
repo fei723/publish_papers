@@ -1,0 +1,40 @@
+\appendix
+\section{验证实验的参数与初始化}\label{sec:appendix}
+各模式以均匀权重启动，循环记忆与上一融合修正量初始为零。CV/CT 使用第二帧量测初始化位置、速度置零，初始协方差取 $I_4$，从第三帧开始递推。实测数据的位置由首个有效 GPS 读数初始化，速度、航向、转率取对应时刻的本体观测，偏置与加速度初值为零。以下数值均按正文状态顺序和国际单位制给出。
+
+NCLT 的标定位置协方差 $R_{\rm cal}$ 及名义转移矩阵分别为
+\begin{equation}
+ R_{\rm cal}\simeq
+ \begin{bmatrix}16.3812&-0.9091\\-0.9091&11.0103\end{bmatrix}\ \mathrm{m}^2,
+ \qquad
+ \Pi_0=
+ \begin{bmatrix}
+ 0.955&0.020&0.020&0.005\\
+ 0.005&0.952&0.023&0.020\\
+ 0.012&0.073&0.890&0.025\\
+ 0.003&0.042&0.015&0.940
+ \end{bmatrix}.
+\end{equation}
+行列依次对应停止、CV、CA 和 CT。初始状态协方差为分块对角矩阵，位置块取 $R_{\rm cal}$，其余五个分量的标准差依次为 $0.15,0.25,0.12,0.02,0.4$。轮速、角速度及航向量测的名义标准差依次为 $0.075,0.12,0.35$。对第 $j$ 个模式，令
+\begin{equation}
+ \sigma_j=[0.035,\,0.035,\,\sigma_{v,j},\,0.012,\,\sigma_{\omega,j},\,0.00035,\,\sigma_{a,j}]\T,
+ \qquad Q_{0,j}=0.1\diag(\sigma_j\odot\sigma_j).
+\end{equation}
+将每个模式对应的三个标准差按行排列，有
+\begin{equation}
+ \big[\sigma_{v,j},\sigma_{\omega,j},\sigma_{a,j}\big]_{j=1}^{4}
+ =\begin{bmatrix}
+ 0.025&0.025&0.03\\
+ 0.067&0.045&0.03\\
+ 0.10&0.08&0.46\\
+ 0.15&0.17&0.03
+ \end{bmatrix}.
+\end{equation}
+每个位置观测周期共用一组神经预测参数，每个物理子步根据最新模式概率重新计算混合权重。
+
+由 $R_0=100R_{\rm cal}$ 和式~\eqref{eq:match} 可得，对任一坐标轴 $d$ 均有
+\begin{equation}
+ (B_k)_{dd}\geq 10(R_{\rm cal})_{dd},\qquad
+ (R_k^{\rm eff})_{dd}\geq (10/e)(R_{\rm cal})_{dd}.
+\end{equation}
+第一式由基准初值与限幅下界递推得到，第二式使用神经方差倍率下界及 $\rho_k\geq1$。以标定协方差为参照，将式~\eqref{eq:match} 中的下界由 $0.1r_0$ 调整为 $0.001r_0$，则两式的系数分别降至 $0.1$ 和 $0.1/e$。此时方差可降至标定值以下。第~\ref{sec:floor} 节通过配对实验考察该调整对定位误差的影响。

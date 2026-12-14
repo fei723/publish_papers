@@ -1,0 +1,131 @@
+\section{基于有界残差学习的 IMM-KN}
+\subsection{双输出头的因果递推}
+图~\ref{fig:overview} 给出一个采样周期内的计算顺序。设 $h_{k-1}\in\R^{24}$ 为上一观测周期的循环记忆。预测头从 $h_{k-1}$ 同时产生过程噪声尺度和模式转移修正。各局部滤波器随后完成交互与预测。获得当前新息后，共享门控循环单元（gated recurrent unit，GRU）\cite{gru} 更新记忆，观测头再由 $h_k$ 计算位置观测的权重。故当前观测只能影响本次校正及以后的预测。两个输出头共享时序表示，局部模式各自保留解析滤波状态。
+\paperfig{signal}{fig:overview}{Overall architecture and causal timing of IMM-KalmanNet.}
+
+\subsection{因果差分与观测可用性}
+设 $l(k)$ 为 $k$ 之前最近一次有效位置观测的采样时刻，$g_k=k-l(k)$。令 $\mathcal P$ 将局部状态映射为按 $[p_x,p_y,v_x,v_y]\T$ 排列的平面运动状态。对极坐标速度表示，以 $v\cos\psi$ 与 $v\sin\psi$ 计算两个速度分量。定义前两组特征为
+\begin{equation}
+ (F_{1,k},F_{2,k})=
+ \begin{cases}
+ \big((y_k-y_{l(k)})/g_k,\ [\nu_1\T,\ldots,\nu_n\T]\T\big),&m_k=1,\\
+ (\mathbf 0_2,\mathbf 0_{2n}),&m_k=0 .
+ \end{cases}
+ \label{eq:features}
+\end{equation}
+$F_1$ 描述平均每个观测周期的位置增量。观测恢复时，分母随缺测持续时间增加，从而将跨越多个周期的位移折算为平均增量。$F_2$ 保留各模型新息的幅值、方向和排列顺序。相同观测条件下，两模式新息之差恰为相应预测观测之差，因此这一组特征还携带模型间的分歧信息。
+
+为描述融合状态对参考预测的偏离，记 $x_k^\circ$ 和 $\omega_{i,k}^\circ$ 为当前观测周期最后一个物理预测步开始前的融合状态和模式权重。将同一 $x_k^\circ$ 分别按各运动规律传播，构造
+\begin{equation}
+ x_k^{\mathrm{ref}}=\sum_i\omega_{i,k}^\circ\,\mathcal P\!\left(f_i(x_k^\circ,a_k)\right),
+ \qquad F_{3,k}=\mathcal P(\hat x_{k-1})-x_{k-1}^{\mathrm{ref}} .
+ \label{eq:ref}
+\end{equation}
+对于单步线性模型，$x_k^\circ=\hat x_{k-1}$，$\omega_{i,k}^\circ=\mu_{i,k-1}$。对多速率融合，参考预测只跨越最后一个物理子步，使其与校正后的平面状态在同一时刻比较。该差值还包含模式重加权和本体观测更新的影响，通常不等于某一局部模型的 $K_j\nu_j$。首个观测周期令 $F_3=\mathbf 0_4$。
+
+其余三组特征分别为 $F_{4,k}=u_k$、$F_{5,k}=m_k$ 和 $F_{6,k}=\log(1+g_k)$。其中 $u_k$ 是位置更新前的模式权重向量。有效标志使零新息和缺失观测具有不同表示。连续有效时 $g_k=1$，发生缺测时仍累计间隔，接收有效观测后重新计数。拼接后逐分量压缩，
+\begin{equation}
+ b_k=\operatorname{asinh}\!\left([F_{1,k}\T,F_{2,k}\T,F_{3,k}\T,F_{4,k}\T,F_{5,k},F_{6,k}]\T\right),
+ \quad h_k=\operatorname{GRU}(b_k,h_{k-1}).
+ \label{eq:gru}
+\end{equation}
+输入维数为 $2+2n+4+n+1+1=8+3n$。反双曲正弦函数在原点附近近似线性，且对大幅值分量的增长较慢。该变换不依赖待估计的噪声协方差。图~\ref{fig:features} 示意各组输入的时序关系。
+\paperfig{heads}{fig:features}{Causal feature encoding and timing of the two residual heads.}
+
+\subsection{模式转移与过程噪声的联合修正}
+令 $W_p\in\R^{(1+n^2)\times24}$，$\beta_p\in\R^{1+n^2}$，按固定行次序展开矩阵。预测头定义为
+\begin{equation}
+ [\delta q_k,\operatorname{vec}(\Delta A_k)\T]\T
+ =\tanh(W_ph_{k-1}+\beta_p).
+\end{equation}
+对第 $i$ 个源模式，以名义转移矩阵 $\Pi_0$ 的对应行作为基准。过程协方差与转移概率按下式更新，
+\begin{equation}
+ Q_{j,k}=e^{\delta q_k}Q_{0,j},\qquad
+ \tilde\pi_{ij,k}=\frac{\pi^0_{ij}\exp(\Delta A_{ij,k})}
+ {\sum_{\ell=1}^{n}\pi^0_{i\ell}\exp(\Delta A_{i\ell,k})}.
+ \label{eq:pi}
+\end{equation}
+共享一个过程尺度保留不同模式的名义协方差形状，限制了同时改变所有模式方向性误差的自由度。对任意两个正的名义转移概率，有
+\begin{equation}
+ \log\frac{\tilde\pi_{ij,k}}{\tilde\pi_{i\ell,k}}
+ -\log\frac{\pi^0_{ij}}{\pi^0_{i\ell}}
+ =\Delta A_{ij,k}-\Delta A_{i\ell,k}\in(-2,2).
+ \label{eq:odds}
+\end{equation}
+因此校正后每行元素非负且和为一，同一行内的转移优势比相对名义值至多改变 $e^2$ 倍。若先验将某一真实转移的概率设为零，式~\eqref{eq:pi} 也无法恢复这一转移。本文使用正元素名义矩阵。
+
+\subsection{观测协方差修正与代数约束}
+设 $B_k\succ0$ 为本次校正前的观测协方差基准，初值 $B_1=R_0\succ0$。由当前循环记忆产生两个方向的对数方差修正量，
+\begin{equation}
+ \delta r_k=\tanh(W_rh_k+\beta_r),\quad
+ D_k=\diag\!\left(\exp(\delta r_k/2)\right),\quad R_k=D_kB_kD_k .
+ \label{eq:r}
+\end{equation}
+$W_r\in\R^{2\times24}$，$\beta_r\in\R^2$。各模式共享同一 $R_k$，使其在统一的观测噪声假设下比较预测误差。两个轴的方差相对各自基准值均位于 $(e^{-1},e)$ 倍范围内。由于 $D_k$ 可逆，对任意非零向量 $a$ 均有
+\begin{equation}
+ a\T R_k a=(D_ka)\T B_k(D_ka)>0 .
+\end{equation}
+这给出了正定性保持条件。若 $B_k$ 含非零互协方差，正对角合同变换还保留其相关系数。该倍率约束逐轴作用于方差。
+
+在实测卫星定位融合中，额外采用跨模式的残差尺度调节。令 $\bar\nu_k=\sum_j u_{j,k}\nu_j$，取
+\begin{equation}
+ C_k=R_k+\sum_j u_{j,k}U_j,\qquad
+ \rho_k=\max\!\left(1,\frac{\sqrt{\bar\nu_k\T C_k^{-1}\bar\nu_k}}{2.5}\right),
+ \qquad R_k^{\mathrm{eff}}=\rho_k R_k .
+ \label{eq:robust}
+\end{equation}
+其余场景取 $\rho_k=1$。$C_k$ 是计算尺度的参考矩阵，未包含各模式预测均值的离散项。式~\eqref{eq:robust} 可以进一步放大协方差，故前述方差倍率界只对神经修正成立。由于 $h_k$ 和 $\rho_k$ 使用了当前新息，式~\eqref{eq:score} 对应依赖观测的高斯形式评分。所得 $\mu_k$ 为归一化融合权重，其概率校准程度需独立评价。
+
+在位置校正后，按新息二阶矩与预测协方差之差更新下一观测周期的基准。令 $\operatorname{diagv}$ 提取对角向量，$r_0=\operatorname{diagv}(R_0)$，$\odot$ 表示逐元素乘积，则
+\begin{align}
+ e_k^R &=\sum_j\mu_{j,k}\big[\nu_j\odot\nu_j-\operatorname{diagv}(U_j)\big],\\
+ B_{k+1}&=
+ \begin{cases}
+ 0.98B_k+0.02\diag\big(\clip(e_k^R,0.1r_0,10r_0)\big), &m_k=1,\\
+ B_k,&m_k=0 .
+ \end{cases}
+ \label{eq:match}
+\end{align}
+正下界与凸组合保证 $B_{k+1}$ 正定。若局部先验协方差半正定，式~\eqref{eq:gain} 中的 $S_j$ 正定，式~\eqref{eq:joseph} 中的两项均半正定。由此，神经网络在训练和推理期间均保留了计算解析增益所需的矩阵性质。
+
+\subsection{多模型并行递推与状态融合}
+各分支从同一组历史后验量构造自己的条件初值。分支完成预测后汇集新息，调用一次 GRU，再将共享观测协方差分发给各分支。若位置缺测，仍递推记忆和运动模型，跳过依赖当前位置的增益、似然和基准更新。算法~\ref{alg:immkn} 给出逐观测周期推理流程。
+\begin{algorithm}[!htbp]
+\small
+\caption{Causal inference in IMM-KalmanNet.}\label{alg:immkn}
+\begin{algorithmic}[1]
+\Require Previous mode bank, memory, covariance base, feature history and available sensor data
+\Ensure Fused estimate $\hat x_k$, mode weights $\mu_k$ and recurrent state
+\State Compute $\widetilde\Pi_k$ and $Q_{j,k}$ from $h_{k-1}$ using \eqref{eq:pi}.
+\For{each physical substep in observation interval $k$}
+  \State Before the last prediction, form $x_k^{\mathrm{ref}}$ using \eqref{eq:ref}.
+  \State Mix all modes, propagate each branch and process available local sensor readings.
+\EndFor
+\State Collect the position priors and construct $F_{1,k},\ldots,F_{6,k}$.
+\State Update $h_k$ by \eqref{eq:gru}.
+\If{$m_k=1$}
+  \State Compute the shared $R_k^{\mathrm{eff}}$ from \eqref{eq:r} and the sensor-specific scale.
+  \State Compute the gains, Joseph updates and normalized mode scores by \eqref{eq:gain}--\eqref{eq:score}.
+  \State Update $B_{k+1}$ using \eqref{eq:match} and store the valid observation.
+\Else
+  \State Retain the position priors, set $\mu_k=u_k$ and keep $B_{k+1}=B_k$.
+\EndIf
+\State Fuse the mode estimates and store $\mathcal P(\hat x_k)-x_k^{\mathrm{ref}}$ for the next interval.
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{分段训练与误差目标}
+设第 $b$ 个片段中参与监督的时刻集合为 $\mathcal T_b$，位置误差为 $e_t=\hat p_t-p_t^\ast$，片段平均误差为 $\bar e_b=|\mathcal T_b|^{-1}\sum_{t\in\mathcal T_b}e_t$。仅降低逐点误差可能掩盖连续同向偏移。取当前片段和至多三个历史片段构成集合 $\mathcal B_b$，定义
+\begin{equation}
+ d_b=\frac{\bar e_b+\sum_{i\in\mathcal B_b\setminus\{b\}}\operatorname{sg}(\bar e_i)}{|\mathcal B_b|},\qquad
+ L_b=\sqrt{\frac{|\mathcal T_b|^{-1}\sum_{t\in\mathcal T_b}\|e_t\|^2+\epsilon}{s}}
+ +0.35\sqrt{\frac{\|d_b\|^2+\epsilon}{s}} .
+\end{equation}
+其中 $\operatorname{sg}$ 表示梯度截断（stop-gradient），$\epsilon=10^{-6}$，$s$ 为标定位置协方差的迹。实测数据采用放大前的标定协方差计算 $s$。第一项衡量片段内的均方根误差，第二项针对跨段偏移。对于同等幅值的误差，正负交替时第二项较小，连续同向时较大。总目标为
+\begin{equation}
+ \mathcal L=\mathbb E_{\rm batch}[L_b]+0.01\,\mathbb E_{\rm batch,time}
+ \left[\frac{\delta q_k^2+\|\Delta A_k\|_F^2}{1+n^2}
+       +\frac{\|\delta r_k\|_2^2}{2}\right].
+ \label{eq:loss}
+\end{equation}
+正则项作用于两个输出头的有界修正量，包含缺测时未用于位置更新的输出。采用截断时间反向传播（truncated backpropagation through time，TBPTT）\cite{bptt}，在片段间传递模式状态、协方差、记忆与观测历史，在新轨迹窗口开始时重置。两个输出头的权重和偏置均以零初始化，使初始递推与保留协方差匹配的解析模型相同。对 $d=8+3n$ 维输入和 $h=24$ 维记忆，可训练参数量为 $3h(d+h+2)+(h+1)(n^2+3)$，双模型和四模型分别为 3055 和 3787。

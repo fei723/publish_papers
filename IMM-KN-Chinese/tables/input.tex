@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Single-seed validation RMSE for feature screening.}\label{tab:input}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+&\multicolumn{2}{c}{CV/CT}&\multicolumn{2}{c}{NCLT}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Variant & Active inputs & RMSE (m) & Active inputs & RMSE (m)\\
+\midrule
+Analytical initialization & --- & 10.387 & --- & 6.193\\
+Extended state differences & 22 & 10.167 & 36 & 7.015\\
+Innovations and mask only & 5 & 10.152 & 9 & 7.001\\
+IMM-KN & 14 & 10.147 & 20 & 7.009\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\footnotesize Seed 17. Learned rows use the best nonzero validation checkpoint. Active inputs count unmasked channels. The analytical row uses zero residuals. Lower is better.}
+\end{table}

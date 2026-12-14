@@ -1,0 +1,54 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx}
+\usepackage{unicode-math}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\setmathfont{texgyretermes-math.otf}
+\usepackage{algorithm,algpseudocode,caption,enumitem,xcolor,cite,fancyhdr}
+\usepackage[section]{placeins}
+\definecolor{navy}{HTML}{173D5E}
+\definecolor{rulegray}{HTML}{B2C4D0}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={基于有界残差学习的神经辅助交互多模型状态估计方法}}
+\ctexset{section={format=\large\bfseries\color{navy},beforeskip=14pt,afterskip=6pt},subsection={format=\normalsize\bfseries,beforeskip=10pt,afterskip=4pt},subsubsection={format=\normalsize\bfseries,beforeskip=8pt,afterskip=3pt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{navy}IMM-KalmanNet}\fancyhead[R]{\small 神经辅助交互多模型状态估计}\fancyfoot[C]{\thepage}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt}
+\linespread{1.12}
+\setlist{nosep,leftmargin=2em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\figurename}{Fig.}\renewcommand{\tablename}{Table}
+\renewcommand{\refname}{参考文献}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{9pt}
+\newcommand{\paperfig}[3]{%
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.99\linewidth]{figures/#1.pdf}
+\caption{#3}\label{#2}\end{figure}}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.72}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sm}{\operatorname{softmax}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_preliminaries}
+\input{sections/03_methodology}
+\input{sections/04_experiments}
+\input{sections/05_conclusion}
+\input{sections/appendix}
+\FloatBarrier
+\begingroup\small
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+\end{document}

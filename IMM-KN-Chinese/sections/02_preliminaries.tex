@@ -1,0 +1,58 @@
+\section{问题描述与预备知识}
+\subsection{随机切换系统与可用信息}
+设模式变量 $s_k\in\{1,\ldots,n\}$，状态 $x_k\in\R^{d_x}$，位置观测 $y_k\in\R^2$。给定模式 $s_k=j$，离散系统满足
+\begin{equation}
+ x_k=f_j(x_{k-1},a_k)+w_{j,k},\qquad y_k=H_jx_k+v_{j,k}.
+ \label{eq:system}
+\end{equation}
+其中 $a_k$ 表示预测时已知的外部输入，无控制输入时省略。名义模型中，过程噪声 $w_{j,k}$ 与位置观测噪声 $v_{j,k}$ 为相互独立的零均值白噪声，协方差分别为 $Q_{0,j}$ 与 $R_0$。以下以高斯模型构造局部更新。实测噪声可能偏离该假设。轮速等本体传感器在本文中按独立观测通道处理。
+
+令 $m_k=1$ 表示位置观测可用，$m_k=0$ 表示缺测。以 $\mathcal I_{k-1}$ 表示上一位置观测周期结束时的全部可用信息，$\mathcal I_k^-$ 表示处理完当前观测周期内的本体观测、尚未引入当前位置观测时的信息，$\mathcal I_k$ 为位置校正后的信息。无本体观测时，预测只依赖历史状态和已知输入。本文的目标是由 $\mathcal I_k$ 递推估计状态及模式权重，减小平面位置的期望平方误差。训练参考轨迹不属于推理信息集。
+
+\subsection{条件混合与状态预测}
+记 $\pi_{ij,k}$ 为从模式 $i$ 转入模式 $j$ 的条件概率，$\mu_{i,k-1}$ 为上一时刻的归一化模式权重。以下先考虑每个位置观测周期只包含一次预测的系统。为简化记号，省略当前时标，以上标 $\mathrm{old}$表示上一时刻的后验量。目标模式的预测概率与条件混合权重分别为
+\begin{equation}
+ c_j=\sum_{i=1}^{n}\mu_i^{\mathrm{old}}\pi_{ij,k},\qquad
+ w_{i\mid j}=\frac{\mu_i^{\mathrm{old}}\pi_{ij,k}}{c_j}.
+ \label{eq:mix}
+\end{equation}
+当转移矩阵各元素严格为正时，$c_j>0$。令 $d_{ij}=\hat x_i^{\mathrm{old}}-\bar x_j$，则条件初值为
+\begin{align}
+ \bar x_j&=\sum_i w_{i\mid j}\hat x_i^{\mathrm{old}},\\
+ \bar P_j&=\sum_i w_{i\mid j}\big(P_i^{\mathrm{old}}+d_{ij}d_{ij}\T\big).
+ \label{eq:covmix}
+\end{align}
+式~\eqref{eq:covmix} 的第二项保留不同模式均值之间的离散程度。各模式按自身动力学进行传播。对非线性系统，采用扩展卡尔曼滤波（extended Kalman filter，EKF）的一阶近似，记 $A_j$ 为 $f_j$ 在 $\bar x_j$ 处的状态雅可比矩阵，则
+\begin{equation}
+ \hat x_j^-=f_j(\bar x_j,a_k),\qquad P_j^-=A_j\bar P_jA_j\T+Q_{j,k}.
+ \label{eq:predict}
+\end{equation}
+下文将采用 EKF 局部滤波器的 IMM 记为 IMM-EKF。若一个观测周期包含多次传播，每个子步均执行式~\eqref{eq:mix} 至式~\eqref{eq:predict}，再融合相应的本体观测。统一以 $\hat x_j^-,P_j^-,u_{j,k}$ 表示位置校正前的状态、协方差和模式权重。无本体观测时 $u_{j,k}=c_j$。
+
+\subsection{观测更新与模式融合}
+当 $m_k=1$ 时，定义新息 $\nu_j$、观测空间中的预测协方差 $U_j$、新息协方差 $S_j$ 及增益 $K_j$ 为
+\begin{equation}
+ \nu_j=y_k-H_j\hat x_j^-,\quad U_j=H_jP_j^-H_j\T,\quad
+ S_j=U_j+R_k^{\mathrm{eff}},\quad K_j=P_j^-H_j\T S_j^{-1}.
+ \label{eq:gain}
+\end{equation}
+本文各模式共享同一位置观测通道。记 $J_j=I-K_jH_j$，采用 Joseph 形式更新局部协方差，
+\begin{equation}
+ \hat x_j=\hat x_j^-+K_j\nu_j,\qquad
+ P_j=J_jP_j^-J_j\T+K_j R_k^{\mathrm{eff}} K_j\T .
+ \label{eq:joseph}
+\end{equation}
+在高斯假设下，忽略各模式共有的常数项，定义
+\begin{equation}
+ \ell_j=-\tfrac12\big(\log\det S_j+\nu_j\T S_j^{-1}\nu_j\big),\qquad
+ \mu_{j,k}=\frac{u_{j,k}\exp(\ell_j)}{\sum_i u_{i,k}\exp(\ell_i)} .
+ \label{eq:score}
+\end{equation}
+缺少位置观测时，令 $\hat x_j=\hat x_j^-$、$P_j=P_j^-$、$\mu_{j,k}=u_{j,k}$。最后，欧氏分量按 $\hat x_k=\sum_j\mu_{j,k}\hat x_j$ 融合。航向角 $\psi$ 采用圆均值
+\begin{equation}
+ \hat\psi_k=\operatorname{atan2}\Big(\sum_j\mu_{j,k}\sin\hat\psi_j,\ \sum_j\mu_{j,k}\cos\hat\psi_j\Big).
+\end{equation}
+交互混合也采用圆均值并将角度差折回主值区间。下一步保留各分支的状态与协方差，以维持不同运动假设的条件分布。
+
+\subsection{神经辅助校正的参数选择}
+单模型 KalmanNet 由循环网络估计增益，并保留 $\hat x_k=\hat x_k^-+K_k\nu_k$ 的校正形式\cite{knet}。多模型滤波还要求同一组新息在模式之间可比较。以任意正数同时放大 $P^-$ 与 $R$，增益保持不变，式~\eqref{eq:score} 的二次项却随之变化。因此，仅由一个给定增益不能唯一确定模式评分所需的协方差尺度。本文选择学习转移对数权重与噪声尺度，使同一 $S_j$ 同时参与增益计算和模式评分。

@@ -1,0 +1,14 @@
+\begin{table}[!htbp]\centering\small
+\caption{Position RMSE after disabling individual residual outputs at inference.}\label{tab:heads}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Disabled correction & CV/CT (m) & MuJoCo (mm) & NCLT (m)\\
+\midrule
+Transition logits $\Delta A$ & 10.065 $\pm$ 0.017 & 20.489 $\pm$ 0.132 & 9.250 $\pm$ 0.173\\
+Process scale $\delta q$ & 10.086 $\pm$ 0.015 & 20.895 $\pm$ 0.055 & 9.188 $\pm$ 0.173\\
+Measurement scale $\delta r$ & 10.111 $\pm$ 0.015 & 20.765 $\pm$ 0.124 & 9.377 $\pm$ 0.050\\
+None (full IMM-KN) & 10.046 $\pm$ 0.018 & 20.423 $\pm$ 0.124 & 9.231 $\pm$ 0.141\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\footnotesize Weights are frozen. Each row uses the same three training seeds and test observations.}
+\end{table}

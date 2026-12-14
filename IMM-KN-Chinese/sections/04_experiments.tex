@@ -1,0 +1,111 @@
+\section{实验与结果分析}
+\subsection{实验设置与统一对照协议}
+各组实验依次考察运动模型切换、执行器动力学和真实定位误差对状态估计的影响。表~\ref{tab:data} 给出数据划分。前两组在已知轨迹上生成位置观测，第三组直接使用同步采集的传感器记录。
+\input{tables/datasets}
+
+\subsubsection{数据来源与运动模型}
+\textbf{合成切换轨迹。} 匀速直线运动（constant velocity，CV）与协调转弯（coordinated turn，CT）共享状态 $[p_x,v_x,p_y,v_y]\T$。每条轨迹含 2500 个时刻，间隔为 1 s，由 CV 起始，每步以 0.1 的概率切换，CT 角速度为 0.04 rad/s。每轴初始位置在 $[1000,3000]$ m 内均匀抽取，初始速度在 $[0,15]$ m/s 内均匀抽取。每条轨迹独立抽取过程噪声系数 $q\sim\mathcal U(0,1)$ 和位置噪声方差 $r\sim\mathcal U(100,200)$，生成协方差分别为 $qI_4$ 与 $rI_2$。滤波端采用训练轨迹标定的过程协方差、$150I_2$ 的位置协方差和对角元为 0.95 的转移矩阵。因此滤波器未直接获得各条轨迹的生成参数。
+
+\textbf{机器人动力学轨迹。} Slash 双轮足机器人在多关节接触动力学仿真平台（Multi-Joint dynamics with Contact，MuJoCo）\cite{mujoco} 中生成平面参考轨迹。以 10 Hz 采样，并为位置叠加各轴标准差为 0.02 m 的独立高斯噪声。候选模型包括 CV、转率分别为 $+2$ 和 $-2$ rad/s 的 CT 及速度衰减系数为 0.2 的模型。由于底盘存在惯性和执行延迟，控制指令类别只用于划分运动区间，不参与瞬时模式分类评分。
+
+\textbf{真实传感器融合。} 密歇根大学北校区长期数据集（North Campus Long-Term Dataset，NCLT）\cite{nclt} 提供跨日期采集的全球定位系统（Global Positioning System，GPS）、轮速及惯性测量单元（inertial measurement unit，IMU）信息。验证日期为 2013 年 1 月 10 日和 2 月 23 日，测试日期为 2012 年 11 月 4 日、11 月 16 日及 2013 年 4 月 5 日，其余 22 天用于训练。该划分沿用前期研究的测试日期，构成固定基准复评。
+
+实测状态取 $[p_N,p_E,v,\psi,\omega,b_\omega,a]\T$，分别表示北向和东向位置、速度、航向、转率、陀螺零偏和纵向加速度。每隔 $\Delta=0.2$ s 传播一次。对各模式的保持因子 $(\lambda_v,\lambda_\omega,\lambda_a)$，定义
+\begin{align}
+ v'&=\lambda_v v+\Delta\lambda_a a,\quad \omega'=\lambda_\omega\omega,\quad a'=\lambda_a a,\\
+ \delta\psi&=\Delta(\omega+\omega')/2,\qquad
+ p'=p+\tfrac{\Delta}{2}(v+v')
+ \begin{bmatrix}\cos(\psi+\delta\psi/2)\\ \sin(\psi+\delta\psi/2)\end{bmatrix}.
+\end{align}
+航向增加 $\delta\psi$，零偏按随机游走传播。停止、CV、匀加速（constant acceleration，CA）与 CT 的保持因子依次为 $(0.12,0.15,0)$、$(1,0.18,0)$、$(1,0.24,0.90)$ 和 $(1,0.97,0)$。每个子步融合左右轮平均速度及前一子步内的平均角速度，观测模型分别为 $v$ 和 $\omega+b_\omega$。每秒末引入航向并检查普通 GPS。每个位置观测周期仅接收过去 1 s 内最近的有效定位，过期或失效时标记为缺测。轮速尺度、航向对齐量和位置平移量仅由训练日期估计。估计标定位置协方差时，将训练残差半径截断至其第 95 百分位，验证和测试观测均保留原始偏差。IMM-KN 的解析初始化取名义过程协方差的 0.1 倍和标定位置协方差的 100 倍，初始位置状态协方差仍取标定值。该尺度选择同时影响校正和式~\eqref{eq:match} 的限幅范围，附录~\ref{sec:appendix} 给出了其对有效观测方差下界的影响。
+
+\subsubsection{对照方法与信息边界}
+采用三种解析滤波器和两种单模型神经滤波器作为对照。标定交互多模型滤波器（Calibrated IMM）固定训练数据标定的参数，自适应交互多模型滤波器（Adaptive IMM）依据新息执行协方差匹配。参数失配交互多模型滤波器（Mismatched IMM）用于考察先验偏差的影响。前两组实验将其 $Q$、$R$ 分别缩放至名义值的 0.404 和 0.182 倍，并从均匀狄利克雷分布中逐行抽取转移概率后固定。NCLT 采用交互多模型扩展卡尔曼滤波器（interacting multiple model extended Kalman filter，IMM-EKF），失配组将 $Q$、$R$ 分别缩放至标定值的 0.1 和 10 倍，各模式等概率转移。
+
+KalmanNet 和 Split-KalmanNet 采用单模型增益学习结构。在 NCLT 上，两者以七维名义运动轨迹为参考，在误差状态空间学习位置校正。各方法共享测试轨迹、传感器输入和评分区间。位置缺测时跳过位置更新，继续融合本体观测。实测数据另设与 IMM-KN 具有相同噪声尺度、协方差匹配和异常观测调权的解析对照，以区分先验标定与神经修正的作用。
+
+\subsubsection{评价指标与训练设置}
+设记录 $r$ 上的有效评分集合为 $\mathcal E_r$。以平面位置均方根误差（root mean square error，RMSE）评价，
+\begin{equation}
+ E_r=\sqrt{\frac{1}{|\mathcal E_r|}\sum_{t\in\mathcal E_r}
+ \|\hat p_{r,t}-p_{r,t}^{\ast}\|_2^2},\qquad
+ \bar E=\frac{1}{N}\sum_{r=1}^N E_r .
+\end{equation}
+不同记录等权，每个训练种子产生一个 $\bar E$。确定性方法在固定观测下只报告记录均值。记录开头的两个位置观测周期不计分，GPS 缺测期间只要存在参考轨迹仍计入误差。合成模式切换窗口取切换时刻及随后两步，重叠窗口取并集。为保持配对关系，同一条 MuJoCo 轨迹的三次独立加噪结果先取均值，CV/CT 每条轨迹使用一组独立噪声。神经方法按随机种子 17、29、41 独立训练，表中报告各次训练所得记录均值的平均值与样本标准差。对方法间差异，以轨迹为单位进行 10000 次配对自助重采样，采用差值分布的第 2.5 和 97.5 百分位构造置信区间。
+
+训练过程中，IMM-KN 每次连续处理 256 个预测步，每 32 步截断梯度。合成与仿真数据每批随机抽取 12 个窗口，实测数据每批从每个训练日期抽取一个窗口。为减弱初始状态的影响，两类窗口分别从第 7 和第 4 个预测步开始计算损失。采用自适应矩估计优化器（adaptive moment estimation，Adam）\cite{adam}，学习率 $10^{-3}$，梯度范数上限为 1。每更新 100 次验证一次，最多更新 1000 次，连续 300 次未取得 0.1\% 的相对改进时停止。验证时分别使用 CV/CT 各轨迹的前 600 帧、MuJoCo 各轨迹的全部 400 帧和 NCLT 的完整验证日期。各网络按各自验证曲线早停，训练预算随模型而异，主表按训练后验证误差最低的权重评价，另考察将解析初值纳入选择范围的影响。
+
+推理计时采用 Intel Core i9-14900K 的单个性能核，使用 \mbox{PyTorch 2.14.0} 进行单线程双精度计算。各方法依次处理 CV/CT 和 MuJoCo 的首条测试轨迹，每次预热 100 步后重置状态，逐帧计量从接收内存中的位置观测到输出位置估计的耗时。每条轨迹重复三次，神经方法分别加载三个种子的权重。计时覆盖特征计算、滤波递推与状态融合，不含数据读取、初始化和离线评分。
+
+\subsection{消融实验}
+\subsubsection{差分特征的选择}
+局部状态演化差分描述各模式混合平面状态相对上一物理步分支状态的变化。为检验这一信息在已有新息与融合残差条件下的边际贡献，在式~\eqref{eq:gru} 中增加 $4n$ 个输入通道，固定初始权重和采样顺序，依次屏蔽相应通道。该项结构筛选使用种子 17，在前 300 次更新中按验证误差选择权重。
+\input{tables/input}
+
+表~\ref{tab:input} 中，移除局部状态演化差分使双模型和四模型网络的输入维数分别由 22 降至 14、由 36 降至 20，验证误差分别降低 0.020 m 和 0.006 m。仅用新息和有效标志也取得了相近的精度，说明逐模式编码状态演化带来的额外信息有限。NCLT 的两个验证日上，三种学习方案的平均误差均高于解析初值，彼此仅相差 0.014 m。这里以学习方案之间的差异衡量输入通道的相对贡献，跨日期选模的影响见第~\ref{sec:floor} 节。
+
+\subsubsection{残差修正对估计误差的影响}
+为分离三类参数的作用，固定训练权重，每次将一类残差置零并从初始时刻重新递推。该干预保留其余输出头和解析协方差匹配，因而衡量的是已训练网络对各类修正的依赖程度。
+\input{tables/heads}
+
+表~\ref{tab:heads} 显示，三类参数对跟踪精度的影响随运动条件而变化。CV/CT 中关闭观测方差修正带来的误差增量最大，约为 0.064 m。MuJoCo 中作用最明显的是过程噪声修正，关闭后误差增加 0.472 mm。仿真平台的速度变化受执行器响应与接触动力学约束，局部运动规律随指令切换而变化。调节过程噪声尺度可改变预测协方差及校正增益，从而影响运动模型偏差在后续估计中的持续时间。
+
+NCLT 上，关闭观测方差修正使平均误差从 9.231 m 增至 9.377 m，关闭过程噪声修正则使三个种子的误差均略有下降，平均降至 9.188 m。实测条件下，轮速和角速度在两次位置观测之间持续约束运动状态，过程噪声调节的作用与仅依赖位置观测的仿真实验有所不同。
+
+\subsection{位置估计精度对比}
+表~\ref{tab:bench} 汇总三组测试结果。图~\ref{fig:paired} 给出两组可重复生成观测的实验中，IMM-KN 相对各对照方法的轨迹配对差值。
+\input{tables/benchmark}
+\paperfig{paired}{fig:paired}{Paired differences in position RMSE (IMM-KN minus baseline). Bars show 95\% bootstrap intervals over trajectories after averaging noise realizations and training seeds.}
+
+\subsubsection{合成切换轨迹}
+合成切换实验中的精度改善分布在多数轨迹上。与 Calibrated IMM 相比，IMM-KN 在 50 条测试轨迹中的 41 条取得更低的位置 RMSE，平均降幅为 0.113 m，配对差值的 95\% 置信区间为 $[-0.145,-0.082]$ m。图~\ref{fig:cvct} 将首条轨迹的首次切换放大显示。全程数千米的位移掩盖了各方法在转弯处的局部偏差，分轴滑动误差则揭示了这些偏差随时间累积和消退的过程。
+\paperfig{cvct_example}{fig:cvct}{First CV/CT test trajectory and detail at the first switch (diamond). The lower panels show 100-sample trailing RMSE. Learned estimates use seed 17.}
+
+图~\ref{fig:cvdist} 中的分轴误差分布高度重叠，主要差异在逐轨迹配对后才显现出来。以 Adaptive IMM 为参照，IMM-KN 在 47 条轨迹上降低了位置误差。按真实切换时刻划分，切换窗口内的平均 RMSE 由 10.014 m 降至 9.898 m，其余时刻由 10.279 m 降至 10.098 m。后一区间的绝对降幅更大，表明网络在相邻机动之间的连续跟踪阶段仍能发挥作用。
+\paperfig{cvct_distribution}{fig:cvdist}{Axis-wise RMSE on 50 CV/CT test trajectories. Each dot represents one trajectory. Boxes span the interquartile range, with whiskers extending to the most distant values within 1.5 interquartile ranges.}
+
+\FloatBarrier
+\subsubsection{机器人动力学轨迹}
+机器人从接收转向指令到形成稳定转率需要一定时间。在这一过渡阶段，固定转率模型难以完整描述实际运动。图~\ref{fig:mujoco} 显示，部分误差峰值出现在指令切换之后，说明根据实际轨迹评价跟踪效果比要求模式权重与指令同步变化更为合适。
+\paperfig{mujoco_example}{fig:mujoco}{First Slash MuJoCo test trajectory, first noise realization and training seed 17. The diamond marks the first command change. Dashed vertical lines mark command changes in the five-sample trailing RMSE plots.}
+
+在这一动力学条件下，IMM-KN 在两个方向上均降低了误差分布的中位数（图~\ref{fig:mjdist}）。相较 Calibrated IMM，30 条轨迹中有 27 条的平面位置误差下降，平均 RMSE 由 21.068 mm 降至 20.423 mm。与单模型 Split-KalmanNet 的差值为 2.262 mm，其中包含运动模型库与校正方式的共同影响。固定模型库后的分支干预进一步表明，在线调整过程噪声尺度对该任务的贡献最大。
+\paperfig{mujoco_distribution}{fig:mjdist}{Axis-wise RMSE on 30 Slash MuJoCo test trajectories. Each dot averages the RMSE over three noise realizations and, for learned methods, three training seeds.}
+
+\FloatBarrier
+\subsubsection{真实多传感器融合}
+实测数据中，神经修正的作用在定位恢复阶段最为明显。为分离噪声先验的影响，表~\ref{tab:bench} 同时列出名义尺度和两组缩放尺度下的 Adaptive IMM-EKF。按验证误差选取 $0.1Q_{\rm nom}$ 和 $100R_{\rm cal}$ 后，解析滤波的全程误差由 10.176 m 降至 9.364 m。在相同先验下加入神经残差，误差进一步降至 $9.231\pm0.141$ m。下文以这一同先验解析模型为对照。
+
+图~\ref{fig:gps} 展示三个测试日的全程误差及各日最长一次 GPS 中断。中断期间，滤波器依靠轮速和惯性观测推算位置。汇总每个测试日的全部自然缺测时刻并对日期等权平均，位置 RMSE 由 16.03 m 降至 15.39 m。以 11 月 4 日持续 399 s 的中断为例，中断期间的 RMSE 由 30.97 m 降至 29.20 m，恢复后前 30 s 则由 23.83 m 降至 16.27 m。
+
+为考察这一现象在不同日期上的一致性，分别以各日最长中断后的首个有效定位时刻为起点。恢复后前 5 s 的三日平均 RMSE 由 19.31 m 降至 15.46 m，前 30 s 由 12.85 m 降至 10.00 m。三个日期的两个时间窗内，训练种子平均误差均有下降。恢复初期的误差同时受中断末端的状态偏差和恢复后观测权重的影响，因而反映了连续推算与重新校正的共同效果。
+\paperfig{gps}{fig:gps}{Position error on three NCLT test dates. Shading marks the longest GPS outage on each date. Lower panels use time relative to outage onset. Learned curves show the mean error norm over three seeds. The blue band spans the seed range.}
+
+\subsubsection{单步推理耗时}
+IMM-KN 在双模型 CV/CT 和四模型 MuJoCo 上的单步平均耗时分别为 \mbox{0.278~ms} 和 \mbox{0.263~ms}。按表~\ref{tab:latency} 所列均值计算，相较于 Adaptive IMM，两者分别增加约 \mbox{0.111~ms} 和 \mbox{0.104~ms}。两组实验中，IMM-KN 的第 95 百分位耗时均低于 \mbox{0.45~ms}，占 \mbox{30~Hz} 更新周期的比例低于 1.4\%，为该平台上 \mbox{10~Hz} 和 \mbox{30~Hz} 的单目标滤波留出了计算余量。
+\input{tables/latency}
+
+\subsection{观测方差下界与跨日期泛化}\label{sec:floor}
+\subsubsection{方差下界的敏感性}
+位置观测协方差的初始尺度会通过式~\eqref{eq:match} 影响后续调节范围。附录~\ref{sec:appendix} 给出的逐轴下界表明，在 $R_0=100R_{\rm cal}$ 时，原有参数化使有效方差至少为标定值的 $10/e$ 倍。为检验该约束是否限制了定位精度，保持初始协方差、上界和训练样本顺序一致，将匹配下界从 $0.1r_0$ 放宽至 $0.001r_0$，对两种设置分别训练。
+
+\begin{table}[!htbp]\centering\small
+\caption{Sensitivity to the variance floor on NCLT. All values are position RMSE in meters.}\label{tab:floor}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{Validation} & \multicolumn{2}{c}{Test}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Floor & Analytical & IMM-KN & Analytical & IMM-KN\\
+\midrule
+$0.1r_0$ & 6.193 & $6.947\pm0.098$ & 9.364 & $9.231\pm0.141$\\
+$0.001r_0$ & 7.216 & $8.395\pm0.207$ & 9.463 & $9.340\pm0.084$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+放宽方差下界后，解析滤波和 IMM-KN 的验证误差均增大，测试结果也呈现相同趋势（表~\ref{tab:floor}）。对于存在持续偏移的位置观测，过低的方差会使滤波器赋予其过高的权重。保留原下界在本组记录中取得了更低的平均误差。
+
+\subsubsection{跨日期泛化与模型选择}
+恢复阶段的改善在全程误差中所占的比例随日期而变。与同先验解析模型相比，IMM-KN 在 11 月 16 日将全程 RMSE 从 8.303 m 降至 7.448 m，在其余两日则分别增加 0.25 m 和 0.21 m。先验尺度的排序同样随日期变化。固定过程噪声协方差为名义值的 0.1 倍时，采用 $10R_{\rm cal}$ 的 \mbox{Adaptive IMM-EKF} 在验证集上的 RMSE 为 \mbox{7.774~m}，高于采用 $100R_{\rm cal}$ 时的 6.193 m，但其测试误差为 9.135 m，低于采用 $100R_{\rm cal}$ 的解析模型和 IMM-KN。
+
+表~\ref{tab:bench} 以训练后的权重考察学习效果。若将未训练初值也纳入候选，三个种子的 IMM-KN 均选中解析初值，测试误差为 9.364 m。两种单模型网络也均选中固定增益初值，测试误差为 \mbox{10.306~m}。现有两个验证日对不同定位条件的覆盖有限，验证排名难以稳定反映跨日期表现。
